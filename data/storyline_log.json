@@ -1789,5 +1789,14 @@
   "title": "Scorpium: 150 MVP rounds",
   "text": "Scorpium reached 150 MVP rounds",
   "link": "#/player/scorpium"
+ },
+ {
+  "id": "milestone:balililmao:kills:1000",
+  "type": "milestone",
+  "ts": 1796247532,
+  "date": "2026-12-03",
+  "title": "balililmao: 1000 career kills",
+  "text": "balililmao reached 1000 career kills",
+  "link": "#/player/balililmao"
  }
 ]
