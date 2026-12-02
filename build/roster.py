@@ -536,6 +536,8 @@ class Roster:
         for k, v in list(self.namech.items()):
             if norm(v) == norm(old):
                 self.namech[k] = new                    # keep older aliases pointing at the latest name
+        for k in [k for k in self.namech if norm(k) == norm(new)]:
+            del self.namech[k]                      # renamed back to an old name: drop its now-circular alias
         self.namech[old] = new; self.dirty_json.add("name_changes.json")
         for mv in self.moves:
             if norm(mv.get("player")) == norm(old):

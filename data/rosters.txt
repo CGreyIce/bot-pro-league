@@ -134,8 +134,8 @@ bot_add "RV ebi"; bot_add "RV koen"; bot_add "RV CRex";  bot_add "RV des506"; bo
 bot_add_ct "RV ebi"; bot_add_ct "RV koen"; bot_add_ct "RV CRex";  bot_add_ct "RV des506"; bot_add_ct "RV treblest";
 
 Round Loss Bonus (BPL Legends Stage 2025) [caturteer from RV]
-bot_add "RLB le_pyrrhic"; bot_add "RLB caturteer"; bot_add "RLB murasakibara_tsuki1"; bot_add "RLB TiF2"; bot_add "RLB daifuku.wu";
-bot_add_ct "RLB le_pyrrhic"; bot_add_ct "RLB caturteer"; bot_add_ct "RLB murasakibara_tsuki1"; bot_add_ct "RLB TiF2"; bot_add_ct "RLB daifuku.wu";
+bot_add "RLB le_pyrrhic"; bot_add "RLB caturteer"; bot_add "RLB Muraskiiii"; bot_add "RLB TiF2"; bot_add "RLB daifuku.wu";
+bot_add_ct "RLB le_pyrrhic"; bot_add_ct "RLB caturteer"; bot_add_ct "RLB Muraskiiii"; bot_add_ct "RLB TiF2"; bot_add_ct "RLB daifuku.wu";
 
 Sacred Raven (BPL Legends Stage 2023) [skysbeautylai from FRUIT]
 bot_add "SR capplecrow"; bot_add "SR matcha"; bot_add "SR Asterisks"; bot_add "SR skysbeautylai"; bot_add "SR Wellson111";
