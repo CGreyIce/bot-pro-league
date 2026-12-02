@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:gigichiii:kills:1000",
-  "type": "milestone",
-  "ts": 1794127729,
-  "date": "2026-11-08",
-  "title": "gigichiii_: 1000 career kills",
-  "text": "gigichiii_ reached 1000 career kills",
-  "link": "#/player/gigichiii"
- },
- {
   "id": "milestone:kyu:kills:500",
   "type": "milestone",
   "ts": 1794127729,
@@ -1798,5 +1789,14 @@
   "title": "balililmao: 1000 career kills",
   "text": "balililmao reached 1000 career kills",
   "link": "#/player/balililmao"
+ },
+ {
+  "id": "milestone:nifela:mvp:200",
+  "type": "milestone",
+  "ts": 1796254218,
+  "date": "2026-12-03",
+  "title": "Nifela: 200 MVP rounds",
+  "text": "Nifela reached 200 MVP rounds",
+  "link": "#/player/nifela"
  }
 ]
