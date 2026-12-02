@@ -15,7 +15,7 @@ import hashlib, json, os, re, time
 from datetime import date
 
 import wikilinks
-from bio_engine import NAT_ADJ
+from bio_engine import NAT_ADJ, fix_the
 
 DAY = 86400
 TIER_PTS = {"major": 500, "s": 250, "a": 100}
@@ -43,8 +43,8 @@ def _pick(seed, options):
 
 
 def _clean(s):
-    """House style: no em/en dashes, even inside event names."""
-    return (s or "").replace(" — ", ": ").replace("—", "-").replace("–", "-")
+    """House style: no em/en dashes, even inside event names; no "the The Heritage Cup"."""
+    return fix_the((s or "").replace(" — ", ": ").replace("—", "-").replace("–", "-"))
 
 
 def _join(xs):
@@ -195,7 +195,7 @@ class Storylines:
             return
         self.logged.add(key)
         self.log.append({"id": key, "type": kind, "ts": int(ts or self.now), "date": self.today,
-                         "title": title, "text": text, "link": link})
+                         "title": fix_the(title), "text": fix_the(text), "link": link})
         if draft and key not in self.drafted:
             self.drafted.add(key)
             t, body, note = draft

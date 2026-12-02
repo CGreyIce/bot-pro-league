@@ -40,6 +40,13 @@ def norm(s):
     s = unicodedata.normalize("NFKD", s or "")
     return re.sub(r"[^a-z0-9]", "", s.lower())
 
+# "the" + an event whose own name starts with "The" (The Heritage Cup, 2026-12-03): "the The Heritage Cup"
+# reads "the Heritage Cup"; a [[The ...]] wikilink keeps its target and drops "The" from the link text.
+THE_RE = re.compile(r"\b([Tt]he) (?:\[\[[Tt]he ([^\[\]|]+?)\]\]|[Tt]he (?=\w))")
+
+def fix_the(s):
+    return THE_RE.sub(lambda m: f"{m.group(1)} [[The {m.group(2)}|{m.group(2)}]]" if m.group(2) else f"{m.group(1)} ", s or "")
+
 def pick(seed, options):
     """Deterministic phrasing choice, so a bio only changes when its facts change."""
     return options[int(hashlib.md5(seed.encode()).hexdigest(), 16) % len(options)]
@@ -353,7 +360,7 @@ class BioEngine:
                  self.note_for(k, p)]
         text = " ".join(x for x in parts if x)
         text = text.replace("—", ", ").replace("–", "-")           # house style: no em dashes
-        return re.sub(r"\s+", " ", text).replace(" ,", ",").replace("the the ", "the ").strip()
+        return fix_the(re.sub(r"\s+", " ", text).replace(" ,", ",")).strip()
 
 
 def build_bios(pro, amateur, solo, tournaments, teams, hall_of_fame, data_dir, rank_climb=None):

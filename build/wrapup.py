@@ -17,6 +17,7 @@ from datetime import date
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import roster as roster_mod
 import manual
+from bio_engine import fix_the
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data")
@@ -191,7 +192,7 @@ def run(slug, rules, dry_run=True):
                      + ". The Add Stage form offers them when you build that event.")
     draft = None
     if rules.get("recap"):
-        title, body = recap(tr)
+        title, body = map(fix_the, recap(tr))
         draft = {"id": hashlib.md5(f"champion:{slug}".encode()).hexdigest()[:10], "key": f"champion:{slug}", "kind": "champion",
                  "ts": int(time.time()), "date": r.league_today(),
                  "title": title, "body": body, "note": "Written by the event wrap-up. Edit before publishing."}
