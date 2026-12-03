@@ -1,32 +1,5 @@
 [
  {
-  "id": "milestone:delphoxluna:maps:50",
-  "type": "milestone",
-  "ts": 1794202458,
-  "date": "2026-11-09",
-  "title": "DelphoxLuna: 50 maps played",
-  "text": "DelphoxLuna reached 50 maps played",
-  "link": "#/player/delphoxluna"
- },
- {
-  "id": "milestone:azzuto:mvp:150",
-  "type": "milestone",
-  "ts": 1794204344,
-  "date": "2026-11-09",
-  "title": "azzuto: 150 MVP rounds",
-  "text": "azzuto reached 150 MVP rounds",
-  "link": "#/player/azzuto"
- },
- {
-  "id": "milestone:kokushi-vampir:mvp:150",
-  "type": "milestone",
-  "ts": 1794204344,
-  "date": "2026-11-09",
-  "title": "kokushi_vampir: 150 MVP rounds",
-  "text": "kokushi_vampir reached 150 MVP rounds",
-  "link": "#/player/kokushi-vampir"
- },
- {
   "id": "milestone:gigichiii:mvp:200",
   "type": "milestone",
   "ts": 1794204344,
@@ -1798,5 +1771,32 @@
   "title": "Neverland stun Artisian",
   "text": "2-0 at The Heritage Cup",
   "link": "#/match/the-heritage-cup/1-10"
+ },
+ {
+  "id": "upset:the-heritage-cup:1-11",
+  "type": "upset",
+  "ts": 1796301962,
+  "date": "2026-12-03",
+  "title": "Alcheministry stun Opal",
+  "text": "2-1 at The Heritage Cup",
+  "link": "#/match/the-heritage-cup/1-11"
+ },
+ {
+  "id": "milestone:tanykeat:maps:50",
+  "type": "milestone",
+  "ts": 1796301966,
+  "date": "2026-12-03",
+  "title": "tanykeat: 50 maps played",
+  "text": "tanykeat reached 50 maps played",
+  "link": "#/player/tanykeat"
+ },
+ {
+  "id": "milestone:hikopiko:maps:50",
+  "type": "milestone",
+  "ts": 1796301966,
+  "date": "2026-12-03",
+  "title": "hikopiko_: 50 maps played",
+  "text": "hikopiko_ reached 50 maps played",
+  "link": "#/player/hikopiko"
  }
 ]

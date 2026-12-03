@@ -305,29 +305,29 @@
    "mvp": 128
   },
   "tanykeat": {
-   "maps": 49,
-   "kills": 779,
-   "mvp": 122
+   "maps": 50,
+   "kills": 804,
+   "mvp": 129
   },
   "d-chong": {
-   "maps": 48,
-   "kills": 821,
-   "mvp": 138
+   "maps": 49,
+   "kills": 836,
+   "mvp": 141
   },
   "hikopiko": {
-   "maps": 49,
-   "kills": 736,
-   "mvp": 85
+   "maps": 50,
+   "kills": 743,
+   "mvp": 86
   },
   "evikuroneko": {
-   "maps": 52,
-   "kills": 867,
-   "mvp": 133
+   "maps": 53,
+   "kills": 881,
+   "mvp": 134
   },
   "nekosoji": {
-   "maps": 48,
-   "kills": 657,
-   "mvp": 70
+   "maps": 49,
+   "kills": 664,
+   "mvp": 71
   },
   "sanctuary": {
    "maps": 69,
@@ -880,29 +880,29 @@
    "mvp": 71
   },
   "joyyy-cheng": {
-   "maps": 75,
-   "kills": 1312,
-   "mvp": 189
+   "maps": 76,
+   "kills": 1322,
+   "mvp": 190
   },
   "seireiix": {
-   "maps": 74,
-   "kills": 1237,
-   "mvp": 170
+   "maps": 75,
+   "kills": 1245,
+   "mvp": 171
   },
   "scorpium": {
-   "maps": 78,
-   "kills": 1239,
+   "maps": 79,
+   "kills": 1246,
    "mvp": 172
   },
   "kuro-mi": {
-   "maps": 78,
-   "kills": 1344,
+   "maps": 79,
+   "kills": 1357,
    "mvp": 195
   },
   "lumi-nyaa": {
-   "maps": 75,
-   "kills": 1351,
-   "mvp": 208
+   "maps": 76,
+   "kills": 1353,
+   "mvp": 209
   },
   "reffelexx": {
    "maps": 66,
@@ -2516,6 +2516,7 @@
   "upset:second-wind-invitational-i:1-15",
   "upset:second-wind-invitational-i:1-2",
   "upset:the-heritage-cup:1-10",
+  "upset:the-heritage-cup:1-11",
   "upset:the-heritage-cup:1-2"
  ],
  "v": 1,
@@ -2566,6 +2567,7 @@
   "upset:bpl-conquerors-stage-2026:4-20",
   "upset:bpl-legends-stage-2026:3-19",
   "upset:bpl-legends-stage-2026:4-20",
-  "upset:the-heritage-cup:1-10"
+  "upset:the-heritage-cup:1-10",
+  "upset:the-heritage-cup:1-11"
  ]
 }
