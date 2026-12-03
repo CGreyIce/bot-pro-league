@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:inaxho:mvp:150",
-  "type": "milestone",
-  "ts": 1794172622,
-  "date": "2026-11-09",
-  "title": "inaxho: 150 MVP rounds",
-  "text": "inaxho reached 150 MVP rounds",
-  "link": "#/player/inaxho"
- },
- {
   "id": "milestone:plainyingying:kills:1000",
   "type": "milestone",
   "ts": 1794178275,
@@ -1798,5 +1789,14 @@
   "title": "HeyImKaiWen: 50 maps played",
   "text": "HeyImKaiWen reached 50 maps played",
   "link": "#/player/heyimkaiwen"
+ },
+ {
+  "id": "milestone:anony:maps:50",
+  "type": "milestone",
+  "ts": 1796281503,
+  "date": "2026-12-03",
+  "title": "Anony: 50 maps played",
+  "text": "Anony reached 50 maps played",
+  "link": "#/player/anony"
  }
 ]
