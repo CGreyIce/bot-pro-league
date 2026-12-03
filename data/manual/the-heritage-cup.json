@@ -251,5 +251,6 @@
  "formatLabel": "16-team single elimination",
  "formatNote": "16 of the league's established pro teams, every one of them in BPL since 2023 or earlier. Single elimination, every match a Bo3 apart from the Bo5 final, seeded by BPL ranking points: 1 plays 16, 2 plays 15 and so on, with a third-place match.",
  "predictionsLocked": true,
- "finalBestOf": 5
+ "finalBestOf": 5,
+ "completed": true
 }
