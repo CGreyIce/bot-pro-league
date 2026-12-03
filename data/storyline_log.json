@@ -1,32 +1,5 @@
 [
  {
-  "id": "milestone:winda:mvp:150",
-  "type": "milestone",
-  "ts": 1794166389,
-  "date": "2026-11-09",
-  "title": "winda: 150 MVP rounds",
-  "text": "winda reached 150 MVP rounds",
-  "link": "#/player/winda"
- },
- {
-  "id": "milestone:sneakyyyyy:kills:1000",
-  "type": "milestone",
-  "ts": 1794169963,
-  "date": "2026-11-09",
-  "title": "sneakyyyyy: 1000 career kills",
-  "text": "sneakyyyyy reached 1000 career kills",
-  "link": "#/player/sneakyyyyy"
- },
- {
-  "id": "milestone:kokushi-vampir:kills:1000",
-  "type": "milestone",
-  "ts": 1794169963,
-  "date": "2026-11-09",
-  "title": "kokushi_vampir: 1000 career kills",
-  "text": "kokushi_vampir reached 1000 career kills",
-  "link": "#/player/kokushi-vampir"
- },
- {
   "id": "milestone:inaxho:mvp:150",
   "type": "milestone",
   "ts": 1794172622,
@@ -1798,5 +1771,32 @@
   "title": "pashionfruit18: 100 MVP rounds",
   "text": "pashionfruit18 reached 100 MVP rounds",
   "link": "#/player/pashionfruit18"
+ },
+ {
+  "id": "milestone:jhjj80:maps:50",
+  "type": "milestone",
+  "ts": 1796279972,
+  "date": "2026-12-03",
+  "title": "jhjj80: 50 maps played",
+  "text": "jhjj80 reached 50 maps played",
+  "link": "#/player/jhjj80"
+ },
+ {
+  "id": "milestone:pashionfruit18:maps:50",
+  "type": "milestone",
+  "ts": 1796279972,
+  "date": "2026-12-03",
+  "title": "pashionfruit18: 50 maps played",
+  "text": "pashionfruit18 reached 50 maps played",
+  "link": "#/player/pashionfruit18"
+ },
+ {
+  "id": "milestone:heyimkaiwen:maps:50",
+  "type": "milestone",
+  "ts": 1796279972,
+  "date": "2026-12-03",
+  "title": "HeyImKaiWen: 50 maps played",
+  "text": "HeyImKaiWen reached 50 maps played",
+  "link": "#/player/heyimkaiwen"
  }
 ]
