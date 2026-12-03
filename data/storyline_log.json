@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:fleurcoz:kills:1000",
-  "type": "milestone",
-  "ts": 1794208839,
-  "date": "2026-11-09",
-  "title": "fleurcoz: 1000 career kills",
-  "text": "fleurcoz reached 1000 career kills",
-  "link": "#/player/fleurcoz"
- },
- {
-  "id": "milestone:lumpydayo:mvp:150",
-  "type": "milestone",
-  "ts": 1794208839,
-  "date": "2026-11-09",
-  "title": "lumpydayo: 150 MVP rounds",
-  "text": "lumpydayo reached 150 MVP rounds",
-  "link": "#/player/lumpydayo"
- },
- {
   "id": "champion:second-wind-invitational-i",
   "type": "champion",
   "ts": 1794210975,
@@ -1798,5 +1780,23 @@
   "title": "zuann_: 200 MVP rounds",
   "text": "zuann_ reached 200 MVP rounds",
   "link": "#/player/zuann"
+ },
+ {
+  "id": "milestone:d-chong:maps:50",
+  "type": "milestone",
+  "ts": 1796313453,
+  "date": "2026-12-03",
+  "title": "d.chong: 50 maps played",
+  "text": "d.chong reached 50 maps played",
+  "link": "#/player/d-chong"
+ },
+ {
+  "id": "milestone:nekosoji:maps:50",
+  "type": "milestone",
+  "ts": 1796313453,
+  "date": "2026-12-03",
+  "title": "NekoSoji: 50 maps played",
+  "text": "NekoSoji reached 50 maps played",
+  "link": "#/player/nekosoji"
  }
 ]
