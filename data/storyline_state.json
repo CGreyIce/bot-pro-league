@@ -37,6 +37,7 @@
   }
  },
  "champions": [
+  "the-heritage-cup",
   "maigo-s-rookie-roulette",
   "second-wind-invitational-i",
   "phase-shift-invitational-i",
@@ -91,36 +92,36 @@
  "proTeams": [
   "cosmos",
   "aimpunch",
+  "kiedz",
   "the-gigarage",
   "opal",
-  "kiedz",
-  "nullpoint",
   "artisian",
+  "neverland",
+  "nullpoint",
   "bloom-e-sports",
   "aspire",
   "new-jade",
   "sacred-raven",
+  "alcheministry",
   "prism-divide",
-  "neverland",
   "setting-sun",
   "degree",
   "entity",
   "xplosiv",
   "aetherline",
+  "infernum-e-sports",
   "lemon-tree",
   "divide-conquer",
   "bluebird",
   "flood-flashers",
   "division20",
   "raven-song",
+  "fruit-basket",
   "pepegax",
   "moonlit-tempo",
-  "infernum-e-sports",
   "technomancy",
-  "alcheministry",
   "99lives",
   "the-nomads",
-  "fruit-basket",
   "pastel-mocha",
   "masmark",
   "caelum-scala",
@@ -135,15 +136,15 @@
   "beehyve",
   "crystal-laurels",
   "g-i-jokes",
-  "wraithborne",
   "aeternum",
+  "wraithborne",
   "0v3",
   "solstice",
   "5percent",
   "nightshade",
   "special-forces",
-  "lunar-cadence",
   "cyanide",
+  "lunar-cadence",
   "syzygy",
   "nightfang-covenant",
   "astral-bloom"
@@ -730,29 +731,29 @@
    "mvp": 120
   },
   "elfy-mint": {
-   "maps": 74,
-   "kills": 1174,
-   "mvp": 170
+   "maps": 75,
+   "kills": 1191,
+   "mvp": 173
   },
   "illus": {
-   "maps": 75,
-   "kills": 1275,
-   "mvp": 212
+   "maps": 76,
+   "kills": 1297,
+   "mvp": 217
   },
   "kairi": {
-   "maps": 84,
-   "kills": 1287,
+   "maps": 85,
+   "kills": 1295,
    "mvp": 190
   },
   "declaration": {
-   "maps": 75,
-   "kills": 1095,
-   "mvp": 124
+   "maps": 76,
+   "kills": 1107,
+   "mvp": 126
   },
   "zuann": {
-   "maps": 84,
-   "kills": 1441,
-   "mvp": 218
+   "maps": 85,
+   "kills": 1462,
+   "mvp": 221
   },
   "luminmochi": {
    "maps": 39,
@@ -830,29 +831,29 @@
    "mvp": 94
   },
   "simply-perezoso": {
-   "maps": 62,
-   "kills": 1068,
-   "mvp": 162
+   "maps": 63,
+   "kills": 1077,
+   "mvp": 164
   },
   "resent": {
-   "maps": 62,
-   "kills": 991,
+   "maps": 63,
+   "kills": 1003,
    "mvp": 146
   },
   "ice": {
-   "maps": 66,
-   "kills": 1133,
+   "maps": 67,
+   "kills": 1139,
    "mvp": 167
   },
   "adrina-ii": {
-   "maps": 62,
-   "kills": 906,
-   "mvp": 110
+   "maps": 63,
+   "kills": 913,
+   "mvp": 111
   },
   "sayucchi": {
-   "maps": 49,
-   "kills": 727,
-   "mvp": 88
+   "maps": 50,
+   "kills": 742,
+   "mvp": 91
   },
   "vplh": {
    "maps": 51,
@@ -2527,6 +2528,7 @@
   "champion:maigo-s-rookie-roulette",
   "champion:phase-shift-invitational-i",
   "champion:second-wind-invitational-i",
+  "champion:the-heritage-cup",
   "promotion:beehyve",
   "promotion:crystal-laurels",
   "promotion:eiromancers",

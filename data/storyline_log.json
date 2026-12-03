@@ -1,32 +1,5 @@
 [
  {
-  "id": "milestone:yumezukiyomi:maps:50",
-  "type": "milestone",
-  "ts": 1794243053,
-  "date": "2026-11-10",
-  "title": "yumezukiyomi: 50 maps played",
-  "text": "yumezukiyomi reached 50 maps played",
-  "link": "#/player/yumezukiyomi"
- },
- {
-  "id": "milestone:kaikaijins:kills:1000",
-  "type": "milestone",
-  "ts": 1794246804,
-  "date": "2026-11-10",
-  "title": "kaikaijins: 1000 career kills",
-  "text": "kaikaijins reached 1000 career kills",
-  "link": "#/player/kaikaijins"
- },
- {
-  "id": "milestone:fumishiroyummy:kills:1000",
-  "type": "milestone",
-  "ts": 1794249879,
-  "date": "2026-11-10",
-  "title": "FumishiroYummy: 1000 career kills",
-  "text": "FumishiroYummy reached 1000 career kills",
-  "link": "#/player/fumishiroyummy"
- },
- {
   "id": "milestone:itswendy:mvp:100",
   "type": "milestone",
   "ts": 1794249879,
@@ -1798,5 +1771,32 @@
   "title": "simply_perezoso: 150 MVP rounds",
   "text": "simply_perezoso reached 150 MVP rounds",
   "link": "#/player/simply-perezoso"
+ },
+ {
+  "id": "champion:the-heritage-cup",
+  "type": "champion",
+  "ts": 1796333853,
+  "date": "2026-12-04",
+  "title": "Kiedz win The Heritage Cup",
+  "text": "Champions of The Heritage Cup, beating Neverland in the final",
+  "link": "#/tournament/the-heritage-cup"
+ },
+ {
+  "id": "milestone:resent:kills:1000",
+  "type": "milestone",
+  "ts": 1796333859,
+  "date": "2026-12-04",
+  "title": "Resent: 1000 career kills",
+  "text": "Resent reached 1000 career kills",
+  "link": "#/player/resent"
+ },
+ {
+  "id": "milestone:sayucchi:maps:50",
+  "type": "milestone",
+  "ts": 1796333859,
+  "date": "2026-12-04",
+  "title": "Sayucchi: 50 maps played",
+  "text": "Sayucchi reached 50 maps played",
+  "link": "#/player/sayucchi"
  }
 ]
