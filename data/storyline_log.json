@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:hakase:mvp:150",
-  "type": "milestone",
-  "ts": 1794135532,
-  "date": "2026-11-08",
-  "title": "Hakase: 150 MVP rounds",
-  "text": "Hakase reached 150 MVP rounds",
-  "link": "#/player/hakase"
- },
- {
-  "id": "milestone:illus:kills:1000",
-  "type": "milestone",
-  "ts": 1794141161,
-  "date": "2026-11-08",
-  "title": "Illus: 1000 career kills",
-  "text": "Illus reached 1000 career kills",
-  "link": "#/player/illus"
- },
- {
   "id": "milestone:jira-jisaki:mvp:100",
   "type": "milestone",
   "ts": 1794144834,
@@ -1798,5 +1780,23 @@
   "title": "adrina.ii: 100 MVP rounds",
   "text": "adrina.ii reached 100 MVP rounds",
   "link": "#/player/adrina-ii"
+ },
+ {
+  "id": "milestone:perk:maps:50",
+  "type": "milestone",
+  "ts": 1796267231,
+  "date": "2026-12-03",
+  "title": "perk: 50 maps played",
+  "text": "perk reached 50 maps played",
+  "link": "#/player/perk"
+ },
+ {
+  "id": "milestone:lumi-nyaa:mvp:200",
+  "type": "milestone",
+  "ts": 1796267231,
+  "date": "2026-12-03",
+  "title": "lumi.nyaa: 200 MVP rounds",
+  "text": "lumi.nyaa reached 200 MVP rounds",
+  "link": "#/player/lumi-nyaa"
  }
 ]
