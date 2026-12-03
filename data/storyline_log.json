@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:kyu:kills:500",
-  "type": "milestone",
-  "ts": 1794127729,
-  "date": "2026-11-08",
-  "title": "Kyu: 500 career kills",
-  "text": "Kyu reached 500 career kills",
-  "link": "#/player/kyu"
- },
- {
   "id": "milestone:yunaeyo:kills:1000",
   "type": "milestone",
   "ts": 1794129450,
@@ -1798,5 +1789,14 @@
   "title": "Nifela: 200 MVP rounds",
   "text": "Nifela reached 200 MVP rounds",
   "link": "#/player/nifela"
+ },
+ {
+  "id": "milestone:historia:kills:1000",
+  "type": "milestone",
+  "ts": 1796256067,
+  "date": "2026-12-03",
+  "title": "Historia: 1000 career kills",
+  "text": "Historia reached 1000 career kills",
+  "link": "#/player/historia"
  }
 ]

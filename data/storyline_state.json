@@ -705,29 +705,29 @@
    "mvp": 137
   },
   "historia": {
-   "maps": 54,
-   "kills": 994,
-   "mvp": 160
+   "maps": 55,
+   "kills": 1010,
+   "mvp": 163
   },
   "soapdax": {
-   "maps": 42,
-   "kills": 590,
-   "mvp": 70
+   "maps": 43,
+   "kills": 604,
+   "mvp": 72
   },
   "chiyoriinn": {
-   "maps": 54,
-   "kills": 862,
+   "maps": 55,
+   "kills": 870,
    "mvp": 106
   },
   "dirfun": {
-   "maps": 74,
-   "kills": 1236,
-   "mvp": 168
+   "maps": 75,
+   "kills": 1249,
+   "mvp": 171
   },
   "siddnely": {
-   "maps": 55,
-   "kills": 886,
-   "mvp": 108
+   "maps": 56,
+   "kills": 909,
+   "mvp": 113
   },
   "elfy-mint": {
    "maps": 64,
@@ -905,28 +905,28 @@
    "mvp": 199
   },
   "reffelexx": {
-   "maps": 65,
-   "kills": 905,
-   "mvp": 135
+   "maps": 66,
+   "kills": 913,
+   "mvp": 136
   },
   "nifela": {
-   "maps": 73,
-   "kills": 1151,
-   "mvp": 200
+   "maps": 74,
+   "kills": 1166,
+   "mvp": 202
   },
   "acroblaze": {
-   "maps": 68,
-   "kills": 950,
-   "mvp": 148
+   "maps": 69,
+   "kills": 958,
+   "mvp": 149
   },
   "ehsten": {
-   "maps": 63,
-   "kills": 939,
-   "mvp": 134
+   "maps": 64,
+   "kills": 948,
+   "mvp": 135
   },
   "yuuki-ps": {
-   "maps": 73,
-   "kills": 1057,
+   "maps": 74,
+   "kills": 1062,
    "mvp": 148
   },
   "ebi": {
@@ -2514,7 +2514,8 @@
   "upset:second-wind-invitational-i:1-12",
   "upset:second-wind-invitational-i:1-13",
   "upset:second-wind-invitational-i:1-15",
-  "upset:second-wind-invitational-i:1-2"
+  "upset:second-wind-invitational-i:1-2",
+  "upset:the-heritage-cup:1-2"
  ],
  "v": 1,
  "drafted": [
