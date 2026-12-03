@@ -1,23 +1,5 @@
 [
  {
-  "id": "champion:second-wind-invitational-i",
-  "type": "champion",
-  "ts": 1794210975,
-  "date": "2026-11-09",
-  "title": "Aspire win Second Wind Invitational I",
-  "text": "Champions of Second Wind Invitational I, beating Bloom E-Sports in the final",
-  "link": "#/tournament/second-wind-invitational-i"
- },
- {
-  "id": "milestone:venicec:kills:1000",
-  "type": "milestone",
-  "ts": 1794210978,
-  "date": "2026-11-09",
-  "title": "VeniceC: 1000 career kills",
-  "text": "VeniceC reached 1000 career kills",
-  "link": "#/player/venicec"
- },
- {
   "id": "transfer:eiromancers:2026-11-09:yuvirei",
   "type": "transfer",
   "ts": 1794229566,
@@ -1798,5 +1780,23 @@
   "title": "NekoSoji: 50 maps played",
   "text": "NekoSoji reached 50 maps played",
   "link": "#/player/nekosoji"
+ },
+ {
+  "id": "milestone:chiai-fujikawa:mvp:200",
+  "type": "milestone",
+  "ts": 1796322287,
+  "date": "2026-12-04",
+  "title": "Chiai Fujikawa: 200 MVP rounds",
+  "text": "Chiai Fujikawa reached 200 MVP rounds",
+  "link": "#/player/chiai-fujikawa"
+ },
+ {
+  "id": "milestone:balililmao:mvp:150",
+  "type": "milestone",
+  "ts": 1796322287,
+  "date": "2026-12-04",
+  "title": "balililmao: 150 MVP rounds",
+  "text": "balililmao reached 150 MVP rounds",
+  "link": "#/player/balililmao"
  }
 ]
