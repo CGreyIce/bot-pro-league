@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:gigichiii:mvp:200",
-  "type": "milestone",
-  "ts": 1794204344,
-  "date": "2026-11-09",
-  "title": "gigichiii_: 200 MVP rounds",
-  "text": "gigichiii_ reached 200 MVP rounds",
-  "link": "#/player/gigichiii"
- },
- {
   "id": "milestone:lumpydayo:kills:1000",
   "type": "milestone",
   "ts": 1794207314,
@@ -1798,5 +1789,14 @@
   "title": "hikopiko_: 50 maps played",
   "text": "hikopiko_ reached 50 maps played",
   "link": "#/player/hikopiko"
+ },
+ {
+  "id": "milestone:declaration:kills:1000",
+  "type": "milestone",
+  "ts": 1796304127,
+  "date": "2026-12-03",
+  "title": "declaration__: 1000 career kills",
+  "text": "declaration__ reached 1000 career kills",
+  "link": "#/player/declaration"
  }
 ]
