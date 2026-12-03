@@ -330,29 +330,29 @@
    "mvp": 67
   },
   "sanctuary": {
-   "maps": 68,
-   "kills": 1237,
-   "mvp": 217
+   "maps": 69,
+   "kills": 1252,
+   "mvp": 221
   },
   "rebellioniite": {
-   "maps": 70,
-   "kills": 1195,
-   "mvp": 163
+   "maps": 71,
+   "kills": 1201,
+   "mvp": 164
   },
   "skyllabtw": {
-   "maps": 70,
-   "kills": 1185,
-   "mvp": 157
+   "maps": 71,
+   "kills": 1204,
+   "mvp": 158
   },
   "yixl": {
-   "maps": 78,
-   "kills": 1215,
-   "mvp": 153
+   "maps": 79,
+   "kills": 1241,
+   "mvp": 155
   },
   "ktenshi": {
-   "maps": 68,
-   "kills": 1125,
-   "mvp": 142
+   "maps": 69,
+   "kills": 1143,
+   "mvp": 144
   },
   "tuxedocat": {
    "maps": 59,
@@ -830,29 +830,29 @@
    "mvp": 94
   },
   "simply-perezoso": {
-   "maps": 55,
-   "kills": 924,
-   "mvp": 135
+   "maps": 56,
+   "kills": 940,
+   "mvp": 138
   },
   "resent": {
-   "maps": 55,
-   "kills": 865,
-   "mvp": 124
+   "maps": 56,
+   "kills": 888,
+   "mvp": 129
   },
   "ice": {
-   "maps": 59,
-   "kills": 1004,
-   "mvp": 150
+   "maps": 60,
+   "kills": 1015,
+   "mvp": 151
   },
   "adrina-ii": {
-   "maps": 55,
-   "kills": 810,
-   "mvp": 100
+   "maps": 56,
+   "kills": 828,
+   "mvp": 102
   },
   "sayucchi": {
-   "maps": 42,
-   "kills": 606,
-   "mvp": 71
+   "maps": 43,
+   "kills": 622,
+   "mvp": 73
   },
   "vplh": {
    "maps": 51,
@@ -2515,6 +2515,7 @@
   "upset:second-wind-invitational-i:1-13",
   "upset:second-wind-invitational-i:1-15",
   "upset:second-wind-invitational-i:1-2",
+  "upset:the-heritage-cup:1-10",
   "upset:the-heritage-cup:1-2"
  ],
  "v": 1,
@@ -2564,6 +2565,7 @@
   "upset:bpl-conquerors-stage-2026:2-9",
   "upset:bpl-conquerors-stage-2026:4-20",
   "upset:bpl-legends-stage-2026:3-19",
-  "upset:bpl-legends-stage-2026:4-20"
+  "upset:bpl-legends-stage-2026:4-20",
+  "upset:the-heritage-cup:1-10"
  ]
 }

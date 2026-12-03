@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:winda:kills:1000",
-  "type": "milestone",
-  "ts": 1794192744,
-  "date": "2026-11-09",
-  "title": "winda: 1000 career kills",
-  "text": "winda reached 1000 career kills",
-  "link": "#/player/winda"
- },
- {
   "id": "milestone:delphoxluna:maps:50",
   "type": "milestone",
   "ts": 1794202458,
@@ -1798,5 +1789,14 @@
   "title": "Ice: 150 MVP rounds",
   "text": "Ice reached 150 MVP rounds",
   "link": "#/player/ice"
+ },
+ {
+  "id": "upset:the-heritage-cup:1-10",
+  "type": "upset",
+  "ts": 1796296454,
+  "date": "2026-12-03",
+  "title": "Neverland stun Artisian",
+  "text": "2-0 at The Heritage Cup",
+  "link": "#/match/the-heritage-cup/1-10"
  }
 ]
