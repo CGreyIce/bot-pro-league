@@ -1,32 +1,5 @@
 [
  {
-  "id": "milestone:plainyingying:kills:1000",
-  "type": "milestone",
-  "ts": 1794178275,
-  "date": "2026-11-09",
-  "title": "plainyingying: 1000 career kills",
-  "text": "plainyingying reached 1000 career kills",
-  "link": "#/player/plainyingying"
- },
- {
-  "id": "milestone:plainyingying:mvp:150",
-  "type": "milestone",
-  "ts": 1794178275,
-  "date": "2026-11-09",
-  "title": "plainyingying: 150 MVP rounds",
-  "text": "plainyingying reached 150 MVP rounds",
-  "link": "#/player/plainyingying"
- },
- {
-  "id": "milestone:venicec:mvp:100",
-  "type": "milestone",
-  "ts": 1794178275,
-  "date": "2026-11-09",
-  "title": "VeniceC: 100 MVP rounds",
-  "text": "VeniceC reached 100 MVP rounds",
-  "link": "#/player/venicec"
- },
- {
   "id": "milestone:mmirawr:kills:1000",
   "type": "milestone",
   "ts": 1794178275,
@@ -1798,5 +1771,32 @@
   "title": "Anony: 50 maps played",
   "text": "Anony reached 50 maps played",
   "link": "#/player/anony"
+ },
+ {
+  "id": "milestone:airawwr:maps:50",
+  "type": "milestone",
+  "ts": 1796286619,
+  "date": "2026-12-03",
+  "title": "airawwr: 50 maps played",
+  "text": "airawwr reached 50 maps played",
+  "link": "#/player/airawwr"
+ },
+ {
+  "id": "milestone:yuuschan:mvp:150",
+  "type": "milestone",
+  "ts": 1796286619,
+  "date": "2026-12-03",
+  "title": "yuuschan: 150 MVP rounds",
+  "text": "yuuschan reached 150 MVP rounds",
+  "link": "#/player/yuuschan"
+ },
+ {
+  "id": "milestone:mango:kills:1000",
+  "type": "milestone",
+  "ts": 1796286619,
+  "date": "2026-12-03",
+  "title": "Mango: 1000 career kills",
+  "text": "Mango reached 1000 career kills",
+  "link": "#/player/mango"
  }
 ]
