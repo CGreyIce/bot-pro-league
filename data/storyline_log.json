@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:anony:mvp:100",
-  "type": "milestone",
-  "ts": 1794155855,
-  "date": "2026-11-09",
-  "title": "Anony: 100 MVP rounds",
-  "text": "Anony reached 100 MVP rounds",
-  "link": "#/player/anony"
- },
- {
-  "id": "milestone:yunaeyo:mvp:150",
-  "type": "milestone",
-  "ts": 1794160130,
-  "date": "2026-11-09",
-  "title": "yunaeyo: 150 MVP rounds",
-  "text": "yunaeyo reached 150 MVP rounds",
-  "link": "#/player/yunaeyo"
- },
- {
   "id": "milestone:winda:mvp:150",
   "type": "milestone",
   "ts": 1794166389,
@@ -1798,5 +1780,23 @@
   "title": "ebi: 200 MVP rounds",
   "text": "ebi reached 200 MVP rounds",
   "link": "#/player/ebi"
+ },
+ {
+  "id": "milestone:jhjj80:mvp:100",
+  "type": "milestone",
+  "ts": 1796277710,
+  "date": "2026-12-03",
+  "title": "jhjj80: 100 MVP rounds",
+  "text": "jhjj80 reached 100 MVP rounds",
+  "link": "#/player/jhjj80"
+ },
+ {
+  "id": "milestone:pashionfruit18:mvp:100",
+  "type": "milestone",
+  "ts": 1796277710,
+  "date": "2026-12-03",
+  "title": "pashionfruit18: 100 MVP rounds",
+  "text": "pashionfruit18 reached 100 MVP rounds",
+  "link": "#/player/pashionfruit18"
  }
 ]
