@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:mmirawr:kills:1000",
-  "type": "milestone",
-  "ts": 1794178275,
-  "date": "2026-11-09",
-  "title": "mmirawr_: 1000 career kills",
-  "text": "mmirawr_ reached 1000 career kills",
-  "link": "#/player/mmirawr"
- },
- {
   "id": "milestone:mmirawr:mvp:150",
   "type": "milestone",
   "ts": 1794180829,
@@ -1798,5 +1789,14 @@
   "title": "Mango: 1000 career kills",
   "text": "Mango reached 1000 career kills",
   "link": "#/player/mango"
+ },
+ {
+  "id": "milestone:idiot-angelcrutcher:kills:1000",
+  "type": "milestone",
+  "ts": 1796292153,
+  "date": "2026-12-03",
+  "title": "[Idiot] AngelCrutcher: 1000 career kills",
+  "text": "[Idiot] AngelCrutcher reached 1000 career kills",
+  "link": "#/player/idiot-angelcrutcher"
  }
 ]
