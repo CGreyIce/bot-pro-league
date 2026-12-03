@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:itzmaigo:mvp:100",
-  "type": "milestone",
-  "ts": 1794129450,
-  "date": "2026-11-08",
-  "title": "ItzMaigo: 100 MVP rounds",
-  "text": "ItzMaigo reached 100 MVP rounds",
-  "link": "#/player/itzmaigo"
- },
- {
   "id": "milestone:hakase:mvp:150",
   "type": "milestone",
   "ts": 1794135532,
@@ -1798,5 +1789,14 @@
   "title": "_kellyxleox_: 1000 career kills",
   "text": "_kellyxleox_ reached 1000 career kills",
   "link": "#/player/kellyxleox"
+ },
+ {
+  "id": "milestone:adrina-ii:mvp:100",
+  "type": "milestone",
+  "ts": 1796265452,
+  "date": "2026-12-03",
+  "title": "adrina.ii: 100 MVP rounds",
+  "text": "adrina.ii reached 100 MVP rounds",
+  "link": "#/player/adrina-ii"
  }
 ]
