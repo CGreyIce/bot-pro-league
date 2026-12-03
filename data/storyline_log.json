@@ -1,32 +1,5 @@
 [
  {
-  "id": "transfer:eiromancers:2026-11-09:yuvirei",
-  "type": "transfer",
-  "ts": 1794229566,
-  "date": "2026-11-09",
-  "title": "Eiromancers sign yuvirei",
-  "text": "in: yuvirei",
-  "link": "#/team/eiromancers"
- },
- {
-  "id": "milestone:afayctionate:maps:50",
-  "type": "milestone",
-  "ts": 1794238049,
-  "date": "2026-11-09",
-  "title": "afayctionate: 50 maps played",
-  "text": "afayctionate reached 50 maps played",
-  "link": "#/player/afayctionate"
- },
- {
-  "id": "milestone:yumezukiyomi:mvp:100",
-  "type": "milestone",
-  "ts": 1794238049,
-  "date": "2026-11-09",
-  "title": "yumezukiyomi: 100 MVP rounds",
-  "text": "yumezukiyomi reached 100 MVP rounds",
-  "link": "#/player/yumezukiyomi"
- },
- {
   "id": "milestone:yumezukiyomi:maps:50",
   "type": "milestone",
   "ts": 1794243053,
@@ -1798,5 +1771,32 @@
   "title": "balililmao: 150 MVP rounds",
   "text": "balililmao reached 150 MVP rounds",
   "link": "#/player/balililmao"
+ },
+ {
+  "id": "milestone:illus:mvp:200",
+  "type": "milestone",
+  "ts": 1796324631,
+  "date": "2026-12-04",
+  "title": "Illus: 200 MVP rounds",
+  "text": "Illus reached 200 MVP rounds",
+  "link": "#/player/illus"
+ },
+ {
+  "id": "milestone:simply-perezoso:kills:1000",
+  "type": "milestone",
+  "ts": 1796324631,
+  "date": "2026-12-04",
+  "title": "simply_perezoso: 1000 career kills",
+  "text": "simply_perezoso reached 1000 career kills",
+  "link": "#/player/simply-perezoso"
+ },
+ {
+  "id": "milestone:simply-perezoso:mvp:150",
+  "type": "milestone",
+  "ts": 1796324631,
+  "date": "2026-12-04",
+  "title": "simply_perezoso: 150 MVP rounds",
+  "text": "simply_perezoso reached 150 MVP rounds",
+  "link": "#/player/simply-perezoso"
  }
 ]
