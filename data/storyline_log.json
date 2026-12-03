@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:mmirawr:mvp:150",
-  "type": "milestone",
-  "ts": 1794180829,
-  "date": "2026-11-09",
-  "title": "mmirawr_: 150 MVP rounds",
-  "text": "mmirawr_ reached 150 MVP rounds",
-  "link": "#/player/mmirawr"
- },
- {
-  "id": "milestone:yojareddo:kills:1000",
-  "type": "milestone",
-  "ts": 1794180829,
-  "date": "2026-11-09",
-  "title": "YoJareddo: 1000 career kills",
-  "text": "YoJareddo reached 1000 career kills",
-  "link": "#/player/yojareddo"
- },
- {
   "id": "milestone:winda:kills:1000",
   "type": "milestone",
   "ts": 1794192744,
@@ -1798,5 +1780,23 @@
   "title": "[Idiot] AngelCrutcher: 1000 career kills",
   "text": "[Idiot] AngelCrutcher reached 1000 career kills",
   "link": "#/player/idiot-angelcrutcher"
+ },
+ {
+  "id": "milestone:ice:kills:1000",
+  "type": "milestone",
+  "ts": 1796294100,
+  "date": "2026-12-03",
+  "title": "Ice: 1000 career kills",
+  "text": "Ice reached 1000 career kills",
+  "link": "#/player/ice"
+ },
+ {
+  "id": "milestone:ice:mvp:150",
+  "type": "milestone",
+  "ts": 1796294100,
+  "date": "2026-12-03",
+  "title": "Ice: 150 MVP rounds",
+  "text": "Ice reached 150 MVP rounds",
+  "link": "#/player/ice"
  }
 ]
