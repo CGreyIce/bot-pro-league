@@ -865,6 +865,25 @@ def main():
         solo_by_name.setdefault(norm_key(p["name"]), p)
     ssp = os.path.join(DATA, "solo_scoreboards.json")
     solo_sb = json.load(open(ssp, encoding="utf-8")) if os.path.exists(ssp) else []
+    # A tournament player who isn't on the solo sheet (bot_competitive_me.csv: anyone signed after it was
+    # made) still plays solo queue: give them an empty solo record before the games are added, or every
+    # game they play is dropped and they sit at 0 maps, unranked (69 players on 6 Dec 2026, user).
+    _tourney_by = {norm_key(p["name"]): p for p in pro + amateur}
+    _added = []
+    for g in solo_sb:
+        for pl in g.get("players", []):
+            k = norm_key(pl.get("name", "")); nn = old2new.get(k)
+            bk = norm_key(nn) if nn else k
+            tp = _tourney_by.get(bk)
+            if tp and bk not in solo_by_name:
+                sp = {"name": tp["name"], "team": tp.get("team", ""), "pool": "solo",
+                      "kills": 0, "assists": 0, "deaths": 0, "mvp": 0, "kdr": 0.0, "wins": 0, "losses": 0,
+                      "winrate": 0.0, "ot": 0, "role": tp.get("role", ""), "maps": 0,
+                      "orig_rank": "", "orig_level": "", "orig_rating": 0,
+                      "slug": tp["slug"] + "-solo", "nat": tp.get("nat", ""), "iso": tp.get("iso", "")}
+                solo.append(sp); solo_by_name[bk] = sp; _added.append(tp["name"])
+    if _added:
+        print(f"Solo Queue: {len(_added)} tournament players not on the solo sheet, counted from their games")
     # the solo sheet's own totals, before any game: where the Preseason starts (build/solo_seasons.py)
     solo_base = {k: {f: p[f] for f in ("kills", "deaths", "assists", "mvp", "wins", "losses")} for k, p in solo_by_name.items()}
     for g in solo_sb:
@@ -1053,7 +1072,8 @@ def main():
     for pool in (pro, amateur):
         for p in pool:
             sp = solo_lookup.get(norm_key(p["name"]))
-            if sp and sp.get("rating") is not None:
+            # any solo game at all (6 Dec 2026): under 5 maps they're unranked, but their maps still show
+            if sp and (sp.get("rating") is not None or sp.get("maps") or sp.get("seasons")):
                 p["soloStats"] = solo_block(sp)
     # standalone Solo Queue pool = players with no pro/amateur (tournament) profile
     solo = [p for p in solo if norm_key(p["name"]) not in tourney_names]
