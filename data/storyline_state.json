@@ -149,7 +149,7 @@
   "nightfang-covenant",
   "astral-bloom"
  ],
- "movesSeen": 202,
+ "movesSeen": 303,
  "top": {
   "player": "candybar-isblue",
   "team": "cosmos"
@@ -2195,7 +2195,7 @@
    "kills": 280,
    "mvp": 34
   },
-  "voicethemirai": {
+  "tomomosalt": {
    "maps": 19,
    "kills": 250,
    "mvp": 31
@@ -2409,6 +2409,26 @@
    "maps": 26,
    "kills": 442,
    "mvp": 68
+  },
+  "nattunkown": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "zoastro": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "firethesummoner": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "aoi-shizukivt": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
   }
  },
  "upsetsSeen": [

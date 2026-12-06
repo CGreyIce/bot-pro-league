@@ -4846,10 +4846,11 @@ async function openEditor(slug){
   const stagesHtml = man.stages.map(st=>{
     const res = resolved[st.id] || {};
     const byRound={}; st.matches.forEach(m=>{(byRound[m.round]=byRound[m.round]||[]).push(m);});
-    const rk=Object.keys(byRound).sort((a,b)=>a-b);
+    // a double elimination's lower rounds are negative: upper rounds first, then lower round 1, 2, ...
+    const rk=Object.keys(byRound).sort((a,b)=>(a<0)-(b<0) || Math.abs(a)-Math.abs(b));
     const rt=(rn)=>`<input class="ae-rt-in" data-sid="${st.id}" data-round="${rn}" value="${esc((st.roundTitles&&st.roundTitles[rn])||('Round '+rn))}">`;
     let body;
-    if(st.format==="single_elim"||st.format==="ext_gsl"){
+    if(st.format==="single_elim"||st.format==="ext_gsl"||st.format==="double_elim"){
       body=`<div class="ae-bracket">${rk.map(rn=>`<div class="ae-col">${rt(rn)}${byRound[rn].map(m=>matchRow(st.id,m,res[m.id])).join("")}</div>`).join("")}</div>`;
     } else {
       body=rk.map(rn=>`<div class="ae-rrround">${rt(rn)}${byRound[rn].map(m=>matchRow(st.id,m,res[m.id])).join("")}</div>`).join("")
@@ -4865,7 +4866,7 @@ async function openEditor(slug){
     return `<div class="ae-stage">
       <div class="ae-stage-head">
         <input class="ae-sname" data-sid="${st.id}" value="${esc(st.name)}">
-        <span class="muted" style="font-size:12px;text-transform:capitalize">${st.format==="ext_gsl"?"Extended GSL":st.format.replace("_"," ")}</span>
+        <span class="muted" style="font-size:12px;text-transform:capitalize">${st.format==="ext_gsl"?"Extended GSL":st.format==="double_elim"?"Double Elim":st.format.replace("_"," ")}</span>
         <label class="muted" style="font-size:12px">Bo <input class="ae-bo" data-sid="${st.id}" type="number" min="1" value="${st.bestOf||1}"></label>
         ${st.format!=="swiss"?`<button class="ae-reseed" data-sid="${st.id}">edit teams</button>`:''}
         <button class="ae-delstage" data-sid="${st.id}" title="delete stage">✕ stage</button>
@@ -4890,7 +4891,8 @@ async function openEditor(slug){
           <option value="single_elim">Single Elim (bracket)</option>
           <option value="round_robin">Round Robin</option>
           <option value="swiss">Swiss (add matches by hand)</option>
-          <option value="ext_gsl">Extended GSL (group of 6, in seed order)</option></select></div>
+          <option value="ext_gsl">Extended GSL (group of 6, in seed order)</option>
+          <option value="double_elim">Double Elim (bracket; Bo3 from the quarterfinals, Bo5 grand final)</option></select></div>
         <div><label class="adm-l">Best of</label><input id="as-bo" class="adm-in" type="number" min="1" value="1" style="width:70px"></div>
       </div>
       <label class="adm-l">Teams — one per line (seed order for a bracket)</label>
@@ -5308,7 +5310,23 @@ function renderTournament(slug){
       <tbody>${rows}</tbody></table>${fin?`<div class="grp-adv-note">${tr.leaderboard?`Top ${nAdv} go onto the final leaderboard`:`Top ${nAdv} advance to the playoffs`}</div>`:''}
       ${ch?`<div class="gc-note">${tr.leaderboard?`Top ${nAdv} chance`:'Playoff chance'}: the group's remaining matches played ${CHANCE_RUNS.toLocaleString('en-US')} times, each map priced from the two line-ups' Rating Points like the match odds. <b>✓ In</b>: through whatever happens. <b>Out</b>: can't make the top ${nAdv}.</div>`:''}</div>`;
   };
-  const fmtLabel = f => ({single_elim:"Single Elimination",round_robin:"Round Robin",swiss:"Swiss",ext_gsl:"Extended GSL"}[f]||f);
+  const fmtLabel = f => ({single_elim:"Single Elimination",round_robin:"Round Robin",swiss:"Swiss",ext_gsl:"Extended GSL",double_elim:"Double Elimination"}[f]||f);
+  // double elimination (build/manual.py gen_double_elim): the upper bracket with the grand final last, then the
+  // lower bracket. Each line goes to the match the winner really plays next (m.nx). A round smaller than the
+  // one after it (a play-in) sits in that round's slots, beside the match its winner goes into.
+  const deSection = (title, rounds, pfx)=>{
+    if(!rounds.length) return '';
+    const card = m=>`<div class="bkt-match"${mref(m,pfx)} data-mi="${m.i}"${m.nx!=null?` data-nx="${m.nx}"`:''}>${treeTeam(m,'a')}${treeTeam(m,'b')}</div>`;
+    const ghost = '<div class="bkt-match bkt-ghost" aria-hidden="true"><div class="bkt-team"><span class="bt-name">&nbsp;</span></div><div class="bkt-team"><span class="bt-name">&nbsp;</span></div></div>';
+    const cols = rounds.map((rd,ri)=>{
+      const nxt = rounds[ri+1], ids = nxt ? nxt.matches.map(m=>m.i) : [];
+      const body = nxt && rd.matches.length < nxt.matches.length && rd.matches.every(m=>ids.includes(m.nx))
+        ? nxt.matches.map(t=>{ const m = rd.matches.find(x=>x.nx===t.i); return m ? card(m) : ghost; }).join("")
+        : rd.matches.map(card).join("");
+      return `<div class="bkt-round"><div class="bkt-round-title">${esc(rd.title)}</div><div class="bkt-round-matches">${body}</div></div>`;
+    }).join("");
+    return `<div class="bkt-section-title">${title}</div><div class="bkt-wrap"><div class="bkt"><svg class="bkt-svg"></svg>${cols}</div></div>`;
+  };
   // Extended GSL group (build/manual.py gen_ext_gsl, fixed match ids): rounds 1 and 3 are the upper bracket, 2, 4 and 5 the lower
   const GSL_TBD = {4:['Upper R1 loser','Upper R1 loser'],5:['Upper R1 winner','Upper R1 winner'],6:['Lower R1 winner','Lower R1 winner'],7:['Lower R2 winner','Upper Final loser']};
   const gslRound = (rd, pfx, drop)=>`<div class="bkt-round"><div class="bkt-round-title${drop?' gsl-drop':''}">${esc(rd.title)}</div>
@@ -5324,11 +5342,13 @@ function renderTournament(slug){
 
   let bracketBlock;
   if(tr.stages && tr.stages.length){
-    bracketBlock = (tr.formatNote&&tr.stages.some(s=>s.format==="ext_gsl")?`<div class="gsl-note">${esc(tr.formatNote)}</div>`:'') + tr.stages.map(st=>{
+    bracketBlock = (tr.formatNote&&tr.stages.some(s=>s.format==="ext_gsl"||s.format==="double_elim")?`<div class="gsl-note">${esc(tr.formatNote)}</div>`:'') + tr.stages.map(st=>{
       const pfx = st.id + "-";
       const head = `<h2 class="section-title" style="margin-top:20px"><span class="accent-bar"></span>${esc(st.name)}
         <span class="muted" style="font-size:11px">${fmtLabel(st.format)}${st.bestOf>1?' · Bo'+st.bestOf:''}</span></h2>`;
       if(st.format==="single_elim") return head + treeSection("", st.rounds, pfx, true) + thirdPlaceBox(st.rounds, pfx);
+      if(st.format==="double_elim") return head + deSection("Upper Bracket", st.rounds.filter(r=>r.round>0).sort((x,y)=>x.round-y.round), pfx)
+        + deSection("Lower Bracket", st.rounds.filter(r=>r.round<0).sort((x,y)=>y.round-x.round), pfx);
       if(st.format==="ext_gsl"){ const gs=tr.stages.filter(s=>s.format==="ext_gsl"); if(st!==gs[0]) return '';   // all the groups share one grid
         return `<h2 class="section-title" style="margin-top:20px"><span class="accent-bar"></span>Group Stage
           <span class="muted" style="font-size:11px">${fmtLabel(st.format)}${st.bestOf>1?' · Bo'+st.bestOf:''}</span></h2><div class="gsl-grid">${gs.map(gslCard).join("")}</div>`; }
@@ -5479,7 +5499,12 @@ function drawConnectors(bkt){
   const px = el=>{ const r=el.getBoundingClientRect(); return {x1:r.left-brect.left, x2:r.right-brect.left, y:r.top-brect.top+r.height/2}; };
   const seg = (a,b)=>{ const midX=(a.x2+b.x1)/2; return `<path d="M${a.x2} ${a.y} H${midX} V${b.y} H${b.x1}" fill="none" stroke="var(--border2)" stroke-width="2"/>`; };
   let paths = "";
-  if(bkt.querySelector(".bkt-match[data-round]")){
+  if(bkt.querySelector(".bkt-match[data-nx]")){
+    // double elimination: each match names the match its winner plays next (in this same bracket half)
+    const byId = {};
+    bkt.querySelectorAll(".bkt-match[data-mi]").forEach(el=>{ byId[el.dataset.mi]=el; });
+    bkt.querySelectorAll(".bkt-match[data-nx]").forEach(el=>{ const t = byId[el.dataset.nx]; if(t) paths += seg(px(el), px(t)); });
+  } else if(bkt.querySelector(".bkt-match[data-round]")){
     // slot-aware: match at (round r, slot s) feeds (round r+1, slot floor(s/2)).
     // correct even when byes are hidden and rounds don't halve on screen.
     const byRS = {};
@@ -6527,7 +6552,7 @@ function seedOrder(n){
   while(order.length<n){ const m=order.length*2+1; order=order.flatMap(s=>[s, m-s]); }
   return order;
 }
-function predGroups(tr){ return predPlayoffsOnly(tr) ? [] : (tr.stages||[]).filter(s=>s.format!=='single_elim'); }
+function predGroups(tr){ return predPlayoffsOnly(tr) ? [] : (tr.stages||[]).filter(s=>s.format!=='single_elim' && s.format!=='double_elim'); }
 // "playoffs only" events (predictionsMode "playoffs", Conquerors 2026): no group picks. Predictions are
 // closed until the playoff bracket is added, then cover it alone, and lock at its first result (or ▶ Start).
 function predPlayoffsOnly(tr){ return !!(tr && tr.predictionsMode==='playoffs'); }
@@ -6578,6 +6603,7 @@ function predSeeds(tr, pred){
 function predSupported(tr){
   if(predPlayoffsOnly(tr)) return true;            // before the bracket, the page says when they open
   if(!tr || !tr.stages || !tr.stages.length) return false;
+  if(tr.stages.some(s=>s.format==='double_elim')) return false;   // no double-elimination bracket picks (yet)
   if(predGroups(tr).length) return true;
   return predSeeds(tr,{groups:{}}).length>=2;     // any single-elim (byes padded to power of 2)
 }

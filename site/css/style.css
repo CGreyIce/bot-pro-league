@@ -883,6 +883,7 @@ table.sqgame-tbl th{text-align:right}.sqgame-tbl th,.sqgame-tbl td{text-align:ri
 .bkt-match{position:relative;z-index:1;background:var(--panel);border:1px solid var(--border);border-radius:7px;overflow:hidden}
 .bkt-team{display:flex;align-items:center;gap:6px;padding:5px 9px;font-size:12px;color:var(--muted);min-width:0}
 .bkt-team + .bkt-team{border-top:1px solid var(--border)}
+.bkt-ghost{visibility:hidden}
 .bkt-team.win{color:var(--text);font-weight:600;background:rgba(255,92,61,.06)}
 .bkt-team .bt-logo{height:16px;width:16px;object-fit:contain;flex-shrink:0}
 .bkt-team .bt-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

@@ -81,7 +81,7 @@ def _resolver(team_map, alias):
     return resolve
 
 def process_manual(raw, team_map, alias):
-    """Process an admin-built multi-stage tournament (single_elim / round_robin / swiss stages)."""
+    """Process an admin-built multi-stage tournament (single_elim / round_robin / swiss / ext_gsl / double_elim stages)."""
     resolve = _resolver(team_map, alias)
     slug = raw["slug"]
     name, date, tier = raw.get("name", slug), raw.get("date", ""), raw.get("tier", "a")
@@ -93,7 +93,8 @@ def process_manual(raw, team_map, alias):
         for m in st.get("matches", []):
             by_round[m.get("r", 0)].append(m)
         rounds = []
-        for r in sorted(by_round.keys()):
+        # upper rounds (and every other format's rounds) in order, then a double elimination's lower rounds
+        for r in sorted(by_round.keys(), key=lambda r: (r < 0, abs(r))):
             ms = sorted(by_round[r], key=lambda m: m.get("i", 0))
             rows = []
             for m in ms:
@@ -103,7 +104,8 @@ def process_manual(raw, team_map, alias):
                 row = {"i": m.get("i"), "a": an, "b": bn, "sa": sa, "sb": sb,
                        "w": m.get("w", 0), "aTeam": aslug, "bTeam": bslug,
                        "bo": m.get("bo", st.get("bestOf", 1)), "tp": m.get("tp", False),
-                       "pl": m.get("pl"), "plt": m.get("plt"), "ts": m.get("ts")}
+                       "pl": m.get("pl"), "plt": m.get("plt"), "ts": m.get("ts"),
+                       **({"nx": m["nx"]} if m.get("nx") else {})}
                 rows.append(row)
                 combined.append({**row, "stageId": st["id"]})
             title = st.get("roundTitles", {}).get(str(r), f"Round {r}")
@@ -138,7 +140,8 @@ def process_manual(raw, team_map, alias):
                                 "result": s["result"], "tie": s.get("tie", False)})
     overall = stages_out[-1]["standings"] if stages_out else []
     # collapse repeated stage formats: e.g. six swiss groups -> "6 Groups (Swiss)"
-    fmt_name = {"single_elim": "Single Elim", "round_robin": "Round Robin", "swiss": "Swiss", "ext_gsl": "Extended GSL"}
+    fmt_name = {"single_elim": "Single Elim", "round_robin": "Round Robin", "swiss": "Swiss", "ext_gsl": "Extended GSL",
+                "double_elim": "Double Elimination"}
     from collections import Counter as _C
     stages = raw["stages"]
     groups = [s for s in stages if s["format"] in ("swiss", "round_robin", "ext_gsl")]

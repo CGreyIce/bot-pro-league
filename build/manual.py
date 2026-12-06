@@ -6,6 +6,7 @@ A tournament is a list of stages; each stage has a format:
   round_robin   everyone plays everyone (circle method), standings by record
   swiss         a flat match list you add to by hand, standings by record
   ext_gsl       Extended GSL group: 6 teams, double elimination, two qualify (see gen_ext_gsl)
+  double_elim   a whole double-elimination bracket, any size (see gen_double_elim)
 
 Group stage + playoffs = e.g. two round_robin stages ("Group A/B") + a
 single_elim stage ("Playoffs"). Editable master: data/manual/<slug>.json.
@@ -103,6 +104,139 @@ def gen_ext_gsl(teams):
             (5, {"match": 6}, {"loserOf": 5})]                                     # lower final
     matches = [{"id": i, "round": r, "fa": fa, "fb": fb, "sa": None, "sb": None} for i, (r, fa, fb) in enumerate(plan, 1)]
     return matches, {"1": "Upper Round 1", "2": "Lower Round 1", "3": "Upper Final", "4": "Lower Round 2", "5": "Lower Final"}
+
+# Double elimination (7 Dec 2026, first used at Bot Pro Minor League 16): the Challonge bracket the
+# Minors were played on. Any number of teams: the full bracket is drawn for the next power of two with
+# standard seeding, then every match a bye decides is taken out, so an odd field gets play-in matches
+# (33 teams: seed 32 v 33 in the upper bracket, and its loser plays one first-round loser in the lower).
+# Upper rounds are numbered 1, 2, ... and the grand final is the last upper round; lower rounds are -1,
+# -2, ... (the scraped Challonge events use the same signs). No bracket reset: the grand final is one
+# match. Losers drop into the lower bracket reversed every other round, so teams that just met don't
+# meet again straight away.
+# Best-of (the user's Minor rule): the stage Bo (normally 1) until the upper quarterfinals and the lower
+# round the quarterfinal losers drop into; from there every match is a Bo3, and the grand final a Bo5.
+DOUBLE_ELIM = "double_elim"
+ELIM_FORMATS = ("single_elim", DOUBLE_ELIM)
+
+def gen_double_elim(teams):
+    n = len(teams)
+    if n < 3:
+        raise ValueError("A double-elimination bracket needs at least 3 teams.")
+    P = 1
+    while P < n:
+        P *= 2
+    U = int(math.log2(P))
+    order = seed_order(P)
+    nodes = []                                     # the full bracket: {"side", "r", "pos", "fa", "fb"}
+    def add(side, r, pos, fa, fb):
+        nodes.append({"side": side, "r": r, "pos": pos, "fa": fa, "fb": fb}); return len(nodes) - 1
+    up = {}
+    for k in range(P // 2):
+        up[1, k] = add("U", 1, k, {"seed": order[2 * k]}, {"seed": order[2 * k + 1]})
+    for r in range(2, U + 1):
+        for k in range(P // 2 ** r):
+            up[r, k] = add("U", r, k, {"match": up[r - 1, 2 * k]}, {"match": up[r - 1, 2 * k + 1]})
+    low, lr = {}, 0
+    if U >= 2:
+        lr = 1                                     # lower round 1: the upper round 1 losers, in pairs
+        for k in range(P // 4):
+            low[1, k] = add("L", 1, k, {"loserOf": up[1, 2 * k]}, {"loserOf": up[1, 2 * k + 1]})
+        for r in range(2, U + 1):                  # upper round r's losers drop in, then (not after the
+            cnt = P // 2 ** r                      # upper final) the survivors play each other
+            drop = [up[r, k] for k in range(cnt)]
+            drop = drop[::-1] if r % 2 == 0 else drop[cnt // 2:] + drop[:cnt // 2]
+            lr += 1
+            for k in range(cnt):
+                low[lr, k] = add("L", lr, k, {"match": low[lr - 1, k]}, {"loserOf": drop[k]})
+            if r < U:
+                lr += 1
+                for k in range(cnt // 2):
+                    low[lr, k] = add("L", lr, k, {"match": low[lr - 1, 2 * k]}, {"match": low[lr - 1, 2 * k + 1]})
+        gf = add("GF", U + 1, 0, {"match": up[U, 0]}, {"match": low[lr, 0]})
+    # take out what the byes decide: a slot is live if a real team can reach it
+    status = {}
+    def live(f):
+        if "seed" in f:
+            return f["seed"] <= n
+        st = state(f.get("match", f.get("loserOf")))
+        return st != "dead" if "match" in f else st == "real"
+    def state(i):
+        if i not in status:
+            a, b = live(nodes[i]["fa"]), live(nodes[i]["fb"])
+            status[i] = "real" if a and b else "walk" if a or b else "dead"
+        return status[i]
+    def through(f):                                # a feeder, skipping walkovers (None: nobody comes)
+        if "seed" in f:
+            return f if f["seed"] <= n else None
+        i = f.get("match", f.get("loserOf"))
+        if "loserOf" in f:
+            return f if state(i) == "real" else None
+        if state(i) == "real":
+            return f
+        if state(i) == "walk":
+            nd = nodes[i]
+            return through(nd["fa"]) or through(nd["fb"])
+        return None
+    real = [i for i in range(len(nodes)) if state(i) == "real"]
+    # ids: upper rounds, then lower rounds, then the grand final last (the final is the highest id)
+    def key(i):
+        nd = nodes[i]
+        return ({"U": 0, "L": 1, "GF": 2}[nd["side"]], nd["r"], nd["pos"])
+    real.sort(key=key)
+    new_id = {i: k + 1 for k, i in enumerate(real)}
+    urounds = sorted({nodes[i]["r"] for i in real if nodes[i]["side"] == "U"})
+    lrounds = sorted({nodes[i]["r"] for i in real if nodes[i]["side"] == "L"})
+    rnum = {("U", r): k + 1 for k, r in enumerate(urounds)}
+    rnum.update({("L", r): -(k + 1) for k, r in enumerate(lrounds)})
+    rnum["GF", U + 1] = len(urounds) + 1
+    def remap(f):
+        f = through(f)
+        if "seed" in f:
+            return dict(f)
+        return {("match" if "match" in f else "loserOf"): new_id[f.get("match", f.get("loserOf"))]}
+    matches = []
+    for i in real:
+        nd = nodes[i]
+        matches.append({"id": new_id[i], "round": rnum[nd["side"], nd["r"]], "fa": remap(nd["fa"]),
+                        "fb": remap(nd["fb"]), "sa": None, "sb": None})
+    # titles and the Minor best-of rule. The upper bracket's last three rounds before the grand final
+    # are the final, semifinals and quarterfinals (when the field is big enough to have them).
+    nu = len(urounds)
+    titles = {}
+    full_from = next((k + 1 for k, r in enumerate(urounds) if sum(1 for i in real if nodes[i]["side"] == "U"
+                     and nodes[i]["r"] == r) == P // 2 ** r), 1)
+    for k in range(1, nu + 1):
+        back = nu - k                             # 0 = upper final
+        if k < full_from:
+            titles[str(k)] = "Play-in" if full_from - k == 1 else f"Play-in {k}"
+        else:
+            size = 2 ** (back + 1)
+            titles[str(k)] = {0: "Upper Final", 1: "Upper Semifinals", 2: "Upper Quarterfinals"}.get(back, f"Upper Round of {size}")
+    titles[str(nu + 1)] = "Grand Final"
+    nl = len(lrounds)
+    for k in range(1, nl + 1):
+        titles[str(-k)] = "Lower Final" if k == nl else f"Lower Round {k}"
+    qf_round = nu - 2 if nu >= 3 else 1            # upper quarterfinals (or the first round of a small bracket)
+    qf_ids = {m["id"] for m in matches if m["round"] == qf_round}
+    drop_round = next((m["round"] for m in matches if m["round"] < 0
+                       and any(f.get("loserOf") in qf_ids for f in (m["fa"], m["fb"]))), None)
+    for m in matches:
+        if m["round"] == nu + 1:
+            m["bestOf"] = 5
+        elif (m["round"] > 0 and m["round"] >= qf_round) or (drop_round is not None and m["round"] <= drop_round < 0):
+            m["bestOf"] = 3
+    return matches, titles
+
+def de_next(stage):
+    """{match id: id of the match its winner plays next} in a double-elimination stage (for the page's
+    bracket lines). A lower-bracket match never points into the upper bracket except the lower final,
+    whose winner plays the grand final."""
+    nx = {}
+    for m in stage.get("matches", []):
+        for f in (m.get("fa") or {}, m.get("fb") or {}):
+            if "match" in f:
+                nx[f["match"]] = m["id"]
+    return nx
 
 # ---------------- swiss auto-pairing ----------------
 SWISS_DEFAULT_ROUNDS = 5
@@ -236,7 +370,7 @@ def _flat_resolved(stage):
     return res
 
 def stage_resolved(stage):
-    return _elim_resolved(stage) if stage["format"] in ("single_elim", EXT_GSL) else (_flat_resolved(stage), None)
+    return _elim_resolved(stage) if stage["format"] in ("single_elim", EXT_GSL, DOUBLE_ELIM) else (_flat_resolved(stage), None)
 
 def _winner_loser(r):
     """(winner, loser) of a resolved match, (None, None) while it's undecided."""
@@ -290,11 +424,49 @@ def stage_standings(stage, res):
         order = top + [n for n in order if n not in top]
     if stage["format"] == EXT_GSL:
         order = _ext_gsl_order(order, res)
+    if stage["format"] == DOUBLE_ELIM:
+        placed = de_placements(stage, res)          # champion and runner-up on top, teams that are out at the bottom
+        top = [p["name"] for p in placed if p["rank"] <= 2]
+        out = [p["name"] for p in placed if p["rank"] > 2]
+        order = top + [n for n in order if n not in top and n not in out] + [n for n in out if n in rec]
     return [{"name": n, "w": rec[n]["w"], "l": rec[n]["l"]} for n in order]
+
+def de_placements(stage, res=None):
+    """Who's finished where in a double-elimination stage, Challonge style: champion, runner-up (the
+    grand final's loser), then by the lower round a team went out in, later first. Teams out in the
+    same round share the place: everyone still in after that round, plus one (33 teams: 3, 4, 5-6,
+    7-8, 9-12, 13-16, 17-24, 25-32, 33). Only decided teams are listed, so it fills in as matches finish."""
+    if res is None:
+        res, _ = _elim_resolved(stage)
+    ms = stage["matches"]
+    gf = max(ms, key=lambda m: m["id"])
+    n = len([t for t in stage["teams"] if t])
+    titles = stage.get("roundTitles", {})
+    out = []
+    w, l = _winner_loser(res.get(gf["id"], {}))
+    if w:
+        out.append({"rank": 1, "name": w, "result": "Champion"})
+        out.append({"rank": 2, "name": l, "result": "Runner-up"})
+    lower = sorted({m["round"] for m in ms if m["round"] < 0}, reverse=True)     # -1, -2, ...
+    gone = 0
+    per_round = {}
+    for r in lower:
+        rm = [m for m in ms if m["round"] == r]
+        gone += len(rm)
+        per_round[r] = (n - gone + 1, rm)
+    for r in sorted(lower):                                                        # the lower final first
+        rank, rm = per_round[r]
+        for m in sorted(rm, key=lambda m: m["id"]):
+            lo = _winner_loser(res.get(m["id"], {}))[1]
+            if lo:
+                out.append({"rank": rank, "name": lo, "result": titles.get(str(r), f"Lower Round {-r}"),
+                            "tie": len(rm) > 1})
+    return out
 
 # ---------------- to standard schema ----------------
 def stage_to_standard(stage):
     res, _ = stage_resolved(stage)
+    nxt = de_next(stage) if stage["format"] == DOUBLE_ELIM else {}
     rounds = {}
     for m in stage["matches"]:
         rounds.setdefault(m["round"], [])
@@ -307,7 +479,8 @@ def stage_to_standard(stage):
                             "w": rr["w"], "st": "complete" if rr["w"] else "pending",
                             "grp": False, "tp": bool(m.get("thirdPlace")), "pl": is_placement(m),
                             "plt": m.get("placeLabel") or ("Third Place Match" if m.get("thirdPlace") else None),
-                            "bo": m.get("bestOf") or stage.get("bestOf", 1), "ts": m.get("ts")})
+                            "bo": m.get("bestOf") or stage.get("bestOf", 1), "ts": m.get("ts"),
+                            **({"nx": nxt[m["id"]]} if m["id"] in nxt else {})})
     return {
         "id": stage["id"], "name": stage["name"], "format": stage["format"],
         "bestOf": stage.get("bestOf", 1), "roundTitles": stage.get("roundTitles", {}),
@@ -503,6 +676,13 @@ def tournament_placements(man):
             for t in teams:
                 if t not in placed:
                     out.append({"rank": rank, "name": t, "result": label, "tie": tie}); placed.add(t)
+    de = next((s for s in stages if s["format"] == DOUBLE_ELIM), None)
+    if de:
+        for e in de_placements(de):
+            if e["name"] not in placed:
+                out.append(e); placed.add(e["name"])
+        out.sort(key=lambda e: e["rank"])
+        return out
     # teams that didn't reach the playoff bracket — rank by their group record. Not while the groups are
     # still being played (an unplayed match, or a swiss round still to draft): nobody's out yet.
     grps = [s for s in stages if s["format"] in GROUP_FORMATS]
@@ -534,7 +714,7 @@ def _display_seeds(man):
     derive it from the single-elim stage's team order (position 1 = seed 1, and so on)."""
     if man.get("seeds"):
         return man["seeds"]
-    elim = next((st for st in man.get("stages", []) if st.get("format") == "single_elim"), None)
+    elim = next((st for st in man.get("stages", []) if st.get("format") in ELIM_FORMATS), None)
     if elim and elim.get("teams"):
         return {nm: i + 1 for i, nm in enumerate(elim["teams"])}
     return {}
@@ -555,7 +735,7 @@ def to_standard(man):
         champion = lb["rows"][0]["name"] if lb["complete"] and lb["rows"] else None
     elif man["stages"]:
         last = man["stages"][-1]
-        if last["format"] == "single_elim":
+        if last["format"] in ELIM_FORMATS:
             _, champion = _elim_resolved(last)
         else:
             st = stages[-1]["standings"]
@@ -564,7 +744,7 @@ def to_standard(man):
                 champion = st[0]["name"]
     # all participants (unique). Playoff brackets re-enter a subset of the field (or, for a
     # not-yet-seeded event, placeholder slots) — so count the opening group stages when present.
-    _grp = [s for s in man["stages"] if s["format"] != "single_elim"]
+    _grp = [s for s in man["stages"] if s["format"] not in ELIM_FORMATS]
     _src = _grp if _grp else man["stages"]
     seen, parts = set(), []
     for s in _src:
@@ -575,11 +755,12 @@ def to_standard(man):
     flat = []
     for si, s in enumerate(stages):
         for m in s["matches"]:
-            flat.append({**m, "r": (si + 1) * 1000 + (m["r"] or 0), "grp": s["format"] != "single_elim"})
+            flat.append({**m, "r": (si + 1) * 1000 + (m["r"] or 0), "grp": s["format"] not in ELIM_FORMATS})
     return {
         "slug": man["slug"], "name": man["name"], "date": man["date"], "tier": man["tier"],
         "type": "multi" if len(stages) != 1 else {"single_elim": "single elimination",
-                 "round_robin": "round robin", "swiss": "swiss", EXT_GSL: "extended gsl"}[man["stages"][0]["format"]],
+                 "round_robin": "round robin", "swiss": "swiss", EXT_GSL: "extended gsl",
+                 DOUBLE_ELIM: "double elimination"}[man["stages"][0]["format"]],
         "manual": True, "champion": champion, "stages": stages,
         "participants": parts, "matches": flat, "roundTitles": {},
         "finalStandings": tournament_placements(man),
@@ -857,6 +1038,8 @@ def add_stage(slug, name, fmt, teams, best_of=1):
         matches, titles = gen_round_robin(teams)
     elif fmt == EXT_GSL:
         matches, titles = gen_ext_gsl(teams)
+    elif fmt == DOUBLE_ELIM:
+        matches, titles = gen_double_elim(teams)
     else:  # swiss — start empty, add matches by hand
         matches, titles = [], {}
     man["stages"].append({"id": _next_stage_id(man), "name": name.strip() or fmt,
@@ -976,6 +1159,10 @@ def reseed(slug, sid, teams):
         st["matches"], st["roundTitles"] = gen_round_robin(teams)
     elif st["format"] == EXT_GSL:
         st["matches"], st["roundTitles"] = gen_ext_gsl(teams)
+    elif st["format"] == DOUBLE_ELIM:
+        titles = st.get("roundTitles") or {}       # keep renamed rounds when the structure is the same
+        st["matches"], fresh = gen_double_elim(teams)
+        st["roundTitles"] = titles if set(titles) == set(fresh) else fresh
     save(man); return man
 
 def del_stage(slug, sid):

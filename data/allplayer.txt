@@ -386,7 +386,7 @@ ReigyuuVT	USA
 Soapbox_Danny	Germany
 Sportsocke	Germany
 Mokaiyu_	Philippines
-VoicetheMirai	Singapore
+tomomosalt	Singapore
 plushyoshii	USA
 rinamizuu	USA
 somebodynewish	Bosnia&Herzegovina
@@ -445,3 +445,7 @@ Chritler	Land of Make Believe
 Mr. Hakolympia	Land of Make Believe
 C*M Tribute	Land of Make Believe
 awtistoh	Land of Make Believe
+NattUnkown	United Kingdom
+ZoAstro	USA
+FireTheSummoner	USA
+Aoi_ShizukiVT	USA
