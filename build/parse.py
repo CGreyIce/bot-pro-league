@@ -771,23 +771,29 @@ def main():
                     m["stats"] = resolve_sb(smap[ref]); merge_scoreboard(m)
                     sb_matches.append((m.get("ts") or 0, m))
 
-    # ---- team map record from site-run (manual) events, on top of the sheet base ----
-    # Scraped/historical events are already baked into the sheet, so only add the events
-    # the league runs on the site (data/manual/*). Derive per-map wins from each match's
-    # score: a round score (>=13) is one map (Bo1); small numbers are maps-won (Bo3/Bo5).
+    # ---- team map record: counted from every recorded match, scraped and site-run alike (6 Dec 2026, user).
+    # It used to be the sheet's (pro_team.csv) totals plus the site-run events, but the sheet's base matched no
+    # recorded match for a lot of teams (Syzygy 52-60 against the 37-42 its matches add up to). Per-map wins
+    # come from each match's score: a round score (>=13) is one map (Bo1); small numbers are maps won
+    # (Bo3/Bo5). A completed level score (15-15 in the MR15 days) is a tied map.
     mdir = os.path.join(DATA, "manual")
     manual_slugs = {os.path.splitext(f)[0] for f in os.listdir(mdir)} if os.path.isdir(mdir) else set()
+    for t in teams:
+        t["map_wins"] = t["map_losses"] = t["map_ties"] = 0
     for tr in tournaments:
-        if tr["slug"] not in manual_slugs:
-            continue
         for rd in tr.get("bracket", []):
             for m in rd["matches"]:
-                if m.get("w") not in (1, 2):
-                    continue
                 if m.get("a") == "(bye)" or m.get("b") == "(bye)":
                     continue
                 ta = slug_to_team.get(m.get("aTeam")); tb = slug_to_team.get(m.get("bTeam"))
                 sa, sb = m.get("sa"), m.get("sb")
+                if m.get("w") == 0 and sa is not None and sa == sb and sa >= 13:
+                    for tm in (ta, tb):
+                        if tm:
+                            tm["map_ties"] += 1
+                    continue
+                if m.get("w") not in (1, 2):
+                    continue
                 if sa is not None and sb is not None:
                     wa, wb = ((1, 0) if sa > sb else (0, 1)) if max(sa, sb) >= 13 else (sa, sb)
                 else:
@@ -797,12 +803,11 @@ def main():
                 if tb:
                     tb["map_wins"] += wb; tb["map_losses"] += wa
 
-    # team totals reflect the (sheet base + site-run events) map record
+    # team totals from that recount
     for t in teams:
         t["total_maps"] = t["map_wins"] + t["map_losses"] + t["map_ties"]
         denom = t["map_wins"] + t["map_losses"]
-        if denom:
-            t["wlr"] = round(t["map_wins"] / denom, 3)
+        t["wlr"] = round(t["map_wins"] / denom, 3) if denom else 0.0
 
     # ---- per-team per-map records (for the map veto simulator) ----
     # Active map pool of 7 (Split is a custom 3rd-place-only map and is ignored). Best/worst maps
@@ -1165,6 +1170,12 @@ def main():
         # keep Events Played in sync with the actual event history (the sheet value goes stale as
         # new events are recorded); never drop below the sheet's scraped-history count.
         t["events_played"] = max(int(t.get("events_played", 0) or 0), len(t["events"]))
+        # Podiums from the same event history, by the team page's Podium Finishes rule (a title, or 1st/2nd/
+        # 3rd). The sheet's columns stopped at its last edit: Aimpunch showed 8 after The Heritage Cup's
+        # bronze made 9, and a few teams had a 4th counted (6 Dec 2026, user).
+        meds = [e for e in t["events"] if e.get("isChampion") or e.get("placement") in (1, 2, 3)]
+        t["podiums"] = len(meds)
+        t["major_podiums"] = sum(1 for e in meds if e.get("tier") == "major")
 
     # ---- team trophy counts recomputed from championships (event tier is source of truth) ----
     # Challengers & Legends stages count as S-Tier; only the Conquerors stage is a Major title.
@@ -1212,6 +1223,10 @@ def main():
             tm = slug_to_team.get(slug)
             if tm:
                 tm.setdefault("playoffs", {}).setdefault(label, {})[yr] = "Won" if slug == champ_slug else "Yes"
+    # Major playoff runs: the years listed above, so a finished Conquerors Stage counts (the sheet column
+    # wouldn't have moved; 6 Dec 2026)
+    for t in teams:
+        t["major_playoffs"] = len((t.get("playoffs") or {}).get("Major Playoffs", {}))
 
     # ---- website-computed BPL Rank Points (overrides the sheet value; re-ranks) ----
     compute_team_points(teams, tournaments)
