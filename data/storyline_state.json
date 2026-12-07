@@ -1681,9 +1681,9 @@
    "mvp": 101
   },
   "trpaki": {
-   "maps": 94,
-   "kills": 1678,
-   "mvp": 255
+   "maps": 95,
+   "kills": 1691,
+   "mvp": 258
   },
   "wushii": {
    "maps": 71,
@@ -1876,9 +1876,9 @@
    "mvp": 69
   },
   "hanabusa-lisa": {
-   "maps": 53,
-   "kills": 912,
-   "mvp": 138
+   "maps": 54,
+   "kills": 929,
+   "mvp": 141
   },
   "jira-jisaki": {
    "maps": 48,
@@ -2066,13 +2066,13 @@
    "mvp": 87
   },
   "hanyachi": {
-   "maps": 27,
-   "kills": 389,
-   "mvp": 43
+   "maps": 28,
+   "kills": 413,
+   "mvp": 47
   },
   "iceenblue": {
-   "maps": 23,
-   "kills": 274,
+   "maps": 24,
+   "kills": 280,
    "mvp": 36
   },
   "aoi-chibi": {
@@ -2106,9 +2106,9 @@
    "mvp": 41
   },
   "miki-nakai": {
-   "maps": 42,
-   "kills": 695,
-   "mvp": 95
+   "maps": 43,
+   "kills": 711,
+   "mvp": 97
   },
   "yxie": {
    "maps": 40,
@@ -2186,9 +2186,9 @@
    "mvp": 56
   },
   "sportsocke": {
-   "maps": 18,
-   "kills": 252,
-   "mvp": 33
+   "maps": 19,
+   "kills": 274,
+   "mvp": 36
   },
   "mokaiyu": {
    "maps": 21,
@@ -2246,9 +2246,9 @@
    "mvp": 127
   },
   "chiyoaqua": {
-   "maps": 13,
-   "kills": 223,
-   "mvp": 33
+   "maps": 14,
+   "kills": 240,
+   "mvp": 37
   },
   "reruzensky": {
    "maps": 24,
@@ -2346,13 +2346,13 @@
    "mvp": 43
   },
   "greatmoonaroma": {
-   "maps": 36,
-   "kills": 528,
-   "mvp": 77
+   "maps": 37,
+   "kills": 549,
+   "mvp": 79
   },
   "raivyrain": {
-   "maps": 22,
-   "kills": 259,
+   "maps": 23,
+   "kills": 267,
    "mvp": 31
   },
   "jackgia2002": {
@@ -2361,9 +2361,9 @@
    "mvp": 75
   },
   "zero-macabre": {
-   "maps": 29,
-   "kills": 502,
-   "mvp": 76
+   "maps": 30,
+   "kills": 514,
+   "mvp": 78
   },
   "colour": {
    "maps": 33,
@@ -2435,6 +2435,7 @@
   "upset:audax-esse-bpl-invitational-2026:7-11",
   "upset:bot-pro-minor-league-16:1-1",
   "upset:bot-pro-minor-league-16:1-18",
+  "upset:bot-pro-minor-league-16:1-22",
   "upset:bot-pro-minor-league-16:1-6",
   "upset:bpl-challengers-stage-2026:1-10",
   "upset:bpl-challengers-stage-2026:1-12",
