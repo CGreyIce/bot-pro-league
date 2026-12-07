@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:arya-kuroha:maps:50",
-  "type": "milestone",
-  "ts": 1794338018,
-  "date": "2026-11-11",
-  "title": "Arya Kuroha: 50 maps played",
-  "text": "Arya Kuroha reached 50 maps played",
-  "link": "#/player/arya-kuroha"
- },
- {
   "id": "milestone:skiazelle:mvp:150",
   "type": "milestone",
   "ts": 1794338018,
@@ -1798,5 +1789,14 @@
   "title": "SpicyWolfie: 500 career kills",
   "text": "SpicyWolfie reached 500 career kills",
   "link": "#/player/spicywolfie"
+ },
+ {
+  "id": "milestone:yakumo-beni:maps:50",
+  "type": "milestone",
+  "ts": 1796683869,
+  "date": "2026-12-08",
+  "title": "Yakumo Beni: 50 maps played",
+  "text": "Yakumo Beni reached 50 maps played",
+  "link": "#/player/yakumo-beni"
  }
 ]
