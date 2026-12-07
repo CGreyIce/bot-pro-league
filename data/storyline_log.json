@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:dazeido:kills:500",
-  "type": "milestone",
-  "ts": 1794313540,
-  "date": "2026-11-10",
-  "title": "Dazeido: 500 career kills",
-  "text": "Dazeido reached 500 career kills",
-  "link": "#/player/dazeido"
- },
- {
   "id": "milestone:wushii:mvp:100",
   "type": "milestone",
   "ts": 1794319479,
@@ -1798,5 +1789,14 @@
   "title": "boopydoopy: 50 maps played",
   "text": "boopydoopy reached 50 maps played",
   "link": "#/player/boopydoopy"
+ },
+ {
+  "id": "milestone:higuvt:kills:1500",
+  "type": "milestone",
+  "ts": 1796654523,
+  "date": "2026-12-07",
+  "title": "HiguVT: 1500 career kills",
+  "text": "HiguVT reached 1500 career kills",
+  "link": "#/player/higuvt"
  }
 ]
