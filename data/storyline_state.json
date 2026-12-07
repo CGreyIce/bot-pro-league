@@ -376,9 +376,9 @@
    "mvp": 96
   },
   "stylus": {
-   "maps": 33,
-   "kills": 414,
-   "mvp": 53
+   "maps": 34,
+   "kills": 434,
+   "mvp": 57
   },
   "tachibana-hinano": {
    "maps": 64,
@@ -1751,9 +1751,9 @@
    "mvp": 76
   },
   "yano-kuromu": {
-   "maps": 50,
-   "kills": 597,
-   "mvp": 79
+   "maps": 51,
+   "kills": 610,
+   "mvp": 81
   },
   "sakuraelia": {
    "maps": 45,
@@ -1871,9 +1871,9 @@
    "mvp": 88
   },
   "sachimizora": {
-   "maps": 30,
-   "kills": 481,
-   "mvp": 55
+   "maps": 31,
+   "kills": 497,
+   "mvp": 57
   },
   "hanabusa-lisa": {
    "maps": 52,
@@ -1931,9 +1931,9 @@
    "mvp": 78
   },
   "kaga-sumire": {
-   "maps": 31,
-   "kills": 411,
-   "mvp": 60
+   "maps": 32,
+   "kills": 425,
+   "mvp": 62
   },
   "ginjo-saine": {
    "maps": 50,
@@ -2091,9 +2091,9 @@
    "mvp": 39
   },
   "anjuvalse": {
-   "maps": 17,
-   "kills": 306,
-   "mvp": 41
+   "maps": 18,
+   "kills": 319,
+   "mvp": 43
   },
   "seaemv": {
    "maps": 16,
@@ -2401,9 +2401,9 @@
    "mvp": 24
   },
   "sozu": {
-   "maps": 9,
-   "kills": 107,
-   "mvp": 7
+   "maps": 10,
+   "kills": 122,
+   "mvp": 10
   },
   "miruuxdvt": {
    "maps": 26,
@@ -2411,28 +2411,29 @@
    "mvp": 68
   },
   "nattunknown": {
-   "maps": 0,
-   "kills": 0,
-   "mvp": 0
+   "maps": 1,
+   "kills": 15,
+   "mvp": 1
   },
   "zoastro": {
-   "maps": 0,
-   "kills": 0,
+   "maps": 1,
+   "kills": 10,
    "mvp": 0
   },
   "firethesummoner": {
-   "maps": 0,
-   "kills": 0,
-   "mvp": 0
+   "maps": 1,
+   "kills": 10,
+   "mvp": 3
   },
   "aoi-shizukivt": {
-   "maps": 0,
-   "kills": 0,
-   "mvp": 0
+   "maps": 1,
+   "kills": 12,
+   "mvp": 1
   }
  },
  "upsetsSeen": [
   "upset:audax-esse-bpl-invitational-2026:7-11",
+  "upset:bot-pro-minor-league-16:1-1",
   "upset:bpl-challengers-stage-2026:1-10",
   "upset:bpl-challengers-stage-2026:1-12",
   "upset:bpl-challengers-stage-2026:1-6",
