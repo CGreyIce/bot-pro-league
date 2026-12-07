@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Pro player Rating Points: opponent-aware Elo + individual performance (from 2026-10-05).
 
-Seed: each player's pre-2026 career rating (their sheet stats before any recorded scoreboard,
-scored with the old stat formula), or the league average (1150) for players with no career data.
-Then every recorded map is replayed in the order it was entered. Per player, per map:
+Seed: everyone starts at the league average (1150). Every event since the first Minor (26 Apr 2020)
+has a scoreboard, so the whole career is replayed; seeding from the sheet stats would count those maps
+twice (user, 2026-12-07). Then every recorded map is replayed in the order it was entered. Per player, per map:
 
   result = K_RES  * (won - expected)              expected = Elo win chance, team avg points vs opponents'
   perf   = K_PERF * ((map rating - opponents' avg map rating) - expected edge)
@@ -54,22 +54,7 @@ def _key(tr, m):
 def apply(pro, tournaments, avg, weights, tier_fn, level_cuts, contrib_fn, norm_key, now_ts=None):
     """Replace pro players' rating/ratingPoints/tier/level/rankDelta with the Elo system.
     Leaves p["_traj"] (per-match trajectory) for history.py, and returns {"climbers": [...]}."""
-    K = 20.0
-
-    def career_pts(st):                       # the old stat formula, exactly (incl. its rounding)
-        k, d, a, mvp, w, l = st
-        n = w + l
-        if n <= 0:
-            return None
-        kdr = round(k / d, 2) if d else 0.0
-        wr = round(w / n, 3)
-        sh = lambda ratio: (n * ratio + K * 1.0) / (n + K)
-        r = (weights["kdr"] * sh(kdr / avg["kdr"]) + weights["kpm"] * sh((k / n) / avg["kpm"] if avg["kpm"] else 1) +
-             weights["mvppm"] * sh((mvp / n) / avg["mvp"] if avg["mvp"] else 1) +
-             weights["apm"] * sh((a / n) / avg["apm"] if avg["apm"] else 1) + weights["wr"] * sh(wr / avg["wr"] if avg["wr"] else 1))
-        return max(100, min(3500, 1150 + (r - 1.0) * 3900))
-
-    by = {p["slug"]: p for p in pro}
+    by ={p["slug"]: p for p in pro}
     order = [p["slug"] for p in pro]
     idx = {s: i for i, s in enumerate(order)}
 
@@ -83,20 +68,15 @@ def apply(pro, tournaments, avg, weights, tier_fn, level_cuts, contrib_fn, norm_
                 recorded.append((_key(tr, m), tr, m))
     recorded.sort(key=lambda x: x[0])
 
-    # seeds: career totals before any recorded scoreboard
-    base = {p["slug"]: [p["kills"], p["deaths"], p["assists"], p["mvp"], p["wins"], p["losses"]] for p in pro}
-    for _, _, m in recorded:
-        for s, o in contrib_fn(m).items():
-            if s in base:
-                b = base[s]
-                b[0] -= o["k"]; b[1] -= o["d"]; b[2] -= o["a"]; b[3] -= o["mvp"]; b[4] -= o["w"]; b[5] -= o["l"]
-    plays = {s for _, _, m in recorded for s in contrib_fn(m) if s in by}
+    # seeds: everyone with a recorded map starts at the league average, sheet-counted ("base") lines
+    # included, since those maps are replayed too
+    plays = {pl.get("slug") for _, _, m in recorded for mp in m["stats"]["maps"]
+             for pl in mp.get("players", []) if pl.get("slug") in by}
     elo, seeded, played = {}, {}, defaultdict(int)
     for p in pro:                               # everyone ranked (with or without recorded maps)
         s = p["slug"]
         if s in plays:
-            sp = career_pts(base[s])
-            elo[s], seeded[s] = (sp, True) if sp is not None else (DEFAULT, False)
+            elo[s], seeded[s] = DEFAULT, False
         elif p.get("ratingPoints") is not None:
             elo[s] = p["ratingPoints"]           # no recorded maps: keeps the career rating
 
@@ -118,7 +98,7 @@ def apply(pro, tournaments, avg, weights, tier_fn, level_cuts, contrib_fn, norm_
             if s not in peak or i + 1 < peak[s][0]:
                 peak[s] = (i + 1, when)
     # the full ladder is tracked from the first match that has a real record time: an old scoreboard
-    # without one must not backdate the (career-seeded) starting ladder to years ago. Old events typed in
+    # without one must not backdate the starting ladder to years ago. Old events typed in
     # later (Audax Esse 2023 etc.) still count for the players who had played a recorded map by then,
     # dated to that event (user, 2026-11-26: Sketch's Audax Esse 2023 peak showed 21 Aug 2026)
     start_n = next((i for i, (_, _, m) in enumerate(recorded) if m.get("ts")), None)
