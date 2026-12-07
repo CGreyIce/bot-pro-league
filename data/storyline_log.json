@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:arya-kuroha:mvp:100",
-  "type": "milestone",
-  "ts": 1794251937,
-  "date": "2026-11-10",
-  "title": "Arya Kuroha: 100 MVP rounds",
-  "text": "Arya Kuroha reached 100 MVP rounds",
-  "link": "#/player/arya-kuroha"
- },
- {
   "id": "milestone:hanabusa-lisa:mvp:100",
   "type": "milestone",
   "ts": 1794264378,
@@ -1798,5 +1789,14 @@
   "title": "nyxcatto: 50 maps played",
   "text": "nyxcatto reached 50 maps played",
   "link": "#/player/nyxcatto"
+ },
+ {
+  "id": "milestone:mominichi:mvp:100",
+  "type": "milestone",
+  "ts": 1796609233,
+  "date": "2026-12-07",
+  "title": "mominichi: 100 MVP rounds",
+  "text": "mominichi reached 100 MVP rounds",
+  "link": "#/player/mominichi"
  }
 ]
