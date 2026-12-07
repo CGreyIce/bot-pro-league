@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:afayctionate:mvp:150",
-  "type": "milestone",
-  "ts": 1794332229,
-  "date": "2026-11-11",
-  "title": "afayctionate: 150 MVP rounds",
-  "text": "afayctionate reached 150 MVP rounds",
-  "link": "#/player/afayctionate"
- },
- {
   "id": "milestone:lukedefabio:maps:50",
   "type": "milestone",
   "ts": 1794332229,
@@ -1798,5 +1789,14 @@
   "title": "itswendy_: 1000 career kills",
   "text": "itswendy_ reached 1000 career kills",
   "link": "#/player/itswendy"
+ },
+ {
+  "id": "milestone:vyphogrid:kills:1500",
+  "type": "milestone",
+  "ts": 1796672914,
+  "date": "2026-12-08",
+  "title": "Vyphogrid: 1500 career kills",
+  "text": "Vyphogrid reached 1500 career kills",
+  "link": "#/player/vyphogrid"
  }
 ]
