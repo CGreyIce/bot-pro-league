@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:itswendy:mvp:100",
-  "type": "milestone",
-  "ts": 1794249879,
-  "date": "2026-11-10",
-  "title": "itswendy_: 100 MVP rounds",
-  "text": "itswendy_ reached 100 MVP rounds",
-  "link": "#/player/itswendy"
- },
- {
   "id": "milestone:arya-kuroha:mvp:100",
   "type": "milestone",
   "ts": 1794251937,
@@ -1798,5 +1789,14 @@
   "title": "Sayucchi: 50 maps played",
   "text": "Sayucchi reached 50 maps played",
   "link": "#/player/sayucchi"
+ },
+ {
+  "id": "milestone:nyxcatto:maps:50",
+  "type": "milestone",
+  "ts": 1796607096,
+  "date": "2026-12-07",
+  "title": "nyxcatto: 50 maps played",
+  "text": "nyxcatto reached 50 maps played",
+  "link": "#/player/nyxcatto"
  }
 ]
