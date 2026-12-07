@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:wushii:mvp:100",
-  "type": "milestone",
-  "ts": 1794319479,
-  "date": "2026-11-10",
-  "title": "wushii: 100 MVP rounds",
-  "text": "wushii reached 100 MVP rounds",
-  "link": "#/player/wushii"
- },
- {
   "id": "milestone:afayctionate:mvp:150",
   "type": "milestone",
   "ts": 1794332229,
@@ -1798,5 +1789,14 @@
   "title": "HiguVT: 1500 career kills",
   "text": "HiguVT reached 1500 career kills",
   "link": "#/player/higuvt"
+ },
+ {
+  "id": "milestone:itswendy:kills:1000",
+  "type": "milestone",
+  "ts": 1796670244,
+  "date": "2026-12-08",
+  "title": "itswendy_: 1000 career kills",
+  "text": "itswendy_ reached 1000 career kills",
+  "link": "#/player/itswendy"
  }
 ]
