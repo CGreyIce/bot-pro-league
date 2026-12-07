@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:miruaamaochi:kills:500",
-  "type": "milestone",
-  "ts": 1794291034,
-  "date": "2026-11-10",
-  "title": "miruaamaochi: 500 career kills",
-  "text": "miruaamaochi reached 500 career kills",
-  "link": "#/player/miruaamaochi"
- },
- {
   "id": "milestone:itswendy:maps:50",
   "type": "milestone",
   "ts": 1794296997,
@@ -1798,5 +1789,14 @@
   "title": "jackgia2002: 500 career kills",
   "text": "jackgia2002 reached 500 career kills",
   "link": "#/player/jackgia2002"
+ },
+ {
+  "id": "top:player:zuann:2026-12-07",
+  "type": "top",
+  "ts": 1796630502,
+  "date": "2026-12-07",
+  "title": "zuann_ is the new #1",
+  "text": "Top of the player rankings at 1833 points, passing candybar_isblue",
+  "link": "#/player/zuann"
  }
 ]

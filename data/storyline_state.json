@@ -96,8 +96,8 @@
   "the-gigarage",
   "opal",
   "artisian",
-  "neverland",
   "nullpoint",
+  "neverland",
   "bloom-e-sports",
   "aspire",
   "new-jade",
@@ -106,8 +106,8 @@
   "prism-divide",
   "setting-sun",
   "degree",
-  "entity",
   "xplosiv",
+  "entity",
   "aetherline",
   "infernum-e-sports",
   "lemon-tree",
@@ -121,8 +121,8 @@
   "moonlit-tempo",
   "technomancy",
   "99lives",
-  "the-nomads",
   "pastel-mocha",
+  "the-nomads",
   "masmark",
   "caelum-scala",
   "eiromancers",
@@ -151,7 +151,7 @@
  ],
  "movesSeen": 303,
  "top": {
-  "player": "candybar-isblue",
+  "player": "zuann",
   "team": "cosmos"
  },
  "milestones": {
@@ -1271,9 +1271,9 @@
    "mvp": 232
   },
   "dianya": {
-   "maps": 67,
-   "kills": 1099,
-   "mvp": 141
+   "maps": 68,
+   "kills": 1112,
+   "mvp": 143
   },
   "djsalty": {
    "maps": 48,
@@ -1746,8 +1746,8 @@
    "mvp": 117
   },
   "yukihimeowo": {
-   "maps": 44,
-   "kills": 670,
+   "maps": 45,
+   "kills": 676,
    "mvp": 76
   },
   "yano-kuromu": {
@@ -1951,8 +1951,8 @@
    "mvp": 84
   },
   "stitchkyui": {
-   "maps": 41,
-   "kills": 628,
+   "maps": 42,
+   "kills": 637,
    "mvp": 90
   },
   "voidnw": {
@@ -1991,9 +1991,9 @@
    "mvp": 74
   },
   "leilamayadah": {
-   "maps": 46,
-   "kills": 594,
-   "mvp": 69
+   "maps": 47,
+   "kills": 601,
+   "mvp": 70
   },
   "riko-solari": {
    "maps": 32,
@@ -2001,9 +2001,9 @@
    "mvp": 49
   },
   "penguchi": {
-   "maps": 38,
-   "kills": 649,
-   "mvp": 89
+   "maps": 39,
+   "kills": 661,
+   "mvp": 91
   },
   "kyu": {
    "maps": 129,
@@ -2136,9 +2136,9 @@
    "mvp": 68
   },
   "boopydoopy": {
-   "maps": 48,
-   "kills": 675,
-   "mvp": 91
+   "maps": 49,
+   "kills": 683,
+   "mvp": 92
   },
   "xyrren": {
    "maps": 122,
@@ -2191,9 +2191,9 @@
    "mvp": 33
   },
   "mokaiyu": {
-   "maps": 20,
-   "kills": 280,
-   "mvp": 34
+   "maps": 21,
+   "kills": 295,
+   "mvp": 37
   },
   "tomomosalt": {
    "maps": 19,
@@ -2201,9 +2201,9 @@
    "mvp": 31
   },
   "rinamizuu": {
-   "maps": 13,
-   "kills": 198,
-   "mvp": 25
+   "maps": 14,
+   "kills": 211,
+   "mvp": 26
   },
   "somebodynewish": {
    "maps": 10,
@@ -2336,9 +2336,9 @@
    "mvp": 35
   },
   "tedstyx": {
-   "maps": 22,
-   "kills": 399,
-   "mvp": 66
+   "maps": 23,
+   "kills": 416,
+   "mvp": 71
   },
   "darklite": {
    "maps": 18,
@@ -2371,9 +2371,9 @@
    "mvp": 48
   },
   "renren": {
-   "maps": 17,
-   "kills": 271,
-   "mvp": 36
+   "maps": 18,
+   "kills": 289,
+   "mvp": 38
   },
   "nico": {
    "maps": 24,
@@ -2571,6 +2571,7 @@
   "top:player:laburi:2026-10-29",
   "top:player:rebebx:2026-10-14",
   "top:player:sanctuary:2026-10-16",
+  "top:player:zuann:2026-12-07",
   "top:team:cosmos:2026-10-14",
   "transfer:aimpunch:2026-10-04:aranionja+mond33",
   "transfer:aspire:2026-09-30:chisascarlett+mikuryne+moira+stylus",
