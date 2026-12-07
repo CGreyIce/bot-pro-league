@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:lukedefabio:maps:50",
-  "type": "milestone",
-  "ts": 1794332229,
-  "date": "2026-11-11",
-  "title": "lukedefabio: 50 maps played",
-  "text": "lukedefabio reached 50 maps played",
-  "link": "#/player/lukedefabio"
- },
- {
   "id": "milestone:twentyrosie:mvp:200",
   "type": "milestone",
   "ts": 1794335468,
@@ -1798,5 +1789,14 @@
   "title": "Vyphogrid: 1500 career kills",
   "text": "Vyphogrid reached 1500 career kills",
   "link": "#/player/vyphogrid"
+ },
+ {
+  "id": "milestone:yarimell:maps:50",
+  "type": "milestone",
+  "ts": 1796675224,
+  "date": "2026-12-08",
+  "title": "Yarimell: 50 maps played",
+  "text": "Yarimell reached 50 maps played",
+  "link": "#/player/yarimell"
  }
 ]
