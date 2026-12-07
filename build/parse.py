@@ -689,6 +689,26 @@ def main():
     # ---- per-match scoreboards: attach to matches AND merge into player career totals ----
     msp = os.path.join(DATA, "match_stats.json")
     match_stats = json.load(open(msp, encoding="utf-8")) if os.path.exists(msp) else {}
+    # Simulated history (user, 7 Dec 2026): scoreboards for the events played before per-match stats were
+    # kept (2020-2025, Minor 13-15 and Audax Esse 2026's group matches) live in match_stats_history.json,
+    # apart from the file the BPL Bots app writes. A scoreboard saved for the same match in match_stats.json
+    # wins. Lines marked "base" are maps the player sheet already counts (Ranking Reshuffle, Legends and
+    # Conquerors 2025, Minor 13-15, Audax Esse 2026's groups): they show on match and event pages and count
+    # for event MVPs, but they don't add to careers a second time.
+    _msh = os.path.join(DATA, "match_stats_history.json")
+    if os.path.exists(_msh):
+        for _ev, _refs in json.load(open(_msh, encoding="utf-8")).items():
+            _cur = match_stats.setdefault(_ev, {})
+            for _ref, _rec in _refs.items():
+                if _ref not in _cur:
+                    _cur[_ref] = _rec
+                    continue
+                for _mi, _mp in enumerate(_cur[_ref].get("maps", [])):      # edited since: keep the marks
+                    _old = _rec["maps"][_mi] if _mi < len(_rec["maps"]) else {}
+                    _b = {norm_key(p["name"]) for p in _old.get("players", []) if p.get("base")}
+                    for p in _mp.get("players", []):
+                        if norm_key(p.get("name", "")) in _b:
+                            p["base"] = 1
     def resolve_sb_players(players):
         out = []
         for p in players:
@@ -737,7 +757,7 @@ def main():
             ot_periods = overtime_periods(sa, sb)
             for pl in mp["players"]:
                 tgt = slug_to_player.get(pl.get("slug"))
-                if not tgt:
+                if not tgt or pl.get("base"):          # "base": already in the player sheet's totals
                     continue
                 tgt["kills"] += int(pl.get("k", 0)); tgt["deaths"] += int(pl.get("d", 0))
                 tgt["assists"] += int(pl.get("a", 0)); tgt["mvp"] += int(pl.get("mvp", 0))
@@ -932,7 +952,7 @@ def main():
             sa, sb = mp.get("scoreA"), mp.get("scoreB")
             for pl in mp["players"]:
                 s = pl.get("slug")
-                if not s:
+                if not s or pl.get("base"):           # sheet-counted lines never added anything
                     continue
                 o = out[s]
                 o["k"] += int(pl.get("k", 0)); o["d"] += int(pl.get("d", 0))

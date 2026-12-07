@@ -22,6 +22,7 @@ TIER_PTS = {"major": 500, "s": 250, "a": 100}
 MILESTONES = {"maps": [50, 100, 150, 200, 250, 300, 400, 500],
               "kills": [500, 1000, 1500, 2000, 2500, 3000, 4000, 5000],
               "mvp": [100, 150, 200, 250, 300, 400, 500]}
+MILESTONE_BASE = "history-2026-12-07"   # bump to re-take career totals quietly (see detect_milestones)
 UPSET_CARD, UPSET_DRAFT = 60, 200          # rating-point gap between line-ups for a card / a draft (no odds)
 UPSET_CARD_P, UPSET_DRAFT_P = 0.47, 0.40   # winner's pre-match win chance (match page "Upset" tag = < 0.40)
 ROLE = {"igl": "in-game leader", "awper": "AWPer", "awp": "AWPer", "rifler": "rifler", "fill": "support player"}
@@ -497,12 +498,15 @@ class Storylines:
 
     def detect_milestones(self):
         old = self.state.get("milestones", {})
+        # 7 Dec 2026: the simulated 2020-2025 scoreboards raised most careers at once. The first build that
+        # has them takes the new totals as the starting point quietly instead of posting ~200 milestones.
+        rebase = self.state.get("milestoneBase") != MILESTONE_BASE
         new = {}
         for p in self.d["players"]["pro"]:
             cur = {"maps": p.get("maps") or 0, "kills": p.get("kills") or 0, "mvp": p.get("mvp") or 0}
             new[p["slug"]] = cur
             prev = old.get(p["slug"])
-            if self.first or not prev:
+            if self.first or not prev or rebase:
                 continue
             for metric, steps in MILESTONES.items():
                 for s in steps:
@@ -511,6 +515,7 @@ class Storylines:
                         self.emit(f"milestone:{p['slug']}:{metric}:{s}", "milestone", f"{p['name']}: {s} {what}",
                                   f"{p['name']} reached {s} {what}", f"#/player/{p['slug']}")
         self.state["milestones"] = new
+        self.state["milestoneBase"] = MILESTONE_BASE
 
     # ---- live (recomputed every build; not logged)
     def strengths(self, tr):
