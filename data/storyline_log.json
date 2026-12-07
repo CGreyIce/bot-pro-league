@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:trpaki:maps:50",
-  "type": "milestone",
-  "ts": 1794267643,
-  "date": "2026-11-10",
-  "title": "TRPaki: 50 maps played",
-  "text": "TRPaki reached 50 maps played",
-  "link": "#/player/trpaki"
- },
- {
   "id": "milestone:higuvt:maps:50",
   "type": "milestone",
   "ts": 1794271779,
@@ -1798,5 +1789,14 @@
   "title": "Bajiru_EN: 100 MVP rounds",
   "text": "Bajiru_EN reached 100 MVP rounds",
   "link": "#/player/bajiru-en"
+ },
+ {
+  "id": "milestone:aleaka:maps:50",
+  "type": "milestone",
+  "ts": 1796619841,
+  "date": "2026-12-07",
+  "title": "Aleaka: 50 maps played",
+  "text": "Aleaka reached 50 maps played",
+  "link": "#/player/aleaka"
  }
 ]
