@@ -1296,9 +1296,9 @@
    "mvp": 140
   },
   "yumezukiyomi": {
-   "maps": 56,
-   "kills": 867,
-   "mvp": 121
+   "maps": 57,
+   "kills": 882,
+   "mvp": 123
   },
   "hybrid": {
    "maps": 70,
@@ -1571,9 +1571,9 @@
    "mvp": 92
   },
   "tosaki-mimi": {
-   "maps": 60,
-   "kills": 847,
-   "mvp": 107
+   "maps": 61,
+   "kills": 860,
+   "mvp": 108
   },
   "akanersvt": {
    "maps": 72,
@@ -1606,14 +1606,14 @@
    "mvp": 82
   },
   "soapiisereia": {
-   "maps": 35,
-   "kills": 603,
+   "maps": 36,
+   "kills": 618,
    "mvp": 88
   },
   "bloodbane": {
-   "maps": 47,
-   "kills": 858,
-   "mvp": 124
+   "maps": 48,
+   "kills": 870,
+   "mvp": 126
   },
   "zarlard": {
    "maps": 50,
@@ -1631,9 +1631,9 @@
    "mvp": 135
   },
   "kurumi-noah": {
-   "maps": 43,
-   "kills": 676,
-   "mvp": 91
+   "maps": 44,
+   "kills": 693,
+   "mvp": 95
   },
   "prophocy": {
    "maps": 59,
@@ -1646,9 +1646,9 @@
    "mvp": 89
   },
   "vixi": {
-   "maps": 43,
-   "kills": 756,
-   "mvp": 120
+   "maps": 44,
+   "kills": 765,
+   "mvp": 121
   },
   "psystra": {
    "maps": 50,
@@ -1811,9 +1811,9 @@
    "mvp": 44
   },
   "bajiru-en": {
-   "maps": 36,
-   "kills": 615,
-   "mvp": 98
+   "maps": 37,
+   "kills": 625,
+   "mvp": 100
   },
   "exact": {
    "maps": 46,
@@ -1831,8 +1831,8 @@
    "mvp": 74
   },
   "aizawa-ema": {
-   "maps": 39,
-   "kills": 629,
+   "maps": 40,
+   "kills": 641,
    "mvp": 91
   },
   "yinnzx": {
@@ -1986,9 +1986,9 @@
    "mvp": 59
   },
   "amayui-moka": {
-   "maps": 38,
-   "kills": 591,
-   "mvp": 71
+   "maps": 39,
+   "kills": 602,
+   "mvp": 74
   },
   "leilamayadah": {
    "maps": 39,
@@ -2051,9 +2051,9 @@
    "mvp": 63
   },
   "ichinose-uruha": {
-   "maps": 24,
-   "kills": 380,
-   "mvp": 53
+   "maps": 25,
+   "kills": 405,
+   "mvp": 58
   },
   "kaminari-qpi": {
    "maps": 44,
@@ -2434,6 +2434,7 @@
  "upsetsSeen": [
   "upset:audax-esse-bpl-invitational-2026:7-11",
   "upset:bot-pro-minor-league-16:1-1",
+  "upset:bot-pro-minor-league-16:1-6",
   "upset:bpl-challengers-stage-2026:1-10",
   "upset:bpl-challengers-stage-2026:1-12",
   "upset:bpl-challengers-stage-2026:1-6",

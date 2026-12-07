@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:hanabusa-lisa:mvp:100",
-  "type": "milestone",
-  "ts": 1794264378,
-  "date": "2026-11-10",
-  "title": "Hanabusa Lisa: 100 MVP rounds",
-  "text": "Hanabusa Lisa reached 100 MVP rounds",
-  "link": "#/player/hanabusa-lisa"
- },
- {
   "id": "milestone:trpaki:maps:50",
   "type": "milestone",
   "ts": 1794267643,
@@ -1798,5 +1789,14 @@
   "title": "mominichi: 100 MVP rounds",
   "text": "mominichi reached 100 MVP rounds",
   "link": "#/player/mominichi"
+ },
+ {
+  "id": "milestone:bajiru-en:mvp:100",
+  "type": "milestone",
+  "ts": 1796610968,
+  "date": "2026-12-07",
+  "title": "Bajiru_EN: 100 MVP rounds",
+  "text": "Bajiru_EN reached 100 MVP rounds",
+  "link": "#/player/bajiru-en"
  }
 ]
