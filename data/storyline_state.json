@@ -1656,9 +1656,9 @@
    "mvp": 102
   },
   "ruamamiya": {
-   "maps": 43,
-   "kills": 630,
-   "mvp": 75
+   "maps": 44,
+   "kills": 639,
+   "mvp": 76
   },
   "xueqiii": {
    "maps": 172,
@@ -1721,9 +1721,9 @@
    "mvp": 158
   },
   "vyphogrid": {
-   "maps": 81,
-   "kills": 1471,
-   "mvp": 212
+   "maps": 82,
+   "kills": 1490,
+   "mvp": 216
   },
   "aleaka": {
    "maps": 50,
@@ -1751,9 +1751,9 @@
    "mvp": 76
   },
   "yano-kuromu": {
-   "maps": 51,
-   "kills": 610,
-   "mvp": 81
+   "maps": 52,
+   "kills": 620,
+   "mvp": 82
   },
   "sakuraelia": {
    "maps": 52,
@@ -1771,9 +1771,9 @@
    "mvp": 331
   },
   "anju-o": {
-   "maps": 38,
-   "kills": 531,
-   "mvp": 63
+   "maps": 39,
+   "kills": 546,
+   "mvp": 64
   },
   "spinafex": {
    "maps": 46,
@@ -2016,9 +2016,9 @@
    "mvp": 101
   },
   "juno-umezono": {
-   "maps": 37,
-   "kills": 527,
-   "mvp": 71
+   "maps": 38,
+   "kills": 539,
+   "mvp": 74
   },
   "itzmaigo": {
    "maps": 45,
@@ -2096,9 +2096,9 @@
    "mvp": 45
   },
   "seaemv": {
-   "maps": 17,
-   "kills": 271,
-   "mvp": 40
+   "maps": 18,
+   "kills": 287,
+   "mvp": 44
   },
   "sakistars": {
    "maps": 24,
@@ -2411,24 +2411,24 @@
    "mvp": 72
   },
   "nattunknown": {
-   "maps": 1,
-   "kills": 15,
+   "maps": 2,
+   "kills": 20,
    "mvp": 1
   },
   "zoastro": {
-   "maps": 1,
-   "kills": 10,
-   "mvp": 0
+   "maps": 2,
+   "kills": 20,
+   "mvp": 1
   },
   "firethesummoner": {
-   "maps": 1,
-   "kills": 10,
+   "maps": 2,
+   "kills": 17,
    "mvp": 3
   },
   "aoi-shizukivt": {
-   "maps": 1,
-   "kills": 12,
-   "mvp": 1
+   "maps": 2,
+   "kills": 24,
+   "mvp": 2
   }
  },
  "upsetsSeen": [
@@ -2437,6 +2437,7 @@
   "upset:bot-pro-minor-league-16:1-18",
   "upset:bot-pro-minor-league-16:1-22",
   "upset:bot-pro-minor-league-16:1-24",
+  "upset:bot-pro-minor-league-16:1-33",
   "upset:bot-pro-minor-league-16:1-6",
   "upset:bpl-challengers-stage-2026:1-10",
   "upset:bpl-challengers-stage-2026:1-12",
