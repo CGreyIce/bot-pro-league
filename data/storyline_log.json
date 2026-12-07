@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:twentyrosie:mvp:200",
-  "type": "milestone",
-  "ts": 1794335468,
-  "date": "2026-11-11",
-  "title": "twentyrosie: 200 MVP rounds",
-  "text": "twentyrosie reached 200 MVP rounds",
-  "link": "#/player/twentyrosie"
- },
- {
-  "id": "milestone:skiazelle:kills:1000",
-  "type": "milestone",
-  "ts": 1794335468,
-  "date": "2026-11-11",
-  "title": "Skiazelle: 1000 career kills",
-  "text": "Skiazelle reached 1000 career kills",
-  "link": "#/player/skiazelle"
- },
- {
   "id": "milestone:arya-kuroha:maps:50",
   "type": "milestone",
   "ts": 1794338018,
@@ -1798,5 +1780,23 @@
   "title": "Yarimell: 50 maps played",
   "text": "Yarimell reached 50 maps played",
   "link": "#/player/yarimell"
+ },
+ {
+  "id": "milestone:mkakili:kills:1000",
+  "type": "milestone",
+  "ts": 1796682039,
+  "date": "2026-12-08",
+  "title": "MKakili: 1000 career kills",
+  "text": "MKakili reached 1000 career kills",
+  "link": "#/player/mkakili"
+ },
+ {
+  "id": "milestone:spicywolfie:kills:500",
+  "type": "milestone",
+  "ts": 1796682039,
+  "date": "2026-12-08",
+  "title": "SpicyWolfie: 500 career kills",
+  "text": "SpicyWolfie reached 500 career kills",
+  "link": "#/player/spicywolfie"
  }
 ]
