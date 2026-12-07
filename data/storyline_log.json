@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:higuvt:maps:50",
-  "type": "milestone",
-  "ts": 1794271779,
-  "date": "2026-11-10",
-  "title": "HiguVT: 50 maps played",
-  "text": "HiguVT reached 50 maps played",
-  "link": "#/player/higuvt"
- },
- {
   "id": "milestone:moira:kills:500",
   "type": "milestone",
   "ts": 1794273669,
@@ -1798,5 +1789,14 @@
   "title": "Aleaka: 50 maps played",
   "text": "Aleaka reached 50 maps played",
   "link": "#/player/aleaka"
+ },
+ {
+  "id": "milestone:zero-macabre:kills:500",
+  "type": "milestone",
+  "ts": 1796622260,
+  "date": "2026-12-07",
+  "title": "zero_macabre: 500 career kills",
+  "text": "zero_macabre reached 500 career kills",
+  "link": "#/player/zero-macabre"
  }
 ]
