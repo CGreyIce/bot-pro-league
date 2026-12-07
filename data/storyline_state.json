@@ -1216,9 +1216,9 @@
    "mvp": 268
   },
   "ostc-x": {
-   "maps": 173,
-   "kills": 3072,
-   "mvp": 430
+   "maps": 174,
+   "kills": 3090,
+   "mvp": 432
   },
   "tiger-lark": {
    "maps": 155,
@@ -1551,9 +1551,9 @@
    "mvp": 194
   },
   "xmeijixx": {
-   "maps": 139,
-   "kills": 2700,
-   "mvp": 391
+   "maps": 140,
+   "kills": 2723,
+   "mvp": 395
   },
   "emmabutnormal": {
    "maps": 63,
@@ -2001,9 +2001,9 @@
    "mvp": 49
   },
   "penguchi": {
-   "maps": 39,
-   "kills": 661,
-   "mvp": 91
+   "maps": 40,
+   "kills": 691,
+   "mvp": 98
   },
   "kyu": {
    "maps": 129,
@@ -2126,9 +2126,9 @@
    "mvp": 68
   },
   "codedecho": {
-   "maps": 41,
-   "kills": 590,
-   "mvp": 79
+   "maps": 42,
+   "kills": 607,
+   "mvp": 82
   },
   "miruaamaochi": {
    "maps": 37,
@@ -2136,8 +2136,8 @@
    "mvp": 69
   },
   "boopydoopy": {
-   "maps": 49,
-   "kills": 683,
+   "maps": 50,
+   "kills": 701,
    "mvp": 92
   },
   "xyrren": {
@@ -2191,8 +2191,8 @@
    "mvp": 36
   },
   "mokaiyu": {
-   "maps": 21,
-   "kills": 295,
+   "maps": 22,
+   "kills": 312,
    "mvp": 37
   },
   "tomomosalt": {
@@ -2336,9 +2336,9 @@
    "mvp": 38
   },
   "tedstyx": {
-   "maps": 23,
-   "kills": 416,
-   "mvp": 71
+   "maps": 24,
+   "kills": 447,
+   "mvp": 78
   },
   "darklite": {
    "maps": 18,
@@ -2371,9 +2371,9 @@
    "mvp": 49
   },
   "renren": {
-   "maps": 18,
-   "kills": 289,
-   "mvp": 38
+   "maps": 19,
+   "kills": 307,
+   "mvp": 40
   },
   "nico": {
    "maps": 25,
@@ -2391,9 +2391,9 @@
    "mvp": 23
   },
   "byeolyuna": {
-   "maps": 34,
-   "kills": 579,
-   "mvp": 86
+   "maps": 35,
+   "kills": 598,
+   "mvp": 87
   },
   "summer": {
    "maps": 15,
@@ -2406,9 +2406,9 @@
    "mvp": 11
   },
   "miruuxdvt": {
-   "maps": 27,
-   "kills": 453,
-   "mvp": 69
+   "maps": 28,
+   "kills": 469,
+   "mvp": 72
   },
   "nattunknown": {
    "maps": 1,
@@ -2436,6 +2436,7 @@
   "upset:bot-pro-minor-league-16:1-1",
   "upset:bot-pro-minor-league-16:1-18",
   "upset:bot-pro-minor-league-16:1-22",
+  "upset:bot-pro-minor-league-16:1-24",
   "upset:bot-pro-minor-league-16:1-6",
   "upset:bpl-challengers-stage-2026:1-10",
   "upset:bpl-challengers-stage-2026:1-12",

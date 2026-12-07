@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:miki-nakai:kills:500",
-  "type": "milestone",
-  "ts": 1794311297,
-  "date": "2026-11-10",
-  "title": "Miki Nakai: 500 career kills",
-  "text": "Miki Nakai reached 500 career kills",
-  "link": "#/player/miki-nakai"
- },
- {
   "id": "milestone:dazeido:kills:500",
   "type": "milestone",
   "ts": 1794313540,
@@ -1798,5 +1789,14 @@
   "title": "Yakumo Beni: 100 MVP rounds",
   "text": "Yakumo Beni reached 100 MVP rounds",
   "link": "#/player/yakumo-beni"
+ },
+ {
+  "id": "milestone:boopydoopy:maps:50",
+  "type": "milestone",
+  "ts": 1796652720,
+  "date": "2026-12-07",
+  "title": "boopydoopy: 50 maps played",
+  "text": "boopydoopy reached 50 maps played",
+  "link": "#/player/boopydoopy"
  }
 ]
