@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:itswendy:maps:50",
-  "type": "milestone",
-  "ts": 1794296997,
-  "date": "2026-11-10",
-  "title": "itswendy_: 50 maps played",
-  "text": "itswendy_ reached 50 maps played",
-  "link": "#/player/itswendy"
- },
- {
   "id": "milestone:penguchi:kills:500",
   "type": "milestone",
   "ts": 1794304061,
@@ -1798,5 +1789,14 @@
   "title": "zuann_ is the new #1",
   "text": "Top of the player rankings at 1833 points, passing candybar_isblue",
   "link": "#/player/zuann"
+ },
+ {
+  "id": "milestone:kimonra:mvp:100",
+  "type": "milestone",
+  "ts": 1796631797,
+  "date": "2026-12-07",
+  "title": "kimonra: 100 MVP rounds",
+  "text": "kimonra reached 100 MVP rounds",
+  "link": "#/player/kimonra"
  }
 ]
