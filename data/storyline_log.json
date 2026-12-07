@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:penguchi:kills:500",
-  "type": "milestone",
-  "ts": 1794304061,
-  "date": "2026-11-10",
-  "title": "PenguChi: 500 career kills",
-  "text": "PenguChi reached 500 career kills",
-  "link": "#/player/penguchi"
- },
- {
   "id": "milestone:qebo:kills:500",
   "type": "milestone",
   "ts": 1794308987,
@@ -1798,5 +1789,14 @@
   "title": "kimonra: 100 MVP rounds",
   "text": "kimonra reached 100 MVP rounds",
   "link": "#/player/kimonra"
+ },
+ {
+  "id": "milestone:scorn:kills:500",
+  "type": "milestone",
+  "ts": 1796639992,
+  "date": "2026-12-07",
+  "title": "scorn: 500 career kills",
+  "text": "scorn reached 500 career kills",
+  "link": "#/player/scorn"
  }
 ]
