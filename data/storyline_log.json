@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:higuvt:mvp:150",
-  "type": "milestone",
-  "ts": 1794273669,
-  "date": "2026-11-10",
-  "title": "HiguVT: 150 MVP rounds",
-  "text": "HiguVT reached 150 MVP rounds",
-  "link": "#/player/higuvt"
- },
- {
-  "id": "milestone:zarlard:maps:50",
-  "type": "milestone",
-  "ts": 1794291034,
-  "date": "2026-11-10",
-  "title": "Zarlard: 50 maps played",
-  "text": "Zarlard reached 50 maps played",
-  "link": "#/player/zarlard"
- },
- {
   "id": "milestone:miruaamaochi:kills:500",
   "type": "milestone",
   "ts": 1794291034,
@@ -1798,5 +1780,23 @@
   "title": "kanarivt: 1000 career kills",
   "text": "kanarivt reached 1000 career kills",
   "link": "#/player/kanarivt"
+ },
+ {
+  "id": "milestone:xmeijixx:mvp:150",
+  "type": "milestone",
+  "ts": 1796628610,
+  "date": "2026-12-07",
+  "title": "xmeijixx: 150 MVP rounds",
+  "text": "xmeijixx reached 150 MVP rounds",
+  "link": "#/player/xmeijixx"
+ },
+ {
+  "id": "milestone:jackgia2002:kills:500",
+  "type": "milestone",
+  "ts": 1796628610,
+  "date": "2026-12-07",
+  "title": "jackgia2002: 500 career kills",
+  "text": "jackgia2002 reached 500 career kills",
+  "link": "#/player/jackgia2002"
  }
 ]
