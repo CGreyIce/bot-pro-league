@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:itswinter:mvp:100",
-  "type": "milestone",
-  "ts": 1794370122,
-  "date": "2026-11-11",
-  "title": "itswinter__: 100 MVP rounds",
-  "text": "itswinter__ reached 100 MVP rounds",
-  "link": "#/player/itswinter"
- },
- {
   "id": "milestone:nyxcatto:mvp:100",
   "type": "milestone",
   "ts": 1794374107,
@@ -1798,5 +1789,14 @@
   "title": "djsalty_: 50 maps played",
   "text": "djsalty_ reached 50 maps played",
   "link": "#/player/djsalty"
+ },
+ {
+  "id": "milestone:nerfox:kills:1000",
+  "type": "milestone",
+  "ts": 1796714184,
+  "date": "2026-12-08",
+  "title": "Nerfox: 1000 career kills",
+  "text": "Nerfox reached 1000 career kills",
+  "link": "#/player/nerfox"
  }
 ]
