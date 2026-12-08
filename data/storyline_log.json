@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:trpaki:kills:1000",
-  "type": "milestone",
-  "ts": 1794497720,
-  "date": "2026-11-12",
-  "title": "TRPaki: 1000 career kills",
-  "text": "TRPaki reached 1000 career kills",
-  "link": "#/player/trpaki"
- },
- {
   "id": "milestone:hanabusa-lisa:maps:50",
   "type": "milestone",
   "ts": 1794497720,
@@ -1798,5 +1789,14 @@
   "title": "Aizawa Ema: 100 MVP rounds",
   "text": "Aizawa Ema reached 100 MVP rounds",
   "link": "#/player/aizawa-ema"
+ },
+ {
+  "id": "milestone:kimonra:maps:50",
+  "type": "milestone",
+  "ts": 1796738061,
+  "date": "2026-12-08",
+  "title": "kimonra: 50 maps played",
+  "text": "kimonra reached 50 maps played",
+  "link": "#/player/kimonra"
  }
 ]
