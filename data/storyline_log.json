@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:greatmoonaroma:kills:500",
-  "type": "milestone",
-  "ts": 1794501454,
-  "date": "2026-11-13",
-  "title": "GreatMoonAroma: 500 career kills",
-  "text": "GreatMoonAroma reached 500 career kills",
-  "link": "#/player/greatmoonaroma"
- },
- {
   "id": "milestone:twentyrosie:kills:1500",
   "type": "milestone",
   "ts": 1794504501,
@@ -1798,5 +1789,14 @@
   "title": "colour: 500 career kills",
   "text": "colour reached 500 career kills",
   "link": "#/player/colour"
+ },
+ {
+  "id": "milestone:soapiisereia:mvp:100",
+  "type": "milestone",
+  "ts": 1796749385,
+  "date": "2026-12-09",
+  "title": "SoapiiSereia: 100 MVP rounds",
+  "text": "SoapiiSereia reached 100 MVP rounds",
+  "link": "#/player/soapiisereia"
  }
 ]
