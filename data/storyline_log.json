@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:just-ansel:mvp:100",
-  "type": "milestone",
-  "ts": 1794370122,
-  "date": "2026-11-11",
-  "title": "Just_Ansel: 100 MVP rounds",
-  "text": "Just_Ansel reached 100 MVP rounds",
-  "link": "#/player/just-ansel"
- },
- {
   "id": "milestone:itswinter:mvp:100",
   "type": "milestone",
   "ts": 1794370122,
@@ -1798,5 +1789,14 @@
   "title": "bloodbane: 50 maps played",
   "text": "bloodbane reached 50 maps played",
   "link": "#/player/bloodbane"
+ },
+ {
+  "id": "milestone:djsalty:maps:50",
+  "type": "milestone",
+  "ts": 1796711986,
+  "date": "2026-12-08",
+  "title": "djsalty_: 50 maps played",
+  "text": "djsalty_ reached 50 maps played",
+  "link": "#/player/djsalty"
  }
 ]
