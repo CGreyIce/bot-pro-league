@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:nattyuwus:maps:50",
-  "type": "milestone",
-  "ts": 1795216672,
-  "date": "2026-11-21",
-  "title": "nattyuwus: 50 maps played",
-  "text": "nattyuwus reached 50 maps played",
-  "link": "#/player/nattyuwus"
- },
- {
-  "id": "milestone:meowcolmz:mvp:100",
-  "type": "milestone",
-  "ts": 1795216952,
-  "date": "2026-11-21",
-  "title": "Meowcolmz: 100 MVP rounds",
-  "text": "Meowcolmz reached 100 MVP rounds",
-  "link": "#/player/meowcolmz"
- },
- {
   "id": "milestone:sashimigoesbloop:kills:1000",
   "type": "milestone",
   "ts": 1795217843,
@@ -1798,5 +1780,23 @@
   "title": "Nico: 500 career kills",
   "text": "Nico reached 500 career kills",
   "link": "#/player/nico"
+ },
+ {
+  "id": "milestone:vixi:kills:1000",
+  "type": "milestone",
+  "ts": 1796766279,
+  "date": "2026-12-09",
+  "title": "vixi: 1000 career kills",
+  "text": "vixi reached 1000 career kills",
+  "link": "#/player/vixi"
+ },
+ {
+  "id": "milestone:bajiru-en:maps:50",
+  "type": "milestone",
+  "ts": 1796766279,
+  "date": "2026-12-09",
+  "title": "Bajiru_EN: 50 maps played",
+  "text": "Bajiru_EN reached 50 maps played",
+  "link": "#/player/bajiru-en"
  }
 ]
