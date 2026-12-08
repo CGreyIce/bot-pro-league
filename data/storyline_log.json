@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:hanabusa-lisa:maps:50",
-  "type": "milestone",
-  "ts": 1794497720,
-  "date": "2026-11-12",
-  "title": "Hanabusa Lisa: 50 maps played",
-  "text": "Hanabusa Lisa reached 50 maps played",
-  "link": "#/player/hanabusa-lisa"
- },
- {
   "id": "milestone:greatmoonaroma:kills:500",
   "type": "milestone",
   "ts": 1794501454,
@@ -1798,5 +1789,14 @@
   "title": "kimonra: 50 maps played",
   "text": "kimonra reached 50 maps played",
   "link": "#/player/kimonra"
+ },
+ {
+  "id": "milestone:colour:kills:500",
+  "type": "milestone",
+  "ts": 1796742451,
+  "date": "2026-12-08",
+  "title": "colour: 500 career kills",
+  "text": "colour reached 500 career kills",
+  "link": "#/player/colour"
  }
 ]
