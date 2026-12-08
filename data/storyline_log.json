@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:mkakili:maps:50",
-  "type": "milestone",
-  "ts": 1794350461,
-  "date": "2026-11-11",
-  "title": "MKakili: 50 maps played",
-  "text": "MKakili reached 50 maps played",
-  "link": "#/player/mkakili"
- },
- {
   "id": "milestone:just-ansel:mvp:100",
   "type": "milestone",
   "ts": 1794370122,
@@ -1798,5 +1789,14 @@
   "title": "PenguChi: 100 MVP rounds",
   "text": "PenguChi reached 100 MVP rounds",
   "link": "#/player/penguchi"
+ },
+ {
+  "id": "milestone:bloodbane:maps:50",
+  "type": "milestone",
+  "ts": 1796707364,
+  "date": "2026-12-08",
+  "title": "bloodbane: 50 maps played",
+  "text": "bloodbane reached 50 maps played",
+  "link": "#/player/bloodbane"
  }
 ]
