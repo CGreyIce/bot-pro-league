@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:elfy-mint:kills:1000",
-  "type": "milestone",
-  "ts": 1795216672,
-  "date": "2026-11-21",
-  "title": "Elfy Mint: 1000 career kills",
-  "text": "Elfy Mint reached 1000 career kills",
-  "link": "#/player/elfy-mint"
- },
- {
   "id": "milestone:nattyuwus:maps:50",
   "type": "milestone",
   "ts": 1795216672,
@@ -1798,5 +1789,14 @@
   "title": "JustYoong: 50 maps played",
   "text": "JustYoong reached 50 maps played",
   "link": "#/player/justyoong"
+ },
+ {
+  "id": "milestone:nico:kills:500",
+  "type": "milestone",
+  "ts": 1796764004,
+  "date": "2026-12-09",
+  "title": "Nico: 500 career kills",
+  "text": "Nico reached 500 career kills",
+  "link": "#/player/nico"
  }
 ]
