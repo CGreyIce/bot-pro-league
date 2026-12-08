@@ -1,32 +1,5 @@
 [
  {
-  "id": "milestone:karasu:mvp:200",
-  "type": "milestone",
-  "ts": 1794389945,
-  "date": "2026-11-11",
-  "title": "Karasu: 200 MVP rounds",
-  "text": "Karasu reached 200 MVP rounds",
-  "link": "#/player/karasu"
- },
- {
-  "id": "milestone:codedecho:kills:500",
-  "type": "milestone",
-  "ts": 1794389945,
-  "date": "2026-11-11",
-  "title": "CodedEcho: 500 career kills",
-  "text": "CodedEcho reached 500 career kills",
-  "link": "#/player/codedecho"
- },
- {
-  "id": "milestone:xmeijixx:maps:50",
-  "type": "milestone",
-  "ts": 1794397693,
-  "date": "2026-11-11",
-  "title": "xmeijixx: 50 maps played",
-  "text": "xmeijixx reached 50 maps played",
-  "link": "#/player/xmeijixx"
- },
- {
   "id": "milestone:byeolyuna:kills:500",
   "type": "milestone",
   "ts": 1794477801,
@@ -1798,5 +1771,32 @@
   "title": "tedstyx: 100 MVP rounds",
   "text": "tedstyx reached 100 MVP rounds",
   "link": "#/player/tedstyx"
+ },
+ {
+  "id": "milestone:dianya:mvp:150",
+  "type": "milestone",
+  "ts": 1796727290,
+  "date": "2026-12-08",
+  "title": "Dianya: 150 MVP rounds",
+  "text": "Dianya reached 150 MVP rounds",
+  "link": "#/player/dianya"
+ },
+ {
+  "id": "milestone:stitchkyui:mvp:100",
+  "type": "milestone",
+  "ts": 1796727290,
+  "date": "2026-12-08",
+  "title": "stitchkyui: 100 MVP rounds",
+  "text": "stitchkyui reached 100 MVP rounds",
+  "link": "#/player/stitchkyui"
+ },
+ {
+  "id": "milestone:leilamayadah:maps:50",
+  "type": "milestone",
+  "ts": 1796727290,
+  "date": "2026-12-08",
+  "title": "LeilaMayadah: 50 maps played",
+  "text": "LeilaMayadah reached 50 maps played",
+  "link": "#/player/leilamayadah"
  }
 ]
