@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:mkakili:mvp:150",
-  "type": "milestone",
-  "ts": 1794487075,
-  "date": "2026-11-12",
-  "title": "MKakili: 150 MVP rounds",
-  "text": "MKakili reached 150 MVP rounds",
-  "link": "#/player/mkakili"
- },
- {
   "id": "milestone:kaikaijins:mvp:150",
   "type": "milestone",
   "ts": 1794492504,
@@ -1798,5 +1789,14 @@
   "title": "MiruuxdVT: 500 career kills",
   "text": "MiruuxdVT reached 500 career kills",
   "link": "#/player/miruuxdvt"
+ },
+ {
+  "id": "milestone:vixi:mvp:150",
+  "type": "milestone",
+  "ts": 1796732004,
+  "date": "2026-12-08",
+  "title": "vixi: 150 MVP rounds",
+  "text": "vixi reached 150 MVP rounds",
+  "link": "#/player/vixi"
  }
 ]
