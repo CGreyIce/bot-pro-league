@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:skiazelle:mvp:150",
-  "type": "milestone",
-  "ts": 1794338018,
-  "date": "2026-11-11",
-  "title": "Skiazelle: 150 MVP rounds",
-  "text": "Skiazelle reached 150 MVP rounds",
-  "link": "#/player/skiazelle"
- },
- {
   "id": "milestone:mkakili:maps:50",
   "type": "milestone",
   "ts": 1794350461,
@@ -1798,5 +1789,14 @@
   "title": "Yakumo Beni: 50 maps played",
   "text": "Yakumo Beni reached 50 maps played",
   "link": "#/player/yakumo-beni"
+ },
+ {
+  "id": "milestone:penguchi:mvp:100",
+  "type": "milestone",
+  "ts": 1796689306,
+  "date": "2026-12-08",
+  "title": "PenguChi: 100 MVP rounds",
+  "text": "PenguChi reached 100 MVP rounds",
+  "link": "#/player/penguchi"
  }
 ]
