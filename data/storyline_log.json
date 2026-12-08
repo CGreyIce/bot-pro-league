@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:sashimigoesbloop:kills:1000",
-  "type": "milestone",
-  "ts": 1795217843,
-  "date": "2026-11-21",
-  "title": "SashimiGoesBloop: 1000 career kills",
-  "text": "SashimiGoesBloop reached 1000 career kills",
-  "link": "#/player/sashimigoesbloop"
- },
- {
   "id": "milestone:zhizyii:kills:1000",
   "type": "milestone",
   "ts": 1795217843,
@@ -1798,5 +1789,14 @@
   "title": "Bajiru_EN: 50 maps played",
   "text": "Bajiru_EN reached 50 maps played",
   "link": "#/player/bajiru-en"
+ },
+ {
+  "id": "milestone:itswinter:maps:50",
+  "type": "milestone",
+  "ts": 1796770214,
+  "date": "2026-12-09",
+  "title": "itswinter__: 50 maps played",
+  "text": "itswinter__ reached 50 maps played",
+  "link": "#/player/itswinter"
  }
 ]
