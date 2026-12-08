@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:zhizyii:kills:1000",
-  "type": "milestone",
-  "ts": 1795217843,
-  "date": "2026-11-21",
-  "title": "zhizyii: 1000 career kills",
-  "text": "zhizyii reached 1000 career kills",
-  "link": "#/player/zhizyii"
- },
- {
   "id": "milestone:rebellioniite:kills:1000",
   "type": "milestone",
   "ts": 1795218203,
@@ -1798,5 +1789,14 @@
   "title": "itswinter__: 50 maps played",
   "text": "itswinter__ reached 50 maps played",
   "link": "#/player/itswinter"
+ },
+ {
+  "id": "milestone:hanyachi:kills:500",
+  "type": "milestone",
+  "ts": 1796772052,
+  "date": "2026-12-09",
+  "title": "Hanyachi: 500 career kills",
+  "text": "Hanyachi reached 500 career kills",
+  "link": "#/player/hanyachi"
  }
 ]
