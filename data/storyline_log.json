@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:byeolyuna:kills:500",
-  "type": "milestone",
-  "ts": 1794477801,
-  "date": "2026-11-12",
-  "title": "byeolyuna: 500 career kills",
-  "text": "byeolyuna reached 500 career kills",
-  "link": "#/player/byeolyuna"
- },
- {
-  "id": "milestone:itzfrenzy:kills:500",
-  "type": "milestone",
-  "ts": 1794483104,
-  "date": "2026-11-12",
-  "title": "itzfrenzy: 500 career kills",
-  "text": "itzfrenzy reached 500 career kills",
-  "link": "#/player/itzfrenzy"
- },
- {
   "id": "milestone:mkakili:mvp:150",
   "type": "milestone",
   "ts": 1794487075,
@@ -1798,5 +1780,23 @@
   "title": "LeilaMayadah: 50 maps played",
   "text": "LeilaMayadah reached 50 maps played",
   "link": "#/player/leilamayadah"
+ },
+ {
+  "id": "milestone:xmeijixx:mvp:400",
+  "type": "milestone",
+  "ts": 1796729953,
+  "date": "2026-12-08",
+  "title": "xmeijixx: 400 MVP rounds",
+  "text": "xmeijixx reached 400 MVP rounds",
+  "link": "#/player/xmeijixx"
+ },
+ {
+  "id": "milestone:miruuxdvt:kills:500",
+  "type": "milestone",
+  "ts": 1796729953,
+  "date": "2026-12-08",
+  "title": "MiruuxdVT: 500 career kills",
+  "text": "MiruuxdVT reached 500 career kills",
+  "link": "#/player/miruuxdvt"
  }
 ]
