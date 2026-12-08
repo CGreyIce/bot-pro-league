@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:nyxcatto:mvp:100",
-  "type": "milestone",
-  "ts": 1794374107,
-  "date": "2026-11-11",
-  "title": "nyxcatto: 100 MVP rounds",
-  "text": "nyxcatto reached 100 MVP rounds",
-  "link": "#/player/nyxcatto"
- },
- {
   "id": "milestone:trpaki:mvp:150",
   "type": "milestone",
   "ts": 1794386243,
@@ -1798,5 +1789,14 @@
   "title": "Nerfox: 1000 career kills",
   "text": "Nerfox reached 1000 career kills",
   "link": "#/player/nerfox"
+ },
+ {
+  "id": "milestone:dazeido:maps:50",
+  "type": "milestone",
+  "ts": 1796717313,
+  "date": "2026-12-08",
+  "title": "Dazeido: 50 maps played",
+  "text": "Dazeido reached 50 maps played",
+  "link": "#/player/dazeido"
  }
 ]
