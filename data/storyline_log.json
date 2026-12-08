@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:kaikaijins:mvp:150",
-  "type": "milestone",
-  "ts": 1794492504,
-  "date": "2026-11-12",
-  "title": "kaikaijins: 150 MVP rounds",
-  "text": "kaikaijins reached 150 MVP rounds",
-  "link": "#/player/kaikaijins"
- },
- {
-  "id": "milestone:ostc-x:mvp:150",
-  "type": "milestone",
-  "ts": 1794495785,
-  "date": "2026-11-12",
-  "title": "ostc.x: 150 MVP rounds",
-  "text": "ostc.x reached 150 MVP rounds",
-  "link": "#/player/ostc-x"
- },
- {
   "id": "milestone:trpaki:kills:1000",
   "type": "milestone",
   "ts": 1794497720,
@@ -1798,5 +1780,23 @@
   "title": "vixi: 150 MVP rounds",
   "text": "vixi reached 150 MVP rounds",
   "link": "#/player/vixi"
+ },
+ {
+  "id": "milestone:kurumi-noah:mvp:100",
+  "type": "milestone",
+  "ts": 1796735831,
+  "date": "2026-12-08",
+  "title": "Kurumi Noah: 100 MVP rounds",
+  "text": "Kurumi Noah reached 100 MVP rounds",
+  "link": "#/player/kurumi-noah"
+ },
+ {
+  "id": "milestone:aizawa-ema:mvp:100",
+  "type": "milestone",
+  "ts": 1796735831,
+  "date": "2026-12-08",
+  "title": "Aizawa Ema: 100 MVP rounds",
+  "text": "Aizawa Ema reached 100 MVP rounds",
+  "link": "#/player/aizawa-ema"
  }
 ]
