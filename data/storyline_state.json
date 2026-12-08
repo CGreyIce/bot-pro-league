@@ -301,9 +301,9 @@
    "mvp": 443
   },
   "mond33": {
-   "maps": 182,
-   "kills": 3083,
-   "mvp": 424
+   "maps": 183,
+   "kills": 3092,
+   "mvp": 425
   },
   "tanykeat": {
    "maps": 147,
@@ -1251,9 +1251,9 @@
    "mvp": 240
   },
   "obvmx": {
-   "maps": 122,
-   "kills": 2153,
-   "mvp": 319
+   "maps": 123,
+   "kills": 2173,
+   "mvp": 322
   },
   "shuvimo": {
    "maps": 65,
@@ -1596,9 +1596,9 @@
    "mvp": 126
   },
   "justyoong": {
-   "maps": 46,
-   "kills": 817,
-   "mvp": 134
+   "maps": 47,
+   "kills": 828,
+   "mvp": 136
   },
   "xevaria": {
    "maps": 41,
@@ -1676,8 +1676,8 @@
    "mvp": 139
   },
   "kimonra": {
-   "maps": 48,
-   "kills": 751,
+   "maps": 49,
+   "kills": 759,
    "mvp": 104
   },
   "trpaki": {
@@ -1866,9 +1866,9 @@
    "mvp": 330
   },
   "thehidz": {
-   "maps": 139,
-   "kills": 2718,
-   "mvp": 353
+   "maps": 140,
+   "kills": 2736,
+   "mvp": 357
   },
   "sachimizora": {
    "maps": 40,
@@ -2001,9 +2001,9 @@
    "mvp": 49
   },
   "penguchi": {
-   "maps": 41,
-   "kills": 705,
-   "mvp": 101
+   "maps": 42,
+   "kills": 719,
+   "mvp": 103
   },
   "kyu": {
    "maps": 129,
@@ -2136,9 +2136,9 @@
    "mvp": 71
   },
   "boopydoopy": {
-   "maps": 51,
-   "kills": 709,
-   "mvp": 92
+   "maps": 52,
+   "kills": 723,
+   "mvp": 95
   },
   "xyrren": {
    "maps": 122,
@@ -2191,9 +2191,9 @@
    "mvp": 39
   },
   "mokaiyu": {
-   "maps": 23,
-   "kills": 329,
-   "mvp": 41
+   "maps": 24,
+   "kills": 343,
+   "mvp": 45
   },
   "tomomosalt": {
    "maps": 21,
@@ -2336,9 +2336,9 @@
    "mvp": 40
   },
   "tedstyx": {
-   "maps": 25,
-   "kills": 460,
-   "mvp": 80
+   "maps": 26,
+   "kills": 478,
+   "mvp": 83
   },
   "darklite": {
    "maps": 19,
@@ -2371,9 +2371,9 @@
    "mvp": 49
   },
   "renren": {
-   "maps": 20,
-   "kills": 327,
-   "mvp": 44
+   "maps": 21,
+   "kills": 341,
+   "mvp": 45
   },
   "nico": {
    "maps": 27,
@@ -2439,6 +2439,7 @@
   "upset:bot-pro-minor-league-16:1-24",
   "upset:bot-pro-minor-league-16:1-26",
   "upset:bot-pro-minor-league-16:1-28",
+  "upset:bot-pro-minor-league-16:1-29",
   "upset:bot-pro-minor-league-16:1-33",
   "upset:bot-pro-minor-league-16:1-36",
   "upset:bot-pro-minor-league-16:1-37",
