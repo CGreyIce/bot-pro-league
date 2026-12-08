@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:trpaki:mvp:150",
-  "type": "milestone",
-  "ts": 1794386243,
-  "date": "2026-11-11",
-  "title": "TRPaki: 150 MVP rounds",
-  "text": "TRPaki reached 150 MVP rounds",
-  "link": "#/player/trpaki"
- },
- {
   "id": "milestone:juno-umezono:kills:500",
   "type": "milestone",
   "ts": 1794386243,
@@ -1798,5 +1789,14 @@
   "title": "Dazeido: 50 maps played",
   "text": "Dazeido reached 50 maps played",
   "link": "#/player/dazeido"
+ },
+ {
+  "id": "milestone:tedstyx:kills:500",
+  "type": "milestone",
+  "ts": 1796722054,
+  "date": "2026-12-08",
+  "title": "tedstyx: 500 career kills",
+  "text": "tedstyx reached 500 career kills",
+  "link": "#/player/tedstyx"
  }
 ]
