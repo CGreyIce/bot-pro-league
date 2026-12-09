@@ -420,8 +420,9 @@
      "round": 1,
      "a": "degree",
      "b": "BeeHyve",
-     "sa": null,
-     "sb": null
+     "sa": 1,
+     "sb": 3,
+     "ts": 1796857222
     },
     {
      "id": 4,
