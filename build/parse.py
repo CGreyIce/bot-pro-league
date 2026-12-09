@@ -671,7 +671,8 @@ def main():
     import tournaments as tourney_mod
     team_map = {t["key"]: {"name": t["name"], "slug": t["slug"]} for t in teams}
     team_alias = tourney_mod.load_team_alias(ROOT)  # norm(old team) -> norm(current team)
-    tournaments = tourney_mod.process_all(team_map, team_alias, tourney_mod.load_team_rebrands(ROOT))
+    team_rebrand = tourney_mod.load_team_rebrands(ROOT)  # norm(old name) -> norm(new name): old name kept, new page credited
+    tournaments = tourney_mod.process_all(team_map, team_alias, team_rebrand)
     # a provisional team that wins its named event is pro from then on (provisional_teams.json
     # "untilChampion": Eiromancers and the Phase Shift Invitational I, the user's call 2026-11-06)
     _until = (json.load(open(_prov_path, encoding="utf-8")).get("untilChampion") or {}) if os.path.exists(_prov_path) else {}
@@ -1400,9 +1401,13 @@ def main():
             # resolve team via alias (typo/rebrand -> current team name + page)
             tkey = team_alias.get(norm_key(row["team"]), norm_key(row["team"]))
             tm = team_by_key2.get(tkey)
+            # a rebrand (team_rebrands.json): the line-up keeps the name it played under, but belongs to
+            # the new team's page (former players, core, the champion's titles)
+            rb = None if tm else team_by_key2.get(team_rebrand.get(tkey))
             att.append({
                 "team": tm["name"] if tm else row["team"],
-                "teamSlug": tm["slug"] if tm else None,
+                "teamSlug": tm["slug"] if tm else (rb["slug"] if rb else None),
+                **({"rebrand": True} if rb else {}),
                 "players": pls,
             })
         # site-run (manual) events: fill in any participating team not already covered by a
@@ -1715,8 +1720,9 @@ def main():
             for pl in row["players"]:
                 if not pl["slug"]:
                     continue
+                ts_ = None if row.get("rebrand") else row["teamSlug"]     # the old name was a team of its own then
                 e = player_teams[pl["slug"]].setdefault(row["team"], {
-                    "teamSlug": row["teamSlug"], "isPro": bool(row["teamSlug"]),
+                    "teamSlug": ts_, "isPro": bool(ts_),
                     "first": tr["date"], "years": set(), "roster": []})
                 e["first"] = min(e["first"], tr["date"])
                 if tr["year"]:
