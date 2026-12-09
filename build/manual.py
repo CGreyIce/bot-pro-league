@@ -283,7 +283,9 @@ def swiss_next_pairs(stage):
     if any(m["round"] == nxt for m in stage["matches"]):
         return None                                   # already drafted
     rec = swiss_records(stage)
-    teams = sorted(stage["teams"], key=lambda t: (-rec[t]["w"], -rec[t]["diff"], rec[t]["l"], t.lower()))
+    # level teams by name, or (an MR1 stage, where every map is two rounds apart) by their seed in the group
+    tie = (lambda t: stage["teams"].index(t)) if stage.get("roundScores") else (lambda t: t.lower())
+    teams = sorted(stage["teams"], key=lambda t: (-rec[t]["w"], -rec[t]["diff"], rec[t]["l"], tie(t)))
     played = {frozenset((m.get("a"), m.get("b"))) for m in stage["matches"] if m.get("a") and m.get("b")}
     bye = None
     if len(teams) % 2 == 1:                            # odd -> lowest-ranked team without a prior bye sits out
@@ -402,6 +404,8 @@ def stage_standings(stage, res):
     if stage.get("_lbSlug") and stage["format"] == "swiss":
         stats, h2h = _stage_table(stage, stage["_lbSlug"])
         order = [n for n, _ in _rank_teams([n for n in order if n in stats], stats, h2h, stage.get("_lbMapsFirst", False))]
+    if stage.get("_ovOrder"):                         # an overall-table event: the same order (kill difference, ...)
+        order = [n for n in stage["_ovOrder"] if n in rec] + [n for n in order if n not in set(stage["_ovOrder"])]
     if stage["format"] == "single_elim":
         _, champ = _elim_resolved(stage)
         # explicit podium: champion, runner-up (final loser), then the 3rd-place decider's
@@ -480,6 +484,7 @@ def stage_to_standard(stage):
                             "grp": False, "tp": bool(m.get("thirdPlace")), "pl": is_placement(m),
                             "plt": m.get("placeLabel") or ("Third Place Match" if m.get("thirdPlace") else None),
                             "bo": m.get("bestOf") or stage.get("bestOf", 1), "ts": m.get("ts"),
+                            **({"rs": True} if _bo1_rounds(stage, m) else {}),   # the score is rounds (MR1), not maps
                             **({"nx": nxt[m["id"]]} if m["id"] in nxt else {})})
     return {
         "id": stage["id"], "name": stage["name"], "format": stage["format"],
@@ -487,10 +492,18 @@ def stage_to_standard(stage):
         "teams": list(stage.get("teams", [])),
         "matches": out_matches, "standings": stage_standings(stage, res),
         **({"swissRounds": stage.get("rounds", SWISS_DEFAULT_ROUNDS)} if stage["format"] == "swiss" else {}),
+        # every match of a round on one set map ({"1": "Dust2", ...}, Pistol Palace): BPL Bots plays it, no veto
+        **({"roundMaps": stage["roundMaps"]} if stage.get("roundMaps") else {}),
+        **({"roundScores": True} if stage.get("roundScores") else {}),
     }
 
 # ---------------- final leaderboard (no playoff games) ----------------
-def _match_rounds(slug, ref, m):
+def _bo1_rounds(stage, m):
+    """A short-map stage ("roundScores": true, Pistol Palace's MR1 groups, 10 Dec 2026) stores every Bo1's
+    score as rounds (2-0, 3-1 after overtime), below the 13 the usual round-or-maps check looks for."""
+    return bool(stage and stage.get("roundScores")) and int(m.get("bestOf") or stage.get("bestOf", 1)) == 1
+
+def _match_rounds(slug, ref, m, stage=None):
     """(rounds for A, rounds for B) of a played match: from its map scoreboards when recorded,
     else from a Bo1 score (13-9 is rounds); a Bo3 map score alone (2-1) has no round data."""
     ms = _LB_STATS.get(slug, {}).get(ref, {}).get("maps") or []
@@ -498,7 +511,7 @@ def _match_rounds(slug, ref, m):
     if ra or rb:
         return ra, rb
     sa, sb = m.get("sa"), m.get("sb")
-    if sa is not None and sb is not None and max(sa, sb) >= 13:
+    if sa is not None and sb is not None and (max(sa, sb) >= 13 or _bo1_rounds(stage, m)):
         return sa, sb
     return 0, 0
 
@@ -521,9 +534,9 @@ def _stage_table(stage, slug):
         win, lose = (a, b) if sa > sb else (b, a)
         stats[win]["w"] += 1; stats[lose]["l"] += 1
         stats[a]["played"] += 1; stats[b]["played"] += 1
-        mapsA, mapsB = (sa, sb) if max(sa, sb) <= 5 else ((1, 0) if sa > sb else (0, 1))
+        mapsA, mapsB = (sa, sb) if max(sa, sb) <= 5 and not _bo1_rounds(stage, m) else ((1, 0) if sa > sb else (0, 1))
         stats[a]["mw"] += mapsA; stats[a]["ml"] += mapsB; stats[b]["mw"] += mapsB; stats[b]["ml"] += mapsA
-        ra, rb = _match_rounds(slug, f"{stage['id']}-{m['id']}", m)
+        ra, rb = _match_rounds(slug, f"{stage['id']}-{m['id']}", m, stage)
         stats[a]["rf"] += ra; stats[a]["ra"] += rb; stats[b]["rf"] += rb; stats[b]["ra"] += ra
         h2h[(win, lose)] = h2h.get((win, lose), 0) + 1
     return stats, h2h
@@ -619,6 +632,66 @@ def leaderboard(man, per=None):
                      "mw": st["mw"], "ml": st["ml"], "rf": st["rf"], "ra": st["ra"], **({"tiebreak": tb} if tb else {})})
     return {"rows": rows, "complete": complete, "perGroup": per, "pending": pending, "tiebreak": "maps" if mf else "rounds"}
 
+def _norm(s):
+    return re.sub(r"[^a-z0-9]", "", (s or "").lower())
+
+def overall_table(man):
+    """A playoff stage with autoSeed "overall" (Pistol Palace, the user's format, 10 Dec 2026): every team of
+    every swiss group goes onto ONE table, ranked on its group results: wins, then losses, then kill
+    difference (its players' kills minus deaths over its group maps, from the scoreboards), then opponents'
+    wins (Buchholz: the wins of every team it played), then its seed coming in (groupSeeds, the BPL
+    ranking). Every MR1 map ends two rounds apart (2-0, 3-1, 4-2), so round difference can't split level
+    teams there; kill difference is how one-sided the wins were. The top len(playoff teams) go to the
+    playoff, seeded in table order (1 v 16, ...).
+    Returns {"rows", "complete", "top", "pending", "tiebreak"} (projected while groups are unfinished), or None."""
+    po = next((s for s in man.get("stages", []) if s.get("autoSeed") == "overall"), None)
+    groups = [g for g in man.get("stages", []) if g["format"] == "swiss"]
+    if not po or not groups:
+        return None
+    _load_stats()
+    seed = man.get("groupSeeds") or man.get("seeds") or {}
+    complete = all(_group_complete(g) for g in groups)
+    s, gname, pending, kd, opps = {}, {}, [], {}, {}
+    for g in groups:
+        stats, _ = _stage_table(g, man["slug"])
+        s.update(stats)
+        if not any(st["played"] for st in stats.values()):
+            pending.append(g["name"])
+        for n in stats:
+            gname[n], kd[n], opps[n] = g["name"], 0, []
+        for m in g["matches"]:
+            a, b = m.get("a"), m.get("b")
+            if m.get("sa") is None or m.get("sb") is None or a not in stats or b not in stats:
+                continue
+            opps[a].append(b); opps[b].append(a)
+            side = {_norm(a): a, _norm(b): b}
+            for mp in _LB_STATS.get(man["slug"], {}).get(f"{g['id']}-{m['id']}", {}).get("maps") or []:
+                for pl in mp.get("players", []):
+                    t = side.get(_norm(pl.get("team")))
+                    if t:
+                        kd[t] += int(pl.get("k") or 0) - int(pl.get("d") or 0)
+    ow = {n: sum(s[o]["w"] for o in opps[n]) for n in s}
+    tbs = [("kill difference", lambda n: kd[n]), ("opponents' wins", lambda n: ow[n]), ("seed", lambda n: -seed.get(n, 999))]
+    names = sorted(s, key=lambda n: (-s[n]["w"], s[n]["l"], *(-f(n) for _, f in tbs), n.lower()))
+    place = {}
+    for g in groups:                          # a team's place in its group: the same order, within the group
+        for k, n in enumerate((n for n in names if gname[n] == g["name"]), 1):
+            place[n] = k
+    rows, top = [], len(po["teams"])
+    for k, n in enumerate(names, 1):
+        level = [o for o in names[max(0, k - 2):k + 1] if o != n and (s[o]["w"], s[o]["l"]) == (s[n]["w"], s[n]["l"])
+                 and s[n]["played"]]                  # nothing to break before a team has played
+        tb = None
+        for o in level:                       # the deepest tiebreak it took to split it from a level neighbour
+            i = next((i for i, (_, f) in enumerate(tbs) if f(o) != f(n)), None)
+            if i is not None and (tb is None or i > tb):
+                tb = i
+        st = s[n]
+        rows.append({"rank": k, "name": n, "group": gname[n], "groupPlace": place[n], "w": st["w"], "l": st["l"],
+                     "mw": st["mw"], "ml": st["ml"], "rf": st["rf"], "ra": st["ra"], "kd": kd[n], "ow": ow[n], "q": k <= top,
+                     **({"tiebreak": tbs[tb][0]} if tb is not None else {})})
+    return {"rows": rows, "complete": complete, "top": top, "pending": pending, "tiebreak": "kills"}
+
 def tournament_placements(man):
     """Full final standings across the whole event: playoff finishers by bracket
     placement (champion, runner-up, 3rd/4th, then round-by-round tiers), followed by
@@ -689,6 +762,13 @@ def tournament_placements(man):
     if any(m.get("sa") is None for s in grps for m in s["matches"]) or any(
             s["format"] == "swiss" and s.get("rounds") and not _group_complete(s) for s in grps):
         return out
+    ov = overall_table(man)
+    if ov and ov["complete"]:                  # one table: everyone below the playoff in its order, no ties
+        rank = max(len(out), len(in_bracket)) + 1
+        for r in ov["rows"]:
+            if r["name"] not in placed and r["name"] not in in_bracket:
+                out.append({"rank": rank, "name": r["name"], "result": "Group Stage"}); rank += 1
+        return out
     grp_rec, exit_tier = {}, {}
     for s in stages:
         if s["format"] not in GROUP_FORMATS:
@@ -725,9 +805,13 @@ def to_standard(man):
         for st in man["stages"]:
             st["_lbSlug"] = man["slug"]            # in-memory only: group tables use the leaderboard's tiebreaks
             st["_lbMapsFirst"] = _maps_first(man)
+    ov = overall_table(man) if any(s.get("autoSeed") == "overall" for s in man["stages"]) else None
+    for st in man["stages"]:
+        if ov and st["format"] == "swiss":
+            st["_ovOrder"] = [r["name"] for r in ov["rows"]]   # in-memory only: group tables in the overall table's order
     stages = [stage_to_standard(s) for s in man["stages"]]
     for st in man["stages"]:
-        st.pop("_lbSlug", None); st.pop("_lbMapsFirst", None)
+        st.pop("_lbSlug", None); st.pop("_lbMapsFirst", None); st.pop("_ovOrder", None)
     # champion = decisive result of the last stage
     champion = None
     lb = leaderboard(man)
@@ -774,6 +858,12 @@ def to_standard(man):
         "nationTeam": man.get("nationTeam"),
         "leaderboard": lb,
         "advancePerGroup": advance_per_group(man),     # group tables mark this many as qualified
+        # one table of every group team, the top n to the playoff (autoSeed "overall", Pistol Palace)
+        **({"overall": ov} if ov else {}),
+        # the event's own match rules for BPL Bots ({"maxRounds": 2, "otMaxRounds": 2, "cvars": {...}})
+        **({"rules": man["rules"]} if man.get("rules") else {}),
+        # false: the maps count for team results only, never for player stats, Rating Points or records
+        **({"playerStats": False} if man.get("playerStats") is False else {}),
         "groupTiebreak": "maps" if _maps_first(man) else "rounds",   # how level teams are split (see _rank_teams)
         # Before the groups are drawn: who's in (by name) and the slots still to be decided, each
         # filled from another event's final standings ({"tbc": true, "from": <event slug>, "place": n}).
@@ -895,7 +985,7 @@ def advance_per_group(man):
     """How many of each swiss group reach the self-seeding playoff (None without one)."""
     po = next((s for s in man.get("stages", []) if s.get("autoSeed")), None)
     groups = [s for s in man.get("stages", []) if s.get("format") == "swiss"]
-    if not po or not groups:
+    if not po or not groups or po.get("autoSeed") == "overall":
         return None
     return int(po.get("perGroup") or len(po["teams"]) // len(groups))
 
@@ -907,7 +997,7 @@ def auto_seed_playoffs(man):
     seeds 1..n from it (1 v n, ...). The board itself is never published.
     Re-evaluated on every save until a playoff score exists (so a corrected group score re-seeds);
     while groups are unfinished the slots stay TBD. Playoff-only predictions open the moment it seeds."""
-    po = next((s for s in man.get("stages", []) if s.get("autoSeed") in ("swiss_top2", "leaderboard", EXT_GSL)), None)
+    po = next((s for s in man.get("stages", []) if s.get("autoSeed") in ("swiss_top2", "leaderboard", "overall", EXT_GSL)), None)
     if not po or any(m.get("sa") is not None for m in po["matches"]):
         return
     if po["autoSeed"] == EXT_GSL:
@@ -917,7 +1007,10 @@ def auto_seed_playoffs(man):
     n = len(po["teams"])
     was_seeded = all(po["teams"])
     if groups and all(_group_complete(g) for g in groups):
-        if po["autoSeed"] == "leaderboard":
+        if po["autoSeed"] == "overall":
+            order = [r["name"] for r in overall_table(man)["rows"]][:n]
+            order = order if len(order) == n else None
+        elif po["autoSeed"] == "leaderboard":
             order = [r["name"] for r in leaderboard(man, advance_per_group(man))["rows"]]
             order = order if len(order) == n else None
         else:

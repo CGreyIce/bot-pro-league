@@ -1,0 +1,1083 @@
+{
+ "slug": "pistol-palace",
+ "name": "Pistol Palace",
+ "tier": "a",
+ "date": "2026-12-10",
+ "stages": [
+  {
+   "id": 1,
+   "name": "Group A",
+   "format": "swiss",
+   "bestOf": 1,
+   "teams": [
+    "Cosmos",
+    "Sacred Raven",
+    "Alcheministry",
+    "Flood Flashers",
+    "division20",
+    "Eiromancers",
+    "Round Loss Bonus",
+    "Aeternum",
+    "Wraithborne",
+    "Ember Wolves"
+   ],
+   "matches": [
+    {
+     "id": 1,
+     "round": 1,
+     "a": "Cosmos",
+     "b": "Eiromancers",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 2,
+     "round": 1,
+     "a": "Sacred Raven",
+     "b": "Round Loss Bonus",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 3,
+     "round": 1,
+     "a": "Alcheministry",
+     "b": "Aeternum",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 4,
+     "round": 1,
+     "a": "Flood Flashers",
+     "b": "Wraithborne",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 5,
+     "round": 1,
+     "a": "division20",
+     "b": "Ember Wolves",
+     "sa": null,
+     "sb": null
+    }
+   ],
+   "rounds": 7,
+   "roundScores": true,
+   "roundMaps": {
+    "1": "Dust2",
+    "2": "Mirage",
+    "3": "Inferno",
+    "4": "Ancient",
+    "5": "Anubis",
+    "6": "Vertigo",
+    "7": "Cache"
+   },
+   "roundTitles": {
+    "1": "Round 1 · Dust2",
+    "2": "Round 2 · Mirage",
+    "3": "Round 3 · Inferno",
+    "4": "Round 4 · Ancient",
+    "5": "Round 5 · Anubis",
+    "6": "Round 6 · Vertigo",
+    "7": "Round 7 · Cache"
+   }
+  },
+  {
+   "id": 2,
+   "name": "Group B",
+   "format": "swiss",
+   "bestOf": 1,
+   "teams": [
+    "Aimpunch",
+    "New Jade",
+    "Prism Divide",
+    "Bluebird",
+    "Raven Song",
+    "Caelum Scala",
+    "Unforgettable",
+    "G.I. Jokes",
+    "0v3",
+    "Astral Bloom"
+   ],
+   "matches": [
+    {
+     "id": 1,
+     "round": 1,
+     "a": "Aimpunch",
+     "b": "Caelum Scala",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 2,
+     "round": 1,
+     "a": "New Jade",
+     "b": "Unforgettable",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 3,
+     "round": 1,
+     "a": "Prism Divide",
+     "b": "G.I. Jokes",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 4,
+     "round": 1,
+     "a": "Bluebird",
+     "b": "0v3",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 5,
+     "round": 1,
+     "a": "Raven Song",
+     "b": "Astral Bloom",
+     "sa": null,
+     "sb": null
+    }
+   ],
+   "rounds": 7,
+   "roundScores": true,
+   "roundMaps": {
+    "1": "Dust2",
+    "2": "Mirage",
+    "3": "Inferno",
+    "4": "Ancient",
+    "5": "Anubis",
+    "6": "Vertigo",
+    "7": "Cache"
+   },
+   "roundTitles": {
+    "1": "Round 1 · Dust2",
+    "2": "Round 2 · Mirage",
+    "3": "Round 3 · Inferno",
+    "4": "Round 4 · Ancient",
+    "5": "Round 5 · Anubis",
+    "6": "Round 6 · Vertigo",
+    "7": "Round 7 · Cache"
+   }
+  },
+  {
+   "id": 3,
+   "name": "Group C",
+   "format": "swiss",
+   "bestOf": 1,
+   "teams": [
+    "Kiedz",
+    "Aspire",
+    "Setting Sun",
+    "Divide&Conquer",
+    "Fruit Basket",
+    "Masmark",
+    "DiamondOnes",
+    "Crystal Laurels",
+    "Solstice",
+    "Nightfang Covenant"
+   ],
+   "matches": [
+    {
+     "id": 1,
+     "round": 1,
+     "a": "Kiedz",
+     "b": "Masmark",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 2,
+     "round": 1,
+     "a": "Aspire",
+     "b": "DiamondOnes",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 3,
+     "round": 1,
+     "a": "Setting Sun",
+     "b": "Crystal Laurels",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 4,
+     "round": 1,
+     "a": "Divide&Conquer",
+     "b": "Solstice",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 5,
+     "round": 1,
+     "a": "Fruit Basket",
+     "b": "Nightfang Covenant",
+     "sa": null,
+     "sb": null
+    }
+   ],
+   "rounds": 7,
+   "roundScores": true,
+   "roundMaps": {
+    "1": "Dust2",
+    "2": "Mirage",
+    "3": "Inferno",
+    "4": "Ancient",
+    "5": "Anubis",
+    "6": "Vertigo",
+    "7": "Cache"
+   },
+   "roundTitles": {
+    "1": "Round 1 · Dust2",
+    "2": "Round 2 · Mirage",
+    "3": "Round 3 · Inferno",
+    "4": "Round 4 · Ancient",
+    "5": "Round 5 · Anubis",
+    "6": "Round 6 · Vertigo",
+    "7": "Round 7 · Cache"
+   }
+  },
+  {
+   "id": 4,
+   "name": "Group D",
+   "format": "swiss",
+   "bestOf": 1,
+   "teams": [
+    "The Gigarage",
+    "Bloom E-Sports",
+    "degree",
+    "Lemon Tree",
+    "PepegaX",
+    "The Nomads",
+    "Apex Space Station",
+    "BeeHyve",
+    "5PERCENT",
+    "Syzygy"
+   ],
+   "matches": [
+    {
+     "id": 1,
+     "round": 1,
+     "a": "The Gigarage",
+     "b": "The Nomads",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 2,
+     "round": 1,
+     "a": "Bloom E-Sports",
+     "b": "Apex Space Station",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 3,
+     "round": 1,
+     "a": "degree",
+     "b": "BeeHyve",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 4,
+     "round": 1,
+     "a": "Lemon Tree",
+     "b": "5PERCENT",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 5,
+     "round": 1,
+     "a": "PepegaX",
+     "b": "Syzygy",
+     "sa": null,
+     "sb": null
+    }
+   ],
+   "rounds": 7,
+   "roundScores": true,
+   "roundMaps": {
+    "1": "Dust2",
+    "2": "Mirage",
+    "3": "Inferno",
+    "4": "Ancient",
+    "5": "Anubis",
+    "6": "Vertigo",
+    "7": "Cache"
+   },
+   "roundTitles": {
+    "1": "Round 1 · Dust2",
+    "2": "Round 2 · Mirage",
+    "3": "Round 3 · Inferno",
+    "4": "Round 4 · Ancient",
+    "5": "Round 5 · Anubis",
+    "6": "Round 6 · Vertigo",
+    "7": "Round 7 · Cache"
+   }
+  },
+  {
+   "id": 5,
+   "name": "Group E",
+   "format": "swiss",
+   "bestOf": 1,
+   "teams": [
+    "Opal",
+    "Neverland",
+    "xPlosiv",
+    "Infernum E-Sports",
+    "Moonlit Tempo",
+    "Pastel Mocha",
+    "Ukiyo",
+    "Northwind",
+    "Nightshade",
+    "Lunar Cadence"
+   ],
+   "matches": [
+    {
+     "id": 1,
+     "round": 1,
+     "a": "Opal",
+     "b": "Pastel Mocha",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 2,
+     "round": 1,
+     "a": "Neverland",
+     "b": "Ukiyo",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 3,
+     "round": 1,
+     "a": "xPlosiv",
+     "b": "Northwind",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 4,
+     "round": 1,
+     "a": "Infernum E-Sports",
+     "b": "Nightshade",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 5,
+     "round": 1,
+     "a": "Moonlit Tempo",
+     "b": "Lunar Cadence",
+     "sa": null,
+     "sb": null
+    }
+   ],
+   "rounds": 7,
+   "roundScores": true,
+   "roundMaps": {
+    "1": "Dust2",
+    "2": "Mirage",
+    "3": "Inferno",
+    "4": "Ancient",
+    "5": "Anubis",
+    "6": "Vertigo",
+    "7": "Cache"
+   },
+   "roundTitles": {
+    "1": "Round 1 · Dust2",
+    "2": "Round 2 · Mirage",
+    "3": "Round 3 · Inferno",
+    "4": "Round 4 · Ancient",
+    "5": "Round 5 · Anubis",
+    "6": "Round 6 · Vertigo",
+    "7": "Round 7 · Cache"
+   }
+  },
+  {
+   "id": 6,
+   "name": "Group F",
+   "format": "swiss",
+   "bestOf": 1,
+   "teams": [
+    "Artisian",
+    "Nullpoint",
+    "entity",
+    "Aetherline",
+    "Technomancy",
+    "99Lives",
+    "Mourningstar",
+    "Team Neverseen",
+    "Special Forces",
+    "Cyanide"
+   ],
+   "matches": [
+    {
+     "id": 1,
+     "round": 1,
+     "a": "Artisian",
+     "b": "99Lives",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 2,
+     "round": 1,
+     "a": "Nullpoint",
+     "b": "Mourningstar",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 3,
+     "round": 1,
+     "a": "entity",
+     "b": "Team Neverseen",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 4,
+     "round": 1,
+     "a": "Aetherline",
+     "b": "Special Forces",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 5,
+     "round": 1,
+     "a": "Technomancy",
+     "b": "Cyanide",
+     "sa": null,
+     "sb": null
+    }
+   ],
+   "rounds": 7,
+   "roundScores": true,
+   "roundMaps": {
+    "1": "Dust2",
+    "2": "Mirage",
+    "3": "Inferno",
+    "4": "Ancient",
+    "5": "Anubis",
+    "6": "Vertigo",
+    "7": "Cache"
+   },
+   "roundTitles": {
+    "1": "Round 1 · Dust2",
+    "2": "Round 2 · Mirage",
+    "3": "Round 3 · Inferno",
+    "4": "Round 4 · Ancient",
+    "5": "Round 5 · Anubis",
+    "6": "Round 6 · Vertigo",
+    "7": "Round 7 · Cache"
+   }
+  },
+  {
+   "id": 7,
+   "name": "Playoffs",
+   "format": "single_elim",
+   "bestOf": 3,
+   "teams": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ],
+   "matches": [
+    {
+     "id": 1,
+     "round": 1,
+     "fa": {
+      "seed": 1
+     },
+     "fb": {
+      "seed": 16
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 2,
+     "round": 1,
+     "fa": {
+      "seed": 8
+     },
+     "fb": {
+      "seed": 9
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 3,
+     "round": 1,
+     "fa": {
+      "seed": 4
+     },
+     "fb": {
+      "seed": 13
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 4,
+     "round": 1,
+     "fa": {
+      "seed": 5
+     },
+     "fb": {
+      "seed": 12
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 5,
+     "round": 1,
+     "fa": {
+      "seed": 2
+     },
+     "fb": {
+      "seed": 15
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 6,
+     "round": 1,
+     "fa": {
+      "seed": 7
+     },
+     "fb": {
+      "seed": 10
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 7,
+     "round": 1,
+     "fa": {
+      "seed": 3
+     },
+     "fb": {
+      "seed": 14
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 8,
+     "round": 1,
+     "fa": {
+      "seed": 6
+     },
+     "fb": {
+      "seed": 11
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 9,
+     "round": 2,
+     "fa": {
+      "match": 1
+     },
+     "fb": {
+      "match": 2
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 10,
+     "round": 2,
+     "fa": {
+      "match": 3
+     },
+     "fb": {
+      "match": 4
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 11,
+     "round": 2,
+     "fa": {
+      "match": 5
+     },
+     "fb": {
+      "match": 6
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 12,
+     "round": 2,
+     "fa": {
+      "match": 7
+     },
+     "fb": {
+      "match": 8
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 13,
+     "round": 3,
+     "fa": {
+      "match": 9
+     },
+     "fb": {
+      "match": 10
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 14,
+     "round": 3,
+     "fa": {
+      "match": 11
+     },
+     "fb": {
+      "match": 12
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 15,
+     "round": 4,
+     "fa": {
+      "match": 13
+     },
+     "fb": {
+      "match": 14
+     },
+     "sa": null,
+     "sb": null
+    }
+   ],
+   "roundTitles": {
+    "1": "Round of 16",
+    "2": "Quarterfinals",
+    "3": "Semifinals",
+    "4": "Final"
+   },
+   "autoSeed": "overall"
+  }
+ ],
+ "formatLabel": "6 Groups (Swiss) + Overall Table + Playoffs",
+ "formatNote": "60 teams: all 59 pro teams and Ember Wolves, the top provisional team. Pistols only (bot_pistols_only 1, and only pistols can be bought). Every map is MR1: one round on each side, so 2-0 wins it. At 1-1 it goes to MR1 overtime, one more round on each side with $10,000 to spend, again and again until a team wins both. 6 Swiss groups of 10, seeded by BPL rank in snake order, play 7 rounds of Bo1, each round on its own map, so every team plays the whole map pool once: Round 1 Dust2, Round 2 Mirage, Round 3 Inferno, Round 4 Ancient, Round 5 Anubis, Round 6 Vertigo, Round 7 Cache. Then all 60 teams go onto one overall table, ranked on wins, then kill difference (kills minus deaths over their group maps), then opponents' wins, then seed. Every MR1 map ends two rounds apart (2-0, 3-1, 4-2), so round difference can't split level teams. The top 16 play a single-elimination playoff, every series a Bo3 including the final, seeded 1 v 16, 2 v 15 and so on. Team results only: the maps count for ranking points, prize money and trophies, never for player stats, Rating Points or records.",
+ "field": [
+  {
+   "team": "Cosmos",
+   "rank": 1
+  },
+  {
+   "team": "Aimpunch",
+   "rank": 2
+  },
+  {
+   "team": "Kiedz",
+   "rank": 3
+  },
+  {
+   "team": "The Gigarage",
+   "rank": 4
+  },
+  {
+   "team": "Opal",
+   "rank": 5
+  },
+  {
+   "team": "Artisian",
+   "rank": 6
+  },
+  {
+   "team": "Nullpoint",
+   "rank": 7
+  },
+  {
+   "team": "Neverland",
+   "rank": 8
+  },
+  {
+   "team": "Bloom E-Sports",
+   "rank": 9
+  },
+  {
+   "team": "Aspire",
+   "rank": 10
+  },
+  {
+   "team": "New Jade",
+   "rank": 11
+  },
+  {
+   "team": "Sacred Raven",
+   "rank": 12
+  },
+  {
+   "team": "Alcheministry",
+   "rank": 13
+  },
+  {
+   "team": "Prism Divide",
+   "rank": 14
+  },
+  {
+   "team": "Setting Sun",
+   "rank": 15
+  },
+  {
+   "team": "degree",
+   "rank": 16
+  },
+  {
+   "team": "xPlosiv",
+   "rank": 17
+  },
+  {
+   "team": "entity",
+   "rank": 18
+  },
+  {
+   "team": "Aetherline",
+   "rank": 19
+  },
+  {
+   "team": "Infernum E-Sports",
+   "rank": 20
+  },
+  {
+   "team": "Lemon Tree",
+   "rank": 21
+  },
+  {
+   "team": "Divide&Conquer",
+   "rank": 22
+  },
+  {
+   "team": "Bluebird",
+   "rank": 23
+  },
+  {
+   "team": "Flood Flashers",
+   "rank": 24
+  },
+  {
+   "team": "division20",
+   "rank": 25
+  },
+  {
+   "team": "Raven Song",
+   "rank": 26
+  },
+  {
+   "team": "Fruit Basket",
+   "rank": 27
+  },
+  {
+   "team": "PepegaX",
+   "rank": 28
+  },
+  {
+   "team": "Moonlit Tempo",
+   "rank": 29
+  },
+  {
+   "team": "Technomancy",
+   "rank": 30
+  },
+  {
+   "team": "99Lives",
+   "rank": 31
+  },
+  {
+   "team": "Pastel Mocha",
+   "rank": 32
+  },
+  {
+   "team": "The Nomads",
+   "rank": 33
+  },
+  {
+   "team": "Masmark",
+   "rank": 34
+  },
+  {
+   "team": "Caelum Scala",
+   "rank": 35
+  },
+  {
+   "team": "Eiromancers",
+   "rank": 36
+  },
+  {
+   "team": "Round Loss Bonus",
+   "rank": 37
+  },
+  {
+   "team": "Unforgettable",
+   "rank": 38
+  },
+  {
+   "team": "DiamondOnes",
+   "rank": 39
+  },
+  {
+   "team": "Apex Space Station",
+   "rank": 40
+  },
+  {
+   "team": "Ukiyo",
+   "rank": 41
+  },
+  {
+   "team": "Mourningstar",
+   "rank": 42
+  },
+  {
+   "team": "Team Neverseen",
+   "rank": 43
+  },
+  {
+   "team": "Northwind",
+   "rank": 44
+  },
+  {
+   "team": "BeeHyve",
+   "rank": 45
+  },
+  {
+   "team": "Crystal Laurels",
+   "rank": 46
+  },
+  {
+   "team": "G.I. Jokes",
+   "rank": 47
+  },
+  {
+   "team": "Aeternum",
+   "rank": 48
+  },
+  {
+   "team": "Wraithborne",
+   "rank": 49
+  },
+  {
+   "team": "0v3",
+   "rank": 50
+  },
+  {
+   "team": "Solstice",
+   "rank": 51
+  },
+  {
+   "team": "5PERCENT",
+   "rank": 52
+  },
+  {
+   "team": "Nightshade",
+   "rank": 53
+  },
+  {
+   "team": "Special Forces",
+   "rank": 54
+  },
+  {
+   "team": "Cyanide",
+   "rank": 55
+  },
+  {
+   "team": "Lunar Cadence",
+   "rank": 56
+  },
+  {
+   "team": "Syzygy",
+   "rank": 57
+  },
+  {
+   "team": "Nightfang Covenant",
+   "rank": 58
+  },
+  {
+   "team": "Astral Bloom",
+   "rank": 59
+  },
+  {
+   "team": "Ember Wolves"
+  }
+ ],
+ "seeds": {
+  "Cosmos": 1,
+  "Aimpunch": 2,
+  "Kiedz": 3,
+  "The Gigarage": 4,
+  "Opal": 5,
+  "Artisian": 6,
+  "Nullpoint": 7,
+  "Neverland": 8,
+  "Bloom E-Sports": 9,
+  "Aspire": 10,
+  "New Jade": 11,
+  "Sacred Raven": 12,
+  "Alcheministry": 13,
+  "Prism Divide": 14,
+  "Setting Sun": 15,
+  "degree": 16,
+  "xPlosiv": 17,
+  "entity": 18,
+  "Aetherline": 19,
+  "Infernum E-Sports": 20,
+  "Lemon Tree": 21,
+  "Divide&Conquer": 22,
+  "Bluebird": 23,
+  "Flood Flashers": 24,
+  "division20": 25,
+  "Raven Song": 26,
+  "Fruit Basket": 27,
+  "PepegaX": 28,
+  "Moonlit Tempo": 29,
+  "Technomancy": 30,
+  "99Lives": 31,
+  "Pastel Mocha": 32,
+  "The Nomads": 33,
+  "Masmark": 34,
+  "Caelum Scala": 35,
+  "Eiromancers": 36,
+  "Round Loss Bonus": 37,
+  "Unforgettable": 38,
+  "DiamondOnes": 39,
+  "Apex Space Station": 40,
+  "Ukiyo": 41,
+  "Mourningstar": 42,
+  "Team Neverseen": 43,
+  "Northwind": 44,
+  "BeeHyve": 45,
+  "Crystal Laurels": 46,
+  "G.I. Jokes": 47,
+  "Aeternum": 48,
+  "Wraithborne": 49,
+  "0v3": 50,
+  "Solstice": 51,
+  "5PERCENT": 52,
+  "Nightshade": 53,
+  "Special Forces": 54,
+  "Cyanide": 55,
+  "Lunar Cadence": 56,
+  "Syzygy": 57,
+  "Nightfang Covenant": 58,
+  "Astral Bloom": 59,
+  "Ember Wolves": 60
+ },
+ "groupSeeds": {
+  "Cosmos": 1,
+  "Aimpunch": 2,
+  "Kiedz": 3,
+  "The Gigarage": 4,
+  "Opal": 5,
+  "Artisian": 6,
+  "Nullpoint": 7,
+  "Neverland": 8,
+  "Bloom E-Sports": 9,
+  "Aspire": 10,
+  "New Jade": 11,
+  "Sacred Raven": 12,
+  "Alcheministry": 13,
+  "Prism Divide": 14,
+  "Setting Sun": 15,
+  "degree": 16,
+  "xPlosiv": 17,
+  "entity": 18,
+  "Aetherline": 19,
+  "Infernum E-Sports": 20,
+  "Lemon Tree": 21,
+  "Divide&Conquer": 22,
+  "Bluebird": 23,
+  "Flood Flashers": 24,
+  "division20": 25,
+  "Raven Song": 26,
+  "Fruit Basket": 27,
+  "PepegaX": 28,
+  "Moonlit Tempo": 29,
+  "Technomancy": 30,
+  "99Lives": 31,
+  "Pastel Mocha": 32,
+  "The Nomads": 33,
+  "Masmark": 34,
+  "Caelum Scala": 35,
+  "Eiromancers": 36,
+  "Round Loss Bonus": 37,
+  "Unforgettable": 38,
+  "DiamondOnes": 39,
+  "Apex Space Station": 40,
+  "Ukiyo": 41,
+  "Mourningstar": 42,
+  "Team Neverseen": 43,
+  "Northwind": 44,
+  "BeeHyve": 45,
+  "Crystal Laurels": 46,
+  "G.I. Jokes": 47,
+  "Aeternum": 48,
+  "Wraithborne": 49,
+  "0v3": 50,
+  "Solstice": 51,
+  "5PERCENT": 52,
+  "Nightshade": 53,
+  "Special Forces": 54,
+  "Cyanide": 55,
+  "Lunar Cadence": 56,
+  "Syzygy": 57,
+  "Nightfang Covenant": 58,
+  "Astral Bloom": 59,
+  "Ember Wolves": 60
+ },
+ "tiebreak": "maps",
+ "predictions": "playoffs",
+ "predictionsLocked": false,
+ "rules": {
+  "maxRounds": 2,
+  "otMaxRounds": 2,
+  "otMoney": 10000,
+  "startMoney": 800,
+  "cvars": {
+   "bot_pistols_only": "1",
+   "mp_buy_allow_guns": "1"
+  },
+  "label": "MR1, MR1 overtime, pistols only"
+ },
+ "playerStats": false
+}

@@ -61,6 +61,8 @@ def apply(pro, tournaments, avg, weights, tier_fn, level_cuts, contrib_fn, norm_
     # recorded matches, in the order they were entered
     recorded = []
     for tr in tournaments:
+        if tr.get("playerStats") is False:         # team results only (Pistol Palace): no Rating Points from it
+            continue
         ms = ([m for st in tr["stages"] for rd in st["rounds"] for m in rd["matches"]] if tr.get("stages")
               else [m for rd in tr.get("bracket", []) for m in rd["matches"]])
         for m in ms:

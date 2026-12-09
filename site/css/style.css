@@ -1050,6 +1050,7 @@ textarea.adm-in{resize:vertical;font-family:inherit}
 .data tr.grp-adv td:first-child{box-shadow:inset 3px 0 0 var(--good,#3ddc84)}
 .grp-q{display:inline-block;margin-left:7px;font-family:'Chakra Petch';font-weight:700;font-size:10px;line-height:1;padding:3px 6px;border-radius:4px;background:rgba(61,220,132,.18);color:var(--good,#3ddc84);vertical-align:middle}
 .grp-adv-note{font-size:11px;color:var(--good,#3ddc84);margin-top:5px;font-weight:600}
+.data tr.ov-cut td{border-bottom:2px solid var(--good,#3ddc84)}   /* the overall table's playoff line (Pistol Palace) */
 /* final standings */
 .fs-wrap{max-width:520px}
 .fs-table td{padding:7px 10px}

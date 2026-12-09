@@ -778,19 +778,24 @@ def main():
         smap = match_stats.get(tr["slug"], {})
         if not smap:
             continue
+        # "playerStats": false (Pistol Palace, 10 Dec 2026, the user's call): team results only. The scoreboards
+        # still show on the match pages, but add nothing to anyone's career, Rating Points or rank arrows.
+        counts = tr.get("playerStats") is not False
         for st in tr.get("stages", []):
             for rd in st["rounds"]:
                 for m in rd["matches"]:
                     ref = f"{st['id']}-{m.get('i')}"
                     if ref in smap:
-                        m["stats"] = resolve_sb(smap[ref]); merge_scoreboard(m)
-                        sb_matches.append((m.get("ts") or 0, m))
+                        m["stats"] = resolve_sb(smap[ref])
+                        if counts:
+                            merge_scoreboard(m); sb_matches.append((m.get("ts") or 0, m))
         for rd in tr.get("bracket", []):
             for m in rd["matches"]:
                 ref = str(m.get("i"))
                 if m.get("i") is not None and ref in smap:
-                    m["stats"] = resolve_sb(smap[ref]); merge_scoreboard(m)
-                    sb_matches.append((m.get("ts") or 0, m))
+                    m["stats"] = resolve_sb(smap[ref])
+                    if counts:
+                        merge_scoreboard(m); sb_matches.append((m.get("ts") or 0, m))
 
     # ---- team map record: counted from every recorded match, scraped and site-run alike (6 Dec 2026, user).
     # It used to be the sheet's (pro_team.csv) totals plus the site-run events, but the sheet's base matched no
@@ -808,7 +813,7 @@ def main():
                     continue
                 ta = slug_to_team.get(m.get("aTeam")); tb = slug_to_team.get(m.get("bTeam"))
                 sa, sb = m.get("sa"), m.get("sb")
-                if m.get("w") == 0 and sa is not None and sa == sb and sa >= 13:
+                if m.get("w") == 0 and sa is not None and sa == sb and (sa >= 13 or m.get("rs")):
                     for tm in (ta, tb):
                         if tm:
                             tm["map_ties"] += 1
@@ -816,7 +821,7 @@ def main():
                 if m.get("w") not in (1, 2):
                     continue
                 if sa is not None and sb is not None:
-                    wa, wb = ((1, 0) if sa > sb else (0, 1)) if max(sa, sb) >= 13 else (sa, sb)
+                    wa, wb = ((1, 0) if sa > sb else (0, 1)) if max(sa, sb) >= 13 or m.get("rs") else (sa, sb)
                 else:
                     wa, wb = (1, 0) if m["w"] == 1 else (0, 1)
                 if ta:
@@ -840,6 +845,8 @@ def main():
     map_rec = defaultdict(lambda: defaultdict(lambda: [0, 0]))          # team slug -> mapName -> [w, l]
     player_map_rec = defaultdict(lambda: defaultdict(lambda: [0, 0]))   # player slug -> mapName -> [w, l]
     for tr in tournaments:
+        if tr.get("playerStats") is False:                       # pistols only: says nothing about a team's map pool
+            continue
         mlist = ([m for st in tr.get("stages", []) for rd in st["rounds"] for m in rd["matches"]]
                  if tr.get("stages") else [m for rd in tr.get("bracket", []) for m in rd["matches"]])
         for m in mlist:
@@ -1594,6 +1601,8 @@ def main():
     # the a/b names instead. Scanned each build, so recording any new game's scoreboard feeds it.
     _name_map_rec = defaultdict(lambda: defaultdict(lambda: [0, 0]))   # team name -> map -> [w, l]
     for tr in tournaments:
+        if tr.get("playerStats") is False:          # pistols only (Pistol Palace): no map profile from it
+            continue
         mlist = ([m for st in tr.get("stages", []) for rd in st["rounds"] for m in rd["matches"]]
                  if tr.get("stages") else [m for rd in tr.get("bracket", []) for m in rd["matches"]])
         for m in mlist:                              # stages OR bracket, never both (shared objects)
@@ -1948,12 +1957,12 @@ def main():
                         p.setdefault("podiums", []).append({
                             "m": _medal, "event": tr["name"], "slug": tr["slug"], "tier": tr["tier"],
                             "tierLabel": tr["tierLabel"], "year": tr["year"], "team": prow["team"]})
-        # event MVP from any recorded scoreboards (every tournament, any tier)
+        # event MVP from any recorded scoreboards (every tournament, any tier; none for a team-results-only event)
         agg = {}
         def _scan(rounds):
             for rd in rounds:
                 for m in rd["matches"]:
-                    for mp in m.get("stats", {}).get("maps", []):
+                    for mp in ([] if tr.get("playerStats") is False else m.get("stats", {}).get("maps", [])):
                         R = (mp.get("scoreA") or 0) + (mp.get("scoreB") or 0)
                         for pl in mp.get("players", []):
                             s = pl.get("slug")

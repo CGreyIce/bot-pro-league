@@ -110,6 +110,7 @@ def process_manual(raw, team_map, alias):
                        "w": m.get("w", 0), "aTeam": aslug, "bTeam": bslug,
                        "bo": m.get("bo", st.get("bestOf", 1)), "tp": m.get("tp", False),
                        "pl": m.get("pl"), "plt": m.get("plt"), "ts": m.get("ts"),
+                       **({"rs": True} if m.get("rs") else {}),     # the score is rounds (an MR1 Bo1), not maps
                        **({"nx": m["nx"]} if m.get("nx") else {})}
                 rows.append(row)
                 combined.append({**row, "stageId": st["id"]})
@@ -122,7 +123,9 @@ def process_manual(raw, team_map, alias):
         stages_out.append({"id": st["id"], "name": st["name"], "format": st["format"],
                            "bestOf": st.get("bestOf", 1), "rounds": rounds, "standings": standings,
                            "teams": [resolve(t) for t in st.get("teams", [])],
-                           **({"swissRounds": st["swissRounds"]} if st.get("swissRounds") else {})})
+                           **({"swissRounds": st["swissRounds"]} if st.get("swissRounds") else {}),
+                           **({"roundMaps": st["roundMaps"]} if st.get("roundMaps") else {}),
+                           **({"roundScores": True} if st.get("roundScores") else {})})
     # combined bracket for the feeds (results/H2H/records) — one round-group per stage-round
     bracket = []
     for so in stages_out:
@@ -187,6 +190,9 @@ def process_manual(raw, team_map, alias):
         "noHonors": bool(raw.get("noHonors")),
         "nationTeam": raw.get("nationTeam"),
         "leaderboard": _lb_out(raw.get("leaderboard"), resolve),
+        **({"overall": _lb_out(raw["overall"], resolve)} if raw.get("overall") else {}),   # one table, top n to the playoff
+        **({"rules": raw["rules"]} if raw.get("rules") else {}),                          # the event's own match rules (BPL Bots)
+        **({"playerStats": False} if raw.get("playerStats") is False else {}),            # team results only
         "advancePerGroup": raw.get("advancePerGroup"),   # self-seeding playoff: how many per group qualify
         "groupTiebreak": raw.get("groupTiebreak"),       # "maps" or "rounds": the group tables' tiebreak order
         "field": field,

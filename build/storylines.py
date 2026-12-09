@@ -83,6 +83,8 @@ def compute_records(data):
     recs = {}
     hs = topk = topot = None
     for tr in T:
+        if tr.get("playerStats") is False:          # team results only (Pistol Palace): not on the Records page
+            continue
         for ref, rtitle, st, m in _iter_matches(tr):
             if not _played(m):
                 continue

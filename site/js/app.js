@@ -1273,7 +1273,7 @@ let _allMatches = null, _allMapScores = null;
 function allMapScores(){
   if(_allMapScores) return _allMapScores;
   const out = [];
-  (DATA.tournaments||[]).forEach(tr=>{
+  (DATA.tournaments||[]).filter(tr=>tr.playerStats!==false).forEach(tr=>{   // team results only (Pistol Palace): no map records
     const ms = (tr.stages&&tr.stages.length) ? tr.stages.flatMap(st=>st.rounds.flatMap(rd=>rd.matches))
                                              : (tr.bracket||[]).flatMap(rd=>rd.matches);
     ms.forEach(m=>{
@@ -1560,7 +1560,7 @@ function otPeriods(a,b){
 // longest run of consecutive map wins by any single player, in real recorded order (by ts)
 function playerLongestStreak(){
   const byslug={};
-  (DATA.tournaments||[]).forEach(tr=>{
+  (DATA.tournaments||[]).filter(tr=>tr.playerStats!==false).forEach(tr=>{   // team results only (Pistol Palace)
     const scan=matches=>matches.forEach(m=>{ if(!m.stats||!m.stats.maps) return;
       m.stats.maps.forEach(mp=>{ if(mp.scoreA===mp.scoreB) return;
         const tot=(mp.scoreA||0)+(mp.scoreB||0); if(!tot) return;
@@ -1608,6 +1608,7 @@ function extendedRecords(){
     const champ=normKey(tr.champion), evK={};
     let mw=0, ml=0, played=0;
     ms.forEach(({m,ref})=>{
+      if(tr.playerStats===false) return;   // team results only (Pistol Palace): no match, map or player records
       const at={...ev, ref};
       if((m.w===1||m.w===2)&&m.a!=="(bye)"&&m.b!=="(bye)"){
         played++;
@@ -2169,7 +2170,7 @@ document.addEventListener("click", e=>{ const b=e.target.closest("[data-ey]"); i
 // players with the best average RTG over their last few recorded maps
 function inFormPlayers(){
   const byslug={};
-  (DATA.tournaments||[]).forEach(tr=>{
+  (DATA.tournaments||[]).filter(tr=>tr.playerStats!==false).forEach(tr=>{   // team results only (Pistol Palace)
     const scan=(matches,pfx)=>matches.forEach(m=>{ if(!m.stats||!m.stats.maps) return;
       m.stats.maps.forEach(mp=>{ const tot=(mp.scoreA||0)+(mp.scoreB||0); if(!tot) return;
         (mp.players||[]).forEach(pl=>{ if(!pl.slug) return;
@@ -2408,7 +2409,7 @@ function renderRivalries(){
 // ---------- Maps ----------
 function renderMaps(){
   const maps={}, teamMap={}, results=[];
-  (DATA.tournaments||[]).forEach(tr=>{
+  (DATA.tournaments||[]).filter(tr=>tr.playerStats!==false).forEach(tr=>{   // team results only (Pistol Palace): pistols only says nothing about a map
     const scan=rounds=>rounds.forEach(rd=>rd.matches.forEach(m=>{
       if(!m.stats||!m.stats.maps) return;
       m.stats.maps.forEach(mp=>{
@@ -3014,7 +3015,7 @@ function hideMatchCard(){ const ov=document.getElementById("match-card-ov"); if(
 // every recorded map a player appeared in (from scoreboards): rtg + win/loss, oldest→newest
 function playerFormLog(slug){
   const out=[];
-  (DATA.tournaments||[]).forEach(tr=>{
+  (DATA.tournaments||[]).filter(tr=>tr.playerStats!==false).forEach(tr=>{   // team results only (Pistol Palace)
     const scan=(matches, pfx)=>matches.forEach(m=>{
       if(!m.stats || !m.stats.maps) return;
       m.stats.maps.forEach(mp=>{
@@ -5056,8 +5057,8 @@ function simulateGroup({tr, st, teams, ms, total, nAdv, lastRound, key, scores})
     if(m.w===1 || m.w===2){
       const sa = m.sa!=null ? m.sa : (m.w===1 ? 1 : 0), sb = m.sb!=null ? m.sb : (m.w===2 ? 1 : 0);
       const aWon = m.w===1, win = aWon ? i : j, lose = aWon ? j : i;
-      const [ma, mb] = Math.max(sa, sb) <= 5 ? [sa, sb] : (aWon ? [1,0] : [0,1]);
-      if(!ra && !rb && Math.max(sa, sb) >= 13){ ra = sa; rb = sb; }
+      const [ma, mb] = Math.max(sa, sb) <= 5 && !m.rs ? [sa, sb] : (aWon ? [1,0] : [0,1]);
+      if(!ra && !rb && (Math.max(sa, sb) >= 13 || m.rs)){ ra = sa; rb = sb; }
       base.w[win]++; base.l[lose]++;
       base.mw[i] += ma; base.ml[i] += mb; base.mw[j] += mb; base.ml[j] += ma;
       base.rf[i] += ra; base.ra[i] += rb; base.rf[j] += rb; base.ra[j] += ra;
@@ -5298,8 +5299,9 @@ function renderTournament(slug){
     const nAdv = tr.leaderboard ? tr.leaderboard.perGroup : (tr.advancePerGroup || 2);
     const ch = groupChances(tr, st);            // null once the group is finished (or has no playoff cut)
     const fin = done && !ch;
+    const ov = tr.overall, ovQ = ov ? new Set(ov.rows.filter(r=>r.q).map(r=>normKey(r.name))) : null;
     const rows = st.standings.map(s=>{
-      const adv = fin && s.rank<=nAdv;
+      const adv = ov ? ov.complete && ovQ.has(normKey(s.name)) : fin && s.rank<=nAdv;   // one table: its top n
       return `<tr class="${adv?'grp-adv':''}"><td class="rankcol">${s.rank}</td>
         <td class="name-cell">${nameOrTeamCrest(s.name,s.teamSlug)}${adv?`<span class="grp-q" title="${tr.leaderboard?'On the final leaderboard':'Qualified for the playoffs'}">Q</span>`:''}</td>
         <td class="mono">${s.w}</td><td class="mono">${s.l}</td>${ch?chanceCell(ch.get(s.name)):''}</tr>`;
@@ -5307,7 +5309,8 @@ function renderTournament(slug){
     const chHead = tr.leaderboard ? `Top ${nAdv}` : 'Playoffs';
     return `<div class="tablewrap" style="max-width:${ch?560:460}px;margin-bottom:12px"><table class="data">
       <thead><tr><th class="no-sort rankcol">#</th><th class="no-sort">Team</th><th class="no-sort">W</th><th class="no-sort">L</th>${ch?`<th class="no-sort gc-h" title="Chance to finish in the top ${nAdv} of the group">${chHead}</th>`:''}</tr></thead>
-      <tbody>${rows}</tbody></table>${fin?`<div class="grp-adv-note">${tr.leaderboard?`Top ${nAdv} go onto the final leaderboard`:`Top ${nAdv} advance to the playoffs`}</div>`:''}
+      <tbody>${rows}</tbody></table>${ov?(st.format==='swiss'?`<div class="grp-adv-note">Every team goes onto the overall table: its top ${ov.top} advance to the playoffs</div>`:'')
+        :fin?`<div class="grp-adv-note">${tr.leaderboard?`Top ${nAdv} go onto the final leaderboard`:`Top ${nAdv} advance to the playoffs`}</div>`:''}
       ${ch?`<div class="gc-note">${tr.leaderboard?`Top ${nAdv} chance`:'Playoff chance'}: the group's remaining matches played ${CHANCE_RUNS.toLocaleString('en-US')} times, each map priced from the two line-ups' Rating Points like the match odds. <b>✓ In</b>: through whatever happens. <b>Out</b>: can't make the top ${nAdv}.</div>`:''}</div>`;
   };
   const fmtLabel = f => ({single_elim:"Single Elimination",round_robin:"Round Robin",swiss:"Swiss",ext_gsl:"Extended GSL",double_elim:"Double Elimination"}[f]||f);
@@ -5340,13 +5343,33 @@ function renderTournament(slug){
         <div class="bkt-round"><div class="bkt-round-title">To Playoffs</div><div class="bkt-round-matches"><div class="bkt-match gsl-qbox">${treeTeam({a:up,aTeam:upT},'a',box)}${treeTeam({b:lo,bTeam:loT},'b',box)}</div></div></div></div></div>
       <div class="bkt-wrap"><div class="bkt"><svg class="bkt-svg"></svg>${gslRound(rd(2),pfx,true)}${gslRound(rd(4),pfx)}${gslRound(rd(5),pfx,true)}</div></div></section>`; };
 
+  // one table of every group team (Pistol Palace, autoSeed "overall"): its top n go to the playoff, seeded in table order
+  const ov = tr.overall;
+  const overallSection = (ov && ov.rows && ov.rows.length) ? (()=>{
+    const sgn = v=>v>0?'+'+v:String(v), tbB = (r,k)=>r.tiebreak===k?' <span class="lb-tb">TB</span>':'';
+    const rows = ov.rows.map(r=>`<tr class="${r.q?'grp-adv':''}${r.rank===ov.top&&ov.rows.length>ov.top?' ov-cut':''}">
+        <td class="rankcol fs-rank">${r.rank}</td>
+        <td class="name-cell">${crest(r.name, r.teamSlug)}${r.q&&ov.complete?'<span class="grp-q" title="Qualified for the playoffs">Q</span>':''}</td>
+        <td class="muted">${esc(r.group)}${r.w+r.l?' · '+placeOrd(r.groupPlace):''}</td>
+        <td class="mono lb-rec">${r.w}-${r.l}</td>
+        <td class="mono" style="color:${r.kd>0?'var(--good)':r.kd<0?'var(--accent2)':'var(--muted)'}" title="Kills minus deaths over their group maps${r.tiebreak==='kill difference'?' · tie broken by kill difference':''}">${sgn(r.kd||0)}${tbB(r,'kill difference')}</td>
+        <td class="mono" title="Wins of every team they played${r.tiebreak==="opponents' wins"?" · tie broken by opponents' wins":''}">${r.ow||0}${tbB(r,"opponents' wins")}</td>
+        <td class="mono muted" title="${r.rf} rounds won, ${r.ra} lost">${r.rf}-${r.ra}${tbB(r,'seed')}</td></tr>`).join("");
+    return `<h2 class="section-title" style="margin-top:22px"><span class="accent-bar"></span>Overall Table
+        <span class="muted" style="font-size:11px">all ${ov.rows.length} teams on one table · the top ${ov.top} go to the playoffs${ov.complete?'':' · updates with every result'}</span></h2>
+      <div class="tablewrap fs-wrap lb-wrap"><table class="data fs-table lb-table">
+        <thead><tr><th class="no-sort">#</th><th class="no-sort">Team</th><th class="no-sort">Group</th><th class="no-sort">Record</th><th class="no-sort" title="Kills minus deaths over their group maps">Kills</th><th class="no-sort" title="Opponents' wins (Buchholz)">Opp. W</th><th class="no-sort" title="Rounds won and lost">Rounds</th></tr></thead>
+        <tbody>${rows}</tbody></table></div>
+      ${!ov.complete&&ov.pending&&ov.pending.length?`<div class="muted" style="font-size:12px;margin-top:6px">${esc(ov.pending.join(", ").replace(/, ([^,]*)$/," and $1"))} ${ov.pending.length===1?"hasn't":"haven't"} played yet.</div>`:''}
+      <div class="muted" style="font-size:11px;margin-top:6px">Ranked by wins, then kill difference, then opponents' wins, then seed (the BPL ranking coming in). Every MR1 map ends two rounds apart, so rounds can't split level teams. Green: in the top ${ov.top}${ov.complete?'':' right now'}. TB = tie broken (by seed when it's on Rounds).</div>`; })() : '';
   let bracketBlock;
   if(tr.stages && tr.stages.length){
     bracketBlock = (tr.formatNote&&tr.stages.some(s=>s.format==="ext_gsl"||s.format==="double_elim")?`<div class="gsl-note">${esc(tr.formatNote)}</div>`:'') + tr.stages.map(st=>{
       const pfx = st.id + "-";
       const head = `<h2 class="section-title" style="margin-top:20px"><span class="accent-bar"></span>${esc(st.name)}
         <span class="muted" style="font-size:11px">${fmtLabel(st.format)}${st.bestOf>1?' · Bo'+st.bestOf:''}</span></h2>`;
-      if(st.format==="single_elim") return head + treeSection("", st.rounds, pfx, true) + thirdPlaceBox(st.rounds, pfx);
+      if(st.format==="single_elim") return (st===tr.stages.find(s=>s.format==="single_elim")?overallSection:'')
+        + head + treeSection("", st.rounds, pfx, true) + thirdPlaceBox(st.rounds, pfx);
       if(st.format==="double_elim") return head + deSection("Upper Bracket", st.rounds.filter(r=>r.round>0).sort((x,y)=>x.round-y.round), pfx)
         + deSection("Lower Bracket", st.rounds.filter(r=>r.round<0).sort((x,y)=>y.round-x.round), pfx);
       if(st.format==="ext_gsl"){ const gs=tr.stages.filter(s=>s.format==="ext_gsl"); if(st!==gs[0]) return '';   // all the groups share one grid
@@ -5443,6 +5466,7 @@ function renderTournament(slug){
       <div class="ph-main">
         <h1>${esc(tr.name)} ${tierBadgeEvent(tr)}</h1>
         <div class="ph-sub">${fmtDate(tr.date)} · ${tr.format} · ${tr.participantCount} teams${LIVE.seen[tr.slug]?' · '+livePill(tr.slug):''}</div>
+        ${tr.rules&&tr.rules.label?`<div class="tp-prize">Rules: <b>${esc(tr.rules.label)}</b>${tr.playerStats===false?' <span class="muted" style="font-size:12px">· team results only: these maps count for no player stats, Rating Points or records</span>':''}</div>`:''}
         ${tr.prizePool||_adminOn?`<div class="tp-prize">Prize pool: <b>${tr.prizePool?fmtUSD(tr.prizePool):'<span class="muted">not set</span>'}</b>
           ${_adminOn?`<span class="tp-edit"><input id="tp-prize" class="adm-in" inputmode="numeric" value="${tr.prizePool||''}" placeholder="$ prize pool" title="${esc(PRIZE_HINT)}"><button id="tp-prize-save" class="loadmore">Save</button><span id="tp-prize-msg" class="muted"></span></span>`:''}</div>`:''}
         ${upcoming ? '' : `<div style="margin-top:12px;font-size:15px">${champLabel(tr)}:

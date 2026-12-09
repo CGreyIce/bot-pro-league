@@ -131,9 +131,10 @@ def _tournament_kills(root, tournaments):
     """(event name, maps) for every BPL match with a kill feed (data/kills/<event slug>/<ref>.json), in file order."""
     kdir = os.path.join(root, "data", "kills")
     names = {t["slug"]: t.get("name", t["slug"]) for t in tournaments or []}
+    off = {t["slug"] for t in tournaments or [] if t.get("playerStats") is False}   # team results only: no records
     for slug in sorted(os.listdir(kdir)) if os.path.isdir(kdir) else []:
         sdir = os.path.join(kdir, slug)
-        if not os.path.isdir(sdir):
+        if not os.path.isdir(sdir) or slug in off:
             continue
         for fn in sorted(os.listdir(sdir)):
             if fn.endswith(".json"):

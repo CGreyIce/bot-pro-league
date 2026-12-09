@@ -118,6 +118,8 @@ def best_upset(tournaments, year):
 def player_of_month(tournaments, by_slug):
     agg = defaultdict(lambda: defaultdict(lambda: {"maps": 0, "rt": 0.0, "team": ""}))
     for tr in tournaments:
+        if tr.get("playerStats") is False:          # team results only (Pistol Palace)
+            continue
         for _, m in _matches(tr):
             maps = (m.get("stats") or {}).get("maps") or []
             if not maps:
