@@ -170,8 +170,9 @@
      "round": 1,
      "a": "Prism Divide",
      "b": "G.I. Jokes",
-     "sa": null,
-     "sb": null
+     "sa": 0,
+     "sb": 2,
+     "ts": 1796850776
     },
     {
      "id": 4,
