@@ -402,8 +402,9 @@
      "round": 1,
      "a": "The Gigarage",
      "b": "The Nomads",
-     "sa": null,
-     "sb": null
+     "sa": 1,
+     "sb": 3,
+     "ts": 1796856513
     },
     {
      "id": 2,
