@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:ktenshi:kills:1000",
-  "type": "milestone",
-  "ts": 1795218203,
-  "date": "2026-11-21",
-  "title": "KTenshi: 1000 career kills",
-  "text": "KTenshi reached 1000 career kills",
-  "link": "#/player/ktenshi"
- },
- {
-  "id": "milestone:hakase:kills:1000",
-  "type": "milestone",
-  "ts": 1795218203,
-  "date": "2026-11-21",
-  "title": "Hakase: 1000 career kills",
-  "text": "Hakase reached 1000 career kills",
-  "link": "#/player/hakase"
- },
- {
   "id": "milestone:phxebe:kills:1000",
   "type": "milestone",
   "ts": 1795218203,
@@ -1798,5 +1780,23 @@
   "title": "bloodbane: 150 MVP rounds",
   "text": "bloodbane reached 150 MVP rounds",
   "link": "#/player/bloodbane"
+ },
+ {
+  "id": "milestone:just-ansel:mvp:150",
+  "type": "milestone",
+  "ts": 1796794367,
+  "date": "2026-12-09",
+  "title": "Just_Ansel: 150 MVP rounds",
+  "text": "Just_Ansel reached 150 MVP rounds",
+  "link": "#/player/just-ansel"
+ },
+ {
+  "id": "milestone:dazeido:mvp:100",
+  "type": "milestone",
+  "ts": 1796794367,
+  "date": "2026-12-09",
+  "title": "Dazeido: 100 MVP rounds",
+  "text": "Dazeido reached 100 MVP rounds",
+  "link": "#/player/dazeido"
  }
 ]
