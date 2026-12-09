@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:vplh:mvp:150",
-  "type": "milestone",
-  "ts": 1795220523,
-  "date": "2026-11-21",
-  "title": "VPLH: 150 MVP rounds",
-  "text": "VPLH reached 150 MVP rounds",
-  "link": "#/player/vplh"
- },
- {
   "id": "milestone:jenapoppins:mvp:100",
   "type": "milestone",
   "ts": 1795220523,
@@ -1798,5 +1789,14 @@
   "title": "renren.: 500 career kills",
   "text": "renren. reached 500 career kills",
   "link": "#/player/renren"
+ },
+ {
+  "id": "champion:bot-pro-minor-league-16",
+  "type": "champion",
+  "ts": 1796818560,
+  "date": "2026-12-09",
+  "title": "Crimson Meridian win Bot Pro Minor League 16",
+  "text": "Champions of Bot Pro Minor League 16, beating Ashen Styx in the final",
+  "link": "#/tournament/bot-pro-minor-league-16"
  }
 ]

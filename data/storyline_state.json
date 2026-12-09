@@ -37,6 +37,7 @@
   }
  },
  "champions": [
+  "bot-pro-minor-league-16",
   "the-heritage-cup",
   "maigo-s-rookie-roulette",
   "second-wind-invitational-i",
@@ -1531,9 +1532,9 @@
    "mvp": 138
   },
   "karasu": {
-   "maps": 81,
-   "kills": 1456,
-   "mvp": 244
+   "maps": 82,
+   "kills": 1476,
+   "mvp": 249
   },
   "hakop": {
    "maps": 66,
@@ -1671,9 +1672,9 @@
    "mvp": 415
   },
   "just-ansel": {
-   "maps": 69,
-   "kills": 1036,
-   "mvp": 169
+   "maps": 70,
+   "kills": 1044,
+   "mvp": 171
   },
   "kimonra": {
    "maps": 54,
@@ -1711,9 +1712,9 @@
    "mvp": 104
   },
   "dazeido": {
-   "maps": 56,
-   "kills": 808,
-   "mvp": 110
+   "maps": 57,
+   "kills": 827,
+   "mvp": 114
   },
   "notorious47": {
    "maps": 78,
@@ -1916,8 +1917,8 @@
    "mvp": 53
   },
   "yarimell": {
-   "maps": 61,
-   "kills": 860,
+   "maps": 62,
+   "kills": 869,
    "mvp": 102
   },
   "kimmixd": {
@@ -2001,9 +2002,9 @@
    "mvp": 49
   },
   "penguchi": {
-   "maps": 53,
-   "kills": 894,
-   "mvp": 131
+   "maps": 54,
+   "kills": 902,
+   "mvp": 132
   },
   "kyu": {
    "maps": 129,
@@ -2136,9 +2137,9 @@
    "mvp": 78
   },
   "boopydoopy": {
-   "maps": 63,
-   "kills": 878,
-   "mvp": 113
+   "maps": 64,
+   "kills": 883,
+   "mvp": 114
   },
   "xyrren": {
    "maps": 122,
@@ -2191,8 +2192,8 @@
    "mvp": 59
   },
   "mokaiyu": {
-   "maps": 35,
-   "kills": 543,
+   "maps": 36,
+   "kills": 551,
    "mvp": 71
   },
   "tomomosalt": {
@@ -2316,9 +2317,9 @@
    "mvp": 79
   },
   "shita1m": {
-   "maps": 32,
-   "kills": 531,
-   "mvp": 70
+   "maps": 33,
+   "kills": 544,
+   "mvp": 72
   },
   "kritial": {
    "maps": 28,
@@ -2336,8 +2337,8 @@
    "mvp": 42
   },
   "tedstyx": {
-   "maps": 37,
-   "kills": 697,
+   "maps": 38,
+   "kills": 702,
    "mvp": 128
   },
   "darklite": {
@@ -2371,9 +2372,9 @@
    "mvp": 59
   },
   "renren": {
-   "maps": 32,
-   "kills": 502,
-   "mvp": 64
+   "maps": 33,
+   "kills": 515,
+   "mvp": 65
   },
   "nico": {
    "maps": 36,
@@ -2561,6 +2562,7 @@
  ],
  "v": 1,
  "drafted": [
+  "champion:bot-pro-minor-league-16",
   "champion:bpl-challengers-stage-2026",
   "champion:bpl-legends-stage-2026",
   "champion:maigo-s-rookie-roulette",

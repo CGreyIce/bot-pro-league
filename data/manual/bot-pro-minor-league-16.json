@@ -928,9 +928,10 @@
      "fb": {
       "match": 63
      },
-     "sa": null,
-     "sb": null,
-     "bestOf": 5
+     "sa": 3,
+     "sb": 1,
+     "bestOf": 5,
+     "ts": 1796818560
     }
    ],
    "roundTitles": {
