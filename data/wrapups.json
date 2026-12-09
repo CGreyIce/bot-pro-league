@@ -8,5 +8,13 @@
    },
    "note": "user's custom rules 2026-11-13: drops by Rating Points, Maple Macabre -> Twin Theory, 5 disbands"
   }
+ },
+ "bot-pro-minor-league-16": {
+  "date": "2026-12-09",
+  "rules": {
+   "champion_pro": {
+    "tag": "ASS"
+   }
+  }
  }
 }

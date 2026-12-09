@@ -1760,9 +1760,10 @@ def main():
             "years": sorted(e["years"]), "roster": e["roster"],
         } for name, e in ordered]
         prev = None
-        for name, e in ordered:
+        for k, (name, e) in enumerate(ordered):
             entry = {"team": name, "teamSlug": e["teamSlug"], "isPro": e["isPro"], "date": e["first"]}
-            if prev and (norm_key(prev["team"]), norm_key(name)) in _rebrands:
+            # a rebrand from any earlier team of theirs (an ad-hoc national squad can sit in between)
+            if prev and any((norm_key(x), norm_key(name)) in _rebrands for x, _ in ordered[:k]):
                 prev = entry
                 continue
             transfers.append({

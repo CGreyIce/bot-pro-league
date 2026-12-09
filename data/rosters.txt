@@ -237,3 +237,7 @@ bot_add_ct "SF djassaulty"; bot_add_ct "SF Spectrum Gabriel"; bot_add_ct "SF Goo
 G.I. Jokes (Maigo's Rookie Roulette)
 bot_add "G.I. Gei Gyattamori"; bot_add "G.I. Chritler"; bot_add "G.I. Mr. Hakolympia"; bot_add "G.I. C*M Tribute"; bot_add "G.I. awtistoh";
 bot_add_ct "G.I. Gei Gyattamori"; bot_add_ct "G.I. Chritler"; bot_add_ct "G.I. Mr. Hakolympia"; bot_add_ct "G.I. C*M Tribute"; bot_add_ct "G.I. awtistoh";
+
+Apex Space Station (Bot Pro Minor League 16) [formerly Crimson Meridian]
+bot_add "ASS Just_Ansel"; bot_add "ASS Yarimell"; bot_add "ASS Karasu"; bot_add "ASS Dazeido"; bot_add "ASS shita1m";
+bot_add_ct "ASS Just_Ansel"; bot_add_ct "ASS Yarimell"; bot_add_ct "ASS Karasu"; bot_add_ct "ASS Dazeido"; bot_add_ct "ASS shita1m";

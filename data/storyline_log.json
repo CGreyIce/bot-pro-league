@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:jenapoppins:mvp:100",
-  "type": "milestone",
-  "ts": 1795220523,
-  "date": "2026-11-21",
-  "title": "jenapoppins: 100 MVP rounds",
-  "text": "jenapoppins reached 100 MVP rounds",
-  "link": "#/player/jenapoppins"
- },
- {
   "id": "milestone:crazywhoopies:kills:500",
   "type": "milestone",
   "ts": 1795220523,
@@ -1798,5 +1789,14 @@
   "title": "Crimson Meridian win Bot Pro Minor League 16",
   "text": "Champions of Bot Pro Minor League 16, beating Ashen Styx in the final",
   "link": "#/tournament/bot-pro-minor-league-16"
+ },
+ {
+  "id": "promotion:apex-space-station",
+  "type": "promotion",
+  "ts": 1796824046,
+  "date": "2026-12-09",
+  "title": "Apex Space Station join the pro ranks",
+  "text": "New pro team [ASS], 5 players",
+  "link": "#/team/apex-space-station"
  }
 ]

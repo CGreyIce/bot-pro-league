@@ -40,7 +40,7 @@
   "Wildcards": 33
  },
  "predictionsLocked": false,
- "completed": false,
+ "completed": true,
  "stages": [
   {
    "id": 1,

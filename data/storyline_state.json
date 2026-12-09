@@ -148,7 +148,8 @@
   "lunar-cadence",
   "syzygy",
   "nightfang-covenant",
-  "astral-bloom"
+  "astral-bloom",
+  "apex-space-station"
  ],
  "movesSeen": 303,
  "top": {
@@ -1526,15 +1527,35 @@
    "kills": 440,
    "mvp": 49
   },
-  "choya-hanabi": {
-   "maps": 67,
-   "kills": 994,
-   "mvp": 138
+  "just-ansel": {
+   "maps": 70,
+   "kills": 1044,
+   "mvp": 171
+  },
+  "yarimell": {
+   "maps": 62,
+   "kills": 869,
+   "mvp": 102
   },
   "karasu": {
    "maps": 82,
    "kills": 1476,
    "mvp": 249
+  },
+  "dazeido": {
+   "maps": 57,
+   "kills": 827,
+   "mvp": 114
+  },
+  "shita1m": {
+   "maps": 33,
+   "kills": 544,
+   "mvp": 72
+  },
+  "choya-hanabi": {
+   "maps": 67,
+   "kills": 994,
+   "mvp": 138
   },
   "hakop": {
    "maps": 66,
@@ -1671,11 +1692,6 @@
    "kills": 2927,
    "mvp": 415
   },
-  "just-ansel": {
-   "maps": 70,
-   "kills": 1044,
-   "mvp": 171
-  },
   "kimonra": {
    "maps": 54,
    "kills": 833,
@@ -1710,11 +1726,6 @@
    "maps": 59,
    "kills": 747,
    "mvp": 104
-  },
-  "dazeido": {
-   "maps": 57,
-   "kills": 827,
-   "mvp": 114
   },
   "notorious47": {
    "maps": 78,
@@ -1915,11 +1926,6 @@
    "maps": 35,
    "kills": 448,
    "mvp": 53
-  },
-  "yarimell": {
-   "maps": 62,
-   "kills": 869,
-   "mvp": 102
   },
   "kimmixd": {
    "maps": 59,
@@ -2316,11 +2322,6 @@
    "kills": 566,
    "mvp": 79
   },
-  "shita1m": {
-   "maps": 33,
-   "kills": 544,
-   "mvp": 72
-  },
   "kritial": {
    "maps": 28,
    "kills": 458,
@@ -2569,6 +2570,7 @@
   "champion:phase-shift-invitational-i",
   "champion:second-wind-invitational-i",
   "champion:the-heritage-cup",
+  "promotion:apex-space-station",
   "promotion:beehyve",
   "promotion:crystal-laurels",
   "promotion:eiromancers",

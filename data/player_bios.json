@@ -1095,13 +1095,29 @@
   "gender": "F",
   "bio": "yuvirei is a Singaporean AWPer playing for Eiromancers. She is ranked #153 of 455 in the league, at Level 6 with 1241 points. The raw numbers are modest: a 0.93 K/D, but her teams win, taking 61% of her 31 maps. Her best finish is a runner-up run at the Maigo's Rookie Roulette. She has played 3 BPL events, all in 2026. Her most recent outing was the Maigo's Rookie Roulette with Eiromancers, finishing as runner-up."
  },
- "choyahanabi": {
+ "justansel": {
+  "gender": "M",
+  "bio": "Just_Ansel (formerly known as Ansel) is a Malaysian in-game leader playing for Apex Space Station. He is ranked #180 of 455 in the league, at Level 6 with 1214 points. His latest results lifted him 37 places. He has a 0.99 K/D and a 54% win rate across 70 maps. He won the Bot Pro Minor League 16 with Crimson Meridian. He has played 9 BPL events since 2025. Most recently, he lifted the Bot Pro Minor League 16 with Crimson Meridian."
+ },
+ "yarimell": {
   "gender": "F",
-  "bio": "Choya Hanabi is a Japanese rifler playing for Silver Magpies. She is ranked #252 of 455 in the league, at Level 5 with 1113 points. She has a 0.95 K/D and a 54% win rate across 67 maps. Her best finish is a runner-up run at the BPL Nations Cup, Japan Qualifier 2026. She has played 7 BPL events, all in 2026. Her most recent outing was the Bot Pro Minor League 16 with Silver Magpies, finishing #25."
+  "bio": "Yarimell is a Malaysian AWPer playing for Apex Space Station. At #351 of 455 (Level 4, 974 points), she is still working up the ladder. Her latest results lifted her 20 places. Her 0.83 K/D sits near the bottom of the league, but her teams have taken 50% of 62 maps. She won the Bot Pro Minor League 16 with Crimson Meridian. Before Apex Space Station, she played for BeeHyve. She has played 10 BPL events since 2024. Most recently, she lifted the Bot Pro Minor League 16 with Crimson Meridian."
  },
  "karasu": {
   "gender": "M",
-  "bio": "Karasu is a Malaysian rifler playing for Crimson Meridian. Ranked #21 of 455 at 1533 points (Level 8), he is in the league's top quarter. His latest results lifted him 14 places. He is a genuine difference maker, with a 1.17 K/D (top 4%) and 57% of 82 maps won. His 249 MVP rounds rank in the league's top 3%. He won the Bot Pro Minor League 16 with Crimson Meridian. He was named MVP of the BPL Nations Cup, Malaysia Qualifier 2026. He has played 8 BPL events, all in 2026. Most recently, he lifted the Bot Pro Minor League 16 with Crimson Meridian."
+  "bio": "Karasu is a Malaysian rifler playing for Apex Space Station. Ranked #21 of 455 at 1533 points (Level 8), he is in the league's top quarter. His latest results lifted him 14 places. He is a genuine difference maker, with a 1.17 K/D (top 4%) and 57% of 82 maps won. His 249 MVP rounds rank in the league's top 3%. He won the Bot Pro Minor League 16 with Crimson Meridian. He was named MVP of the BPL Nations Cup, Malaysia Qualifier 2026. He has played 8 BPL events, all in 2026. Most recently, he lifted the Bot Pro Minor League 16 with Crimson Meridian."
+ },
+ "dazeido": {
+  "gender": "M",
+  "bio": "Dazeido is an Indonesian rifler playing for Apex Space Station. He is ranked #127 of 455 in the league, at Level 6 with 1272 points. His latest results lifted him 48 places. The raw numbers are modest: a 0.99 K/D, but his teams win, taking 58% of his 57 maps. He won the Bot Pro Minor League 16 with Crimson Meridian. He has played 7 BPL events, all in 2026. Most recently, he lifted the Bot Pro Minor League 16 with Crimson Meridian."
+ },
+ "shita1m": {
+  "gender": "M",
+  "bio": "shita1m is a Malaysian rifler playing for Apex Space Station. He is ranked #126 of 455 in the league, at Level 6 with 1273 points. His latest results lifted him 61 places. The numbers back it up: a 1.12 K/D (top 10% in the league) and a 58% map win rate across 33 maps. He won the Bot Pro Minor League 16 with Crimson Meridian. He has played 3 BPL events, all in 2026. Most recently, he lifted the Bot Pro Minor League 16 with Crimson Meridian."
+ },
+ "choyahanabi": {
+  "gender": "F",
+  "bio": "Choya Hanabi is a Japanese rifler playing for Silver Magpies. She is ranked #252 of 455 in the league, at Level 5 with 1113 points. She has a 0.95 K/D and a 54% win rate across 67 maps. Her best finish is a runner-up run at the BPL Nations Cup, Japan Qualifier 2026. She has played 7 BPL events, all in 2026. Her most recent outing was the Bot Pro Minor League 16 with Silver Magpies, finishing #25."
  },
  "hakop": {
   "gender": "M",
@@ -1193,7 +1209,7 @@
  },
  "vixi": {
   "gender": "F",
-  "bio": "vixi is an Australian rifler playing for Dreamstate. She is ranked #127 of 455 in the league, at Level 6 with 1272 points. A natural fragger, she has a 1.13 K/D (top 9% in the league), though her teams have won only 48% of her 61 maps. Her 165 MVP rounds rank in the league's top 12%. Her best finish is a top-four run at the BPL Nations Cup, Australia Qualifier 2026. She has played 9 BPL events since 2025. Her most recent outing was the Bot Pro Minor League 16 with Dreamstate, reaching the semifinals."
+  "bio": "vixi is an Australian rifler playing for Dreamstate. She is ranked #128 of 455 in the league, at Level 6 with 1272 points. A natural fragger, she has a 1.13 K/D (top 9% in the league), though her teams have won only 48% of her 61 maps. Her 165 MVP rounds rank in the league's top 12%. Her best finish is a top-four run at the BPL Nations Cup, Australia Qualifier 2026. She has played 9 BPL events since 2025. Her most recent outing was the Bot Pro Minor League 16 with Dreamstate, reaching the semifinals."
  },
  "psystra": {
   "gender": "F",
@@ -1210,10 +1226,6 @@
  "dlawo": {
   "gender": "F",
   "bio": "dla.wo (formerly known as j_lim02) is a Singaporean rifler playing for Defiant Order. She is ranked #167 of 455 in the league, at Level 6 with 1228 points. A natural fragger, she has a 1.11 K/D (top 13% in the league), though her teams have won only 46% of her 145 maps. Her 415 MVP rounds rank in the league's top 6%. She has played 27 BPL events since 2020. Her most recent outing was the Bot Pro Minor League 16 with Defiant Order, reaching the quarterfinals."
- },
- "justansel": {
-  "gender": "M",
-  "bio": "Just_Ansel (formerly known as Ansel) is a Malaysian in-game leader playing for Crimson Meridian. He is ranked #180 of 455 in the league, at Level 6 with 1214 points. His latest results lifted him 37 places. He has a 0.99 K/D and a 54% win rate across 70 maps. He won the Bot Pro Minor League 16 with Crimson Meridian. He has played 9 BPL events since 2025. Most recently, he lifted the Bot Pro Minor League 16 with Crimson Meridian."
  },
  "kimonra": {
   "gender": "F",
@@ -1242,10 +1254,6 @@
  "jasticar": {
   "gender": "F",
   "bio": "Jasticar is a Singaporean rifler playing for Solstice. At #401 of 455 (Level 3, 868 points), she is still working up the ladder. It has been a tough run on paper, with a 0.84 K/D and a 46% win rate across 59 maps. She has played 9 BPL events since 2024. Her most recent outing was the BPL Legends Stage 2026 with Solstice, going out in the group stage."
- },
- "dazeido": {
-  "gender": "M",
-  "bio": "Dazeido is an Indonesian rifler playing for Crimson Meridian. He is ranked #128 of 455 in the league, at Level 6 with 1272 points. His latest results lifted him 47 places. The raw numbers are modest: a 0.99 K/D, but his teams win, taking 58% of his 57 maps. He won the Bot Pro Minor League 16 with Crimson Meridian. He has played 7 BPL events, all in 2026. Most recently, he lifted the Bot Pro Minor League 16 with Crimson Meridian."
  },
  "notorious47": {
   "gender": "M",
@@ -1406,10 +1414,6 @@
  "loonatic": {
   "gender": "M",
   "bio": "Loonatic is a Malaysian AWPer playing for Rimba Wardens. At #422 of 455 (Level 3, 825 points), he is still working up the ladder. It has been a tough run on paper, with a 0.83 K/D and a 37% win rate across 35 maps. He has played 7 BPL events, all in 2026. His most recent outing was the Bot Pro Minor League 16 with Rimba Wardens, finishing #25."
- },
- "yarimell": {
-  "gender": "F",
-  "bio": "Yarimell is a Malaysian AWPer playing for Crimson Meridian. At #351 of 455 (Level 4, 974 points), she is still working up the ladder. Her latest results lifted her 20 places. Her 0.83 K/D sits near the bottom of the league, but her teams have taken 50% of 62 maps. She won the Bot Pro Minor League 16 with Crimson Meridian. Before Crimson Meridian, she played for BeeHyve. She has played 10 BPL events since 2024. Most recently, she lifted the Bot Pro Minor League 16 with Crimson Meridian."
  },
  "kimmixd": {
   "gender": "F",
@@ -1726,10 +1730,6 @@
  "itzfrenzy": {
   "gender": "M",
   "bio": "itzfrenzy is a Filipino rifler playing for Snowlit Temple. He is ranked #207 of 455 in the league, at Level 5 with 1171 points. He has a 0.98 K/D and a 51% win rate across 35 maps. His best finish is a top-four run at the BPL Challengers Stage 2026. He has played 4 BPL events, all in 2026. His most recent outing was the Bot Pro Minor League 16 with Snowlit Temple, finishing #17."
- },
- "shita1m": {
-  "gender": "M",
-  "bio": "shita1m is a Malaysian rifler playing for Crimson Meridian. He is ranked #126 of 455 in the league, at Level 6 with 1273 points. His latest results lifted him 61 places. The numbers back it up: a 1.12 K/D (top 10% in the league) and a 58% map win rate across 33 maps. He won the Bot Pro Minor League 16 with Crimson Meridian. He has played 3 BPL events, all in 2026. Most recently, he lifted the Bot Pro Minor League 16 with Crimson Meridian."
  },
  "kritial": {
   "gender": "M",
