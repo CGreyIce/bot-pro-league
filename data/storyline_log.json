@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:rebellioniite:kills:1000",
-  "type": "milestone",
-  "ts": 1795218203,
-  "date": "2026-11-21",
-  "title": "rebellioniite: 1000 career kills",
-  "text": "rebellioniite reached 1000 career kills",
-  "link": "#/player/rebellioniite"
- },
- {
   "id": "milestone:skyllabtw:kills:1000",
   "type": "milestone",
   "ts": 1795218203,
@@ -1798,5 +1789,14 @@
   "title": "Hanyachi: 500 career kills",
   "text": "Hanyachi reached 500 career kills",
   "link": "#/player/hanyachi"
+ },
+ {
+  "id": "milestone:bloodbane:kills:1000",
+  "type": "milestone",
+  "ts": 1796788996,
+  "date": "2026-12-09",
+  "title": "bloodbane: 1000 career kills",
+  "text": "bloodbane reached 1000 career kills",
+  "link": "#/player/bloodbane"
  }
 ]
