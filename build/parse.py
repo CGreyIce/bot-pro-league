@@ -1157,13 +1157,17 @@ def main():
         # table as `standings`, so its placements come from the full finalStandings instead. Legends
         # 2026 had shown Group D's top 3 (Kiedz, Setting Sun, Astral Bloom) as its gold/silver/bronze.
         board = bool(tr.get("leaderboard") and tr.get("champion") and tr.get("finalStandings"))
+        # a finished event's placement is its final standings rank, as the event page and the points show it
+        # (every quarterfinal loser 5th); the bracket's own order had them 5th to 8th (user, 2026-12-10)
+        fs_rank = ({s["teamSlug"]: s["rank"] for s in tr["finalStandings"] if s.get("teamSlug") and s.get("rank") is not None}
+                   if tr.get("champion") and tr.get("finalStandings") else {})
         for s in (tr["finalStandings"] if board else tr["standings"]):
             tm = slug_to_team.get(s["teamSlug"]) if s.get("teamSlug") else None
             if tm and tm["slug"] not in added:
                 tm["events"].append({
                     "slug": tr["slug"], "name": tr["name"], "date": tr["date"],
                     "tier": tr["tier"], "tierLabel": tr["tierLabel"],
-                    "placement": s["rank"], "isChampion": (tr["championTeam"] == tm["slug"]),
+                    "placement": fs_rank.get(tm["slug"], s["rank"]), "isChampion": (tr["championTeam"] == tm["slug"]),
                     **({"placementLabel": s.get("result") or "Group Stage"} if board else {}),
                 })
                 added.add(tm["slug"])

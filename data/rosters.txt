@@ -241,15 +241,3 @@ bot_add_ct "G.I. Gei Gyattamori"; bot_add_ct "G.I. Chritler"; bot_add_ct "G.I. M
 Apex Space Station (Bot Pro Minor League 16) [formerly Crimson Meridian]
 bot_add "ASS Just_Ansel"; bot_add "ASS Yarimell"; bot_add "ASS Karasu"; bot_add "ASS Dazeido"; bot_add "ASS shita1m";
 bot_add_ct "ASS Just_Ansel"; bot_add_ct "ASS Yarimell"; bot_add_ct "ASS Karasu"; bot_add_ct "ASS Dazeido"; bot_add_ct "ASS shita1m";
-
-darkmatter (Bot Pro Minor League 16) [bought out Lunar Rain; Losers Quarterfinals at Minor 16]
-bot_add "dm azumiying"; bot_add "dm Yakumo Beni"; bot_add "dm IcyCrowVT"; bot_add "dm ixc999"; bot_add "dm miruaamaochi";
-bot_add_ct "dm azumiying"; bot_add_ct "dm Yakumo Beni"; bot_add_ct "dm IcyCrowVT"; bot_add_ct "dm ixc999"; bot_add_ct "dm miruaamaochi";
-
-From The Ashes (Bot Pro Minor League 16) [rebuilt around thehidz; 7th at Minor 16]
-bot_add "FTA obvMX"; bot_add "FTA JustYoong"; bot_add "FTA kimonra"; bot_add "FTA mond33__"; bot_add "FTA thehidz";
-bot_add_ct "FTA obvMX"; bot_add_ct "FTA JustYoong"; bot_add_ct "FTA kimonra"; bot_add_ct "FTA mond33__"; bot_add_ct "FTA thehidz";
-
-Ember Wolves (Bot Pro Minor League 16) [SpicyWolfie, MKakili & Nerfox since Challengers 2026; 4th at Minor 16]
-bot_add "EW MKakili"; bot_add "EW SpicyWolfie"; bot_add "EW Nerfox"; bot_add "EW miyomille"; bot_add "EW aoi_chibi";
-bot_add_ct "EW MKakili"; bot_add_ct "EW SpicyWolfie"; bot_add_ct "EW Nerfox"; bot_add_ct "EW miyomille"; bot_add_ct "EW aoi_chibi";
