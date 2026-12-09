@@ -304,8 +304,9 @@
      "round": 1,
      "a": "Divide&Conquer",
      "b": "Solstice",
-     "sa": null,
-     "sb": null
+     "sa": 6,
+     "sb": 8,
+     "ts": 1796855839
     },
     {
      "id": 5,

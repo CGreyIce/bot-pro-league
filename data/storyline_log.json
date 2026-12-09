@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:kuro-mi:mvp:150",
-  "type": "milestone",
-  "ts": 1795220523,
-  "date": "2026-11-21",
-  "title": "kuro_mi: 150 MVP rounds",
-  "text": "kuro_mi reached 150 MVP rounds",
-  "link": "#/player/kuro-mi"
- },
- {
   "id": "milestone:lumi-nyaa:maps:50",
   "type": "milestone",
   "ts": 1795220523,
@@ -1798,5 +1789,14 @@
   "title": "Masmark stun Kiedz",
   "text": "4-2 at Pistol Palace",
   "link": "#/match/pistol-palace/3-1"
+ },
+ {
+  "id": "upset:pistol-palace:3-4",
+  "type": "upset",
+  "ts": 1796855839,
+  "date": "2026-12-10",
+  "title": "Solstice stun Divide&Conquer",
+  "text": "8-6 at Pistol Palace",
+  "link": "#/match/pistol-palace/3-4"
  }
 ]
