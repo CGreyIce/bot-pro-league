@@ -8,6 +8,9 @@ from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TDIR = os.path.join(ROOT, "data", "tournaments")
+# rebrands (data/team_rebrands.json): norm(old name) -> norm(new name). Past events keep the old name on the
+# page, but the results belong to the new team's page (points, trophies, event list). Set by process_all.
+REBRANDS = {}
 
 def norm_key(s):
     s = unicodedata.normalize("NFKD", s or "")
@@ -77,6 +80,8 @@ def _resolver(team_map, alias):
             return ("", None)
         k = alias.get(norm_key(nm), norm_key(nm))
         info = team_map.get(k)
+        if not info and team_map.get(REBRANDS.get(k)):       # a rebrand: old name shown, new team credited
+            return (nm, team_map[REBRANDS[k]]["slug"])
         return (info["name"], info["slug"]) if info else (nm, None)
     return resolve
 
@@ -269,6 +274,8 @@ def process_one(raw, team_map, alias):
             return ("", None)
         k = alias.get(norm_key(nm), norm_key(nm))
         info = team_map.get(k)
+        if not info and team_map.get(REBRANDS.get(k)):       # a rebrand: old name shown, new team credited
+            return (nm, team_map[REBRANDS[k]]["slug"])
         return (info["name"], info["slug"]) if info else (nm, None)
 
     standings = []
@@ -321,8 +328,16 @@ def load_team_alias(root):
     raw = json.load(open(path, encoding="utf-8"))
     return {norm_key(k): norm_key(v) for k, v in raw.items()}
 
-def process_all(team_map, alias=None):
+def load_team_rebrands(root):
+    """norm(old team name) -> norm(new team name), from data/team_rebrands.json."""
+    path = os.path.join(root, "data", "team_rebrands.json")
+    if not os.path.exists(path):
+        return {}
+    return {norm_key(k): norm_key(v) for k, v in json.load(open(path, encoding="utf-8")).items()}
+
+def process_all(team_map, alias=None, rebrands=None):
     alias = alias or {}
+    REBRANDS.clear(); REBRANDS.update(rebrands or {})
     out = []
     if not os.path.isdir(TDIR):
         return out

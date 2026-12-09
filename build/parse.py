@@ -671,7 +671,7 @@ def main():
     import tournaments as tourney_mod
     team_map = {t["key"]: {"name": t["name"], "slug": t["slug"]} for t in teams}
     team_alias = tourney_mod.load_team_alias(ROOT)  # norm(old team) -> norm(current team)
-    tournaments = tourney_mod.process_all(team_map, team_alias)
+    tournaments = tourney_mod.process_all(team_map, team_alias, tourney_mod.load_team_rebrands(ROOT))
     # a provisional team that wins its named event is pro from then on (provisional_teams.json
     # "untilChampion": Eiromancers and the Phase Shift Invitational I, the user's call 2026-11-06)
     _until = (json.load(open(_prov_path, encoding="utf-8")).get("untilChampion") or {}) if os.path.exists(_prov_path) else {}
