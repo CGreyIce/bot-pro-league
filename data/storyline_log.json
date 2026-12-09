@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:skyllabtw:kills:1000",
-  "type": "milestone",
-  "ts": 1795218203,
-  "date": "2026-11-21",
-  "title": "Skyllabtw: 1000 career kills",
-  "text": "Skyllabtw reached 1000 career kills",
-  "link": "#/player/skyllabtw"
- },
- {
   "id": "milestone:ktenshi:kills:1000",
   "type": "milestone",
   "ts": 1795218203,
@@ -1797,6 +1788,15 @@
   "date": "2026-12-09",
   "title": "bloodbane: 1000 career kills",
   "text": "bloodbane reached 1000 career kills",
+  "link": "#/player/bloodbane"
+ },
+ {
+  "id": "milestone:bloodbane:mvp:150",
+  "type": "milestone",
+  "ts": 1796791554,
+  "date": "2026-12-09",
+  "title": "bloodbane: 150 MVP rounds",
+  "text": "bloodbane reached 150 MVP rounds",
   "link": "#/player/bloodbane"
  }
 ]
