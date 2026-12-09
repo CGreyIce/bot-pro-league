@@ -277,8 +277,9 @@
      "round": 1,
      "a": "Kiedz",
      "b": "Masmark",
-     "sa": null,
-     "sb": null
+     "sa": 2,
+     "sb": 4,
+     "ts": 1796852059
     },
     {
      "id": 2,

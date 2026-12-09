@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:seireiix:mvp:100",
-  "type": "milestone",
-  "ts": 1795220523,
-  "date": "2026-11-21",
-  "title": "Seireiix: 100 MVP rounds",
-  "text": "Seireiix reached 100 MVP rounds",
-  "link": "#/player/seireiix"
- },
- {
   "id": "milestone:kuro-mi:mvp:150",
   "type": "milestone",
   "ts": 1795220523,
@@ -1798,5 +1789,14 @@
   "title": "Raven Song stun Astral Bloom",
   "text": "2-0 at Pistol Palace",
   "link": "#/match/pistol-palace/2-5"
+ },
+ {
+  "id": "upset:pistol-palace:3-1",
+  "type": "upset",
+  "ts": 1796852059,
+  "date": "2026-12-10",
+  "title": "Masmark stun Kiedz",
+  "text": "4-2 at Pistol Palace",
+  "link": "#/match/pistol-palace/3-1"
  }
 ]
