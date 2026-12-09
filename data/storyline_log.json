@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:phxebe:kills:1000",
-  "type": "milestone",
-  "ts": 1795218203,
-  "date": "2026-11-21",
-  "title": "Phxebe: 1000 career kills",
-  "text": "Phxebe reached 1000 career kills",
-  "link": "#/player/phxebe"
- },
- {
   "id": "milestone:chiai-fujikawa:maps:50",
   "type": "milestone",
   "ts": 1795219505,
@@ -1798,5 +1789,14 @@
   "title": "Dazeido: 100 MVP rounds",
   "text": "Dazeido reached 100 MVP rounds",
   "link": "#/player/dazeido"
+ },
+ {
+  "id": "milestone:boopydoopy:mvp:100",
+  "type": "milestone",
+  "ts": 1796796617,
+  "date": "2026-12-09",
+  "title": "boopydoopy: 100 MVP rounds",
+  "text": "boopydoopy reached 100 MVP rounds",
+  "link": "#/player/boopydoopy"
  }
 ]
