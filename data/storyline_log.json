@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:mugcowpaylucky:mvp:100",
-  "type": "milestone",
-  "ts": 1795219824,
-  "date": "2026-11-21",
-  "title": "MugCowPayLucky: 100 MVP rounds",
-  "text": "MugCowPayLucky reached 100 MVP rounds",
-  "link": "#/player/mugcowpaylucky"
- },
- {
-  "id": "milestone:nutzeru:kills:1000",
-  "type": "milestone",
-  "ts": 1795220071,
-  "date": "2026-11-21",
-  "title": "Nutzeru: 1000 career kills",
-  "text": "Nutzeru reached 1000 career kills",
-  "link": "#/player/nutzeru"
- },
- {
   "id": "milestone:laburi:mvp:200",
   "type": "milestone",
   "ts": 1795220233,
@@ -1798,5 +1780,23 @@
   "title": "PenguChi: 50 maps played",
   "text": "PenguChi reached 50 maps played",
   "link": "#/player/penguchi"
+ },
+ {
+  "id": "milestone:just-ansel:kills:1000",
+  "type": "milestone",
+  "ts": 1796812509,
+  "date": "2026-12-09",
+  "title": "Just_Ansel: 1000 career kills",
+  "text": "Just_Ansel reached 1000 career kills",
+  "link": "#/player/just-ansel"
+ },
+ {
+  "id": "milestone:mokaiyu:kills:500",
+  "type": "milestone",
+  "ts": 1796812509,
+  "date": "2026-12-09",
+  "title": "Mokaiyu_: 500 career kills",
+  "text": "Mokaiyu_ reached 500 career kills",
+  "link": "#/player/mokaiyu"
  }
 ]
