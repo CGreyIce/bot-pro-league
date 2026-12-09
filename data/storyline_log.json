@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:lumi-nyaa:maps:50",
-  "type": "milestone",
-  "ts": 1795220523,
-  "date": "2026-11-21",
-  "title": "lumi.nyaa: 50 maps played",
-  "text": "lumi.nyaa reached 50 maps played",
-  "link": "#/player/lumi-nyaa"
- },
- {
   "id": "milestone:dirfun:kills:1000",
   "type": "milestone",
   "ts": 1795220694,
@@ -1798,5 +1789,14 @@
   "title": "Solstice stun Divide&Conquer",
   "text": "8-6 at Pistol Palace",
   "link": "#/match/pistol-palace/3-4"
+ },
+ {
+  "id": "upset:pistol-palace:3-5",
+  "type": "upset",
+  "ts": 1796856071,
+  "date": "2026-12-10",
+  "title": "Fruit Basket stun Nightfang Covenant",
+  "text": "2-0 at Pistol Palace",
+  "link": "#/match/pistol-palace/3-5"
  }
 ]
