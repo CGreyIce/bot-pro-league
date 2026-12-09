@@ -27,8 +27,9 @@
      "round": 1,
      "a": "Cosmos",
      "b": "Eiromancers",
-     "sa": null,
-     "sb": null
+     "sa": 2,
+     "sb": 0,
+     "ts": 1796848047
     },
     {
      "id": 2,
@@ -1067,7 +1068,7 @@
  },
  "tiebreak": "maps",
  "predictions": "playoffs",
- "predictionsLocked": false,
+ "predictionsLocked": true,
  "rules": {
   "maxRounds": 2,
   "otMaxRounds": 2,
