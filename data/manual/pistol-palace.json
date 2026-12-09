@@ -36,8 +36,9 @@
      "round": 1,
      "a": "Sacred Raven",
      "b": "Round Loss Bonus",
-     "sa": null,
-     "sb": null
+     "sa": 0,
+     "sb": 2,
+     "ts": 1796848508
     },
     {
      "id": 3,

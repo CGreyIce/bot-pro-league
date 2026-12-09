@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:crazywhoopies:kills:500",
-  "type": "milestone",
-  "ts": 1795220523,
-  "date": "2026-11-21",
-  "title": "crazywhoopies: 500 career kills",
-  "text": "crazywhoopies reached 500 career kills",
-  "link": "#/player/crazywhoopies"
- },
- {
   "id": "milestone:joyyy-cheng:maps:50",
   "type": "milestone",
   "ts": 1795220523,
@@ -1798,5 +1789,14 @@
   "title": "Apex Space Station join the pro ranks",
   "text": "New pro team [ASS], 5 players",
   "link": "#/team/apex-space-station"
+ },
+ {
+  "id": "upset:pistol-palace:1-2",
+  "type": "upset",
+  "ts": 1796848508,
+  "date": "2026-12-10",
+  "title": "Round Loss Bonus stun Sacred Raven",
+  "text": "2-0 at Pistol Palace",
+  "link": "#/match/pistol-palace/1-2"
  }
 ]
