@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:laburi:mvp:200",
-  "type": "milestone",
-  "ts": 1795220233,
-  "date": "2026-11-21",
-  "title": "Laburi: 200 MVP rounds",
-  "text": "Laburi reached 200 MVP rounds",
-  "link": "#/player/laburi"
- },
- {
   "id": "milestone:ice:maps:50",
   "type": "milestone",
   "ts": 1795220233,
@@ -1798,5 +1789,14 @@
   "title": "Mokaiyu_: 500 career kills",
   "text": "Mokaiyu_ reached 500 career kills",
   "link": "#/player/mokaiyu"
+ },
+ {
+  "id": "milestone:shita1m:kills:500",
+  "type": "milestone",
+  "ts": 1796815288,
+  "date": "2026-12-09",
+  "title": "shita1m: 500 career kills",
+  "text": "shita1m reached 500 career kills",
+  "link": "#/player/shita1m"
  }
 ]
