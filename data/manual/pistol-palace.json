@@ -54,8 +54,9 @@
      "round": 1,
      "a": "Flood Flashers",
      "b": "Wraithborne",
-     "sa": null,
-     "sb": null
+     "sa": 4,
+     "sb": 2,
+     "ts": 1796849407
     },
     {
      "id": 5,
