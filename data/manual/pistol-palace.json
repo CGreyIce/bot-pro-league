@@ -527,8 +527,9 @@
      "round": 1,
      "a": "Opal",
      "b": "Pastel Mocha",
-     "sa": null,
-     "sb": null
+     "sa": 0,
+     "sb": 2,
+     "ts": 1796858635
     },
     {
      "id": 2,
