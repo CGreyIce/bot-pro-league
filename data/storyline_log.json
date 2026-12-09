@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:decrease:mvp:100",
-  "type": "milestone",
-  "ts": 1795219824,
-  "date": "2026-11-21",
-  "title": "Decrease: 100 MVP rounds",
-  "text": "Decrease reached 100 MVP rounds",
-  "link": "#/player/decrease"
- },
- {
   "id": "milestone:mugcowpaylucky:mvp:100",
   "type": "milestone",
   "ts": 1795219824,
@@ -1798,5 +1789,14 @@
   "title": "zero_macabre: 100 MVP rounds",
   "text": "zero_macabre reached 100 MVP rounds",
   "link": "#/player/zero-macabre"
+ },
+ {
+  "id": "milestone:penguchi:maps:50",
+  "type": "milestone",
+  "ts": 1796809117,
+  "date": "2026-12-09",
+  "title": "PenguChi: 50 maps played",
+  "text": "PenguChi reached 50 maps played",
+  "link": "#/player/penguchi"
  }
 ]
