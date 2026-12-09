@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:ice:maps:50",
-  "type": "milestone",
-  "ts": 1795220233,
-  "date": "2026-11-21",
-  "title": "Ice: 50 maps played",
-  "text": "Ice reached 50 maps played",
-  "link": "#/player/ice"
- },
- {
-  "id": "milestone:ostc-x:kills:1000",
-  "type": "milestone",
-  "ts": 1795220233,
-  "date": "2026-11-21",
-  "title": "ostc.x: 1000 career kills",
-  "text": "ostc.x reached 1000 career kills",
-  "link": "#/player/ostc-x"
- },
- {
   "id": "milestone:vplh:mvp:150",
   "type": "milestone",
   "ts": 1795220523,
@@ -1798,5 +1780,23 @@
   "title": "shita1m: 500 career kills",
   "text": "shita1m reached 500 career kills",
   "link": "#/player/shita1m"
+ },
+ {
+  "id": "milestone:yarimell:mvp:100",
+  "type": "milestone",
+  "ts": 1796816988,
+  "date": "2026-12-09",
+  "title": "Yarimell: 100 MVP rounds",
+  "text": "Yarimell reached 100 MVP rounds",
+  "link": "#/player/yarimell"
+ },
+ {
+  "id": "milestone:renren:kills:500",
+  "type": "milestone",
+  "ts": 1796816988,
+  "date": "2026-12-09",
+  "title": "renren.: 500 career kills",
+  "text": "renren. reached 500 career kills",
+  "link": "#/player/renren"
  }
 ]
