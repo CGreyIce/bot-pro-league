@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:chiyoriinn:maps:50",
-  "type": "milestone",
-  "ts": 1795636777,
-  "date": "2026-11-26",
-  "title": "chiyoriinn: 50 maps played",
-  "text": "chiyoriinn reached 50 maps played",
-  "link": "#/player/chiyoriinn"
- },
- {
   "id": "milestone:dirfun:mvp:150",
   "type": "milestone",
   "ts": 1795636777,
@@ -1798,5 +1789,14 @@
   "title": "New record: longest win streak",
   "text": "Nullpoint: 19 wins in a row (Pistol Palace)",
   "link": "#/team/nullpoint"
+ },
+ {
+  "id": "milestone:exact:maps:150",
+  "type": "milestone",
+  "ts": 1796941886,
+  "date": "2026-12-11",
+  "title": "EXaCT: 150 maps played",
+  "text": "EXaCT reached 150 maps played",
+  "link": "#/player/exact"
  }
 ]
