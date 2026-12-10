@@ -574,8 +574,9 @@
      "round": 3,
      "a": "Nightfang Covenant",
      "b": "Aspire",
-     "sa": null,
-     "sb": null
+     "sa": 2,
+     "sb": 4,
+     "ts": 1796912373
     },
     {
      "id": 15,
