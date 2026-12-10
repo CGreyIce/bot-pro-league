@@ -709,8 +709,9 @@
      "round": 4,
      "a": "Divide&Conquer",
      "b": "Nightfang Covenant",
-     "sa": null,
-     "sb": null
+     "sa": 0,
+     "sb": 2,
+     "ts": 1796936419
     },
     {
      "id": 20,
