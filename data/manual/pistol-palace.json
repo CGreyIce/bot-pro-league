@@ -412,8 +412,9 @@
      "round": 2,
      "a": "DiamondOnes",
      "b": "Fruit Basket",
-     "sa": null,
-     "sb": null
+     "sa": 0,
+     "sb": 2,
+     "ts": 1796897004
     },
     {
      "id": 7,
