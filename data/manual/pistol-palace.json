@@ -951,8 +951,9 @@
      "round": 4,
      "a": "Lemon Tree",
      "b": "Syzygy",
-     "sa": null,
-     "sb": null
+     "sa": 0,
+     "sb": 2,
+     "ts": 1796942758
     },
     {
      "id": 18,
