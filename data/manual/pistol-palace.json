@@ -1489,8 +1489,9 @@
      "round": 4,
      "a": "Artisian",
      "b": "entity",
-     "sa": null,
-     "sb": null
+     "sa": 2,
+     "sb": 0,
+     "ts": 1796946685
     },
     {
      "id": 20,

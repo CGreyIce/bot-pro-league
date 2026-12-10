@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:idiot-angelcrutcher:maps:50",
-  "type": "milestone",
-  "ts": 1795637251,
-  "date": "2026-11-26",
-  "title": "[Idiot] AngelCrutcher: 50 maps played",
-  "text": "[Idiot] AngelCrutcher reached 50 maps played",
-  "link": "#/player/idiot-angelcrutcher"
- },
- {
   "id": "milestone:mond33:maps:50",
   "type": "milestone",
   "ts": 1795637251,
@@ -1798,5 +1789,14 @@
   "title": "cherri_vt: 150 MVP rounds",
   "text": "cherri_vt reached 150 MVP rounds",
   "link": "#/player/cherri-vt"
+ },
+ {
+  "id": "milestone:rebellioniite:maps:150",
+  "type": "milestone",
+  "ts": 1796946693,
+  "date": "2026-12-11",
+  "title": "rebellioniite: 150 maps played",
+  "text": "rebellioniite reached 150 maps played",
+  "link": "#/player/rebellioniite"
  }
 ]
