@@ -72,8 +72,9 @@
      "round": 2,
      "a": "Aeternum",
      "b": "Cosmos",
-     "sa": null,
-     "sb": null
+     "sa": 0,
+     "sb": 2,
+     "ts": 1796892120
     },
     {
      "id": 7,
