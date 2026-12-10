@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:sketch:maps:50",
-  "type": "milestone",
-  "ts": 1795637251,
-  "date": "2026-11-26",
-  "title": "Sketch: 50 maps played",
-  "text": "Sketch reached 50 maps played",
-  "link": "#/player/sketch"
- },
- {
   "id": "milestone:balililmao:maps:50",
   "type": "milestone",
   "ts": 1795637251,
@@ -1798,5 +1789,14 @@
   "title": "Aetherline stun Nullpoint",
   "text": "3-1 at Pistol Palace",
   "link": "#/match/pistol-palace/6-16"
+ },
+ {
+  "id": "milestone:teckiyo:maps:100",
+  "type": "milestone",
+  "ts": 1796946079,
+  "date": "2026-12-11",
+  "title": "teckiyo: 100 maps played",
+  "text": "teckiyo reached 100 maps played",
+  "link": "#/player/teckiyo"
  }
 ]
