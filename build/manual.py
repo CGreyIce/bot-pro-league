@@ -637,12 +637,12 @@ def _norm(s):
 
 def overall_table(man):
     """A playoff stage with autoSeed "overall" (Pistol Palace, the user's format, 10 Dec 2026): every team of
-    every swiss group goes onto ONE table, ranked on its group results: wins, then losses, then kill
-    difference (its players' kills minus deaths over its group maps, from the scoreboards), then opponents'
-    wins (Buchholz: the wins of every team it played), then its seed coming in (groupSeeds, the BPL
-    ranking). Every MR1 map ends two rounds apart (2-0, 3-1, 4-2), so round difference can't split level
-    teams there; kill difference is how one-sided the wins were. The top len(playoff teams) go to the
-    playoff, seeded in table order (1 v 16, ...).
+    every swiss group goes onto ONE table, ranked on its group results: wins, then losses, then FEWER rounds
+    played (the user, 10 Dec 2026: a clean 2-0 sweep beats a win that needed overtime; every MR1 map ends two
+    rounds apart, so round difference can't split level teams), then kill difference (its players' kills
+    minus deaths over its group maps, from the scoreboards), then opponents' wins (Buchholz: the wins of
+    every team it played), then its seed coming in (groupSeeds, the BPL ranking). The top len(playoff
+    teams) go to the playoff, seeded in table order (1 v 16, ...).
     Returns {"rows", "complete", "top", "pending", "tiebreak"} (projected while groups are unfinished), or None."""
     po = next((s for s in man.get("stages", []) if s.get("autoSeed") == "overall"), None)
     groups = [g for g in man.get("stages", []) if g["format"] == "swiss"]
@@ -671,7 +671,8 @@ def overall_table(man):
                     if t:
                         kd[t] += int(pl.get("k") or 0) - int(pl.get("d") or 0)
     ow = {n: sum(s[o]["w"] for o in opps[n]) for n in s}
-    tbs = [("kill difference", lambda n: kd[n]), ("opponents' wins", lambda n: ow[n]), ("seed", lambda n: -seed.get(n, 999))]
+    tbs = [("rounds played", lambda n: -(s[n]["rf"] + s[n]["ra"])), ("kill difference", lambda n: kd[n]),
+           ("opponents' wins", lambda n: ow[n]), ("seed", lambda n: -seed.get(n, 999))]
     names = sorted(s, key=lambda n: (-s[n]["w"], s[n]["l"], *(-f(n) for _, f in tbs), n.lower()))
     place = {}
     for g in groups:                          # a team's place in its group: the same order, within the group
@@ -690,7 +691,7 @@ def overall_table(man):
         rows.append({"rank": k, "name": n, "group": gname[n], "groupPlace": place[n], "w": st["w"], "l": st["l"],
                      "mw": st["mw"], "ml": st["ml"], "rf": st["rf"], "ra": st["ra"], "kd": kd[n], "ow": ow[n], "q": k <= top,
                      **({"tiebreak": tbs[tb][0]} if tb is not None else {})})
-    return {"rows": rows, "complete": complete, "top": top, "pending": pending, "tiebreak": "kills"}
+    return {"rows": rows, "complete": complete, "top": top, "pending": pending, "tiebreak": "rounds played"}
 
 def tournament_placements(man):
     """Full final standings across the whole event: playoff finishers by bracket

@@ -5352,16 +5352,16 @@ function renderTournament(slug){
         <td class="name-cell">${crest(r.name, r.teamSlug)}${r.q&&ov.complete?'<span class="grp-q" title="Qualified for the playoffs">Q</span>':''}</td>
         <td class="muted">${esc(r.group)}${r.w+r.l?' · '+placeOrd(r.groupPlace):''}</td>
         <td class="mono lb-rec">${r.w}-${r.l}</td>
+        <td class="mono" title="${r.rf} rounds won, ${r.ra} lost: ${r.rf+r.ra} played${r.tiebreak==='rounds played'?' · tie broken by fewer rounds played':''}">${r.rf}-${r.ra}${tbB(r,'rounds played')}</td>
         <td class="mono" style="color:${r.kd>0?'var(--good)':r.kd<0?'var(--accent2)':'var(--muted)'}" title="Kills minus deaths over their group maps${r.tiebreak==='kill difference'?' · tie broken by kill difference':''}">${sgn(r.kd||0)}${tbB(r,'kill difference')}</td>
-        <td class="mono" title="Wins of every team they played${r.tiebreak==="opponents' wins"?" · tie broken by opponents' wins":''}">${r.ow||0}${tbB(r,"opponents' wins")}</td>
-        <td class="mono muted" title="${r.rf} rounds won, ${r.ra} lost">${r.rf}-${r.ra}${tbB(r,'seed')}</td></tr>`).join("");
+        <td class="mono" title="Wins of every team they played${r.tiebreak==="opponents' wins"?" · tie broken by opponents' wins":r.tiebreak==='seed'?' · tie broken by seed':''}">${r.ow||0}${tbB(r,"opponents' wins")}${tbB(r,'seed')}</td></tr>`).join("");
     return `<h2 class="section-title" style="margin-top:22px"><span class="accent-bar"></span>Overall Table
         <span class="muted" style="font-size:11px">all ${ov.rows.length} teams on one table · the top ${ov.top} go to the playoffs${ov.complete?'':' · updates with every result'}</span></h2>
       <div class="tablewrap fs-wrap lb-wrap"><table class="data fs-table lb-table">
-        <thead><tr><th class="no-sort">#</th><th class="no-sort">Team</th><th class="no-sort">Group</th><th class="no-sort">Record</th><th class="no-sort" title="Kills minus deaths over their group maps">Kills</th><th class="no-sort" title="Opponents' wins (Buchholz)">Opp. W</th><th class="no-sort" title="Rounds won and lost">Rounds</th></tr></thead>
+        <thead><tr><th class="no-sort">#</th><th class="no-sort">Team</th><th class="no-sort">Group</th><th class="no-sort">Record</th><th class="no-sort" title="Rounds won and lost: fewer played ranks higher">Rounds</th><th class="no-sort" title="Kills minus deaths over their group maps">Kills</th><th class="no-sort" title="Opponents' wins (Buchholz)">Opp. W</th></tr></thead>
         <tbody>${rows}</tbody></table></div>
       ${!ov.complete&&ov.pending&&ov.pending.length?`<div class="muted" style="font-size:12px;margin-top:6px">${esc(ov.pending.join(", ").replace(/, ([^,]*)$/," and $1"))} ${ov.pending.length===1?"hasn't":"haven't"} played yet.</div>`:''}
-      <div class="muted" style="font-size:11px;margin-top:6px">Ranked by wins, then kill difference, then opponents' wins, then seed (the BPL ranking coming in). Every MR1 map ends two rounds apart, so rounds can't split level teams. Green: in the top ${ov.top}${ov.complete?'':' right now'}. TB = tie broken (by seed when it's on Rounds).</div>`; })() : '';
+      <div class="muted" style="font-size:11px;margin-top:6px">Ranked by record, then fewer rounds played (a 2-0 sweep beats a win that went to overtime), then kill difference, then opponents' wins, then seed (the BPL ranking coming in). Green: in the top ${ov.top}${ov.complete?'':' right now'}. TB = tie broken (on Opp. W it can be the seed).</div>`; })() : '';
   let bracketBlock;
   if(tr.stages && tr.stages.length){
     bracketBlock = (tr.formatNote&&tr.stages.some(s=>s.format==="ext_gsl"||s.format==="double_elim")?`<div class="gsl-note">${esc(tr.formatNote)}</div>`:'') + tr.stages.map(st=>{
