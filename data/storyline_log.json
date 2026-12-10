@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:soozy:maps:50",
-  "type": "milestone",
-  "ts": 1795221605,
-  "date": "2026-11-21",
-  "title": "Soozy: 50 maps played",
-  "text": "Soozy reached 50 maps played",
-  "link": "#/player/soozy"
- },
- {
   "id": "milestone:miorine:maps:50",
   "type": "milestone",
   "ts": 1795221605,
@@ -1798,5 +1789,14 @@
   "title": "New record: longest win streak",
   "text": "Nullpoint: 18 wins in a row (Pistol Palace)",
   "link": "#/team/nullpoint"
+ },
+ {
+  "id": "upset:pistol-palace:1-11",
+  "type": "upset",
+  "ts": 1796905219,
+  "date": "2026-12-10",
+  "title": "Round Loss Bonus stun Cosmos",
+  "text": "2-0 at Pistol Palace",
+  "link": "#/match/pistol-palace/1-11"
  }
 ]
