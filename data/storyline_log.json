@@ -1,257 +1,5 @@
 [
  {
-  "id": "milestone:applezxc:mvp:100",
-  "type": "milestone",
-  "ts": 1795221783,
-  "date": "2026-11-21",
-  "title": "Applezxc: 100 MVP rounds",
-  "text": "Applezxc reached 100 MVP rounds",
-  "link": "#/player/applezxc"
- },
- {
-  "id": "milestone:kellyxleox:maps:50",
-  "type": "milestone",
-  "ts": 1795221783,
-  "date": "2026-11-21",
-  "title": "_kellyxleox_: 50 maps played",
-  "text": "_kellyxleox_ reached 50 maps played",
-  "link": "#/player/kellyxleox"
- },
- {
-  "id": "milestone:sakami:maps:50",
-  "type": "milestone",
-  "ts": 1795221783,
-  "date": "2026-11-21",
-  "title": "Sakami: 50 maps played",
-  "text": "Sakami reached 50 maps played",
-  "link": "#/player/sakami"
- },
- {
-  "id": "milestone:joshiwahhh:maps:50",
-  "type": "milestone",
-  "ts": 1795221783,
-  "date": "2026-11-21",
-  "title": "Joshiwahhh: 50 maps played",
-  "text": "Joshiwahhh reached 50 maps played",
-  "link": "#/player/joshiwahhh"
- },
- {
-  "id": "milestone:airizu:kills:1000",
-  "type": "milestone",
-  "ts": 1795221783,
-  "date": "2026-11-21",
-  "title": "Airizu: 1000 career kills",
-  "text": "Airizu reached 1000 career kills",
-  "link": "#/player/airizu"
- },
- {
-  "id": "milestone:zhizyii:mvp:150",
-  "type": "milestone",
-  "ts": 1795221783,
-  "date": "2026-11-21",
-  "title": "zhizyii: 150 MVP rounds",
-  "text": "zhizyii reached 150 MVP rounds",
-  "link": "#/player/zhizyii"
- },
- {
-  "id": "milestone:sanctuary:mvp:200",
-  "type": "milestone",
-  "ts": 1795221897,
-  "date": "2026-11-21",
-  "title": "SanCtuary: 200 MVP rounds",
-  "text": "SanCtuary reached 200 MVP rounds",
-  "link": "#/player/sanctuary"
- },
- {
-  "id": "milestone:rebellioniite:mvp:150",
-  "type": "milestone",
-  "ts": 1795221897,
-  "date": "2026-11-21",
-  "title": "rebellioniite: 150 MVP rounds",
-  "text": "rebellioniite reached 150 MVP rounds",
-  "link": "#/player/rebellioniite"
- },
- {
-  "id": "milestone:skyllabtw:mvp:150",
-  "type": "milestone",
-  "ts": 1795221897,
-  "date": "2026-11-21",
-  "title": "Skyllabtw: 150 MVP rounds",
-  "text": "Skyllabtw reached 150 MVP rounds",
-  "link": "#/player/skyllabtw"
- },
- {
-  "id": "milestone:yixl:mvp:150",
-  "type": "milestone",
-  "ts": 1795221897,
-  "date": "2026-11-21",
-  "title": "Yixl: 150 MVP rounds",
-  "text": "Yixl reached 150 MVP rounds",
-  "link": "#/player/yixl"
- },
- {
-  "id": "milestone:4twnty:mvp:150",
-  "type": "milestone",
-  "ts": 1795222350,
-  "date": "2026-11-21",
-  "title": "4twnty: 150 MVP rounds",
-  "text": "4twnty reached 150 MVP rounds",
-  "link": "#/player/4twnty"
- },
- {
-  "id": "milestone:lita:kills:1000",
-  "type": "milestone",
-  "ts": 1795222350,
-  "date": "2026-11-21",
-  "title": "LITA: 1000 career kills",
-  "text": "LITA reached 1000 career kills",
-  "link": "#/player/lita"
- },
- {
-  "id": "transfer:degree:2026-11-23:lilraxxx",
-  "type": "transfer",
-  "ts": 1795387094,
-  "date": "2026-11-23",
-  "title": "degree sign lilraxxx",
-  "text": "in: lilraxxx",
-  "link": "#/team/degree"
- },
- {
-  "id": "transfer:diamondones:2026-11-23:altheavt",
-  "type": "transfer",
-  "ts": 1795387094,
-  "date": "2026-11-23",
-  "title": "DiamondOnes sign AltheaVT",
-  "text": "in: AltheaVT",
-  "link": "#/team/diamondones"
- },
- {
-  "id": "milestone:yuuschan:kills:1000",
-  "type": "milestone",
-  "ts": 1795635468,
-  "date": "2026-11-26",
-  "title": "yuuschan: 1000 career kills",
-  "text": "yuuschan reached 1000 career kills",
-  "link": "#/player/yuuschan"
- },
- {
-  "id": "milestone:cshhp:mvp:100",
-  "type": "milestone",
-  "ts": 1795635468,
-  "date": "2026-11-26",
-  "title": "cshhp: 100 MVP rounds",
-  "text": "cshhp reached 100 MVP rounds",
-  "link": "#/player/cshhp"
- },
- {
-  "id": "milestone:scorpium:mvp:100",
-  "type": "milestone",
-  "ts": 1795635703,
-  "date": "2026-11-26",
-  "title": "Scorpium: 100 MVP rounds",
-  "text": "Scorpium reached 100 MVP rounds",
-  "link": "#/player/scorpium"
- },
- {
-  "id": "milestone:kuro-mi:kills:1000",
-  "type": "milestone",
-  "ts": 1795635703,
-  "date": "2026-11-26",
-  "title": "kuro_mi: 1000 career kills",
-  "text": "kuro_mi reached 1000 career kills",
-  "link": "#/player/kuro-mi"
- },
- {
-  "id": "milestone:beyouna:kills:1000",
-  "type": "milestone",
-  "ts": 1795635943,
-  "date": "2026-11-26",
-  "title": "beyouna: 1000 career kills",
-  "text": "beyouna reached 1000 career kills",
-  "link": "#/player/beyouna"
- },
- {
-  "id": "milestone:beyouna:mvp:150",
-  "type": "milestone",
-  "ts": 1795635943,
-  "date": "2026-11-26",
-  "title": "beyouna: 150 MVP rounds",
-  "text": "beyouna reached 150 MVP rounds",
-  "link": "#/player/beyouna"
- },
- {
-  "id": "milestone:nutzeru:mvp:150",
-  "type": "milestone",
-  "ts": 1795635943,
-  "date": "2026-11-26",
-  "title": "Nutzeru: 150 MVP rounds",
-  "text": "Nutzeru reached 150 MVP rounds",
-  "link": "#/player/nutzeru"
- },
- {
-  "id": "milestone:lyrazal:mvp:100",
-  "type": "milestone",
-  "ts": 1795635943,
-  "date": "2026-11-26",
-  "title": "Lyrazal: 100 MVP rounds",
-  "text": "Lyrazal reached 100 MVP rounds",
-  "link": "#/player/lyrazal"
- },
- {
-  "id": "milestone:vplh:maps:50",
-  "type": "milestone",
-  "ts": 1795635943,
-  "date": "2026-11-26",
-  "title": "VPLH: 50 maps played",
-  "text": "VPLH reached 50 maps played",
-  "link": "#/player/vplh"
- },
- {
-  "id": "milestone:jenapoppins:maps:50",
-  "type": "milestone",
-  "ts": 1795635943,
-  "date": "2026-11-26",
-  "title": "jenapoppins: 50 maps played",
-  "text": "jenapoppins reached 50 maps played",
-  "link": "#/player/jenapoppins"
- },
- {
-  "id": "milestone:jeribean:maps:50",
-  "type": "milestone",
-  "ts": 1795635943,
-  "date": "2026-11-26",
-  "title": "Jeribean: 50 maps played",
-  "text": "Jeribean reached 50 maps played",
-  "link": "#/player/jeribean"
- },
- {
-  "id": "milestone:astro-ruckus:maps:50",
-  "type": "milestone",
-  "ts": 1795635943,
-  "date": "2026-11-26",
-  "title": "Astro_Ruckus: 50 maps played",
-  "text": "Astro_Ruckus reached 50 maps played",
-  "link": "#/player/astro-ruckus"
- },
- {
-  "id": "milestone:phxebe:mvp:150",
-  "type": "milestone",
-  "ts": 1795636118,
-  "date": "2026-11-26",
-  "title": "Phxebe: 150 MVP rounds",
-  "text": "Phxebe reached 150 MVP rounds",
-  "link": "#/player/phxebe"
- },
- {
-  "id": "milestone:joshiwahhh:mvp:100",
-  "type": "milestone",
-  "ts": 1795636118,
-  "date": "2026-11-26",
-  "title": "Joshiwahhh: 100 MVP rounds",
-  "text": "Joshiwahhh reached 100 MVP rounds",
-  "link": "#/player/joshiwahhh"
- },
- {
   "id": "milestone:luciddoob:mvp:100",
   "type": "milestone",
   "ts": 1795636349,
@@ -1798,5 +1546,257 @@
   "title": "Divide&Conquer stun Kiedz",
   "text": "2-0 at Pistol Palace",
   "link": "#/match/pistol-palace/3-15"
+ },
+ {
+  "id": "milestone:milkenut:maps:150",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "milkenut: 150 maps played",
+  "text": "milkenut reached 150 maps played",
+  "link": "#/player/milkenut"
+ },
+ {
+  "id": "milestone:kisaragi-ren:maps:50",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "Kisaragi Ren: 50 maps played",
+  "text": "Kisaragi Ren reached 50 maps played",
+  "link": "#/player/kisaragi-ren"
+ },
+ {
+  "id": "milestone:kisaragi-ren:mvp:100",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "Kisaragi Ren: 100 MVP rounds",
+  "text": "Kisaragi Ren reached 100 MVP rounds",
+  "link": "#/player/kisaragi-ren"
+ },
+ {
+  "id": "milestone:y1jingg:maps:150",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "y1jingg: 150 maps played",
+  "text": "y1jingg reached 150 maps played",
+  "link": "#/player/y1jingg"
+ },
+ {
+  "id": "milestone:balililmao:maps:200",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "balililmao: 200 maps played",
+  "text": "balililmao reached 200 maps played",
+  "link": "#/player/balililmao"
+ },
+ {
+  "id": "milestone:tanykeat:maps:150",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "tanykeat: 150 maps played",
+  "text": "tanykeat reached 150 maps played",
+  "link": "#/player/tanykeat"
+ },
+ {
+  "id": "milestone:laburi:kills:2500",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "Laburi: 2500 career kills",
+  "text": "Laburi reached 2500 career kills",
+  "link": "#/player/laburi"
+ },
+ {
+  "id": "milestone:xuehuavt:maps:100",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "XueHuaVT: 100 maps played",
+  "text": "XueHuaVT reached 100 maps played",
+  "link": "#/player/xuehuavt"
+ },
+ {
+  "id": "milestone:ehsten:kills:3000",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "ehsten: 3000 career kills",
+  "text": "ehsten reached 3000 career kills",
+  "link": "#/player/ehsten"
+ },
+ {
+  "id": "milestone:crex:mvp:200",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "CRex: 200 MVP rounds",
+  "text": "CRex reached 200 MVP rounds",
+  "link": "#/player/crex"
+ },
+ {
+  "id": "milestone:treblest:maps:150",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "treblest: 150 maps played",
+  "text": "treblest reached 150 maps played",
+  "link": "#/player/treblest"
+ },
+ {
+  "id": "milestone:asterisks:mvp:250",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "Asterisks: 250 MVP rounds",
+  "text": "Asterisks reached 250 MVP rounds",
+  "link": "#/player/asterisks"
+ },
+ {
+  "id": "milestone:yunaeyo:mvp:250",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "yunaeyo: 250 MVP rounds",
+  "text": "yunaeyo reached 250 MVP rounds",
+  "link": "#/player/yunaeyo"
+ },
+ {
+  "id": "milestone:yojareddo:maps:100",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "YoJareddo: 100 maps played",
+  "text": "YoJareddo reached 100 maps played",
+  "link": "#/player/yojareddo"
+ },
+ {
+  "id": "milestone:kellyxleox:maps:150",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "_kellyxleox_: 150 maps played",
+  "text": "_kellyxleox_ reached 150 maps played",
+  "link": "#/player/kellyxleox"
+ },
+ {
+  "id": "milestone:kellyxleox:mvp:400",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "_kellyxleox_: 400 MVP rounds",
+  "text": "_kellyxleox_ reached 400 MVP rounds",
+  "link": "#/player/kellyxleox"
+ },
+ {
+  "id": "milestone:ssseiso:mvp:200",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "ssseiso: 200 MVP rounds",
+  "text": "ssseiso reached 200 MVP rounds",
+  "link": "#/player/ssseiso"
+ },
+ {
+  "id": "milestone:hyvred:maps:50",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "Hyvred: 50 maps played",
+  "text": "Hyvred reached 50 maps played",
+  "link": "#/player/hyvred"
+ },
+ {
+  "id": "milestone:luxivre:maps:100",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "Luxivre: 100 maps played",
+  "text": "Luxivre reached 100 maps played",
+  "link": "#/player/luxivre"
+ },
+ {
+  "id": "milestone:djassaulty:maps:50",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "djassaulty: 50 maps played",
+  "text": "djassaulty reached 50 maps played",
+  "link": "#/player/djassaulty"
+ },
+ {
+  "id": "milestone:spectrum-gabriel:maps:50",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "Spectrum Gabriel: 50 maps played",
+  "text": "Spectrum Gabriel reached 50 maps played",
+  "link": "#/player/spectrum-gabriel"
+ },
+ {
+  "id": "milestone:goonuyun:mvp:100",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "Goonuyun: 100 MVP rounds",
+  "text": "Goonuyun reached 100 MVP rounds",
+  "link": "#/player/goonuyun"
+ },
+ {
+  "id": "milestone:icington-the-third:maps:50",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "Icington the third: 50 maps played",
+  "text": "Icington the third reached 50 maps played",
+  "link": "#/player/icington-the-third"
+ },
+ {
+  "id": "milestone:itzmaigay:maps:50",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "ItzMaigay: 50 maps played",
+  "text": "ItzMaigay reached 50 maps played",
+  "link": "#/player/itzmaigay"
+ },
+ {
+  "id": "milestone:karasu:mvp:250",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "Karasu: 250 MVP rounds",
+  "text": "Karasu reached 250 MVP rounds",
+  "link": "#/player/karasu"
+ },
+ {
+  "id": "milestone:aranionja:maps:100",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "Aranionja: 100 maps played",
+  "text": "Aranionja reached 100 maps played",
+  "link": "#/player/aranionja"
+ },
+ {
+  "id": "milestone:jira-jisaki:maps:50",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "Jira Jisaki: 50 maps played",
+  "text": "Jira Jisaki reached 50 maps played",
+  "link": "#/player/jira-jisaki"
+ },
+ {
+  "id": "milestone:sayupurin:mvp:100",
+  "type": "milestone",
+  "ts": 1796930009,
+  "date": "2026-12-11",
+  "title": "sayupurin: 100 MVP rounds",
+  "text": "sayupurin reached 100 MVP rounds",
+  "link": "#/player/sayupurin"
  }
 ]
