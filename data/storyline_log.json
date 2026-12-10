@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:historia:maps:50",
-  "type": "milestone",
-  "ts": 1795636777,
-  "date": "2026-11-26",
-  "title": "Historia: 50 maps played",
-  "text": "Historia reached 50 maps played",
-  "link": "#/player/historia"
- },
- {
   "id": "milestone:chiyoriinn:maps:50",
   "type": "milestone",
   "ts": 1795636777,
@@ -1798,5 +1789,14 @@
   "title": "FrinJPEG: 2500 career kills",
   "text": "FrinJPEG reached 2500 career kills",
   "link": "#/player/frinjpeg"
+ },
+ {
+  "id": "record:longestWinStreak:19",
+  "type": "record",
+  "ts": 1796940998,
+  "date": "2026-12-11",
+  "title": "New record: longest win streak",
+  "text": "Nullpoint: 19 wins in a row (Pistol Palace)",
+  "link": "#/team/nullpoint"
  }
 ]

@@ -1327,8 +1327,9 @@
      "round": 3,
      "a": "Nullpoint",
      "b": "Technomancy",
-     "sa": null,
-     "sb": null
+     "sa": 3,
+     "sb": 1,
+     "ts": 1796940991
     },
     {
      "id": 12,
