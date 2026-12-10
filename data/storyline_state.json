@@ -16,9 +16,9 @@
    "valueText": "7 overtimes"
   },
   "longestWinStreak": {
-   "value": 16,
+   "value": 17,
    "holder": "Nullpoint",
-   "valueText": "16 wins in a row"
+   "valueText": "17 wins in a row"
   },
   "mostTitlesTeam": {
    "value": 6,
@@ -2597,6 +2597,7 @@
   "record:longestWinStreak:14",
   "record:longestWinStreak:15",
   "record:longestWinStreak:16",
+  "record:longestWinStreak:17",
   "top:player:candybar-isblue:2026-10-27",
   "top:player:candybar-isblue:2026-10-29",
   "top:player:laburi:2026-10-29",

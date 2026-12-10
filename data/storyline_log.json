@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:dirfun:kills:1000",
-  "type": "milestone",
-  "ts": 1795220694,
-  "date": "2026-11-21",
-  "title": "Dirfun: 1000 career kills",
-  "text": "Dirfun reached 1000 career kills",
-  "link": "#/player/dirfun"
- },
- {
   "id": "milestone:s-gt:maps:50",
   "type": "milestone",
   "ts": 1795220694,
@@ -1798,5 +1789,14 @@
   "title": "Fruit Basket stun Nightfang Covenant",
   "text": "2-0 at Pistol Palace",
   "link": "#/match/pistol-palace/3-5"
+ },
+ {
+  "id": "record:longestWinStreak:17",
+  "type": "record",
+  "ts": 1796890112,
+  "date": "2026-12-10",
+  "title": "New record: longest win streak",
+  "text": "Nullpoint: 17 wins in a row (Pistol Palace)",
+  "link": "#/team/nullpoint"
  }
 ]
