@@ -421,8 +421,9 @@
      "round": 2,
      "a": "Masmark",
      "b": "Setting Sun",
-     "sa": null,
-     "sb": null
+     "sa": 4,
+     "sb": 2,
+     "ts": 1796897665
     },
     {
      "id": 8,
