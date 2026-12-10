@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:lita:mvp:150",
-  "type": "milestone",
-  "ts": 1795636626,
-  "date": "2026-11-26",
-  "title": "LITA: 150 MVP rounds",
-  "text": "LITA reached 150 MVP rounds",
-  "link": "#/player/lita"
- },
- {
   "id": "milestone:historia:maps:50",
   "type": "milestone",
   "ts": 1795636777,
@@ -1798,5 +1789,14 @@
   "title": "TiniiBee: 50 maps played",
   "text": "TiniiBee reached 50 maps played",
   "link": "#/player/tiniibee"
+ },
+ {
+  "id": "milestone:frinjpeg:kills:2500",
+  "type": "milestone",
+  "ts": 1796940580,
+  "date": "2026-12-11",
+  "title": "FrinJPEG: 2500 career kills",
+  "text": "FrinJPEG reached 2500 career kills",
+  "link": "#/player/frinjpeg"
  }
 ]

@@ -388,8 +388,8 @@
    "mvp": 162
   },
   "shiranami-ramune": {
-   "maps": 66,
-   "kills": 857,
+   "maps": 67,
+   "kills": 859,
    "mvp": 110
   },
   "remia-aotsuki": {
@@ -398,14 +398,14 @@
    "mvp": 119
   },
   "tsumugi-kokage": {
-   "maps": 66,
-   "kills": 948,
+   "maps": 67,
+   "kills": 952,
    "mvp": 125
   },
   "eris-suzukami": {
-   "maps": 62,
-   "kills": 950,
-   "mvp": 131
+   "maps": 63,
+   "kills": 955,
+   "mvp": 132
   },
   "plainyingying": {
    "maps": 168,
@@ -1133,27 +1133,27 @@
    "mvp": 248
   },
   "acryii": {
-   "maps": 38,
-   "kills": 670,
-   "mvp": 111
+   "maps": 39,
+   "kills": 680,
+   "mvp": 112
   },
   "kai": {
-   "maps": 160,
+   "maps": 161,
    "kills": 3063,
    "mvp": 424
   },
   "nattyuwus": {
-   "maps": 147,
-   "kills": 2657,
+   "maps": 148,
+   "kills": 2660,
    "mvp": 339
   },
   "frinjpeg": {
-   "maps": 135,
-   "kills": 2498,
+   "maps": 136,
+   "kills": 2500,
    "mvp": 308
   },
   "kael": {
-   "maps": 108,
+   "maps": 109,
    "kills": 1709,
    "mvp": 216
   },
@@ -1873,9 +1873,9 @@
    "mvp": 52
   },
   "briant": {
-   "maps": 126,
-   "kills": 2336,
-   "mvp": 331
+   "maps": 127,
+   "kills": 2338,
+   "mvp": 333
   },
   "thehidz": {
    "maps": 145,
@@ -2053,8 +2053,8 @@
    "mvp": 72
   },
   "tatsumaki-chise": {
-   "maps": 41,
-   "kills": 532,
+   "maps": 42,
+   "kills": 536,
    "mvp": 63
   },
   "ichinose-uruha": {
@@ -2588,6 +2588,7 @@
   "upset:pistol-palace:4-5",
   "upset:pistol-palace:4-6",
   "upset:pistol-palace:5-10",
+  "upset:pistol-palace:5-15",
   "upset:pistol-palace:5-9",
   "upset:pistol-palace:6-3",
   "upset:pistol-palace:6-9",
