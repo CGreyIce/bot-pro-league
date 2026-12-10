@@ -440,8 +440,9 @@
      "round": 4,
      "a": "Bluebird",
      "b": "Astral Bloom",
-     "sa": null,
-     "sb": null
+     "sa": 1,
+     "sb": 3,
+     "ts": 1796934356
     },
     {
      "id": 19,
