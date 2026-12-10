@@ -1130,8 +1130,9 @@
      "round": 3,
      "a": "Infernum E-Sports",
      "b": "Northwind",
-     "sa": null,
-     "sb": null
+     "sa": 0,
+     "sb": 2,
+     "ts": 1796939569
     },
     {
      "id": 14,
