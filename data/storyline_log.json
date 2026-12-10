@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:nikorasu:kills:1000",
-  "type": "milestone",
-  "ts": 1795221605,
-  "date": "2026-11-21",
-  "title": "Nikorasu: 1000 career kills",
-  "text": "Nikorasu reached 1000 career kills",
-  "link": "#/player/nikorasu"
- },
- {
   "id": "milestone:applezxc:mvp:100",
   "type": "milestone",
   "ts": 1795221783,
@@ -1798,5 +1789,14 @@
   "title": "DiamondOnes stun Crystal Laurels",
   "text": "3-1 at Pistol Palace",
   "link": "#/match/pistol-palace/3-13"
+ },
+ {
+  "id": "upset:pistol-palace:3-15",
+  "type": "upset",
+  "ts": 1796912572,
+  "date": "2026-12-10",
+  "title": "Divide&Conquer stun Kiedz",
+  "text": "2-0 at Pistol Palace",
+  "link": "#/match/pistol-palace/3-15"
  }
 ]

@@ -583,6 +583,47 @@
      "round": 3,
      "a": "Kiedz",
      "b": "Divide&Conquer",
+     "sa": 0,
+     "sb": 2,
+     "ts": 1796912572
+    },
+    {
+     "id": 16,
+     "round": 4,
+     "a": "Fruit Basket",
+     "b": "Solstice",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 17,
+     "round": 4,
+     "a": "Masmark",
+     "b": "DiamondOnes",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 18,
+     "round": 4,
+     "a": "Aspire",
+     "b": "Setting Sun",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 19,
+     "round": 4,
+     "a": "Divide&Conquer",
+     "b": "Nightfang Covenant",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 20,
+     "round": 4,
+     "a": "Crystal Laurels",
+     "b": "Kiedz",
      "sa": null,
      "sb": null
     }
