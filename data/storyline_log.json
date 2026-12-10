@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:jaelyo:kills:1000",
-  "type": "milestone",
-  "ts": 1795221241,
-  "date": "2026-11-21",
-  "title": "jaelyo: 1000 career kills",
-  "text": "jaelyo reached 1000 career kills",
-  "link": "#/player/jaelyo"
- },
- {
   "id": "milestone:niito:maps:50",
   "type": "milestone",
   "ts": 1795221356,
@@ -1798,5 +1789,14 @@
   "title": "Wraithborne stun Sacred Raven",
   "text": "7-5 at Pistol Palace",
   "link": "#/match/pistol-palace/1-10"
+ },
+ {
+  "id": "upset:pistol-palace:2-7",
+  "type": "upset",
+  "ts": 1796895536,
+  "date": "2026-12-10",
+  "title": "Raven Song stun G.I. Jokes",
+  "text": "2-0 at Pistol Palace",
+  "link": "#/match/pistol-palace/2-7"
  }
 ]
