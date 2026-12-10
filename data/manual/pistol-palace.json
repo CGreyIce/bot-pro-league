@@ -1480,8 +1480,9 @@
      "round": 4,
      "a": "Special Forces",
      "b": "Mourningstar",
-     "sa": null,
-     "sb": null
+     "sa": 0,
+     "sb": 2,
+     "ts": 1796946426
     },
     {
      "id": 19,
