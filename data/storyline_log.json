@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:resent:maps:50",
-  "type": "milestone",
-  "ts": 1795636971,
-  "date": "2026-11-26",
-  "title": "Resent: 50 maps played",
-  "text": "Resent reached 50 maps played",
-  "link": "#/player/resent"
- },
- {
   "id": "milestone:adrina-ii:maps:50",
   "type": "milestone",
   "ts": 1795636971,
@@ -1798,5 +1789,14 @@
   "title": "VanixEvans: 100 maps played",
   "text": "VanixEvans reached 100 maps played",
   "link": "#/player/vanixevans"
+ },
+ {
+  "id": "milestone:miyaleile:maps:50",
+  "type": "milestone",
+  "ts": 1796944613,
+  "date": "2026-12-11",
+  "title": "MiyaLeile: 50 maps played",
+  "text": "MiyaLeile reached 50 maps played",
+  "link": "#/player/miyaleile"
  }
 ]

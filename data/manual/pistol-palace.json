@@ -1220,8 +1220,9 @@
      "round": 4,
      "a": "Northwind",
      "b": "Neverland",
-     "sa": null,
-     "sb": null
+     "sa": 3,
+     "sb": 1,
+     "ts": 1796944604
     },
     {
      "id": 19,
