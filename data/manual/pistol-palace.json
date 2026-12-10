@@ -652,8 +652,9 @@
      "round": 1,
      "a": "Artisian",
      "b": "99Lives",
-     "sa": null,
-     "sb": null
+     "sa": 2,
+     "sb": 0,
+     "ts": 1796889842
     },
     {
      "id": 2,
