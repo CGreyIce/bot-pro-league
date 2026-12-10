@@ -99,8 +99,9 @@
      "round": 2,
      "a": "division20",
      "b": "Eiromancers",
-     "sa": null,
-     "sb": null
+     "sa": 4,
+     "sb": 2,
+     "ts": 1796893869
     },
     {
      "id": 10,
