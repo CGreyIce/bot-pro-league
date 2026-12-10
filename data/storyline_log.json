@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:s-gt:maps:50",
-  "type": "milestone",
-  "ts": 1795220694,
-  "date": "2026-11-21",
-  "title": "S.GT: 50 maps played",
-  "text": "S.GT reached 50 maps played",
-  "link": "#/player/s-gt"
- },
- {
   "id": "milestone:elfy-mint:mvp:150",
   "type": "milestone",
   "ts": 1795220955,
@@ -1798,5 +1789,14 @@
   "title": "New record: longest win streak",
   "text": "Nullpoint: 17 wins in a row (Pistol Palace)",
   "link": "#/team/nullpoint"
+ },
+ {
+  "id": "upset:pistol-palace:6-3",
+  "type": "upset",
+  "ts": 1796890730,
+  "date": "2026-12-10",
+  "title": "Team Neverseen stun entity",
+  "text": "4-2 at Pistol Palace",
+  "link": "#/match/pistol-palace/6-3"
  }
 ]
