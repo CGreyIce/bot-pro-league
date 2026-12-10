@@ -183,27 +183,27 @@
    "mvp": 379
   },
   "solaonix": {
-   "maps": 163,
+   "maps": 164,
    "kills": 3222,
    "mvp": 443
   },
   "dumbo": {
-   "maps": 57,
-   "kills": 1015,
+   "maps": 58,
+   "kills": 1017,
    "mvp": 146
   },
   "tortillaroll": {
-   "maps": 80,
-   "kills": 1407,
-   "mvp": 189
+   "maps": 81,
+   "kills": 1412,
+   "mvp": 190
   },
   "kisaragi-ren": {
-   "maps": 51,
-   "kills": 765,
-   "mvp": 101
+   "maps": 52,
+   "kills": 768,
+   "mvp": 102
   },
   "angelxaim": {
-   "maps": 96,
+   "maps": 97,
    "kills": 1541,
    "mvp": 204
   },
@@ -408,28 +408,28 @@
    "mvp": 132
   },
   "plainyingying": {
-   "maps": 168,
-   "kills": 3200,
+   "maps": 169,
+   "kills": 3201,
    "mvp": 435
   },
   "fleurcoz": {
-   "maps": 105,
+   "maps": 106,
    "kills": 1891,
    "mvp": 246
   },
   "winda": {
-   "maps": 170,
-   "kills": 3105,
+   "maps": 171,
+   "kills": 3107,
    "mvp": 432
   },
   "lumpydayo": {
-   "maps": 109,
+   "maps": 110,
    "kills": 1924,
    "mvp": 263
   },
   "venicec": {
-   "maps": 99,
-   "kills": 1597,
+   "maps": 100,
+   "kills": 1598,
    "mvp": 170
   },
   "beyouna": {
@@ -2586,6 +2586,7 @@
   "upset:pistol-palace:3-8",
   "upset:pistol-palace:4-14",
   "upset:pistol-palace:4-17",
+  "upset:pistol-palace:4-18",
   "upset:pistol-palace:4-5",
   "upset:pistol-palace:4-6",
   "upset:pistol-palace:5-10",
