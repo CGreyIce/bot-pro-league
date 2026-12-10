@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:laavv:kills:1000",
-  "type": "milestone",
-  "ts": 1795636626,
-  "date": "2026-11-26",
-  "title": "laavv._: 1000 career kills",
-  "text": "laavv._ reached 1000 career kills",
-  "link": "#/player/laavv"
- },
- {
-  "id": "milestone:solec:kills:1000",
-  "type": "milestone",
-  "ts": 1795636626,
-  "date": "2026-11-26",
-  "title": "Solec: 1000 career kills",
-  "text": "Solec reached 1000 career kills",
-  "link": "#/player/solec"
- },
- {
   "id": "milestone:solec:mvp:150",
   "type": "milestone",
   "ts": 1795636626,
@@ -1798,5 +1780,23 @@
   "title": "AltheaVT: 100 maps played",
   "text": "AltheaVT reached 100 maps played",
   "link": "#/player/altheavt"
+ },
+ {
+  "id": "milestone:jaelyo:maps:150",
+  "type": "milestone",
+  "ts": 1796936126,
+  "date": "2026-12-11",
+  "title": "jaelyo: 150 maps played",
+  "text": "jaelyo reached 150 maps played",
+  "link": "#/player/jaelyo"
+ },
+ {
+  "id": "milestone:jaelyo:mvp:400",
+  "type": "milestone",
+  "ts": 1796936126,
+  "date": "2026-12-11",
+  "title": "jaelyo: 400 MVP rounds",
+  "text": "jaelyo reached 400 MVP rounds",
+  "link": "#/player/jaelyo"
  }
 ]

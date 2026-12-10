@@ -700,8 +700,9 @@
      "round": 4,
      "a": "Aspire",
      "b": "Setting Sun",
-     "sa": null,
-     "sb": null
+     "sa": 1,
+     "sb": 3,
+     "ts": 1796936119
     },
     {
      "id": 19,
