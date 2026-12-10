@@ -359,8 +359,9 @@
      "round": 3,
      "a": "Astral Bloom",
      "b": "New Jade",
-     "sa": null,
-     "sb": null
+     "sa": 3,
+     "sb": 1,
+     "ts": 1796908956
     },
     {
      "id": 15,
