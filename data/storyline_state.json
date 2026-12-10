@@ -508,27 +508,27 @@
    "mvp": 138
   },
   "ziweiv": {
-   "maps": 161,
-   "kills": 2886,
+   "maps": 162,
+   "kills": 2888,
    "mvp": 379
   },
   "sakuta": {
-   "maps": 142,
-   "kills": 2655,
-   "mvp": 340
+   "maps": 143,
+   "kills": 2657,
+   "mvp": 341
   },
   "heavenweeps": {
-   "maps": 71,
-   "kills": 939,
+   "maps": 72,
+   "kills": 940,
    "mvp": 115
   },
   "miorine": {
-   "maps": 131,
-   "kills": 2263,
-   "mvp": 298
+   "maps": 132,
+   "kills": 2268,
+   "mvp": 299
   },
   "decrease": {
-   "maps": 156,
+   "maps": 157,
    "kills": 2806,
    "mvp": 342
   },
@@ -633,28 +633,28 @@
    "mvp": 320
   },
   "mike": {
-   "maps": 133,
+   "maps": 134,
    "kills": 2717,
    "mvp": 357
   },
   "ryker-sterling": {
-   "maps": 79,
+   "maps": 80,
    "kills": 1358,
    "mvp": 184
   },
   "yerm": {
-   "maps": 71,
-   "kills": 1144,
+   "maps": 72,
+   "kills": 1145,
    "mvp": 152
   },
   "xrela": {
-   "maps": 65,
-   "kills": 976,
+   "maps": 66,
+   "kills": 977,
    "mvp": 122
   },
   "xjavyz": {
-   "maps": 83,
-   "kills": 1451,
+   "maps": 84,
+   "kills": 1453,
    "mvp": 198
   },
   "cassiopeiarawr": {
@@ -2590,6 +2590,7 @@
   "upset:pistol-palace:5-10",
   "upset:pistol-palace:5-15",
   "upset:pistol-palace:5-9",
+  "upset:pistol-palace:6-15",
   "upset:pistol-palace:6-3",
   "upset:pistol-palace:6-9",
   "upset:second-wind-invitational-i:1-12",
@@ -2675,6 +2676,7 @@
   "upset:pistol-palace:3-15",
   "upset:pistol-palace:3-4",
   "upset:pistol-palace:3-5",
+  "upset:pistol-palace:6-15",
   "upset:pistol-palace:6-3",
   "upset:the-heritage-cup:1-10",
   "upset:the-heritage-cup:1-11"

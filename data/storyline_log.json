@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:siddnely:maps:50",
-  "type": "milestone",
-  "ts": 1795636777,
-  "date": "2026-11-26",
-  "title": "siddnely: 50 maps played",
-  "text": "siddnely reached 50 maps played",
-  "link": "#/player/siddnely"
- },
- {
   "id": "milestone:siddnely:mvp:100",
   "type": "milestone",
   "ts": 1795636777,
@@ -1798,5 +1789,14 @@
   "title": "Niito: 150 maps played",
   "text": "Niito reached 150 maps played",
   "link": "#/player/niito"
+ },
+ {
+  "id": "upset:pistol-palace:6-15",
+  "type": "upset",
+  "ts": 1796942270,
+  "date": "2026-12-11",
+  "title": "Cyanide stun entity",
+  "text": "2-0 at Pistol Palace",
+  "link": "#/match/pistol-palace/6-15"
  }
 ]
