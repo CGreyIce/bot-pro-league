@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:rethnap:maps:50",
-  "type": "milestone",
-  "ts": 1795221605,
-  "date": "2026-11-21",
-  "title": "Rethnap: 50 maps played",
-  "text": "Rethnap reached 50 maps played",
-  "link": "#/player/rethnap"
- },
- {
   "id": "milestone:luciddoob:maps:50",
   "type": "milestone",
   "ts": 1795221605,
@@ -1798,5 +1789,14 @@
   "title": "Raven Song stun Aimpunch",
   "text": "4-2 at Pistol Palace",
   "link": "#/match/pistol-palace/2-11"
+ },
+ {
+  "id": "upset:pistol-palace:3-12",
+  "type": "upset",
+  "ts": 1796911168,
+  "date": "2026-12-10",
+  "title": "Solstice stun Setting Sun",
+  "text": "5-3 at Pistol Palace",
+  "link": "#/match/pistol-palace/3-12"
  }
 ]

@@ -556,8 +556,9 @@
      "round": 3,
      "a": "Solstice",
      "b": "Setting Sun",
-     "sa": null,
-     "sb": null
+     "sa": 5,
+     "sb": 3,
+     "ts": 1796911168
     },
     {
      "id": 13,
