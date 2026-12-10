@@ -1336,8 +1336,9 @@
      "round": 3,
      "a": "Artisian",
      "b": "Aetherline",
-     "sa": null,
-     "sb": null
+     "sa": 0,
+     "sb": 2,
+     "ts": 1796941327
     },
     {
      "id": 13,
