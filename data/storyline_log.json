@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:sakami:mvp:100",
-  "type": "milestone",
-  "ts": 1795221053,
-  "date": "2026-11-21",
-  "title": "Sakami: 100 MVP rounds",
-  "text": "Sakami reached 100 MVP rounds",
-  "link": "#/player/sakami"
- },
- {
   "id": "milestone:jaelyo:kills:1000",
   "type": "milestone",
   "ts": 1795221241,
@@ -1798,5 +1789,14 @@
   "title": "Ember Wolves stun Flood Flashers",
   "text": "3-1 at Pistol Palace",
   "link": "#/match/pistol-palace/1-7"
+ },
+ {
+  "id": "upset:pistol-palace:1-10",
+  "type": "upset",
+  "ts": 1796895130,
+  "date": "2026-12-10",
+  "title": "Wraithborne stun Sacred Raven",
+  "text": "7-5 at Pistol Palace",
+  "link": "#/match/pistol-palace/1-10"
  }
 ]
