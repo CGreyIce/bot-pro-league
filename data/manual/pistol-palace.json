@@ -591,8 +591,9 @@
      "round": 2,
      "a": "BeeHyve",
      "b": "Syzygy",
-     "sa": null,
-     "sb": null
+     "sa": 4,
+     "sb": 2,
+     "ts": 1796899643
     },
     {
      "id": 8,
