@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:solec:mvp:150",
-  "type": "milestone",
-  "ts": 1795636626,
-  "date": "2026-11-26",
-  "title": "Solec: 150 MVP rounds",
-  "text": "Solec reached 150 MVP rounds",
-  "link": "#/player/solec"
- },
- {
   "id": "milestone:lita:mvp:150",
   "type": "milestone",
   "ts": 1795636626,
@@ -1798,5 +1789,14 @@
   "title": "jaelyo: 400 MVP rounds",
   "text": "jaelyo reached 400 MVP rounds",
   "link": "#/player/jaelyo"
+ },
+ {
+  "id": "milestone:tiniibee:maps:50",
+  "type": "milestone",
+  "ts": 1796937491,
+  "date": "2026-12-11",
+  "title": "TiniiBee: 50 maps played",
+  "text": "TiniiBee reached 50 maps played",
+  "link": "#/player/tiniibee"
  }
 ]
