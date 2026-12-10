@@ -609,8 +609,9 @@
      "round": 2,
      "a": "degree",
      "b": "Lemon Tree",
-     "sa": null,
-     "sb": null
+     "sa": 0,
+     "sb": 2,
+     "ts": 1796900648
     },
     {
      "id": 10,
