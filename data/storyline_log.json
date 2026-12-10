@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:l1feless:kills:1000",
-  "type": "milestone",
-  "ts": 1795636626,
-  "date": "2026-11-26",
-  "title": "l1feless: 1000 career kills",
-  "text": "l1feless reached 1000 career kills",
-  "link": "#/player/l1feless"
- },
- {
-  "id": "milestone:l1feless:mvp:150",
-  "type": "milestone",
-  "ts": 1795636626,
-  "date": "2026-11-26",
-  "title": "l1feless: 150 MVP rounds",
-  "text": "l1feless reached 150 MVP rounds",
-  "link": "#/player/l1feless"
- },
- {
   "id": "milestone:4twnty:kills:1000",
   "type": "milestone",
   "ts": 1795636626,
@@ -1798,5 +1780,23 @@
   "title": "0v3 stun G.I. Jokes",
   "text": "2-0 at Pistol Palace",
   "link": "#/match/pistol-palace/2-19"
+ },
+ {
+  "id": "milestone:mango:maps:150",
+  "type": "milestone",
+  "ts": 1796935287,
+  "date": "2026-12-11",
+  "title": "Mango: 150 maps played",
+  "text": "Mango reached 150 maps played",
+  "link": "#/player/mango"
+ },
+ {
+  "id": "milestone:spinafex:maps:50",
+  "type": "milestone",
+  "ts": 1796935287,
+  "date": "2026-12-11",
+  "title": "Spinafex: 50 maps played",
+  "text": "Spinafex reached 50 maps played",
+  "link": "#/player/spinafex"
  }
 ]

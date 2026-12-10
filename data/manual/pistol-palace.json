@@ -682,8 +682,9 @@
      "round": 4,
      "a": "Fruit Basket",
      "b": "Solstice",
-     "sa": null,
-     "sb": null
+     "sa": 0,
+     "sb": 2,
+     "ts": 1796935279
     },
     {
      "id": 17,
