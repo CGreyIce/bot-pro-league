@@ -1213,8 +1213,8 @@
    "mvp": 297
   },
   "raviaseir": {
-   "maps": 98,
-   "kills": 1563,
+   "maps": 99,
+   "kills": 1565,
    "mvp": 270
   },
   "ostc-x": {
@@ -1248,8 +1248,8 @@
    "mvp": 203
   },
   "twentyrosie": {
-   "maps": 109,
-   "kills": 1689,
+   "maps": 110,
+   "kills": 1690,
    "mvp": 242
   },
   "obvmx": {
@@ -1513,18 +1513,18 @@
    "mvp": 36
   },
   "skiazelle": {
-   "maps": 77,
+   "maps": 78,
    "kills": 1196,
    "mvp": 183
   },
   "kaikaijins": {
-   "maps": 82,
+   "maps": 83,
    "kills": 1226,
    "mvp": 161
   },
   "yuvirei": {
-   "maps": 34,
-   "kills": 456,
+   "maps": 35,
+   "kills": 457,
    "mvp": 50
   },
   "just-ansel": {
@@ -1658,8 +1658,8 @@
    "mvp": 102
   },
   "prophocy": {
-   "maps": 81,
-   "kills": 1094,
+   "maps": 82,
+   "kills": 1097,
    "mvp": 125
   },
   "yakumo-beni": {
@@ -1913,8 +1913,8 @@
    "mvp": 124
   },
   "pattsuu": {
-   "maps": 41,
-   "kills": 607,
+   "maps": 42,
+   "kills": 609,
    "mvp": 88
   },
   "morisottovt": {
@@ -1963,7 +1963,7 @@
    "mvp": 100
   },
   "voidnw": {
-   "maps": 40,
+   "maps": 41,
    "kills": 605,
    "mvp": 99
   },
@@ -1988,9 +1988,9 @@
    "mvp": 99
   },
   "rattecs": {
-   "maps": 43,
-   "kills": 551,
-   "mvp": 72
+   "maps": 44,
+   "kills": 554,
+   "mvp": 73
   },
   "amayui-moka": {
    "maps": 42,
@@ -2128,9 +2128,9 @@
    "mvp": 50
   },
   "rihsuri": {
-   "maps": 31,
-   "kills": 477,
-   "mvp": 70
+   "maps": 32,
+   "kills": 479,
+   "mvp": 71
   },
   "codedecho": {
    "maps": 44,
@@ -2557,6 +2557,7 @@
   "upset:pistol-palace:1-16",
   "upset:pistol-palace:1-19",
   "upset:pistol-palace:1-2",
+  "upset:pistol-palace:1-20",
   "upset:pistol-palace:1-3",
   "upset:pistol-palace:1-5",
   "upset:pistol-palace:1-7",
