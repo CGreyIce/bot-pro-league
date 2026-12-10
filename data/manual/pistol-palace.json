@@ -688,6 +688,47 @@
      "round": 1,
      "a": "Technomancy",
      "b": "Cyanide",
+     "sa": 3,
+     "sb": 1,
+     "ts": 1796891828
+    },
+    {
+     "id": 6,
+     "round": 2,
+     "a": "Artisian",
+     "b": "Nullpoint",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 7,
+     "round": 2,
+     "a": "Aetherline",
+     "b": "Technomancy",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 8,
+     "round": 2,
+     "a": "Team Neverseen",
+     "b": "99Lives",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 9,
+     "round": 2,
+     "a": "entity",
+     "b": "Mourningstar",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 10,
+     "round": 2,
+     "a": "Special Forces",
+     "b": "Cyanide",
      "sa": null,
      "sb": null
     }
