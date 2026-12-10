@@ -126,8 +126,9 @@
      "round": 3,
      "a": "Ember Wolves",
      "b": "Aeternum",
-     "sa": null,
-     "sb": null
+     "sa": 2,
+     "sb": 0,
+     "ts": 1796905412
     },
     {
      "id": 13,
