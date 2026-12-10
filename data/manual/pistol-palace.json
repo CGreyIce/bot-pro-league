@@ -915,8 +915,9 @@
      "round": 3,
      "a": "Lemon Tree",
      "b": "The Nomads",
-     "sa": null,
-     "sb": null
+     "sa": 2,
+     "sb": 0,
+     "ts": 1796937995
     },
     {
      "id": 14,
