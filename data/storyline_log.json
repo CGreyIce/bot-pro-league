@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:appleorangepear:kills:1000",
-  "type": "milestone",
-  "ts": 1795636626,
-  "date": "2026-11-26",
-  "title": "AppleOrangePear: 1000 career kills",
-  "text": "AppleOrangePear reached 1000 career kills",
-  "link": "#/player/appleorangepear"
- },
- {
   "id": "milestone:appleorangepear:mvp:150",
   "type": "milestone",
   "ts": 1795636626,
@@ -1798,5 +1789,14 @@
   "title": "Suzuyunn: 150 MVP rounds",
   "text": "Suzuyunn reached 150 MVP rounds",
   "link": "#/player/suzuyunn"
+ },
+ {
+  "id": "milestone:akanersvt:mvp:200",
+  "type": "milestone",
+  "ts": 1796933612,
+  "date": "2026-12-11",
+  "title": "AkanersVT: 200 MVP rounds",
+  "text": "AkanersVT reached 200 MVP rounds",
+  "link": "#/player/akanersvt"
  }
 ]
