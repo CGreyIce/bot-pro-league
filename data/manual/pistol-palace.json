@@ -180,8 +180,9 @@
      "round": 4,
      "a": "Sacred Raven",
      "b": "Alcheministry",
-     "sa": null,
-     "sb": null
+     "sa": 2,
+     "sb": 0,
+     "ts": 1796931547
     },
     {
      "id": 19,
