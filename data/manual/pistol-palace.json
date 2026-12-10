@@ -242,8 +242,9 @@
      "round": 2,
      "a": "Aimpunch",
      "b": "Bluebird",
-     "sa": null,
-     "sb": null
+     "sa": 2,
+     "sb": 0,
+     "ts": 1796895329
     },
     {
      "id": 7,
