@@ -554,8 +554,9 @@
      "round": 1,
      "a": "Infernum E-Sports",
      "b": "Nightshade",
-     "sa": null,
-     "sb": null
+     "sa": 5,
+     "sb": 3,
+     "ts": 1796889132
     },
     {
      "id": 5,
