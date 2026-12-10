@@ -269,8 +269,9 @@
      "round": 2,
      "a": "Astral Bloom",
      "b": "Caelum Scala",
-     "sa": null,
-     "sb": null
+     "sa": 3,
+     "sb": 1,
+     "ts": 1796896291
     },
     {
      "id": 10,
