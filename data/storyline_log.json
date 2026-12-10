@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:4twnty:kills:1000",
-  "type": "milestone",
-  "ts": 1795636626,
-  "date": "2026-11-26",
-  "title": "4twnty: 1000 career kills",
-  "text": "4twnty reached 1000 career kills",
-  "link": "#/player/4twnty"
- },
- {
   "id": "milestone:laavv:kills:1000",
   "type": "milestone",
   "ts": 1795636626,
@@ -1798,5 +1789,14 @@
   "title": "Spinafex: 50 maps played",
   "text": "Spinafex reached 50 maps played",
   "link": "#/player/spinafex"
+ },
+ {
+  "id": "milestone:altheavt:maps:100",
+  "type": "milestone",
+  "ts": 1796935751,
+  "date": "2026-12-11",
+  "title": "AltheaVT: 100 maps played",
+  "text": "AltheaVT reached 100 maps played",
+  "link": "#/player/altheavt"
  }
 ]

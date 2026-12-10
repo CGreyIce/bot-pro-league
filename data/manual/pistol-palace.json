@@ -691,8 +691,9 @@
      "round": 4,
      "a": "Masmark",
      "b": "DiamondOnes",
-     "sa": null,
-     "sb": null
+     "sa": 3,
+     "sb": 1,
+     "ts": 1796935743
     },
     {
      "id": 18,
