@@ -1528,27 +1528,27 @@
    "mvp": 50
   },
   "just-ansel": {
-   "maps": 72,
-   "kills": 1048,
+   "maps": 73,
+   "kills": 1049,
    "mvp": 171
   },
   "yarimell": {
-   "maps": 64,
-   "kills": 872,
+   "maps": 65,
+   "kills": 873,
    "mvp": 102
   },
   "karasu": {
-   "maps": 84,
+   "maps": 85,
    "kills": 1480,
    "mvp": 250
   },
   "dazeido": {
-   "maps": 59,
-   "kills": 830,
+   "maps": 60,
+   "kills": 836,
    "mvp": 114
   },
   "shita1m": {
-   "maps": 35,
+   "maps": 36,
    "kills": 550,
    "mvp": 74
   },
@@ -2148,27 +2148,27 @@
    "mvp": 114
   },
   "xyrren": {
-   "maps": 124,
+   "maps": 125,
    "kills": 2100,
    "mvp": 256
   },
   "ayanowot": {
-   "maps": 62,
-   "kills": 819,
-   "mvp": 105
+   "maps": 63,
+   "kills": 824,
+   "mvp": 106
   },
   "akuluvr": {
-   "maps": 93,
-   "kills": 1555,
-   "mvp": 195
+   "maps": 94,
+   "kills": 1559,
+   "mvp": 196
   },
   "sengjung123": {
-   "maps": 27,
-   "kills": 436,
+   "maps": 28,
+   "kills": 437,
    "mvp": 69
   },
   "leachubby": {
-   "maps": 172,
+   "maps": 173,
    "kills": 3228,
    "mvp": 436
   },
@@ -2584,6 +2584,7 @@
   "upset:pistol-palace:3-5",
   "upset:pistol-palace:3-7",
   "upset:pistol-palace:3-8",
+  "upset:pistol-palace:4-14",
   "upset:pistol-palace:4-5",
   "upset:pistol-palace:4-6",
   "upset:pistol-palace:5-10",
