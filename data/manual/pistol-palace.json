@@ -565,8 +565,9 @@
      "round": 3,
      "a": "DiamondOnes",
      "b": "Crystal Laurels",
-     "sa": null,
-     "sb": null
+     "sa": 3,
+     "sb": 1,
+     "ts": 1796911653
     },
     {
      "id": 14,

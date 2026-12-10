@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:luciddoob:maps:50",
-  "type": "milestone",
-  "ts": 1795221605,
-  "date": "2026-11-21",
-  "title": "luciddoob: 50 maps played",
-  "text": "luciddoob reached 50 maps played",
-  "link": "#/player/luciddoob"
- },
- {
   "id": "milestone:nikorasu:kills:1000",
   "type": "milestone",
   "ts": 1795221605,
@@ -1798,5 +1789,14 @@
   "title": "Solstice stun Setting Sun",
   "text": "5-3 at Pistol Palace",
   "link": "#/match/pistol-palace/3-12"
+ },
+ {
+  "id": "upset:pistol-palace:3-13",
+  "type": "upset",
+  "ts": 1796911653,
+  "date": "2026-12-10",
+  "title": "DiamondOnes stun Crystal Laurels",
+  "text": "3-1 at Pistol Palace",
+  "link": "#/match/pistol-palace/3-13"
  }
 ]
