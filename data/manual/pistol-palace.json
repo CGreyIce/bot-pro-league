@@ -969,8 +969,9 @@
      "round": 4,
      "a": "degree",
      "b": "The Nomads",
-     "sa": null,
-     "sb": null
+     "sa": 0,
+     "sb": 2,
+     "ts": 1796943245
     },
     {
      "id": 20,

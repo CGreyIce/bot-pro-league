@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:simply-perezoso:maps:50",
-  "type": "milestone",
-  "ts": 1795636971,
-  "date": "2026-11-26",
-  "title": "simply_perezoso: 50 maps played",
-  "text": "simply_perezoso reached 50 maps played",
-  "link": "#/player/simply-perezoso"
- },
- {
   "id": "milestone:resent:maps:50",
   "type": "milestone",
   "ts": 1795636971,
@@ -1798,5 +1789,14 @@
   "title": "VeniceC: 100 maps played",
   "text": "VeniceC reached 100 maps played",
   "link": "#/player/venicec"
+ },
+ {
+  "id": "milestone:vanixevans:maps:100",
+  "type": "milestone",
+  "ts": 1796943254,
+  "date": "2026-12-11",
+  "title": "VanixEvans: 100 maps played",
+  "text": "VanixEvans reached 100 maps played",
+  "link": "#/player/vanixevans"
  }
 ]
