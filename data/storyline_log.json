@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:luciddoob:mvp:100",
-  "type": "milestone",
-  "ts": 1795636349,
-  "date": "2026-11-26",
-  "title": "luciddoob: 100 MVP rounds",
-  "text": "luciddoob reached 100 MVP rounds",
-  "link": "#/player/luciddoob"
- },
- {
-  "id": "milestone:nikorasu:mvp:150",
-  "type": "milestone",
-  "ts": 1795636349,
-  "date": "2026-11-26",
-  "title": "Nikorasu: 150 MVP rounds",
-  "text": "Nikorasu reached 150 MVP rounds",
-  "link": "#/player/nikorasu"
- },
- {
   "id": "milestone:appleorangepear:kills:1000",
   "type": "milestone",
   "ts": 1795636626,
@@ -1798,5 +1780,23 @@
   "title": "sayupurin: 100 MVP rounds",
   "text": "sayupurin reached 100 MVP rounds",
   "link": "#/player/sayupurin"
+ },
+ {
+  "id": "upset:pistol-palace:1-19",
+  "type": "upset",
+  "ts": 1796932145,
+  "date": "2026-12-11",
+  "title": "Aeternum stun Flood Flashers",
+  "text": "4-2 at Pistol Palace",
+  "link": "#/match/pistol-palace/1-19"
+ },
+ {
+  "id": "milestone:suzuyunn:mvp:150",
+  "type": "milestone",
+  "ts": 1796932154,
+  "date": "2026-12-11",
+  "title": "Suzuyunn: 150 MVP rounds",
+  "text": "Suzuyunn reached 150 MVP rounds",
+  "link": "#/player/suzuyunn"
  }
 ]
