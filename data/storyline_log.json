@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:elfy-mint:mvp:150",
-  "type": "milestone",
-  "ts": 1795220955,
-  "date": "2026-11-21",
-  "title": "Elfy Mint: 150 MVP rounds",
-  "text": "Elfy Mint reached 150 MVP rounds",
-  "link": "#/player/elfy-mint"
- },
- {
   "id": "milestone:sakami:mvp:100",
   "type": "milestone",
   "ts": 1795221053,
@@ -1798,5 +1789,14 @@
   "title": "Team Neverseen stun entity",
   "text": "4-2 at Pistol Palace",
   "link": "#/match/pistol-palace/6-3"
+ },
+ {
+  "id": "upset:pistol-palace:1-7",
+  "type": "upset",
+  "ts": 1796892580,
+  "date": "2026-12-10",
+  "title": "Ember Wolves stun Flood Flashers",
+  "text": "3-1 at Pistol Palace",
+  "link": "#/match/pistol-palace/1-7"
  }
 ]

@@ -81,8 +81,9 @@
      "round": 2,
      "a": "Ember Wolves",
      "b": "Flood Flashers",
-     "sa": null,
-     "sb": null
+     "sa": 3,
+     "sb": 1,
+     "ts": 1796892580
     },
     {
      "id": 8,
