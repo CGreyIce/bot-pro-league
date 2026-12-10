@@ -618,6 +618,47 @@
      "round": 2,
      "a": "PepegaX",
      "b": "The Gigarage",
+     "sa": 2,
+     "sb": 4,
+     "ts": 1796901237
+    },
+    {
+     "id": 11,
+     "round": 3,
+     "a": "BeeHyve",
+     "b": "5PERCENT",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 12,
+     "round": 3,
+     "a": "The Gigarage",
+     "b": "Bloom E-Sports",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 13,
+     "round": 3,
+     "a": "Lemon Tree",
+     "b": "The Nomads",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 14,
+     "round": 3,
+     "a": "Apex Space Station",
+     "b": "Syzygy",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 15,
+     "round": 3,
+     "a": "degree",
+     "b": "PepegaX",
      "sa": null,
      "sb": null
     }
