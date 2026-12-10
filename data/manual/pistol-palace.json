@@ -600,8 +600,9 @@
      "round": 2,
      "a": "The Nomads",
      "b": "Bloom E-Sports",
-     "sa": null,
-     "sb": null
+     "sa": 3,
+     "sb": 5,
+     "ts": 1796900359
     },
     {
      "id": 9,
