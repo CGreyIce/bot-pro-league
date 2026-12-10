@@ -83,7 +83,7 @@ def compute_records(data):
     recs = {}
     hs = topk = topot = None
     for tr in T:
-        if tr.get("playerStats") is False:          # team results only (Pistol Palace): not on the Records page
+        if tr.get("playerStats") is False or (tr.get("rules") or {}).get("maxRounds", 24) < 24:   # MR1 (Pistol Palace): not on the Records page
             continue
         for ref, rtitle, st, m in _iter_matches(tr):
             if not _played(m):
@@ -618,10 +618,12 @@ class Storylines:
                 left = sum(1 for st in groups for rd in st["rounds"] for m in rd["matches"] if not m.get("w"))
                 total = max(totals.get(st["id"], 5) for st in groups)
                 lo, hi = min(cur), max(cur)
+                ov_n = next((len(s.get("teams") or []) for s in man.get("stages", []) if s.get("autoSeed") == "overall"), 0)
                 cards.append({"kind": "live", "label": "On now", "title": _clean(tr["name"]),
                               "text": f"Group stage: {left} match{'es' if left != 1 else ''} to play "
                                       + (f"(round {lo} of {total})" if lo == hi else f"(groups between round {lo} and {hi} of {total})")
-                                      + (". Top 2 in each group reach the playoffs." if po else
+                                      + (f". The top {ov_n} on the overall table reach the playoffs." if ov_n else
+                                         ". Top 2 in each group reach the playoffs." if po else
                                          f". The top {tr['leaderboard'].get('perGroup', 2)} of each group make the final leaderboard."
                                          if tr.get("leaderboard") else "."),
                               "link": f"#/tournament/{tr['slug']}"})

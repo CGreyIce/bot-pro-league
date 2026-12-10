@@ -96,7 +96,7 @@ def _top20_no1(articles, year):
 def best_upset(tournaments, year):
     best = None
     for tr in tournaments:
-        if not (tr.get("date") or "").startswith(str(year)) or not tr.get("champion"):
+        if not (tr.get("date") or "").startswith(str(year)) or not tr.get("champion") or (tr.get("rules") or {}).get("maxRounds", 24) < 24:   # MR1: coin flips
             continue
         for ref, m in _matches(tr):
             if m.get("w") not in (1, 2) or "(bye)" in (m.get("a"), m.get("b")):
@@ -118,7 +118,7 @@ def best_upset(tournaments, year):
 def player_of_month(tournaments, by_slug):
     agg = defaultdict(lambda: defaultdict(lambda: {"maps": 0, "rt": 0.0, "team": ""}))
     for tr in tournaments:
-        if tr.get("playerStats") is False:          # team results only (Pistol Palace)
+        if tr.get("playerStats") is False or (tr.get("rules") or {}).get("maxRounds", 24) < 24:   # MR1 (Pistol Palace): 2-round ratings would swamp a month
             continue
         for _, m in _matches(tr):
             maps = (m.get("stats") or {}).get("maps") or []

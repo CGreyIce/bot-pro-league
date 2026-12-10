@@ -193,6 +193,7 @@ def process_manual(raw, team_map, alias):
         **({"overall": _lb_out(raw["overall"], resolve)} if raw.get("overall") else {}),   # one table, top n to the playoff
         **({"rules": raw["rules"]} if raw.get("rules") else {}),                          # the event's own match rules (BPL Bots)
         **({"playerStats": False} if raw.get("playerStats") is False else {}),            # team results only
+        **({"ratingWeight": raw["ratingWeight"]} if raw.get("ratingWeight") is not None else {}),   # Rating Points x this (elo.py)
         "advancePerGroup": raw.get("advancePerGroup"),   # self-seeding playoff: how many per group qualify
         "groupTiebreak": raw.get("groupTiebreak"),       # "maps" or "rounds": the group tables' tiebreak order
         "field": field,

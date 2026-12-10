@@ -1268,12 +1268,15 @@ function renderRankings(){
 
 // ---------- Results feed ----------
 let _allMatches = null, _allMapScores = null;
+// an event with its own short maps (Pistol Palace, MR1 pistols): its maps count for careers and (at 10%) Rating
+// Points, but never for map stats, single-map records, form or Player of the Month
+const shortMaps = tr=>!!(tr&&tr.rules&&tr.rules.maxRounds&&tr.rules.maxRounds<24);
 // every played map's round score: the per-map scoreboards where recorded (so each map of a Bo3
 // counts), else the match score when it IS a round score (a Bo1: 13+ total rounds, not "2-1")
 function allMapScores(){
   if(_allMapScores) return _allMapScores;
   const out = [];
-  (DATA.tournaments||[]).filter(tr=>tr.playerStats!==false).forEach(tr=>{   // team results only (Pistol Palace): no map records
+  (DATA.tournaments||[]).filter(tr=>tr.playerStats!==false&&!shortMaps(tr)).forEach(tr=>{   // MR1 (Pistol Palace): no map records
     const ms = (tr.stages&&tr.stages.length) ? tr.stages.flatMap(st=>st.rounds.flatMap(rd=>rd.matches))
                                              : (tr.bracket||[]).flatMap(rd=>rd.matches);
     ms.forEach(m=>{
@@ -1560,7 +1563,7 @@ function otPeriods(a,b){
 // longest run of consecutive map wins by any single player, in real recorded order (by ts)
 function playerLongestStreak(){
   const byslug={};
-  (DATA.tournaments||[]).filter(tr=>tr.playerStats!==false).forEach(tr=>{   // team results only (Pistol Palace)
+  (DATA.tournaments||[]).filter(tr=>tr.playerStats!==false&&!shortMaps(tr)).forEach(tr=>{   // MR1 (Pistol Palace): no map streaks
     const scan=matches=>matches.forEach(m=>{ if(!m.stats||!m.stats.maps) return;
       m.stats.maps.forEach(mp=>{ if(mp.scoreA===mp.scoreB) return;
         const tot=(mp.scoreA||0)+(mp.scoreB||0); if(!tot) return;
@@ -1605,7 +1608,7 @@ function extendedRecords(){
     const ev={event:tr.name, eventSlug:tr.slug};
     const ms=((tr.stages&&tr.stages.length) ? tr.stages.flatMap(st=>st.rounds.flatMap(rd=>rd.matches.map(m=>({m,ref:`${st.id}-${m.i}`}))))
       : (tr.bracket||[]).flatMap(rd=>rd.matches.map(m=>({m,ref:m.i!=null?`${m.i}`:null})))).sort((x,y)=>(x.m.ts||0)-(y.m.ts||0));
-    const champ=normKey(tr.champion), evK={};
+    const champ=normKey(tr.champion), evK={}, shortEv=shortMaps(tr);   // MR1: Rating Point swings only, no map/upset records
     let mw=0, ml=0, played=0;
     ms.forEach(({m,ref})=>{
       if(tr.playerStats===false) return;   // team results only (Pistol Palace): no match, map or player records
@@ -1613,10 +1616,10 @@ function extendedRecords(){
       if((m.w===1||m.w===2)&&m.a!=="(bye)"&&m.b!=="(bye)"){
         played++;
         const pa=m.odds!=null?m.odds:m.tE;               // the same pre-match chance as the Best Upset award
-        if(pa!=null){ const c=m.w===1?pa:1-pa, [w,l,sw,sl]=m.w===1?[m.a,m.b,m.sa,m.sb]:[m.b,m.a,m.sb,m.sa];
+        if(pa!=null&&!shortEv){ const c=m.w===1?pa:1-pa, [w,l,sw,sl]=m.w===1?[m.a,m.b,m.sa,m.sb]:[m.b,m.a,m.sb,m.sa];
           best('upset').add(-c,{...at,name:`${w} over ${l}`,chance:c,score:sw!=null?`${sw}–${sl}`:''},`${tr.slug}|${ref}`); }
         const onA=normKey(m.a)===champ, onB=normKey(m.b)===champ;
-        if(champ&&(onA||onB)&&!m.tp&&!m.pl&&m.sa!=null&&m.sb!=null){   // a series score, or one map's rounds
+        if(!shortEv&&champ&&(onA||onB)&&!m.tp&&!m.pl&&m.sa!=null&&m.sb!=null){   // a series score, or one map's rounds
           const series=Math.max(m.sa,m.sb)<=5, [x,y]=onA?[m.sa,m.sb]:[m.sb,m.sa];
           mw+=series?x:(x>y?1:0); ml+=series?y:(y>x?1:0); }
       }
@@ -1627,7 +1630,7 @@ function extendedRecords(){
         pos('gain',d,row,slug); pos('drop',-d,row,slug); pos('peak',Math.max(...vals),row,slug);
       });
       const tot={}; let seriesRounds=0, seriesMaps=0, matchK=0;
-      ((m.stats&&m.stats.maps)||[]).forEach(mp=>{
+      ((!shortEv&&m.stats&&m.stats.maps)||[]).forEach(mp=>{
         const rounds=(mp.scoreA||0)+(mp.scoreB||0); if(!rounds) return;
         seriesRounds+=rounds; seriesMaps++;
         bump(mapCount,mp.map);
@@ -1667,7 +1670,7 @@ function extendedRecords(){
     });
     Object.entries(evK).forEach(([who,x])=>pos('eventK',x.k,{...x,...ev},who));
     if(champ&&mw>=6) best('titleRun').add(mw-1000*ml,{...ev,name:tr.champion,teamSlug:tr.championTeam,mw,ml},tr.slug);
-    if(tr.mvp&&tr.mvp.rating!=null&&tr.mvp.maps>=6) best('evRtg').add(tr.mvp.rating,{...ev,name:tr.mvp.name,slug:tr.mvp.slug,maps:tr.mvp.maps},tr.mvp.slug);
+    if(!shortEv&&tr.mvp&&tr.mvp.rating!=null&&tr.mvp.maps>=6) best('evRtg').add(tr.mvp.rating,{...ev,name:tr.mvp.name,slug:tr.mvp.slug,maps:tr.mvp.maps},tr.mvp.slug);
     (tr.prizes||[]).forEach(x=>{ if(x.teamSlug) pos('teamPrize',x.amount,{...ev,name:x.name,teamSlug:x.teamSlug},x.teamSlug); });
     pos('pool',tr.prizePool,{...ev,name:tr.name},tr.slug); pos('teamsAt',tr.participantCount,{...ev,name:tr.name},tr.slug); pos('matchesAt',played,{...ev,name:tr.name},tr.slug);
     if(tr.championTeam&&tr.year) bump(titleYears,`${tr.championTeam}|${tr.year}`);
@@ -2170,7 +2173,7 @@ document.addEventListener("click", e=>{ const b=e.target.closest("[data-ey]"); i
 // players with the best average RTG over their last few recorded maps
 function inFormPlayers(){
   const byslug={};
-  (DATA.tournaments||[]).filter(tr=>tr.playerStats!==false).forEach(tr=>{   // team results only (Pistol Palace)
+  (DATA.tournaments||[]).filter(tr=>tr.playerStats!==false&&!shortMaps(tr)).forEach(tr=>{   // MR1 (Pistol Palace): 2-round ratings aren't form
     const scan=(matches,pfx)=>matches.forEach(m=>{ if(!m.stats||!m.stats.maps) return;
       m.stats.maps.forEach(mp=>{ const tot=(mp.scoreA||0)+(mp.scoreB||0); if(!tot) return;
         (mp.players||[]).forEach(pl=>{ if(!pl.slug) return;
@@ -2409,7 +2412,7 @@ function renderRivalries(){
 // ---------- Maps ----------
 function renderMaps(){
   const maps={}, teamMap={}, results=[];
-  (DATA.tournaments||[]).filter(tr=>tr.playerStats!==false).forEach(tr=>{   // team results only (Pistol Palace): pistols only says nothing about a map
+  (DATA.tournaments||[]).filter(tr=>tr.playerStats!==false&&!shortMaps(tr)).forEach(tr=>{   // MR1 pistols (Pistol Palace) says nothing about a map
     const scan=rounds=>rounds.forEach(rd=>rd.matches.forEach(m=>{
       if(!m.stats||!m.stats.maps) return;
       m.stats.maps.forEach(mp=>{
@@ -3015,7 +3018,7 @@ function hideMatchCard(){ const ov=document.getElementById("match-card-ov"); if(
 // every recorded map a player appeared in (from scoreboards): rtg + win/loss, oldest→newest
 function playerFormLog(slug){
   const out=[];
-  (DATA.tournaments||[]).filter(tr=>tr.playerStats!==false).forEach(tr=>{   // team results only (Pistol Palace)
+  (DATA.tournaments||[]).filter(tr=>tr.playerStats!==false&&!shortMaps(tr)).forEach(tr=>{   // MR1 (Pistol Palace): not form or per-map stats
     const scan=(matches, pfx)=>matches.forEach(m=>{
       if(!m.stats || !m.stats.maps) return;
       m.stats.maps.forEach(mp=>{
@@ -5466,7 +5469,7 @@ function renderTournament(slug){
       <div class="ph-main">
         <h1>${esc(tr.name)} ${tierBadgeEvent(tr)}</h1>
         <div class="ph-sub">${fmtDate(tr.date)} · ${tr.format} · ${tr.participantCount} teams${LIVE.seen[tr.slug]?' · '+livePill(tr.slug):''}</div>
-        ${tr.rules&&tr.rules.label?`<div class="tp-prize">Rules: <b>${esc(tr.rules.label)}</b>${tr.playerStats===false?' <span class="muted" style="font-size:12px">· team results only: these maps count for no player stats, Rating Points or records</span>':''}</div>`:''}
+        ${tr.rules&&tr.rules.label?`<div class="tp-prize">Rules: <b>${esc(tr.rules.label)}</b>${tr.playerStats===false?' <span class="muted" style="font-size:12px">· team results only: these maps count for no player stats, Rating Points or records</span>':tr.ratingWeight!=null&&tr.ratingWeight!==1?` <span class="muted" style="font-size:12px">· player stats count; Rating Points at ${Math.round(tr.ratingWeight*100)}%; no map stats or single-map records</span>`:''}</div>`:''}
         ${tr.prizePool||_adminOn?`<div class="tp-prize">Prize pool: <b>${tr.prizePool?fmtUSD(tr.prizePool):'<span class="muted">not set</span>'}</b>
           ${_adminOn?`<span class="tp-edit"><input id="tp-prize" class="adm-in" inputmode="numeric" value="${tr.prizePool||''}" placeholder="$ prize pool" title="${esc(PRIZE_HINT)}"><button id="tp-prize-save" class="loadmore">Save</button><span id="tp-prize-msg" class="muted"></span></span>`:''}</div>`:''}
         ${upcoming ? '' : `<div style="margin-top:12px;font-size:15px">${champLabel(tr)}:
@@ -5492,7 +5495,8 @@ function renderTournament(slug){
     ${upcomingSection}
     ${tr.stages ? finalStandingsSection : ''}
     ${tr.stages ? wallSection : ''}
-    ${upcoming ? '' : bracketBlock}`;
+    ${upcoming ? '' : bracketBlock}
+    ${upcoming ? '' : evStatsSection(tr)}`;
 
   // draw bracket connector lines once laid out
   drawAllConnectors(document);
@@ -5600,6 +5604,38 @@ function wireSort(container, rows, cols, state, cb){
   });
 }
 
+// every player's numbers at an event with its own short maps (Pistol Palace), from the recorded scoreboards;
+// rating over all the rounds they played, so a 2-round map weighs 2 rounds
+function evStatsSection(tr){
+  if(!shortMaps(tr)) return '';
+  const agg={}, P=new Map(allPlayers().map(p=>[p.slug,p]));
+  const ms=(tr.stages&&tr.stages.length)?tr.stages.flatMap(st=>st.rounds.flatMap(rd=>rd.matches)):(tr.bracket||[]).flatMap(rd=>rd.matches);
+  ms.forEach(m=>((m.stats&&m.stats.maps)||[]).forEach(mp=>{
+    const R=(mp.scoreA||0)+(mp.scoreB||0); if(!R) return;
+    (mp.players||[]).forEach(pl=>{ const who=pl.slug||pl.name; if(!who) return;
+      const x=agg[who]=agg[who]||{name:pl.name,slug:pl.slug,team:'',maps:0,R:0,k:0,d:0,a:0,score:0,hs:0,dmg:0,rnd:0,multi:0,clutch:0};
+      x.maps++; x.R+=R; x.k+=pl.k||0; x.d+=pl.d||0; x.a+=pl.a||0; x.score+=pl.score||0; x.hs+=pl.hs||0; x.team=pl.team||x.team;
+      if(pl.rnd>0){ x.dmg+=pl.dmg||0; x.rnd+=pl.rnd; }
+      x.multi+=(pl.k2||0)+(pl.k3||0)+(pl.k4||0)+(pl.k5||0);
+      x.clutch+=(pl.c1||0)+(pl.c2||0)+(pl.c3||0)+(pl.c4||0)+(pl.c5||0); });
+  }));
+  const rows=Object.values(agg).map(x=>({...x,rtg:matchRating(x.k,x.a,x.d,x.score,x.R)||0})).sort((a,b)=>b.rtg-a.rtg||b.k-a.k);
+  if(!rows.length) return '';
+  const sgn=v=>v>0?`+${v}`:`${v}`;
+  const body=rows.map((x,i)=>{ const p=x.slug&&P.get(x.slug), diff=x.k-x.d;
+    return `<tr><td class="mono muted">${i+1}</td>
+      <td class="name-cell">${p?flag(p.iso):''}${p?`<a href="#/player/${esc(x.slug)}">${esc(x.name)}</a>`:esc(x.name)} <span class="muted" style="font-size:11px">${esc(x.team)}</span></td>
+      <td class="mono">${x.maps}</td><td class="mono">${x.k}-${x.d}</td>
+      <td class="mono" style="color:${diff>0?'var(--good)':diff<0?'var(--accent2)':'var(--muted)'}">${sgn(diff)}</td>
+      <td class="mono">${x.k?Math.round(x.hs/x.k*100)+'%':'–'}</td><td class="mono">${x.rnd?(x.dmg/x.rnd).toFixed(1):'–'}</td>
+      <td class="mono">${x.multi||'–'}</td><td class="mono">${x.clutch||'–'}</td><td class="mono"><b>${x.rtg.toFixed(2)}</b></td></tr>`; }).join("");
+  return `<h2 class="section-title" style="margin-top:24px"><span class="accent-bar"></span>Player Stats
+      <span class="muted" style="font-size:11px">${rows.length} players · every recorded map · rating over all the rounds played</span></h2>
+    <div class="tablewrap" style="max-height:620px;overflow:auto"><table class="data">
+      <thead><tr><th class="no-sort">#</th><th class="no-sort">Player</th><th class="no-sort">Maps</th><th class="no-sort">K-D</th><th class="no-sort">+/-</th>
+        <th class="no-sort">HS%</th><th class="no-sort" title="Average damage per round">ADR</th><th class="no-sort" title="Rounds with 2+ kills">Multi</th><th class="no-sort" title="Clutches won">Clutch</th><th class="no-sort">Rating</th></tr></thead>
+      <tbody>${body}</tbody></table></div>`;
+}
 function notFound(what){ return `<div class="notice" style="margin-top:40px"><h2>${what} not found</h2>
   <p>It may have been renamed. <a href="#/" style="color:var(--link)">Return home</a>.</p></div>`; }
 

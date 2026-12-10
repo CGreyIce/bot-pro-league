@@ -132,6 +132,8 @@ def _tournament_kills(root, tournaments):
     kdir = os.path.join(root, "data", "kills")
     names = {t["slug"]: t.get("name", t["slug"]) for t in tournaments or []}
     off = {t["slug"] for t in tournaments or [] if t.get("playerStats") is False}   # team results only: no records
+    # MR1 (Pistol Palace): its kills count for the weapon totals, but no single-map hauls from a 2-round map
+    short = {t["slug"] for t in tournaments or [] if (t.get("rules") or {}).get("maxRounds", 24) < 24}
     for slug in sorted(os.listdir(kdir)) if os.path.isdir(kdir) else []:
         sdir = os.path.join(kdir, slug)
         if not os.path.isdir(sdir) or slug in off:
@@ -139,7 +141,11 @@ def _tournament_kills(root, tournaments):
         for fn in sorted(os.listdir(sdir)):
             if fn.endswith(".json"):
                 try:
-                    yield names.get(slug, slug), json.load(open(os.path.join(sdir, fn), encoding="utf-8")).get("maps", [])
+                    maps = json.load(open(os.path.join(sdir, fn), encoding="utf-8")).get("maps", [])
+                    for mp in maps if slug in short else []:
+                        if isinstance(mp, dict):
+                            mp["noHaul"] = True
+                    yield names.get(slug, slug), maps
                 except (OSError, ValueError):
                     continue
 
@@ -190,6 +196,8 @@ def _weapon_doc(sources, cur=lambda n: n):
                     p[0] += 1
                     p[1] += hs
                     hg = hauls.setdefault(g, {})
+                    if mp.get("noHaul"):                 # MR1 map (Pistol Palace): no single-map record
+                        continue
                     key = (h, i, kn)
                     hg[key] = hg.get(key, 0) + 1
     groups = {}

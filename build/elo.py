@@ -16,7 +16,10 @@ and out-playing stronger opponents earns points even in a loss.
 SCALE and EDGE were calibrated on the 519 recorded maps (2026-10-05): favourites on paper win only
 ~55% of maps in this league, so a points gap is worth far less than in chess (SCALE 2000, not 400).
 Players with no recorded maps keep their career rating. Levels/tiers follow the points as before.
+An event's "ratingWeight" scales the change from each of its maps (Pistol Palace, MR1 pistols: 0.1, the user
+10 Dec 2026), rounded away from zero: a +27 map gives +3, a -27 map costs -3.
 """
+import math
 from collections import defaultdict
 from datetime import datetime
 
@@ -61,7 +64,7 @@ def apply(pro, tournaments, avg, weights, tier_fn, level_cuts, contrib_fn, norm_
     # recorded matches, in the order they were entered
     recorded = []
     for tr in tournaments:
-        if tr.get("playerStats") is False:         # team results only (Pistol Palace): no Rating Points from it
+        if tr.get("playerStats") is False:         # team results only: no Rating Points from it
             continue
         ms = ([m for st in tr["stages"] for rd in st["rounds"] for m in rd["matches"]] if tr.get("stages")
               else [m for rd in tr.get("bracket", []) for m in rd["matches"]])
@@ -118,6 +121,8 @@ def apply(pro, tournaments, avg, weights, tier_fn, level_cuts, contrib_fn, norm_
         maps_won = defaultdict(lambda: [0, 0])
         before = {}
         path = {}                                           # slug -> rating after each map (match page swings)
+        w = tr.get("ratingWeight")                          # Pistol Palace: 0.1 (see the top)
+        w = 1.0 if w is None else float(w)
         side_of = {}
         for mi, mp in enumerate(m["stats"]["maps"]):
             sa, sb = mp.get("scoreA"), mp.get("scoreB")
@@ -156,7 +161,10 @@ def apply(pro, tournaments, avg, weights, tier_fn, level_cuts, contrib_fn, norm_
                     d = res + perf
                     if not seeded.get(s) and played[s] < PLACE_MAPS:
                         d *= PLACEMENT
-                    deltas[s] = max(-CAP, min(CAP, d))
+                    d = max(-CAP, min(CAP, d))
+                    if w != 1 and d:                        # scaled, then rounded away from zero (27 -> 3, -27 -> -3)
+                        d = math.copysign(math.ceil(round(abs(d) * w, 6)), d)
+                    deltas[s] = d
                     in_match[s] = m.get("b") if side == "a" else m.get("a")
                     maps_won[s][0 if S == 1 else 1] += 1 if S in (0, 1) else 0
             for s, d in deltas.items():

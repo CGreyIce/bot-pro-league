@@ -778,8 +778,9 @@ def main():
         smap = match_stats.get(tr["slug"], {})
         if not smap:
             continue
-        # "playerStats": false (Pistol Palace, 10 Dec 2026, the user's call): team results only. The scoreboards
-        # still show on the match pages, but add nothing to anyone's career, Rating Points or rank arrows.
+        # "playerStats": false: team results only. The scoreboards still show on the match pages, but add nothing
+        # to anyone's career, Rating Points or rank arrows. (Pistol Palace counts, its Rating Points at 10%:
+        # "ratingWeight" in elo.py; its MR1 maps stay out of map stats and single-map records.)
         counts = tr.get("playerStats") is not False
         for st in tr.get("stages", []):
             for rd in st["rounds"]:
@@ -845,7 +846,7 @@ def main():
     map_rec = defaultdict(lambda: defaultdict(lambda: [0, 0]))          # team slug -> mapName -> [w, l]
     player_map_rec = defaultdict(lambda: defaultdict(lambda: [0, 0]))   # player slug -> mapName -> [w, l]
     for tr in tournaments:
-        if tr.get("playerStats") is False:                       # pistols only: says nothing about a team's map pool
+        if tr.get("playerStats") is False or (tr.get("rules") or {}).get("maxRounds", 24) < 24:   # MR1 pistols: says nothing about a map pool
             continue
         mlist = ([m for st in tr.get("stages", []) for rd in st["rounds"] for m in rd["matches"]]
                  if tr.get("stages") else [m for rd in tr.get("bracket", []) for m in rd["matches"]])
@@ -1601,7 +1602,7 @@ def main():
     # the a/b names instead. Scanned each build, so recording any new game's scoreboard feeds it.
     _name_map_rec = defaultdict(lambda: defaultdict(lambda: [0, 0]))   # team name -> map -> [w, l]
     for tr in tournaments:
-        if tr.get("playerStats") is False:          # pistols only (Pistol Palace): no map profile from it
+        if tr.get("playerStats") is False or (tr.get("rules") or {}).get("maxRounds", 24) < 24:   # MR1 pistols (Pistol Palace): no map profile
             continue
         mlist = ([m for st in tr.get("stages", []) for rd in st["rounds"] for m in rd["matches"]]
                  if tr.get("stages") else [m for rd in tr.get("bracket", []) for m in rd["matches"]])
@@ -1959,6 +1960,9 @@ def main():
                             "tierLabel": tr["tierLabel"], "year": tr["year"], "team": prow["team"]})
         # event MVP from any recorded scoreboards (every tournament, any tier; none for a team-results-only event)
         agg = {}
+        # MR1 (Pistol Palace): rating over all rounds played (a 2-round map weighs 2 rounds), and at least 4 maps
+        # (or every map so far, early on)
+        short_ev = (tr.get("rules") or {}).get("maxRounds", 24) < 24
         def _scan(rounds):
             for rd in rounds:
                 for m in rd["matches"]:
@@ -1968,11 +1972,11 @@ def main():
                             s = pl.get("slug")
                             if not s:
                                 continue
-                            a = agg.setdefault(s, {"mvp": 0, "k": 0, "team": "", "maps": 0, "rt": 0.0})
+                            a = agg.setdefault(s, {"mvp": 0, "k": 0, "team": "", "maps": 0, "rt": 0.0, "w": 0})
                             a["mvp"] += int(pl.get("mvp", 0)); a["k"] += int(pl.get("k", 0))
                             if R:
-                                a["maps"] += 1
-                                a["rt"] += (0.44 * (pl.get("k", 0) / R / 0.707) + 0.25 * ((R - pl.get("d", 0)) / R / 0.293)
+                                a["maps"] += 1; a["w"] += R if short_ev else 1
+                                a["rt"] += (R if short_ev else 1) * (0.44 * (pl.get("k", 0) / R / 0.707) + 0.25 * ((R - pl.get("d", 0)) / R / 0.293)
                                             + 0.24 * (pl.get("score", 0) / R / 1.793) + 0.07 * (pl.get("a", 0) / R / 0.108))
                             if pl.get("team"):
                                 a["team"] = pl["team"]   # team the player represented in THIS event
@@ -1987,9 +1991,9 @@ def main():
             # MVP = best average HLTV-style map rating among players who played at least half as many maps
             # as the busiest player (so deep runs count); MVP rounds break ties. No usable scores -> MVP rounds.
             most = max(a["maps"] for a in agg.values())
-            pool = {s_: a for s_, a in agg.items() if most and a["maps"] >= max(2, most / 2)}
+            pool = {s_: a for s_, a in agg.items() if most and a["maps"] >= max(min(4, most) if short_ev else 2, most / 2)}
             if pool:
-                best = max(pool.items(), key=lambda kv: (kv[1]["rt"] / kv[1]["maps"], kv[1]["mvp"]))
+                best = max(pool.items(), key=lambda kv: (kv[1]["rt"] / kv[1]["w"], kv[1]["mvp"]))
             else:
                 best = max(agg.items(), key=lambda kv: (kv[1]["mvp"], kv[1]["k"]))
             p = slug_to_player.get(best[0])
@@ -2000,7 +2004,7 @@ def main():
                 tr["mvp"] = {"name": p["name"], "slug": p["slug"], "iso": p.get("iso", ""),
                              "team": best[1].get("team") or p.get("team", ""),   # in-event team
                              "mvpRounds": best[1]["mvp"], "kills": best[1]["k"], "maps": best[1]["maps"],
-                             "rating": round(best[1]["rt"] / best[1]["maps"], 2) if pool else None}
+                             "rating": round(best[1]["rt"] / best[1]["w"], 2) if pool else None}
     for p in (pro + amateur + solo):
         if p.get("titles"):
             p["titles"].sort(key=lambda x: x["year"], reverse=True)
