@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:lumi-nyaa:mvp:150",
-  "type": "milestone",
-  "ts": 1795636971,
-  "date": "2026-11-26",
-  "title": "lumi.nyaa: 150 MVP rounds",
-  "text": "lumi.nyaa reached 150 MVP rounds",
-  "link": "#/player/lumi-nyaa"
- },
- {
   "id": "milestone:sketch:maps:50",
   "type": "milestone",
   "ts": 1795637251,
@@ -1798,5 +1789,14 @@
   "title": "KydaSana: 500 career kills",
   "text": "KydaSana reached 500 career kills",
   "link": "#/player/kydasana"
+ },
+ {
+  "id": "upset:pistol-palace:6-16",
+  "type": "upset",
+  "ts": 1796945809,
+  "date": "2026-12-11",
+  "title": "Aetherline stun Nullpoint",
+  "text": "3-1 at Pistol Palace",
+  "link": "#/match/pistol-palace/6-16"
  }
 ]
