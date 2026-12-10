@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:niito:maps:50",
-  "type": "milestone",
-  "ts": 1795221356,
-  "date": "2026-11-21",
-  "title": "Niito: 50 maps played",
-  "text": "Niito reached 50 maps played",
-  "link": "#/player/niito"
- },
- {
   "id": "milestone:ziweiv:maps:50",
   "type": "milestone",
   "ts": 1795221605,
@@ -1798,5 +1789,14 @@
   "title": "Raven Song stun G.I. Jokes",
   "text": "2-0 at Pistol Palace",
   "link": "#/match/pistol-palace/2-7"
+ },
+ {
+  "id": "upset:pistol-palace:3-10",
+  "type": "upset",
+  "ts": 1796898613,
+  "date": "2026-12-10",
+  "title": "Nightfang Covenant stun Kiedz",
+  "text": "3-1 at Pistol Palace",
+  "link": "#/match/pistol-palace/3-10"
  }
 ]
