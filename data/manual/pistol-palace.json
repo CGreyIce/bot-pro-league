@@ -1354,8 +1354,9 @@
      "round": 3,
      "a": "Team Neverseen",
      "b": "Special Forces",
-     "sa": null,
-     "sb": null
+     "sa": 0,
+     "sb": 2,
+     "ts": 1796942074
     },
     {
      "id": 15,

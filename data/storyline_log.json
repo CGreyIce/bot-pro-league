@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:dirfun:mvp:150",
-  "type": "milestone",
-  "ts": 1795636777,
-  "date": "2026-11-26",
-  "title": "Dirfun: 150 MVP rounds",
-  "text": "Dirfun reached 150 MVP rounds",
-  "link": "#/player/dirfun"
- },
- {
   "id": "milestone:siddnely:maps:50",
   "type": "milestone",
   "ts": 1795636777,
@@ -1798,5 +1789,14 @@
   "title": "EXaCT: 150 maps played",
   "text": "EXaCT reached 150 maps played",
   "link": "#/player/exact"
+ },
+ {
+  "id": "milestone:niito:maps:150",
+  "type": "milestone",
+  "ts": 1796942082,
+  "date": "2026-12-11",
+  "title": "Niito: 150 maps played",
+  "text": "Niito reached 150 maps played",
+  "link": "#/player/niito"
  }
 ]
