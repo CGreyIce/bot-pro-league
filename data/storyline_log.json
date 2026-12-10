@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:miorine:maps:50",
-  "type": "milestone",
-  "ts": 1795221605,
-  "date": "2026-11-21",
-  "title": "miorine: 50 maps played",
-  "text": "miorine reached 50 maps played",
-  "link": "#/player/miorine"
- },
- {
   "id": "milestone:rethnap:maps:50",
   "type": "milestone",
   "ts": 1795221605,
@@ -1798,5 +1789,14 @@
   "title": "Round Loss Bonus stun Cosmos",
   "text": "2-0 at Pistol Palace",
   "link": "#/match/pistol-palace/1-11"
+ },
+ {
+  "id": "upset:pistol-palace:2-11",
+  "type": "upset",
+  "ts": 1796907862,
+  "date": "2026-12-10",
+  "title": "Raven Song stun Aimpunch",
+  "text": "4-2 at Pistol Palace",
+  "link": "#/match/pistol-palace/2-11"
  }
 ]
