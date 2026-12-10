@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:ziweiv:maps:50",
-  "type": "milestone",
-  "ts": 1795221605,
-  "date": "2026-11-21",
-  "title": "Ziweiv: 50 maps played",
-  "text": "Ziweiv reached 50 maps played",
-  "link": "#/player/ziweiv"
- },
- {
   "id": "milestone:soozy:maps:50",
   "type": "milestone",
   "ts": 1795221605,
@@ -1798,5 +1789,14 @@
   "title": "Nightfang Covenant stun Kiedz",
   "text": "3-1 at Pistol Palace",
   "link": "#/match/pistol-palace/3-10"
+ },
+ {
+  "id": "record:longestWinStreak:18",
+  "type": "record",
+  "ts": 1796903455,
+  "date": "2026-12-10",
+  "title": "New record: longest win streak",
+  "text": "Nullpoint: 18 wins in a row (Pistol Palace)",
+  "link": "#/team/nullpoint"
  }
 ]
