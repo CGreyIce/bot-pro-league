@@ -430,8 +430,9 @@
      "round": 2,
      "a": "Solstice",
      "b": "Aspire",
-     "sa": null,
-     "sb": null
+     "sa": 2,
+     "sb": 0,
+     "ts": 1796897915
     },
     {
      "id": 9,
