@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:adrina-ii:maps:50",
-  "type": "milestone",
-  "ts": 1795636971,
-  "date": "2026-11-26",
-  "title": "adrina.ii: 50 maps played",
-  "text": "adrina.ii reached 50 maps played",
-  "link": "#/player/adrina-ii"
- },
- {
-  "id": "milestone:lumi-nyaa:kills:1000",
-  "type": "milestone",
-  "ts": 1795636971,
-  "date": "2026-11-26",
-  "title": "lumi.nyaa: 1000 career kills",
-  "text": "lumi.nyaa reached 1000 career kills",
-  "link": "#/player/lumi-nyaa"
- },
- {
   "id": "milestone:lumi-nyaa:mvp:150",
   "type": "milestone",
   "ts": 1795636971,
@@ -1798,5 +1780,23 @@
   "title": "MiyaLeile: 50 maps played",
   "text": "MiyaLeile reached 50 maps played",
   "link": "#/player/miyaleile"
+ },
+ {
+  "id": "milestone:jigglypingu:maps:50",
+  "type": "milestone",
+  "ts": 1796945356,
+  "date": "2026-12-11",
+  "title": "JigglyPingu: 50 maps played",
+  "text": "JigglyPingu reached 50 maps played",
+  "link": "#/player/jigglypingu"
+ },
+ {
+  "id": "milestone:kydasana:kills:500",
+  "type": "milestone",
+  "ts": 1796945356,
+  "date": "2026-12-11",
+  "title": "KydaSana: 500 career kills",
+  "text": "KydaSana reached 500 career kills",
+  "link": "#/player/kydasana"
  }
 ]
