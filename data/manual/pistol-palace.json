@@ -171,8 +171,9 @@
      "round": 4,
      "a": "Cosmos",
      "b": "division20",
-     "sa": null,
-     "sb": null
+     "sa": 7,
+     "sb": 5,
+     "ts": 1796931292
     },
     {
      "id": 18,
