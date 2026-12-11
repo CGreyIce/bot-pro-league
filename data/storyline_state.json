@@ -158,29 +158,29 @@
  },
  "milestones": {
   "navikuun": {
-   "maps": 119,
-   "kills": 2083,
+   "maps": 120,
+   "kills": 2084,
    "mvp": 290
   },
   "zenn1sm": {
-   "maps": 123,
+   "maps": 124,
    "kills": 2179,
    "mvp": 291
   },
   "potatodepresso": {
-   "maps": 113,
-   "kills": 1844,
+   "maps": 114,
+   "kills": 1845,
    "mvp": 240
   },
   "pearlim": {
-   "maps": 155,
-   "kills": 2643,
-   "mvp": 345
+   "maps": 156,
+   "kills": 2646,
+   "mvp": 346
   },
   "milkenut": {
-   "maps": 153,
-   "kills": 2887,
-   "mvp": 379
+   "maps": 154,
+   "kills": 2892,
+   "mvp": 380
   },
   "solaonix": {
    "maps": 164,
@@ -858,23 +858,23 @@
    "mvp": 91
   },
   "vplh": {
-   "maps": 133,
+   "maps": 134,
    "kills": 2580,
    "mvp": 384
   },
   "jenapoppins": {
-   "maps": 156,
-   "kills": 2957,
+   "maps": 157,
+   "kills": 2958,
    "mvp": 402
   },
   "jeribean": {
-   "maps": 169,
+   "maps": 170,
    "kills": 2932,
    "mvp": 372
   },
   "astro-ruckus": {
-   "maps": 132,
-   "kills": 2152,
+   "maps": 133,
+   "kills": 2154,
    "mvp": 274
   },
   "crazywhoopies": {
@@ -1318,8 +1318,8 @@
    "mvp": 62
   },
   "kojadayo": {
-   "maps": 38,
-   "kills": 643,
+   "maps": 39,
+   "kills": 644,
    "mvp": 101
   },
   "rebebx": {
@@ -2570,6 +2570,7 @@
   "upset:pistol-palace:2-19",
   "upset:pistol-palace:2-2",
   "upset:pistol-palace:2-20",
+  "upset:pistol-palace:2-24",
   "upset:pistol-palace:2-3",
   "upset:pistol-palace:2-5",
   "upset:pistol-palace:2-7",
