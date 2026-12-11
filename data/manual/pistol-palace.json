@@ -1025,8 +1025,9 @@
      "round": 7,
      "a": "Masmark",
      "b": "Aspire",
-     "sa": null,
-     "sb": null
+     "sa": 3,
+     "sb": 1,
+     "ts": 1797009003
     },
     {
      "id": 34,
