@@ -961,8 +961,9 @@
      "round": 6,
      "a": "Fruit Basket",
      "b": "Divide&Conquer",
-     "sa": null,
-     "sb": null
+     "sa": 0,
+     "sb": 2,
+     "ts": 1796995823
     },
     {
      "id": 28,
