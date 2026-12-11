@@ -2349,7 +2349,8 @@
       "match": 14
      },
      "sa": null,
-     "sb": null
+     "sb": null,
+     "bestOf": 5
     }
    ],
    "roundTitles": {
@@ -2362,7 +2363,7 @@
   }
  ],
  "formatLabel": "6 Groups (Swiss) + Overall Table + Playoffs",
- "formatNote": "60 teams: all 59 pro teams and Ember Wolves, the top provisional team. Pistols only (bot_pistols_only 1, and only pistols can be bought). Every map is MR1: one round on each side, so 2-0 wins it. At 1-1 it goes to MR1 overtime, one more round on each side with $10,000 to spend, again and again until a team wins both. 6 Swiss groups of 10, seeded by BPL rank in snake order, play 7 rounds of Bo1, each round on its own map, so every team plays the whole map pool once: Round 1 Dust2, Round 2 Mirage, Round 3 Inferno, Round 4 Ancient, Round 5 Anubis, Round 6 Vertigo, Round 7 Cache. Then all 60 teams go onto one overall table, ranked on record, then fewer rounds played (a clean 2-0 sweep beats a win that needed overtime), then kill difference (kills minus deaths over their group maps), then opponents' wins, then seed. The top 16 play a single-elimination playoff, every series a Bo3 including the final, seeded 1 v 16, 2 v 15 and so on. Player stats count, but Rating Points from these maps are worth 10% (rounded away from zero), and they stay out of map stats and single-map records.",
+ "formatNote": "60 teams: all 59 pro teams and Ember Wolves, the top provisional team. Pistols only (bot_pistols_only 1, and only pistols can be bought). Every map is MR1: one round on each side, so 2-0 wins it. At 1-1 it goes to MR1 overtime, one more round on each side with $10,000 to spend, again and again until a team wins both. 6 Swiss groups of 10, seeded by BPL rank in snake order, play 7 rounds of Bo1, each round on its own map, so every team plays the whole map pool once: Round 1 Dust2, Round 2 Mirage, Round 3 Inferno, Round 4 Ancient, Round 5 Anubis, Round 6 Vertigo, Round 7 Cache. Then all 60 teams go onto one overall table, ranked on record, then fewer rounds played (a clean 2-0 sweep beats a win that needed overtime), then kill difference (kills minus deaths over their group maps), then opponents' wins, then seed. The top 16 play a single-elimination playoff, seeded 1 v 16, 2 v 15 and so on, with every series a Bo3 except the final, which is a Bo5. Player stats count, but Rating Points from these maps are worth 10% (rounded away from zero), and they stay out of map stats and single-map records.",
  "field": [
   {
    "team": "Cosmos",
@@ -2698,5 +2699,6 @@
   },
   "label": "MR1, MR1 overtime, pistols only"
  },
- "ratingWeight": 0.1
+ "ratingWeight": 0.1,
+ "finalBestOf": 5
 }
