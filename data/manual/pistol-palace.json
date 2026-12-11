@@ -315,8 +315,9 @@
      "round": 7,
      "a": "Wraithborne",
      "b": "Cosmos",
-     "sa": null,
-     "sb": null
+     "sa": 2,
+     "sb": 0,
+     "ts": 1797005661
     },
     {
      "id": 34,
