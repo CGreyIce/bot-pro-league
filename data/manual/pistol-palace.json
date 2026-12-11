@@ -243,6 +243,47 @@
      "round": 5,
      "a": "Alcheministry",
      "b": "Eiromancers",
+     "sa": 0,
+     "sb": 2,
+     "ts": 1796978581
+    },
+    {
+     "id": 26,
+     "round": 6,
+     "a": "Round Loss Bonus",
+     "b": "Wraithborne",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 27,
+     "round": 6,
+     "a": "Ember Wolves",
+     "b": "Sacred Raven",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 28,
+     "round": 6,
+     "a": "Cosmos",
+     "b": "Alcheministry",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 29,
+     "round": 6,
+     "a": "division20",
+     "b": "Aeternum",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 30,
+     "round": 6,
+     "a": "Flood Flashers",
+     "b": "Eiromancers",
      "sa": null,
      "sb": null
     }

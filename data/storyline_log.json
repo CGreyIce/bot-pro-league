@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:mond33:maps:50",
-  "type": "milestone",
-  "ts": 1795637251,
-  "date": "2026-11-26",
-  "title": "mond33__: 50 maps played",
-  "text": "mond33__ reached 50 maps played",
-  "link": "#/player/mond33"
- },
- {
   "id": "milestone:nattyuwus:kills:1000",
   "type": "milestone",
   "ts": 1795637251,
@@ -1798,5 +1789,14 @@
   "title": "rebellioniite: 150 maps played",
   "text": "rebellioniite reached 150 maps played",
   "link": "#/player/rebellioniite"
+ },
+ {
+  "id": "milestone:raviaseir:maps:100",
+  "type": "milestone",
+  "ts": 1796978589,
+  "date": "2026-12-11",
+  "title": "RaviasEir: 100 maps played",
+  "text": "RaviasEir reached 100 maps played",
+  "link": "#/player/raviaseir"
  }
 ]
