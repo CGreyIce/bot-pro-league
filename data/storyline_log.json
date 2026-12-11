@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:nattyuwus:kills:1000",
-  "type": "milestone",
-  "ts": 1795637251,
-  "date": "2026-11-26",
-  "title": "nattyuwus: 1000 career kills",
-  "text": "nattyuwus reached 1000 career kills",
-  "link": "#/player/nattyuwus"
- },
- {
   "id": "milestone:historia:mvp:150",
   "type": "milestone",
   "ts": 1795637445,
@@ -1798,5 +1789,14 @@
   "title": "RaviasEir: 100 maps played",
   "text": "RaviasEir reached 100 maps played",
   "link": "#/player/raviaseir"
+ },
+ {
+  "id": "milestone:lyrazal:maps:150",
+  "type": "milestone",
+  "ts": 1796979251,
+  "date": "2026-12-11",
+  "title": "Lyrazal: 150 maps played",
+  "text": "Lyrazal reached 150 maps played",
+  "link": "#/player/lyrazal"
  }
 ]
