@@ -979,8 +979,9 @@
      "round": 6,
      "a": "Setting Sun",
      "b": "Nightfang Covenant",
-     "sa": null,
-     "sb": null
+     "sa": 3,
+     "sb": 1,
+     "ts": 1796997431
     },
     {
      "id": 30,
