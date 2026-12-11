@@ -458,29 +458,29 @@
    "mvp": 320
   },
   "lenette": {
-   "maps": 148,
-   "kills": 2662,
+   "maps": 149,
+   "kills": 2664,
    "mvp": 377
   },
   "nyuii": {
-   "maps": 99,
-   "kills": 1560,
-   "mvp": 223
+   "maps": 100,
+   "kills": 1561,
+   "mvp": 224
   },
   "baer": {
-   "maps": 158,
-   "kills": 2866,
+   "maps": 159,
+   "kills": 2868,
    "mvp": 368
   },
   "4-naru": {
-   "maps": 107,
+   "maps": 108,
    "kills": 1631,
    "mvp": 198
   },
   "kyyltn": {
-   "maps": 173,
-   "kills": 2729,
-   "mvp": 339
+   "maps": 174,
+   "kills": 2732,
+   "mvp": 340
   },
   "sneakyyyyy": {
    "maps": 135,
@@ -1488,27 +1488,27 @@
    "mvp": 111
   },
   "gei-gyattamori": {
-   "maps": 18,
-   "kills": 233,
+   "maps": 19,
+   "kills": 234,
    "mvp": 44
   },
   "chritler": {
-   "maps": 18,
-   "kills": 249,
+   "maps": 19,
+   "kills": 252,
    "mvp": 34
   },
   "mr-hakolympia": {
-   "maps": 18,
+   "maps": 19,
    "kills": 178,
    "mvp": 22
   },
   "c-m-tribute": {
-   "maps": 18,
-   "kills": 216,
+   "maps": 19,
+   "kills": 218,
    "mvp": 34
   },
   "awtistoh": {
-   "maps": 18,
+   "maps": 19,
    "kills": 238,
    "mvp": 36
   },
@@ -2571,6 +2571,7 @@
   "upset:pistol-palace:2-2",
   "upset:pistol-palace:2-20",
   "upset:pistol-palace:2-24",
+  "upset:pistol-palace:2-25",
   "upset:pistol-palace:2-3",
   "upset:pistol-palace:2-5",
   "upset:pistol-palace:2-7",
@@ -2675,6 +2676,7 @@
   "upset:pistol-palace:1-7",
   "upset:pistol-palace:2-11",
   "upset:pistol-palace:2-19",
+  "upset:pistol-palace:2-25",
   "upset:pistol-palace:2-5",
   "upset:pistol-palace:2-7",
   "upset:pistol-palace:3-1",
