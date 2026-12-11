@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:seireiix:mvp:150",
-  "type": "milestone",
-  "ts": 1795639289,
-  "date": "2026-11-26",
-  "title": "Seireiix: 150 MVP rounds",
-  "text": "Seireiix reached 150 MVP rounds",
-  "link": "#/player/seireiix"
- },
- {
   "id": "milestone:scorpium:mvp:150",
   "type": "milestone",
   "ts": 1795639289,
@@ -1798,5 +1789,14 @@
   "title": "jhjj80: 2500 career kills",
   "text": "jhjj80 reached 2500 career kills",
   "link": "#/player/jhjj80"
+ },
+ {
+  "id": "upset:pistol-palace:6-29",
+  "type": "upset",
+  "ts": 1797004615,
+  "date": "2026-12-11",
+  "title": "entity stun Nullpoint",
+  "text": "3-1 at Pistol Palace",
+  "link": "#/match/pistol-palace/6-29"
  }
 ]
