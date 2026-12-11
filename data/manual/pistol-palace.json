@@ -970,8 +970,9 @@
      "round": 6,
      "a": "Masmark",
      "b": "Crystal Laurels",
-     "sa": null,
-     "sb": null
+     "sa": 7,
+     "sb": 5,
+     "ts": 1796996994
     },
     {
      "id": 29,
