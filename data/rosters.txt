@@ -241,3 +241,7 @@ bot_add_ct "G.I. Gei Gyattamori"; bot_add_ct "G.I. Chritler"; bot_add_ct "G.I. M
 Apex Space Station (Bot Pro Minor League 16) [formerly Crimson Meridian]
 bot_add "ASS Just_Ansel"; bot_add "ASS Yarimell"; bot_add "ASS Karasu"; bot_add "ASS Dazeido"; bot_add "ASS shita1m";
 bot_add_ct "ASS Just_Ansel"; bot_add_ct "ASS Yarimell"; bot_add_ct "ASS Karasu"; bot_add_ct "ASS Dazeido"; bot_add_ct "ASS shita1m";
+
+Ember Wolves (Pistol Palace)
+bot_add "EW MKakili"; bot_add "EW SpicyWolfie"; bot_add "EW Nerfox"; bot_add "EW miyomille"; bot_add "EW aoi_chibi";
+bot_add_ct "EW MKakili"; bot_add_ct "EW SpicyWolfie"; bot_add_ct "EW Nerfox"; bot_add_ct "EW miyomille"; bot_add_ct "EW aoi_chibi";

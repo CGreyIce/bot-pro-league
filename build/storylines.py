@@ -161,6 +161,8 @@ class Storylines:
         self.first = not self.state.get("v")
         self.logged = {e["id"] for e in self.log}
         self.drafted = set(self.state.get("drafted", []))
+        # a story already published by hand (same title in articles.json) isn't drafted again (12 Dec 2026)
+        self.article_titles = {_clean(a.get("title") or "").lower() for a in data.get("articles", [])}
         moves = _load(os.path.join(data_dir, "roster_moves.json"), [])
         self.moves = moves
         dates = [date.today().isoformat()] + [m.get("date", "") for m in moves] + [a.get("date", "") for a in data.get("articles", [])]
@@ -202,6 +204,8 @@ class Storylines:
         if draft and key not in self.drafted:
             self.drafted.add(key)
             t, body, note = draft
+            if _clean(t).lower() in self.article_titles:
+                return
             self.drafts.append({"id": hashlib.md5(key.encode()).hexdigest()[:10], "key": key, "kind": kind,
                                 "ts": int(self.now), "date": self.today, "title": _clean(t), "body": _clean(body), "note": note or ""})
 
@@ -412,7 +416,8 @@ class Storylines:
             best = max((p for p in roster if p.get("maps")), key=lambda p: p.get("ratingPoints") or 0, default=None)
             if best:
                 body.append(f"The headline name is {self.L(best['name'])}, currently #{pr[best['slug']]} in the league. " +
-                            "Their first ranking points will come at their next event.")
+                            (f"Their results so far put them straight in at #{t['rank']} in the team ranking."
+                             if t.get("rank") and t.get("rank_points") else "Their first ranking points will come at their next event."))
         return (f"{t['name']} join the pro ranks", "\n\n".join(body), "")
 
     def detect_transfers(self):
