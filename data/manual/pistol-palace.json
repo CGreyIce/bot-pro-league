@@ -324,8 +324,9 @@
      "round": 7,
      "a": "Sacred Raven",
      "b": "division20",
-     "sa": null,
-     "sb": null
+     "sa": 0,
+     "sb": 2,
+     "ts": 1797005871
     },
     {
      "id": 35,

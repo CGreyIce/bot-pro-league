@@ -608,28 +608,28 @@
    "mvp": 428
   },
   "y-uuno": {
-   "maps": 171,
+   "maps": 172,
    "kills": 3330,
    "mvp": 425
   },
   "spoods": {
-   "maps": 123,
-   "kills": 2284,
+   "maps": 124,
+   "kills": 2285,
    "mvp": 342
   },
   "laburi": {
-   "maps": 134,
-   "kills": 2510,
-   "mvp": 367
+   "maps": 135,
+   "kills": 2512,
+   "mvp": 368
   },
   "eroxis": {
-   "maps": 106,
-   "kills": 1940,
-   "mvp": 259
+   "maps": 107,
+   "kills": 1945,
+   "mvp": 260
   },
   "kitties258": {
-   "maps": 175,
-   "kills": 2769,
+   "maps": 176,
+   "kills": 2771,
    "mvp": 320
   },
   "mike": {
@@ -983,28 +983,28 @@
    "mvp": 135
   },
   "capplecrow": {
-   "maps": 161,
-   "kills": 3317,
+   "maps": 162,
+   "kills": 3318,
    "mvp": 479
   },
   "wellson111": {
-   "maps": 106,
-   "kills": 1788,
+   "maps": 107,
+   "kills": 1789,
    "mvp": 231
   },
   "skysbeautylai": {
-   "maps": 167,
-   "kills": 3143,
+   "maps": 168,
+   "kills": 3144,
    "mvp": 441
   },
   "matcha": {
-   "maps": 109,
-   "kills": 1859,
+   "maps": 110,
+   "kills": 1860,
    "mvp": 264
   },
   "asterisks": {
-   "maps": 120,
-   "kills": 2072,
+   "maps": 121,
+   "kills": 2074,
    "mvp": 257
   },
   "leveti": {
@@ -2567,6 +2567,7 @@
   "upset:pistol-palace:1-31",
   "upset:pistol-palace:1-32",
   "upset:pistol-palace:1-33",
+  "upset:pistol-palace:1-34",
   "upset:pistol-palace:1-5",
   "upset:pistol-palace:1-7",
   "upset:pistol-palace:1-9",
