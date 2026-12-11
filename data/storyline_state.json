@@ -783,22 +783,22 @@
    "mvp": 331
   },
   "xyrolizea": {
-   "maps": 87,
-   "kills": 1430,
+   "maps": 88,
+   "kills": 1432,
    "mvp": 227
   },
   "xuehuavt": {
-   "maps": 101,
-   "kills": 1721,
+   "maps": 102,
+   "kills": 1722,
    "mvp": 243
   },
   "urnisa": {
-   "maps": 89,
-   "kills": 1393,
+   "maps": 90,
+   "kills": 1394,
    "mvp": 186
   },
   "kn": {
-   "maps": 174,
+   "maps": 175,
    "kills": 3025,
    "mvp": 380
   },
@@ -1313,7 +1313,7 @@
    "mvp": 310
   },
   "hikariifloofie": {
-   "maps": 30,
+   "maps": 31,
    "kills": 459,
    "mvp": 62
   },
@@ -1723,8 +1723,8 @@
    "mvp": 68
   },
   "jasticar": {
-   "maps": 63,
-   "kills": 770,
+   "maps": 64,
+   "kills": 773,
    "mvp": 109
   },
   "notorious47": {
@@ -1768,14 +1768,14 @@
    "mvp": 82
   },
   "sakuraelia": {
-   "maps": 56,
+   "maps": 57,
    "kills": 843,
    "mvp": 132
   },
   "luneforrune": {
-   "maps": 129,
-   "kills": 2135,
-   "mvp": 283
+   "maps": 130,
+   "kills": 2137,
+   "mvp": 284
   },
   "okjustsmd": {
    "maps": 134,
@@ -1788,9 +1788,9 @@
    "mvp": 80
   },
   "spinafex": {
-   "maps": 50,
-   "kills": 739,
-   "mvp": 105
+   "maps": 51,
+   "kills": 743,
+   "mvp": 106
   },
   "azumiying": {
    "maps": 69,
@@ -2003,8 +2003,8 @@
    "mvp": 75
   },
   "riko-solari": {
-   "maps": 36,
-   "kills": 424,
+   "maps": 37,
+   "kills": 425,
    "mvp": 50
   },
   "penguchi": {
@@ -2583,6 +2583,7 @@
   "upset:pistol-palace:3-14",
   "upset:pistol-palace:3-15",
   "upset:pistol-palace:3-2",
+  "upset:pistol-palace:3-21",
   "upset:pistol-palace:3-3",
   "upset:pistol-palace:3-4",
   "upset:pistol-palace:3-5",
