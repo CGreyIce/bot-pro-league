@@ -297,8 +297,9 @@
      "round": 7,
      "a": "Round Loss Bonus",
      "b": "Aeternum",
-     "sa": null,
-     "sb": null
+     "sa": 1,
+     "sb": 3,
+     "ts": 1797005286
     },
     {
      "id": 32,
