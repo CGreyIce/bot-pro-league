@@ -1717,8 +1717,9 @@
      "round": 7,
      "a": "Pastel Mocha",
      "b": "Northwind",
-     "sa": null,
-     "sb": null
+     "sa": 2,
+     "sb": 4,
+     "ts": 1797012761
     },
     {
      "id": 32,
