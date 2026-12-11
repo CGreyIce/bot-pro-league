@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:suzuyunn:mvp:100",
-  "type": "milestone",
-  "ts": 1796269367,
-  "date": "2026-12-03",
-  "title": "Suzuyunn: 100 MVP rounds",
-  "text": "Suzuyunn reached 100 MVP rounds",
-  "link": "#/player/suzuyunn"
- },
- {
   "id": "milestone:perk:mvp:100",
   "type": "milestone",
   "ts": 1796269367,
@@ -1798,5 +1789,14 @@
   "title": "Cyanide stun 99Lives",
   "text": "2-0 at Pistol Palace",
   "link": "#/match/pistol-palace/6-35"
+ },
+ {
+  "id": "milestone:caturteer:maps:150",
+  "type": "milestone",
+  "ts": 1797019293,
+  "date": "2026-12-12",
+  "title": "caturteer: 150 maps played",
+  "text": "caturteer reached 150 maps played",
+  "link": "#/player/caturteer"
  }
 ]
