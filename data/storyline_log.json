@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:crimsynflames:maps:50",
-  "type": "milestone",
-  "ts": 1796269367,
-  "date": "2026-12-03",
-  "title": "CrimsynFlames: 50 maps played",
-  "text": "CrimsynFlames reached 50 maps played",
-  "link": "#/player/crimsynflames"
- },
- {
   "id": "milestone:suzuyunn:mvp:100",
   "type": "milestone",
   "ts": 1796269367,
@@ -1798,5 +1789,14 @@
   "title": "Special Forces stun Nullpoint",
   "text": "6-4 at Pistol Palace",
   "link": "#/match/pistol-palace/6-34"
+ },
+ {
+  "id": "upset:pistol-palace:6-35",
+  "type": "upset",
+  "ts": 1797015604,
+  "date": "2026-12-12",
+  "title": "Cyanide stun 99Lives",
+  "text": "2-0 at Pistol Palace",
+  "link": "#/match/pistol-palace/6-35"
  }
 ]

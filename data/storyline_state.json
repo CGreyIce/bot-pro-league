@@ -209,28 +209,28 @@
    "mvp": 205
   },
   "sheep": {
-   "maps": 98,
+   "maps": 99,
    "kills": 1817,
    "mvp": 233
   },
   "y1jingg": {
-   "maps": 154,
-   "kills": 2981,
+   "maps": 155,
+   "kills": 2983,
    "mvp": 403
   },
   "minmaxxer": {
-   "maps": 80,
-   "kills": 1308,
+   "maps": 81,
+   "kills": 1309,
    "mvp": 178
   },
   "m0wmeow": {
-   "maps": 127,
-   "kills": 2323,
+   "maps": 128,
+   "kills": 2324,
    "mvp": 316
   },
   "blubear": {
-   "maps": 74,
-   "kills": 1084,
+   "maps": 75,
+   "kills": 1087,
    "mvp": 144
   },
   "marsinss": {
@@ -509,27 +509,27 @@
    "mvp": 138
   },
   "ziweiv": {
-   "maps": 165,
+   "maps": 166,
    "kills": 2892,
    "mvp": 379
   },
   "sakuta": {
-   "maps": 146,
-   "kills": 2663,
-   "mvp": 341
+   "maps": 147,
+   "kills": 2668,
+   "mvp": 343
   },
   "heavenweeps": {
-   "maps": 75,
-   "kills": 942,
+   "maps": 76,
+   "kills": 944,
    "mvp": 115
   },
   "miorine": {
-   "maps": 135,
-   "kills": 2274,
+   "maps": 136,
+   "kills": 2277,
    "mvp": 300
   },
   "decrease": {
-   "maps": 160,
+   "maps": 161,
    "kills": 2810,
    "mvp": 343
   },
@@ -2635,6 +2635,7 @@
   "upset:pistol-palace:6-31",
   "upset:pistol-palace:6-33",
   "upset:pistol-palace:6-34",
+  "upset:pistol-palace:6-35",
   "upset:pistol-palace:6-9",
   "upset:second-wind-invitational-i:1-12",
   "upset:second-wind-invitational-i:1-13",
@@ -2732,6 +2733,7 @@
   "upset:pistol-palace:6-29",
   "upset:pistol-palace:6-3",
   "upset:pistol-palace:6-34",
+  "upset:pistol-palace:6-35",
   "upset:the-heritage-cup:1-10",
   "upset:the-heritage-cup:1-11"
  ],
