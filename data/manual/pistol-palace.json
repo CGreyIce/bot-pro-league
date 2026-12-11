@@ -1463,6 +1463,47 @@
      "round": 5,
      "a": "Infernum E-Sports",
      "b": "Ukiyo",
+     "sa": 4,
+     "sb": 6,
+     "ts": 1796986795
+    },
+    {
+     "id": 26,
+     "round": 6,
+     "a": "Moonlit Tempo",
+     "b": "Opal",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 27,
+     "round": 6,
+     "a": "Pastel Mocha",
+     "b": "Nightshade",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 28,
+     "round": 6,
+     "a": "Northwind",
+     "b": "Ukiyo",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 29,
+     "round": 6,
+     "a": "xPlosiv",
+     "b": "Lunar Cadence",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 30,
+     "round": 6,
+     "a": "Neverland",
+     "b": "Infernum E-Sports",
      "sa": null,
      "sb": null
     }

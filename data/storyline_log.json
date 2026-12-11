@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:balililmao:mvp:100",
-  "type": "milestone",
-  "ts": 1795638465,
-  "date": "2026-11-26",
-  "title": "balililmao: 100 MVP rounds",
-  "text": "balililmao reached 100 MVP rounds",
-  "link": "#/player/balililmao"
- },
- {
   "id": "milestone:idiot-angelcrutcher:mvp:100",
   "type": "milestone",
   "ts": 1795638465,
@@ -1798,5 +1789,14 @@
   "title": "ItzMaigo: 50 maps played",
   "text": "ItzMaigo reached 50 maps played",
   "link": "#/player/itzmaigo"
+ },
+ {
+  "id": "milestone:nattyuwus:maps:150",
+  "type": "milestone",
+  "ts": 1796986805,
+  "date": "2026-12-11",
+  "title": "nattyuwus: 150 maps played",
+  "text": "nattyuwus reached 150 maps played",
+  "link": "#/player/nattyuwus"
  }
 ]
