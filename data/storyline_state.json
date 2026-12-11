@@ -808,28 +808,28 @@
    "mvp": 178
   },
   "celtsm": {
-   "maps": 133,
-   "kills": 2542,
-   "mvp": 374
+   "maps": 134,
+   "kills": 2546,
+   "mvp": 375
   },
   "sashimigoesbloop": {
-   "maps": 133,
-   "kills": 2447,
+   "maps": 134,
+   "kills": 2449,
    "mvp": 338
   },
   "kyan": {
-   "maps": 134,
-   "kills": 2321,
+   "maps": 135,
+   "kills": 2324,
    "mvp": 334
   },
   "goddessakane": {
-   "maps": 65,
-   "kills": 919,
+   "maps": 66,
+   "kills": 920,
    "mvp": 125
   },
   "featbri": {
-   "maps": 110,
-   "kills": 1753,
+   "maps": 111,
+   "kills": 1756,
    "mvp": 195
   },
   "simply-perezoso": {
@@ -1303,9 +1303,9 @@
    "mvp": 441
   },
   "hybrid": {
-   "maps": 166,
-   "kills": 2916,
-   "mvp": 392
+   "maps": 167,
+   "kills": 2922,
+   "mvp": 393
   },
   "ryujin": {
    "maps": 149,
@@ -1443,23 +1443,23 @@
    "mvp": 66
   },
   "mizukiimoon": {
-   "maps": 91,
-   "kills": 1398,
-   "mvp": 189
+   "maps": 92,
+   "kills": 1401,
+   "mvp": 190
   },
   "milliannavt": {
-   "maps": 69,
-   "kills": 919,
-   "mvp": 141
+   "maps": 70,
+   "kills": 923,
+   "mvp": 142
   },
   "karoni": {
-   "maps": 72,
-   "kills": 1133,
+   "maps": 73,
+   "kills": 1134,
    "mvp": 146
   },
   "miyaleile": {
-   "maps": 50,
-   "kills": 736,
+   "maps": 51,
+   "kills": 738,
    "mvp": 109
   },
   "djassaulty": {
@@ -2602,6 +2602,7 @@
   "upset:pistol-palace:5-10",
   "upset:pistol-palace:5-15",
   "upset:pistol-palace:5-19",
+  "upset:pistol-palace:5-21",
   "upset:pistol-palace:5-9",
   "upset:pistol-palace:6-15",
   "upset:pistol-palace:6-16",
