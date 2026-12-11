@@ -1371,8 +1371,9 @@
      "round": 7,
      "a": "The Nomads",
      "b": "Apex Space Station",
-     "sa": null,
-     "sb": null
+     "sa": 5,
+     "sb": 7,
+     "ts": 1797011414
     },
     {
      "id": 33,
