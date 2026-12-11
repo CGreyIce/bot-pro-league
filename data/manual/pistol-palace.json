@@ -1007,8 +1007,9 @@
      "round": 7,
      "a": "Solstice",
      "b": "Kiedz",
-     "sa": null,
-     "sb": null
+     "sa": 1,
+     "sb": 3,
+     "ts": 1797008365
     },
     {
      "id": 32,
