@@ -1,32 +1,5 @@
 [
  {
-  "id": "milestone:frinjpeg:mvp:150",
-  "type": "milestone",
-  "ts": 1795638688,
-  "date": "2026-11-26",
-  "title": "FrinJPEG: 150 MVP rounds",
-  "text": "FrinJPEG reached 150 MVP rounds",
-  "link": "#/player/frinjpeg"
- },
- {
-  "id": "milestone:sketch:kills:1000",
-  "type": "milestone",
-  "ts": 1795639289,
-  "date": "2026-11-26",
-  "title": "Sketch: 1000 career kills",
-  "text": "Sketch reached 1000 career kills",
-  "link": "#/player/sketch"
- },
- {
-  "id": "milestone:sketch:mvp:150",
-  "type": "milestone",
-  "ts": 1795639289,
-  "date": "2026-11-26",
-  "title": "Sketch: 150 MVP rounds",
-  "text": "Sketch reached 150 MVP rounds",
-  "link": "#/player/sketch"
- },
- {
   "id": "milestone:seireiix:mvp:150",
   "type": "milestone",
   "ts": 1795639289,
@@ -1798,5 +1771,32 @@
   "title": "TuxedoCat: 100 maps played",
   "text": "TuxedoCat reached 100 maps played",
   "link": "#/player/tuxedocat"
+ },
+ {
+  "id": "upset:pistol-palace:6-28",
+  "type": "upset",
+  "ts": 1797004206,
+  "date": "2026-12-11",
+  "title": "Team Neverseen stun Artisian",
+  "text": "3-1 at Pistol Palace",
+  "link": "#/match/pistol-palace/6-28"
+ },
+ {
+  "id": "milestone:yixl:maps:150",
+  "type": "milestone",
+  "ts": 1797004216,
+  "date": "2026-12-11",
+  "title": "Yixl: 150 maps played",
+  "text": "Yixl reached 150 maps played",
+  "link": "#/player/yixl"
+ },
+ {
+  "id": "milestone:jhjj80:kills:2500",
+  "type": "milestone",
+  "ts": 1797004216,
+  "date": "2026-12-11",
+  "title": "jhjj80: 2500 career kills",
+  "text": "jhjj80 reached 2500 career kills",
+  "link": "#/player/jhjj80"
  }
 ]

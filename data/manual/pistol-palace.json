@@ -2020,8 +2020,9 @@
      "round": 6,
      "a": "Artisian",
      "b": "Team Neverseen",
-     "sa": null,
-     "sb": null
+     "sa": 1,
+     "sb": 3,
+     "ts": 1797004206
     },
     {
      "id": 29,
