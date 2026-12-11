@@ -1445,8 +1445,9 @@
      "round": 5,
      "a": "Lunar Cadence",
      "b": "Opal",
-     "sa": null,
-     "sb": null
+     "sa": 3,
+     "sb": 5,
+     "ts": 1796985036
     },
     {
      "id": 24,
