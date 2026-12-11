@@ -1744,8 +1744,9 @@
      "round": 7,
      "a": "Opal",
      "b": "Infernum E-Sports",
-     "sa": null,
-     "sb": null
+     "sa": 2,
+     "sb": 0,
+     "ts": 1797013438
     },
     {
      "id": 35,
