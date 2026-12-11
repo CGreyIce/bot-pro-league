@@ -2072,8 +2072,9 @@
      "round": 7,
      "a": "Aetherline",
      "b": "Team Neverseen",
-     "sa": null,
-     "sb": null
+     "sa": 0,
+     "sb": 2,
+     "ts": 1797014002
     },
     {
      "id": 32,
