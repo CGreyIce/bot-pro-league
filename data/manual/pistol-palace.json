@@ -1320,8 +1320,9 @@
      "round": 6,
      "a": "Lemon Tree",
      "b": "PepegaX",
-     "sa": null,
-     "sb": null
+     "sa": 4,
+     "sb": 2,
+     "ts": 1796999257
     },
     {
      "id": 29,
