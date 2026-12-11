@@ -4872,6 +4872,7 @@ async function openEditor(slug){
         <input class="ae-sname" data-sid="${st.id}" value="${esc(st.name)}">
         <span class="muted" style="font-size:12px;text-transform:capitalize">${st.format==="ext_gsl"?"Extended GSL":st.format==="double_elim"?"Double Elim":st.format.replace("_"," ")}</span>
         <label class="muted" style="font-size:12px">Bo <input class="ae-bo" data-sid="${st.id}" type="number" min="1" value="${st.bestOf||1}"></label>
+        ${(()=>{ const own=(st.matches||[]).find(m=>m.bestOf && +m.bestOf!==+(st.bestOf||1)); return own?`<span class="muted" style="font-size:12px" title="This match has its own series length; the Bo box covers the rest">${st.format==="single_elim"&&own===st.matches[st.matches.length-1]?'final':'match '+own.id} Bo${own.bestOf}</span>`:''; })()}
         ${st.format!=="swiss"?`<button class="ae-reseed" data-sid="${st.id}">edit teams</button>`:''}
         <button class="ae-delstage" data-sid="${st.id}" title="delete stage">✕ stage</button>
       </div>
@@ -5271,7 +5272,11 @@ function renderTournament(slug){
       <div class="bkt-third-title">${esc(g.t)}</div>
       ${g.ms.map(m=>`<div class="bkt-third-match">${treeMatch(m,pfx)}</div>`).join("")}</div>`).join("");
   };
-  const treeSection = (title, rounds, pfx="", tagged)=>{
+  // " · Bo5" on a round whose series all share a length other than the stage's (12 Dec 2026: Pistol Palace's
+  // Bo5 final in a Bo3 playoff). Empty when the round plays the stage's length.
+  const roundBoTag = (rd, stageBo)=>{ const bos=[...new Set((rd.matches||[]).filter(m=>!isByeMatch(m)&&!isPlacementMatch(m)).map(m=>m.bo||stageBo||1))];
+    return stageBo && bos.length===1 && bos[0]!==stageBo && bos[0]>1 ? ' · Bo'+bos[0] : ''; };
+  const treeSection = (title, rounds, pfx="", tagged, stageBo)=>{
     if(!rounds.length) return '';
     // drop first-round byes: a seeded team with a bye is shown waiting in the next round.
     // when `tagged`, stamp each match with its real round + full-round slot so connectors
@@ -5280,7 +5285,7 @@ function renderTournament(slug){
         const matches = rd.matches.map((m,slot)=>({m,slot})).filter(x=>!isByeMatch(x.m) && !isPlacementMatch(x.m));
         if(!matches.length) return '';
         return `<div class="bkt-round">
-        <div class="bkt-round-title">${esc(rd.title)}</div>
+        <div class="bkt-round-title">${esc(rd.title)}${roundBoTag(rd, stageBo)}</div>
         <div class="bkt-round-matches">${matches.map(x=>treeMatch(x.m,pfx, tagged?x.slot:null, ri)).join("")}</div>
       </div>`;
       }).join("");
@@ -5369,10 +5374,12 @@ function renderTournament(slug){
   if(tr.stages && tr.stages.length){
     bracketBlock = (tr.formatNote&&tr.stages.some(s=>s.format==="ext_gsl"||s.format==="double_elim")?`<div class="gsl-note">${esc(tr.formatNote)}</div>`:'') + tr.stages.map(st=>{
       const pfx = st.id + "-";
+      const lastRd = (st.rounds||[]).filter(r=>r.round>0).sort((x,y)=>y.round-x.round)[0];
+      const finalBo = st.format==="single_elim" && lastRd ? roundBoTag(lastRd, st.bestOf) : '';
       const head = `<h2 class="section-title" style="margin-top:20px"><span class="accent-bar"></span>${esc(st.name)}
-        <span class="muted" style="font-size:11px">${fmtLabel(st.format)}${st.bestOf>1?' · Bo'+st.bestOf:''}</span></h2>`;
+        <span class="muted" style="font-size:11px">${fmtLabel(st.format)}${st.bestOf>1?' · Bo'+st.bestOf:''}${finalBo?' · Final'+finalBo.replace(' · ',' '):''}</span></h2>`;
       if(st.format==="single_elim") return (st===tr.stages.find(s=>s.format==="single_elim")?overallSection:'')
-        + head + treeSection("", st.rounds, pfx, true) + thirdPlaceBox(st.rounds, pfx);
+        + head + treeSection("", st.rounds, pfx, true, st.bestOf) + thirdPlaceBox(st.rounds, pfx);
       if(st.format==="double_elim") return head + deSection("Upper Bracket", st.rounds.filter(r=>r.round>0).sort((x,y)=>x.round-y.round), pfx)
         + deSection("Lower Bracket", st.rounds.filter(r=>r.round<0).sort((x,y)=>y.round-x.round), pfx);
       if(st.format==="ext_gsl"){ const gs=tr.stages.filter(s=>s.format==="ext_gsl"); if(st!==gs[0]) return '';   // all the groups share one grid
