@@ -1302,8 +1302,9 @@
      "round": 6,
      "a": "5PERCENT",
      "b": "The Nomads",
-     "sa": null,
-     "sb": null
+     "sa": 1,
+     "sb": 3,
+     "ts": 1796998369
     },
     {
      "id": 27,
