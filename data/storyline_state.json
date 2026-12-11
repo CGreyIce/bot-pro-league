@@ -533,9 +533,9 @@
    "mvp": 342
   },
   "altheavt": {
-   "maps": 100,
-   "kills": 1494,
-   "mvp": 190
+   "maps": 101,
+   "kills": 1500,
+   "mvp": 191
   },
   "zoweya": {
    "maps": 149,
@@ -558,13 +558,13 @@
    "mvp": 260
   },
   "notccillia": {
-   "maps": 147,
-   "kills": 2728,
-   "mvp": 376
+   "maps": 148,
+   "kills": 2731,
+   "mvp": 377
   },
   "xolalotl": {
-   "maps": 124,
-   "kills": 2013,
+   "maps": 125,
+   "kills": 2015,
    "mvp": 283
   },
   "lilraxxx": {
@@ -573,14 +573,14 @@
    "mvp": 410
   },
   "midorissi": {
-   "maps": 114,
-   "kills": 1853,
+   "maps": 115,
+   "kills": 1855,
    "mvp": 233
   },
   "emiiiyu": {
-   "maps": 106,
-   "kills": 1668,
-   "mvp": 214
+   "maps": 107,
+   "kills": 1673,
+   "mvp": 215
   },
   "4twnty": {
    "maps": 176,
@@ -733,27 +733,27 @@
    "mvp": 381
   },
   "elfy-mint": {
-   "maps": 164,
-   "kills": 3120,
+   "maps": 165,
+   "kills": 3125,
    "mvp": 423
   },
   "illus": {
-   "maps": 165,
-   "kills": 3193,
-   "mvp": 479
+   "maps": 166,
+   "kills": 3197,
+   "mvp": 480
   },
   "kairi": {
-   "maps": 174,
-   "kills": 2929,
+   "maps": 175,
+   "kills": 2931,
    "mvp": 390
   },
   "declaration": {
-   "maps": 165,
-   "kills": 2816,
+   "maps": 166,
+   "kills": 2818,
    "mvp": 354
   },
   "zuann": {
-   "maps": 193,
+   "maps": 194,
    "kills": 3680,
    "mvp": 503
   },
@@ -2585,6 +2585,7 @@
   "upset:pistol-palace:3-2",
   "upset:pistol-palace:3-21",
   "upset:pistol-palace:3-22",
+  "upset:pistol-palace:3-23",
   "upset:pistol-palace:3-3",
   "upset:pistol-palace:3-4",
   "upset:pistol-palace:3-5",
@@ -2686,6 +2687,7 @@
   "upset:pistol-palace:3-12",
   "upset:pistol-palace:3-13",
   "upset:pistol-palace:3-15",
+  "upset:pistol-palace:3-23",
   "upset:pistol-palace:3-4",
   "upset:pistol-palace:3-5",
   "upset:pistol-palace:6-15",

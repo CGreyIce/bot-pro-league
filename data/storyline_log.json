@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:frinjpeg:maps:50",
-  "type": "milestone",
-  "ts": 1795637445,
-  "date": "2026-11-26",
-  "title": "FrinJPEG: 50 maps played",
-  "text": "FrinJPEG reached 50 maps played",
-  "link": "#/player/frinjpeg"
- },
- {
-  "id": "milestone:kael:maps:50",
-  "type": "milestone",
-  "ts": 1795637445,
-  "date": "2026-11-26",
-  "title": "kael: 50 maps played",
-  "text": "kael reached 50 maps played",
-  "link": "#/player/kael"
- },
- {
   "id": "milestone:kael:mvp:100",
   "type": "milestone",
   "ts": 1795637445,
@@ -1798,5 +1780,23 @@
   "title": "rc_ia: 150 maps played",
   "text": "rc_ia reached 150 maps played",
   "link": "#/player/rc-ia"
+ },
+ {
+  "id": "upset:pistol-palace:3-23",
+  "type": "upset",
+  "ts": 1796981251,
+  "date": "2026-12-11",
+  "title": "DiamondOnes stun Kiedz",
+  "text": "3-1 at Pistol Palace",
+  "link": "#/match/pistol-palace/3-23"
+ },
+ {
+  "id": "milestone:altheavt:kills:1500",
+  "type": "milestone",
+  "ts": 1796981260,
+  "date": "2026-12-11",
+  "title": "AltheaVT: 1500 career kills",
+  "text": "AltheaVT reached 1500 career kills",
+  "link": "#/player/altheavt"
  }
 ]
