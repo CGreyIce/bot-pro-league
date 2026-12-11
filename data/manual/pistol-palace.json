@@ -1380,8 +1380,9 @@
      "round": 7,
      "a": "BeeHyve",
      "b": "PepegaX",
-     "sa": null,
-     "sb": null
+     "sa": 0,
+     "sb": 2,
+     "ts": 1797011610
     },
     {
      "id": 34,
