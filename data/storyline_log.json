@@ -1,32 +1,5 @@
 [
  {
-  "id": "milestone:frinjpeg:kills:1000",
-  "type": "milestone",
-  "ts": 1795637959,
-  "date": "2026-11-26",
-  "title": "FrinJPEG: 1000 career kills",
-  "text": "FrinJPEG reached 1000 career kills",
-  "link": "#/player/frinjpeg"
- },
- {
-  "id": "milestone:chiai-fujikawa:kills:1000",
-  "type": "milestone",
-  "ts": 1795638465,
-  "date": "2026-11-26",
-  "title": "Chiai Fujikawa: 1000 career kills",
-  "text": "Chiai Fujikawa reached 1000 career kills",
-  "link": "#/player/chiai-fujikawa"
- },
- {
-  "id": "milestone:chiai-fujikawa:mvp:150",
-  "type": "milestone",
-  "ts": 1795638465,
-  "date": "2026-11-26",
-  "title": "Chiai Fujikawa: 150 MVP rounds",
-  "text": "Chiai Fujikawa reached 150 MVP rounds",
-  "link": "#/player/chiai-fujikawa"
- },
- {
   "id": "milestone:balililmao:mvp:100",
   "type": "milestone",
   "ts": 1795638465,
@@ -1798,5 +1771,32 @@
   "title": "Zoweya: 150 maps played",
   "text": "Zoweya reached 150 maps played",
   "link": "#/player/zoweya"
+ },
+ {
+  "id": "milestone:yinnzx:kills:2000",
+  "type": "milestone",
+  "ts": 1796985805,
+  "date": "2026-12-11",
+  "title": "yinnzx: 2000 career kills",
+  "text": "yinnzx reached 2000 career kills",
+  "link": "#/player/yinnzx"
+ },
+ {
+  "id": "milestone:jigglypingu:mvp:100",
+  "type": "milestone",
+  "ts": 1796985805,
+  "date": "2026-12-11",
+  "title": "JigglyPingu: 100 MVP rounds",
+  "text": "JigglyPingu reached 100 MVP rounds",
+  "link": "#/player/jigglypingu"
+ },
+ {
+  "id": "milestone:itzmaigo:maps:50",
+  "type": "milestone",
+  "ts": 1796985805,
+  "date": "2026-12-11",
+  "title": "ItzMaigo: 50 maps played",
+  "text": "ItzMaigo reached 50 maps played",
+  "link": "#/player/itzmaigo"
  }
 ]
