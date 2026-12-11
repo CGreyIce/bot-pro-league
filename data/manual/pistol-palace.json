@@ -1043,8 +1043,9 @@
      "round": 7,
      "a": "Setting Sun",
      "b": "Divide&Conquer",
-     "sa": null,
-     "sb": null
+     "sa": 4,
+     "sb": 6,
+     "ts": 1797010148
     }
    ],
    "rounds": 7,
