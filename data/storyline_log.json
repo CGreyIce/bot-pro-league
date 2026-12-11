@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:kellyxleox:kills:1000",
-  "type": "milestone",
-  "ts": 1796263236,
-  "date": "2026-12-03",
-  "title": "_kellyxleox_: 1000 career kills",
-  "text": "_kellyxleox_ reached 1000 career kills",
-  "link": "#/player/kellyxleox"
- },
- {
   "id": "milestone:adrina-ii:mvp:100",
   "type": "milestone",
   "ts": 1796265452,
@@ -1798,5 +1789,14 @@
   "title": "Joshiwahhh: 150 maps played",
   "text": "Joshiwahhh reached 150 maps played",
   "link": "#/player/joshiwahhh"
+ },
+ {
+  "id": "milestone:notccillia:maps:150",
+  "type": "milestone",
+  "ts": 1797009204,
+  "date": "2026-12-12",
+  "title": "notccillia: 150 maps played",
+  "text": "notccillia reached 150 maps played",
+  "link": "#/player/notccillia"
  }
 ]

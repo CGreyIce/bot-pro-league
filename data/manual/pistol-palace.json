@@ -1034,8 +1034,9 @@
      "round": 7,
      "a": "DiamondOnes",
      "b": "Nightfang Covenant",
-     "sa": null,
-     "sb": null
+     "sa": 0,
+     "sb": 2,
+     "ts": 1797009196
     },
     {
      "id": 35,
