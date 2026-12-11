@@ -844,8 +844,9 @@
      "round": 5,
      "a": "Nightfang Covenant",
      "b": "Crystal Laurels",
-     "sa": null,
-     "sb": null
+     "sa": 1,
+     "sb": 3,
+     "ts": 1796981594
     },
     {
      "id": 25,
