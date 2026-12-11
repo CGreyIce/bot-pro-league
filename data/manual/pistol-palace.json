@@ -638,6 +638,47 @@
      "round": 6,
      "a": "G.I. Jokes",
      "b": "New Jade",
+     "sa": 5,
+     "sb": 3,
+     "ts": 1796995174
+    },
+    {
+     "id": 31,
+     "round": 7,
+     "a": "Astral Bloom",
+     "b": "0v3",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 32,
+     "round": 7,
+     "a": "Prism Divide",
+     "b": "Bluebird",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 33,
+     "round": 7,
+     "a": "Aimpunch",
+     "b": "G.I. Jokes",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 34,
+     "round": 7,
+     "a": "Raven Song",
+     "b": "New Jade",
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 35,
+     "round": 7,
+     "a": "Caelum Scala",
+     "b": "Unforgettable",
      "sa": null,
      "sb": null
     }
