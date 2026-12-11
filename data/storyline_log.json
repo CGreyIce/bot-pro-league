@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:nattyuwus:mvp:150",
-  "type": "milestone",
-  "ts": 1795637959,
-  "date": "2026-11-26",
-  "title": "nattyuwus: 150 MVP rounds",
-  "text": "nattyuwus reached 150 MVP rounds",
-  "link": "#/player/nattyuwus"
- },
- {
   "id": "milestone:frinjpeg:kills:1000",
   "type": "milestone",
   "ts": 1795637959,
@@ -1798,5 +1789,14 @@
   "title": "Sadgeboi: 1500 career kills",
   "text": "Sadgeboi reached 1500 career kills",
   "link": "#/player/sadgeboi"
+ },
+ {
+  "id": "milestone:zoweya:maps:150",
+  "type": "milestone",
+  "ts": 1796983460,
+  "date": "2026-12-11",
+  "title": "Zoweya: 150 maps played",
+  "text": "Zoweya reached 150 maps played",
+  "link": "#/player/zoweya"
  }
 ]
