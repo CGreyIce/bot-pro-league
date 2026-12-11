@@ -1670,16 +1670,18 @@
      "round": 6,
      "a": "Northwind",
      "b": "Ukiyo",
-     "sa": null,
-     "sb": null
+     "sa": 0,
+     "sb": 2,
+     "ts": 1797002330
     },
     {
      "id": 29,
      "round": 6,
      "a": "xPlosiv",
      "b": "Lunar Cadence",
-     "sa": null,
-     "sb": null
+     "sa": 2,
+     "sb": 0,
+     "ts": 1797002553
     },
     {
      "id": 30,
