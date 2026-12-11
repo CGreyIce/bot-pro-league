@@ -208,29 +208,29 @@
    "mvp": 205
   },
   "sheep": {
-   "maps": 96,
-   "kills": 1798,
-   "mvp": 231
+   "maps": 97,
+   "kills": 1814,
+   "mvp": 233
   },
   "y1jingg": {
-   "maps": 152,
-   "kills": 2973,
-   "mvp": 402
+   "maps": 153,
+   "kills": 2979,
+   "mvp": 403
   },
   "minmaxxer": {
-   "maps": 78,
-   "kills": 1301,
+   "maps": 79,
+   "kills": 1308,
    "mvp": 178
   },
   "m0wmeow": {
-   "maps": 125,
-   "kills": 2316,
-   "mvp": 315
+   "maps": 126,
+   "kills": 2322,
+   "mvp": 316
   },
   "blubear": {
-   "maps": 72,
-   "kills": 1070,
-   "mvp": 140
+   "maps": 73,
+   "kills": 1084,
+   "mvp": 144
   },
   "marsinss": {
    "maps": 78,
@@ -1328,28 +1328,28 @@
    "mvp": 466
   },
   "zhizyii": {
-   "maps": 146,
-   "kills": 2951,
+   "maps": 147,
+   "kills": 2961,
    "mvp": 394
   },
   "candybar-isblue": {
-   "maps": 59,
-   "kills": 1049,
-   "mvp": 183
+   "maps": 60,
+   "kills": 1061,
+   "mvp": 185
   },
   "utsuhonull": {
-   "maps": 88,
-   "kills": 1618,
-   "mvp": 231
+   "maps": 89,
+   "kills": 1629,
+   "mvp": 233
   },
   "ssseiso": {
-   "maps": 86,
-   "kills": 1411,
-   "mvp": 200
+   "maps": 87,
+   "kills": 1419,
+   "mvp": 202
   },
   "kaito-oshino": {
-   "maps": 68,
-   "kills": 1130,
+   "maps": 69,
+   "kills": 1142,
    "mvp": 176
   },
   "niamocha": {
@@ -2608,6 +2608,7 @@
   "upset:pistol-palace:5-9",
   "upset:pistol-palace:6-15",
   "upset:pistol-palace:6-16",
+  "upset:pistol-palace:6-21",
   "upset:pistol-palace:6-3",
   "upset:pistol-palace:6-9",
   "upset:second-wind-invitational-i:1-12",
@@ -2697,6 +2698,7 @@
   "upset:pistol-palace:3-5",
   "upset:pistol-palace:6-15",
   "upset:pistol-palace:6-16",
+  "upset:pistol-palace:6-21",
   "upset:pistol-palace:6-3",
   "upset:the-heritage-cup:1-10",
   "upset:the-heritage-cup:1-11"
