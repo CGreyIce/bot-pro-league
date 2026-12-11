@@ -679,8 +679,9 @@
      "round": 7,
      "a": "Raven Song",
      "b": "New Jade",
-     "sa": null,
-     "sb": null
+     "sa": 0,
+     "sb": 2,
+     "ts": 1797007028
     },
     {
      "id": 35,
