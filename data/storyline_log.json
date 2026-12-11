@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:kai:maps:50",
-  "type": "milestone",
-  "ts": 1795637445,
-  "date": "2026-11-26",
-  "title": "Kai: 50 maps played",
-  "text": "Kai reached 50 maps played",
-  "link": "#/player/kai"
- },
- {
   "id": "milestone:frinjpeg:maps:50",
   "type": "milestone",
   "ts": 1795637445,
@@ -1798,5 +1789,14 @@
   "title": "Nyuii: 100 maps played",
   "text": "Nyuii reached 100 maps played",
   "link": "#/player/nyuii"
+ },
+ {
+  "id": "milestone:rc-ia:maps:150",
+  "type": "milestone",
+  "ts": 1796980608,
+  "date": "2026-12-11",
+  "title": "rc_ia: 150 maps played",
+  "text": "rc_ia reached 150 maps played",
+  "link": "#/player/rc-ia"
  }
 ]

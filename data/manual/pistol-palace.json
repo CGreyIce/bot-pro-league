@@ -826,8 +826,9 @@
      "round": 5,
      "a": "Fruit Basket",
      "b": "Setting Sun",
-     "sa": null,
-     "sb": null
+     "sa": 3,
+     "sb": 1,
+     "ts": 1796980599
     },
     {
      "id": 23,
