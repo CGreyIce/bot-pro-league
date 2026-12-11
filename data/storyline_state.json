@@ -184,28 +184,28 @@
    "mvp": 382
   },
   "solaonix": {
-   "maps": 169,
-   "kills": 3232,
+   "maps": 170,
+   "kills": 3233,
    "mvp": 446
   },
   "dumbo": {
-   "maps": 63,
-   "kills": 1026,
-   "mvp": 148
+   "maps": 64,
+   "kills": 1031,
+   "mvp": 150
   },
   "tortillaroll": {
-   "maps": 86,
+   "maps": 87,
    "kills": 1423,
    "mvp": 191
   },
   "kisaragi-ren": {
-   "maps": 57,
-   "kills": 771,
+   "maps": 58,
+   "kills": 772,
    "mvp": 102
   },
   "angelxaim": {
-   "maps": 102,
-   "kills": 1554,
+   "maps": 103,
+   "kills": 1557,
    "mvp": 205
   },
   "sheep": {
@@ -1584,7 +1584,7 @@
    "mvp": 186
   },
   "codiant": {
-   "maps": 87,
+   "maps": 88,
    "kills": 1219,
    "mvp": 192
   },
@@ -1614,8 +1614,8 @@
    "mvp": 115
   },
   "akanersvt": {
-   "maps": 89,
-   "kills": 1342,
+   "maps": 90,
+   "kills": 1347,
    "mvp": 202
   },
   "kogara-toto": {
@@ -1699,7 +1699,7 @@
    "mvp": 84
   },
   "xueqiii": {
-   "maps": 181,
+   "maps": 182,
    "kills": 3245,
    "mvp": 430
   },
@@ -1819,8 +1819,8 @@
    "mvp": 151
   },
   "syrrith": {
-   "maps": 93,
-   "kills": 1534,
+   "maps": 94,
+   "kills": 1536,
    "mvp": 197
   },
   "sendo-yuuhi": {
@@ -2099,8 +2099,8 @@
    "mvp": 38
   },
   "sayupurin": {
-   "maps": 52,
-   "kills": 741,
+   "maps": 53,
+   "kills": 742,
    "mvp": 105
   },
   "haze-vt": {
@@ -2637,6 +2637,7 @@
   "upset:pistol-palace:6-34",
   "upset:pistol-palace:6-35",
   "upset:pistol-palace:6-9",
+  "upset:pistol-palace:7-8",
   "upset:second-wind-invitational-i:1-12",
   "upset:second-wind-invitational-i:1-13",
   "upset:second-wind-invitational-i:1-15",
@@ -2734,6 +2735,7 @@
   "upset:pistol-palace:6-3",
   "upset:pistol-palace:6-34",
   "upset:pistol-palace:6-35",
+  "upset:pistol-palace:7-8",
   "upset:the-heritage-cup:1-10",
   "upset:the-heritage-cup:1-11"
  ],
