@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:jhjj80:maps:50",
-  "type": "milestone",
-  "ts": 1796279972,
-  "date": "2026-12-03",
-  "title": "jhjj80: 50 maps played",
-  "text": "jhjj80 reached 50 maps played",
-  "link": "#/player/jhjj80"
- },
- {
   "id": "milestone:pashionfruit18:maps:50",
   "type": "milestone",
   "ts": 1796279972,
@@ -1798,5 +1789,14 @@
   "title": "dumbo: 150 MVP rounds",
   "text": "dumbo reached 150 MVP rounds",
   "link": "#/player/dumbo"
+ },
+ {
+  "id": "milestone:rattecs:maps:50",
+  "type": "milestone",
+  "ts": 1797027132,
+  "date": "2026-12-12",
+  "title": "rattecs: 50 maps played",
+  "text": "rattecs reached 50 maps played",
+  "link": "#/player/rattecs"
  }
 ]
