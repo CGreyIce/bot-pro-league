@@ -270,8 +270,9 @@
      "round": 6,
      "a": "Cosmos",
      "b": "Alcheministry",
-     "sa": null,
-     "sb": null
+     "sa": 1,
+     "sb": 3,
+     "ts": 1796990981
     },
     {
      "id": 29,
