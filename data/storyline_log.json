@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:lumi-nyaa:mvp:200",
-  "type": "milestone",
-  "ts": 1796267231,
-  "date": "2026-12-03",
-  "title": "lumi.nyaa: 200 MVP rounds",
-  "text": "lumi.nyaa reached 200 MVP rounds",
-  "link": "#/player/lumi-nyaa"
- },
- {
   "id": "milestone:applezxc:maps:50",
   "type": "milestone",
   "ts": 1796269367,
@@ -1798,5 +1789,14 @@
   "title": "AngelxAim: 100 maps played",
   "text": "AngelxAim reached 100 maps played",
   "link": "#/player/angelxaim"
+ },
+ {
+  "id": "upset:pistol-palace:5-33",
+  "type": "upset",
+  "ts": 1797013282,
+  "date": "2026-12-12",
+  "title": "Nightshade stun Moonlit Tempo",
+  "text": "3-1 at Pistol Palace",
+  "link": "#/match/pistol-palace/5-33"
  }
 ]

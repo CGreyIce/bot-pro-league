@@ -809,28 +809,28 @@
    "mvp": 178
   },
   "celtsm": {
-   "maps": 135,
-   "kills": 2549,
+   "maps": 136,
+   "kills": 2550,
    "mvp": 375
   },
   "sashimigoesbloop": {
-   "maps": 135,
-   "kills": 2453,
+   "maps": 136,
+   "kills": 2456,
    "mvp": 339
   },
   "kyan": {
-   "maps": 136,
-   "kills": 2333,
+   "maps": 137,
+   "kills": 2334,
    "mvp": 335
   },
   "goddessakane": {
-   "maps": 67,
-   "kills": 925,
-   "mvp": 126
+   "maps": 68,
+   "kills": 930,
+   "mvp": 127
   },
   "featbri": {
-   "maps": 112,
-   "kills": 1759,
+   "maps": 113,
+   "kills": 1763,
    "mvp": 195
   },
   "simply-perezoso": {
@@ -1864,7 +1864,7 @@
    "mvp": 102
   },
   "yinnzx": {
-   "maps": 131,
+   "maps": 132,
    "kills": 2005,
    "mvp": 245
   },
@@ -1994,9 +1994,9 @@
    "mvp": 132
   },
   "jigglypingu": {
-   "maps": 52,
-   "kills": 727,
-   "mvp": 100
+   "maps": 53,
+   "kills": 729,
+   "mvp": 101
   },
   "scorn": {
    "maps": 36,
@@ -2029,9 +2029,9 @@
    "mvp": 132
   },
   "kyu": {
-   "maps": 135,
-   "kills": 2330,
-   "mvp": 292
+   "maps": 136,
+   "kills": 2336,
+   "mvp": 293
   },
   "erinerurie": {
    "maps": 45,
@@ -2044,13 +2044,13 @@
    "mvp": 83
   },
   "itzmaigo": {
-   "maps": 51,
-   "kills": 743,
-   "mvp": 118
+   "maps": 52,
+   "kills": 749,
+   "mvp": 119
   },
   "kydasana": {
-   "maps": 43,
-   "kills": 501,
+   "maps": 44,
+   "kills": 505,
    "mvp": 51
   },
   "krinoj": {
@@ -2622,6 +2622,7 @@
   "upset:pistol-palace:5-22",
   "upset:pistol-palace:5-24",
   "upset:pistol-palace:5-31",
+  "upset:pistol-palace:5-33",
   "upset:pistol-palace:5-9",
   "upset:pistol-palace:6-15",
   "upset:pistol-palace:6-16",
@@ -2719,6 +2720,7 @@
   "upset:pistol-palace:3-23",
   "upset:pistol-palace:3-4",
   "upset:pistol-palace:3-5",
+  "upset:pistol-palace:5-33",
   "upset:pistol-palace:6-15",
   "upset:pistol-palace:6-16",
   "upset:pistol-palace:6-21",
