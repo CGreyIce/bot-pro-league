@@ -670,8 +670,9 @@
      "round": 7,
      "a": "Aimpunch",
      "b": "G.I. Jokes",
-     "sa": null,
-     "sb": null
+     "sa": 2,
+     "sb": 0,
+     "ts": 1797006803
     },
     {
      "id": 34,
