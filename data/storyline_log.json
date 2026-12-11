@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:joyyy-cheng:kills:1000",
-  "type": "milestone",
-  "ts": 1795638465,
-  "date": "2026-11-26",
-  "title": "joyyy_cheng: 1000 career kills",
-  "text": "joyyy_cheng reached 1000 career kills",
-  "link": "#/player/joyyy-cheng"
- },
- {
   "id": "milestone:joyyy-cheng:mvp:150",
   "type": "milestone",
   "ts": 1795638465,
@@ -1798,5 +1789,14 @@
   "title": "voidnw: 100 MVP rounds",
   "text": "voidnw reached 100 MVP rounds",
   "link": "#/player/voidnw"
+ },
+ {
+  "id": "upset:pistol-palace:1-29",
+  "type": "upset",
+  "ts": 1796991200,
+  "date": "2026-12-11",
+  "title": "Aeternum stun division20",
+  "text": "2-0 at Pistol Palace",
+  "link": "#/match/pistol-palace/1-29"
  }
 ]
