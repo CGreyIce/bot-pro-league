@@ -2099,8 +2099,9 @@
      "round": 7,
      "a": "Nullpoint",
      "b": "Special Forces",
-     "sa": null,
-     "sb": null
+     "sa": 4,
+     "sb": 6,
+     "ts": 1797015387
     },
     {
      "id": 35,

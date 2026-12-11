@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:applezxc:maps:50",
-  "type": "milestone",
-  "ts": 1796269367,
-  "date": "2026-12-03",
-  "title": "Applezxc: 50 maps played",
-  "text": "Applezxc reached 50 maps played",
-  "link": "#/player/applezxc"
- },
- {
   "id": "milestone:crimsynflames:maps:50",
   "type": "milestone",
   "ts": 1796269367,
@@ -1798,5 +1789,14 @@
   "title": "Nightshade stun Moonlit Tempo",
   "text": "3-1 at Pistol Palace",
   "link": "#/match/pistol-palace/5-33"
+ },
+ {
+  "id": "upset:pistol-palace:6-34",
+  "type": "upset",
+  "ts": 1797015387,
+  "date": "2026-12-12",
+  "title": "Special Forces stun Nullpoint",
+  "text": "6-4 at Pistol Palace",
+  "link": "#/match/pistol-palace/6-34"
  }
 ]

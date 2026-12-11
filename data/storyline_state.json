@@ -1329,28 +1329,28 @@
    "mvp": 466
   },
   "zhizyii": {
-   "maps": 148,
-   "kills": 2962,
-   "mvp": 394
+   "maps": 149,
+   "kills": 2970,
+   "mvp": 396
   },
   "candybar-isblue": {
-   "maps": 61,
+   "maps": 62,
    "kills": 1063,
    "mvp": 185
   },
   "utsuhonull": {
-   "maps": 90,
-   "kills": 1632,
+   "maps": 91,
+   "kills": 1644,
    "mvp": 234
   },
   "ssseiso": {
-   "maps": 88,
-   "kills": 1421,
-   "mvp": 202
+   "maps": 89,
+   "kills": 1433,
+   "mvp": 204
   },
   "kaito-oshino": {
-   "maps": 70,
-   "kills": 1145,
+   "maps": 71,
+   "kills": 1150,
    "mvp": 176
   },
   "niamocha": {
@@ -1464,29 +1464,29 @@
    "mvp": 111
   },
   "djassaulty": {
-   "maps": 54,
-   "kills": 761,
-   "mvp": 113
-  },
-  "spectrum-gabriel": {
    "maps": 55,
-   "kills": 786,
+   "kills": 771,
    "mvp": 114
   },
-  "goonuyun": {
+  "spectrum-gabriel": {
    "maps": 56,
-   "kills": 769,
-   "mvp": 100
+   "kills": 796,
+   "mvp": 115
+  },
+  "goonuyun": {
+   "maps": 57,
+   "kills": 779,
+   "mvp": 102
   },
   "icington-the-third": {
-   "maps": 55,
-   "kills": 867,
-   "mvp": 112
+   "maps": 56,
+   "kills": 876,
+   "mvp": 113
   },
   "itzmaigay": {
-   "maps": 55,
-   "kills": 814,
-   "mvp": 111
+   "maps": 56,
+   "kills": 819,
+   "mvp": 112
   },
   "gei-gyattamori": {
    "maps": 21,
@@ -2634,6 +2634,7 @@
   "upset:pistol-palace:6-30",
   "upset:pistol-palace:6-31",
   "upset:pistol-palace:6-33",
+  "upset:pistol-palace:6-34",
   "upset:pistol-palace:6-9",
   "upset:second-wind-invitational-i:1-12",
   "upset:second-wind-invitational-i:1-13",
@@ -2730,6 +2731,7 @@
   "upset:pistol-palace:6-28",
   "upset:pistol-palace:6-29",
   "upset:pistol-palace:6-3",
+  "upset:pistol-palace:6-34",
   "upset:the-heritage-cup:1-10",
   "upset:the-heritage-cup:1-11"
  ],
