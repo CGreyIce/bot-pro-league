@@ -389,9 +389,9 @@
    "mvp": 163
   },
   "shiranami-ramune": {
-   "maps": 70,
-   "kills": 874,
-   "mvp": 110
+   "maps": 71,
+   "kills": 878,
+   "mvp": 111
   },
   "remia-aotsuki": {
    "maps": 61,
@@ -399,14 +399,14 @@
    "mvp": 119
   },
   "tsumugi-kokage": {
-   "maps": 70,
-   "kills": 963,
+   "maps": 71,
+   "kills": 965,
    "mvp": 128
   },
   "eris-suzukami": {
-   "maps": 66,
-   "kills": 962,
-   "mvp": 132
+   "maps": 67,
+   "kills": 967,
+   "mvp": 134
   },
   "plainyingying": {
    "maps": 172,
@@ -834,27 +834,27 @@
    "mvp": 195
   },
   "simply-perezoso": {
-   "maps": 164,
-   "kills": 3277,
-   "mvp": 460
+   "maps": 165,
+   "kills": 3282,
+   "mvp": 461
   },
   "resent": {
-   "maps": 161,
-   "kills": 2867,
+   "maps": 162,
+   "kills": 2873,
    "mvp": 382
   },
   "ice": {
-   "maps": 163,
-   "kills": 3077,
+   "maps": 164,
+   "kills": 3080,
    "mvp": 423
   },
   "adrina-ii": {
-   "maps": 169,
-   "kills": 2855,
+   "maps": 170,
+   "kills": 2856,
    "mvp": 375
   },
   "sayucchi": {
-   "maps": 56,
+   "maps": 57,
    "kills": 752,
    "mvp": 93
   },
@@ -1889,8 +1889,8 @@
    "mvp": 52
   },
   "briant": {
-   "maps": 130,
-   "kills": 2348,
+   "maps": 131,
+   "kills": 2351,
    "mvp": 336
   },
   "thehidz": {
@@ -2069,8 +2069,8 @@
    "mvp": 72
   },
   "tatsumaki-chise": {
-   "maps": 45,
-   "kills": 544,
+   "maps": 46,
+   "kills": 545,
    "mvp": 63
   },
   "ichinose-uruha": {
@@ -2623,6 +2623,7 @@
   "upset:pistol-palace:5-24",
   "upset:pistol-palace:5-31",
   "upset:pistol-palace:5-33",
+  "upset:pistol-palace:5-35",
   "upset:pistol-palace:5-9",
   "upset:pistol-palace:6-15",
   "upset:pistol-palace:6-16",
