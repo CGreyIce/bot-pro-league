@@ -1140,8 +1140,9 @@
      "round": 5,
      "a": "Syzygy",
      "b": "The Nomads",
-     "sa": null,
-     "sb": null
+     "sa": 0,
+     "sb": 2,
+     "ts": 1796982981
     },
     {
      "id": 24,

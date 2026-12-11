@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:kai:mvp:150",
-  "type": "milestone",
-  "ts": 1795637959,
-  "date": "2026-11-26",
-  "title": "Kai: 150 MVP rounds",
-  "text": "Kai reached 150 MVP rounds",
-  "link": "#/player/kai"
- },
- {
   "id": "milestone:nattyuwus:mvp:150",
   "type": "milestone",
   "ts": 1795637959,
@@ -1798,5 +1789,14 @@
   "title": "Mikuryne: 50 maps played",
   "text": "Mikuryne reached 50 maps played",
   "link": "#/player/mikuryne"
+ },
+ {
+  "id": "milestone:sadgeboi:kills:1500",
+  "type": "milestone",
+  "ts": 1796982990,
+  "date": "2026-12-11",
+  "title": "Sadgeboi: 1500 career kills",
+  "text": "Sadgeboi reached 1500 career kills",
+  "link": "#/player/sadgeboi"
  }
 ]
