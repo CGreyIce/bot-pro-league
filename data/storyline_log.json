@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:balililmao:kills:1000",
-  "type": "milestone",
-  "ts": 1796247532,
-  "date": "2026-12-03",
-  "title": "balililmao: 1000 career kills",
-  "text": "balililmao reached 1000 career kills",
-  "link": "#/player/balililmao"
- },
- {
   "id": "milestone:nifela:mvp:200",
   "type": "milestone",
   "ts": 1796254218,
@@ -1798,5 +1789,14 @@
   "title": "miorine: 300 MVP rounds",
   "text": "miorine reached 300 MVP rounds",
   "link": "#/player/miorine"
+ },
+ {
+  "id": "milestone:sayupurin:maps:50",
+  "type": "milestone",
+  "ts": 1797006630,
+  "date": "2026-12-12",
+  "title": "sayupurin: 50 maps played",
+  "text": "sayupurin reached 50 maps played",
+  "link": "#/player/sayupurin"
  }
 ]
