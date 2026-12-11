@@ -383,8 +383,8 @@
    "mvp": 112
   },
   "tachibana-hinano": {
-   "maps": 69,
-   "kills": 1079,
+   "maps": 70,
+   "kills": 1080,
    "mvp": 163
   },
   "shiranami-ramune": {
@@ -393,8 +393,8 @@
    "mvp": 110
   },
   "remia-aotsuki": {
-   "maps": 59,
-   "kills": 845,
+   "maps": 60,
+   "kills": 847,
    "mvp": 119
   },
   "tsumugi-kokage": {
@@ -1563,7 +1563,7 @@
    "mvp": 186
   },
   "codiant": {
-   "maps": 83,
+   "maps": 84,
    "kills": 1209,
    "mvp": 192
   },
@@ -1598,13 +1598,13 @@
    "mvp": 115
   },
   "akanersvt": {
-   "maps": 85,
+   "maps": 86,
    "kills": 1337,
    "mvp": 200
   },
   "kogara-toto": {
-   "maps": 61,
-   "kills": 946,
+   "maps": 62,
+   "kills": 947,
    "mvp": 146
   },
   "aranionja": {
@@ -1683,7 +1683,7 @@
    "mvp": 84
   },
   "xueqiii": {
-   "maps": 177,
+   "maps": 178,
    "kills": 3241,
    "mvp": 430
   },
@@ -1803,8 +1803,8 @@
    "mvp": 150
   },
   "syrrith": {
-   "maps": 89,
-   "kills": 1526,
+   "maps": 90,
+   "kills": 1527,
    "mvp": 195
   },
   "sendo-yuuhi": {
@@ -1858,8 +1858,8 @@
    "mvp": 86
   },
   "yumeno-akari": {
-   "maps": 49,
-   "kills": 687,
+   "maps": 50,
+   "kills": 688,
    "mvp": 91
   },
   "voxslefthorn": {
@@ -1943,9 +1943,9 @@
    "mvp": 62
   },
   "ginjo-saine": {
-   "maps": 55,
-   "kills": 832,
-   "mvp": 139
+   "maps": 56,
+   "kills": 837,
+   "mvp": 141
   },
   "hamzyy": {
    "maps": 32,
@@ -2088,8 +2088,8 @@
    "mvp": 81
   },
   "sayupurin": {
-   "maps": 48,
-   "kills": 736,
+   "maps": 49,
+   "kills": 737,
    "mvp": 104
   },
   "haze-vt": {
@@ -2575,6 +2575,7 @@
   "upset:pistol-palace:2-20",
   "upset:pistol-palace:2-24",
   "upset:pistol-palace:2-25",
+  "upset:pistol-palace:2-26",
   "upset:pistol-palace:2-3",
   "upset:pistol-palace:2-5",
   "upset:pistol-palace:2-7",

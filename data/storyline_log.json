@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:joyyy-cheng:mvp:150",
-  "type": "milestone",
-  "ts": 1795638465,
-  "date": "2026-11-26",
-  "title": "joyyy_cheng: 150 MVP rounds",
-  "text": "joyyy_cheng reached 150 MVP rounds",
-  "link": "#/player/joyyy-cheng"
- },
- {
   "id": "milestone:seireiix:kills:1000",
   "type": "milestone",
   "ts": 1795638688,
@@ -1798,5 +1789,14 @@
   "title": "Aeternum stun division20",
   "text": "2-0 at Pistol Palace",
   "link": "#/match/pistol-palace/1-29"
+ },
+ {
+  "id": "milestone:yumeno-akari:maps:50",
+  "type": "milestone",
+  "ts": 1796992674,
+  "date": "2026-12-11",
+  "title": "Yumeno Akari: 50 maps played",
+  "text": "Yumeno Akari reached 50 maps played",
+  "link": "#/player/yumeno-akari"
  }
 ]
