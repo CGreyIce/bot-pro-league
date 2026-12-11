@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:adrina-ii:mvp:100",
-  "type": "milestone",
-  "ts": 1796265452,
-  "date": "2026-12-03",
-  "title": "adrina.ii: 100 MVP rounds",
-  "text": "adrina.ii reached 100 MVP rounds",
-  "link": "#/player/adrina-ii"
- },
- {
   "id": "milestone:perk:maps:50",
   "type": "milestone",
   "ts": 1796267231,
@@ -1798,5 +1789,14 @@
   "title": "notccillia: 150 maps played",
   "text": "notccillia reached 150 maps played",
   "link": "#/player/notccillia"
+ },
+ {
+  "id": "milestone:jwqi:maps:150",
+  "type": "milestone",
+  "ts": 1797010324,
+  "date": "2026-12-12",
+  "title": "JWQI: 150 maps played",
+  "text": "JWQI reached 150 maps played",
+  "link": "#/player/jwqi"
  }
 ]
