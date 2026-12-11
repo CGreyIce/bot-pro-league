@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:mond33:mvp:100",
-  "type": "milestone",
-  "ts": 1795638465,
-  "date": "2026-11-26",
-  "title": "mond33__: 100 MVP rounds",
-  "text": "mond33__ reached 100 MVP rounds",
-  "link": "#/player/mond33"
- },
- {
   "id": "milestone:joyyy-cheng:kills:1000",
   "type": "milestone",
   "ts": 1795638465,
@@ -1798,5 +1789,14 @@
   "title": "99Lives stun Nullpoint",
   "text": "8-6 at Pistol Palace",
   "link": "#/match/pistol-palace/6-21"
+ },
+ {
+  "id": "milestone:voidnw:mvp:100",
+  "type": "milestone",
+  "ts": 1796990334,
+  "date": "2026-12-11",
+  "title": "voidnw: 100 MVP rounds",
+  "text": "voidnw reached 100 MVP rounds",
+  "link": "#/player/voidnw"
  }
 ]
