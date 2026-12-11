@@ -234,8 +234,9 @@
      "round": 5,
      "a": "Aeternum",
      "b": "Wraithborne",
-     "sa": null,
-     "sb": null
+     "sa": 0,
+     "sb": 2,
+     "ts": 1796978292
     },
     {
      "id": 25,
