@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:kael:mvp:100",
-  "type": "milestone",
-  "ts": 1795637445,
-  "date": "2026-11-26",
-  "title": "kael: 100 MVP rounds",
-  "text": "kael reached 100 MVP rounds",
-  "link": "#/player/kael"
- },
- {
-  "id": "milestone:lyrazal:kills:1000",
-  "type": "milestone",
-  "ts": 1795637601,
-  "date": "2026-11-26",
-  "title": "Lyrazal: 1000 career kills",
-  "text": "Lyrazal reached 1000 career kills",
-  "link": "#/player/lyrazal"
- },
- {
   "id": "milestone:kai:mvp:150",
   "type": "milestone",
   "ts": 1795637959,
@@ -1798,5 +1780,23 @@
   "title": "AltheaVT: 1500 career kills",
   "text": "AltheaVT reached 1500 career kills",
   "link": "#/player/altheavt"
+ },
+ {
+  "id": "milestone:laavv:mvp:400",
+  "type": "milestone",
+  "ts": 1796982003,
+  "date": "2026-12-11",
+  "title": "laavv._: 400 MVP rounds",
+  "text": "laavv._ reached 400 MVP rounds",
+  "link": "#/player/laavv"
+ },
+ {
+  "id": "milestone:mikuryne:maps:50",
+  "type": "milestone",
+  "ts": 1796982003,
+  "date": "2026-12-11",
+  "title": "Mikuryne: 50 maps played",
+  "text": "Mikuryne reached 50 maps played",
+  "link": "#/player/mikuryne"
  }
 ]
