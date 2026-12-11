@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:kai:kills:1000",
-  "type": "milestone",
-  "ts": 1795638688,
-  "date": "2026-11-26",
-  "title": "Kai: 1000 career kills",
-  "text": "Kai reached 1000 career kills",
-  "link": "#/player/kai"
- },
- {
   "id": "milestone:frinjpeg:mvp:150",
   "type": "milestone",
   "ts": 1795638688,
@@ -1798,5 +1789,14 @@
   "title": "lenette: 150 maps played",
   "text": "lenette reached 150 maps played",
   "link": "#/player/lenette"
+ },
+ {
+  "id": "milestone:tuxedocat:maps:100",
+  "type": "milestone",
+  "ts": 1796998050,
+  "date": "2026-12-11",
+  "title": "TuxedoCat: 100 maps played",
+  "text": "TuxedoCat reached 100 maps played",
+  "link": "#/player/tuxedocat"
  }
 ]
