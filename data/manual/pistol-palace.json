@@ -216,8 +216,9 @@
      "round": 5,
      "a": "Cosmos",
      "b": "Ember Wolves",
-     "sa": null,
-     "sb": null
+     "sa": 3,
+     "sb": 5,
+     "ts": 1796977845
     },
     {
      "id": 23,
