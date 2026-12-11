@@ -2081,8 +2081,9 @@
      "round": 7,
      "a": "Technomancy",
      "b": "entity",
-     "sa": null,
-     "sb": null
+     "sa": 2,
+     "sb": 0,
+     "ts": 1797014247
     },
     {
      "id": 33,
