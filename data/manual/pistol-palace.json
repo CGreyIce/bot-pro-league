@@ -207,8 +207,9 @@
      "round": 5,
      "a": "Round Loss Bonus",
      "b": "division20",
-     "sa": null,
-     "sb": null
+     "sa": 2,
+     "sb": 0,
+     "ts": 1796976900
     },
     {
      "id": 22,
