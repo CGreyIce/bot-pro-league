@@ -1389,8 +1389,9 @@
      "round": 7,
      "a": "5PERCENT",
      "b": "degree",
-     "sa": null,
-     "sb": null
+     "sa": 2,
+     "sb": 0,
+     "ts": 1797011800
     },
     {
      "id": 35,

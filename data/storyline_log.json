@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:perk:maps:50",
-  "type": "milestone",
-  "ts": 1796267231,
-  "date": "2026-12-03",
-  "title": "perk: 50 maps played",
-  "text": "perk reached 50 maps played",
-  "link": "#/player/perk"
- },
- {
   "id": "milestone:lumi-nyaa:mvp:200",
   "type": "milestone",
   "ts": 1796267231,
@@ -1798,5 +1789,14 @@
   "title": "JWQI: 150 maps played",
   "text": "JWQI reached 150 maps played",
   "link": "#/player/jwqi"
+ },
+ {
+  "id": "milestone:angelxaim:maps:100",
+  "type": "milestone",
+  "ts": 1797011809,
+  "date": "2026-12-12",
+  "title": "AngelxAim: 100 maps played",
+  "text": "AngelxAim reached 100 maps played",
+  "link": "#/player/angelxaim"
  }
 ]
