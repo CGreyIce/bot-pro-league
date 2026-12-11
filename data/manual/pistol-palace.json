@@ -261,8 +261,9 @@
      "round": 6,
      "a": "Ember Wolves",
      "b": "Sacred Raven",
-     "sa": null,
-     "sb": null
+     "sa": 2,
+     "sb": 0,
+     "ts": 1796990608
     },
     {
      "id": 28,
