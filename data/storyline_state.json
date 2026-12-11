@@ -334,27 +334,27 @@
    "mvp": 160
   },
   "sanctuary": {
-   "maps": 140,
-   "kills": 2681,
+   "maps": 141,
+   "kills": 2683,
    "mvp": 416
   },
   "rebellioniite": {
-   "maps": 152,
+   "maps": 153,
    "kills": 2665,
    "mvp": 341
   },
   "skyllabtw": {
-   "maps": 183,
-   "kills": 3340,
+   "maps": 184,
+   "kills": 3343,
    "mvp": 436
   },
   "yixl": {
-   "maps": 150,
+   "maps": 151,
    "kills": 2634,
    "mvp": 346
   },
   "ktenshi": {
-   "maps": 182,
+   "maps": 183,
    "kills": 3292,
    "mvp": 435
   },
@@ -1729,8 +1729,8 @@
    "mvp": 192
   },
   "arcimoon": {
-   "maps": 74,
-   "kills": 995,
+   "maps": 75,
+   "kills": 997,
    "mvp": 129
   },
   "vssmb": {
@@ -1759,8 +1759,8 @@
    "mvp": 95
   },
   "tearsofdeath": {
-   "maps": 148,
-   "kills": 2692,
+   "maps": 149,
+   "kills": 2694,
    "mvp": 375
   },
   "rumirumi": {
@@ -1814,9 +1814,9 @@
    "mvp": 163
   },
   "cherri-vt": {
-   "maps": 88,
-   "kills": 1226,
-   "mvp": 150
+   "maps": 89,
+   "kills": 1228,
+   "mvp": 151
   },
   "syrrith": {
    "maps": 91,
@@ -1844,9 +1844,9 @@
    "mvp": 142
   },
   "exact": {
-   "maps": 153,
-   "kills": 2944,
-   "mvp": 396
+   "maps": 154,
+   "kills": 2947,
+   "mvp": 397
   },
   "surf": {
    "maps": 49,
@@ -1909,8 +1909,8 @@
    "mvp": 142
   },
   "jira-jisaki": {
-   "maps": 54,
-   "kills": 678,
+   "maps": 55,
+   "kills": 679,
    "mvp": 102
   },
   "l2strike": {
@@ -2633,6 +2633,7 @@
   "upset:pistol-palace:6-3",
   "upset:pistol-palace:6-30",
   "upset:pistol-palace:6-31",
+  "upset:pistol-palace:6-33",
   "upset:pistol-palace:6-9",
   "upset:second-wind-invitational-i:1-12",
   "upset:second-wind-invitational-i:1-13",
