@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:scorpium:mvp:150",
-  "type": "milestone",
-  "ts": 1795639289,
-  "date": "2026-11-26",
-  "title": "Scorpium: 150 MVP rounds",
-  "text": "Scorpium reached 150 MVP rounds",
-  "link": "#/player/scorpium"
- },
- {
   "id": "milestone:balililmao:kills:1000",
   "type": "milestone",
   "ts": 1796247532,
@@ -1798,5 +1789,14 @@
   "title": "entity stun Nullpoint",
   "text": "3-1 at Pistol Palace",
   "link": "#/match/pistol-palace/6-29"
+ },
+ {
+  "id": "milestone:miorine:mvp:300",
+  "type": "milestone",
+  "ts": 1797004805,
+  "date": "2026-12-12",
+  "title": "miorine: 300 MVP rounds",
+  "text": "miorine reached 300 MVP rounds",
+  "link": "#/player/miorine"
  }
 ]
