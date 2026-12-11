@@ -408,28 +408,28 @@
    "mvp": 132
   },
   "plainyingying": {
-   "maps": 169,
-   "kills": 3201,
+   "maps": 170,
+   "kills": 3204,
    "mvp": 435
   },
   "fleurcoz": {
-   "maps": 106,
-   "kills": 1891,
+   "maps": 107,
+   "kills": 1893,
    "mvp": 246
   },
   "winda": {
-   "maps": 171,
+   "maps": 172,
    "kills": 3107,
    "mvp": 432
   },
   "lumpydayo": {
-   "maps": 110,
-   "kills": 1924,
+   "maps": 111,
+   "kills": 1926,
    "mvp": 263
   },
   "venicec": {
-   "maps": 100,
-   "kills": 1598,
+   "maps": 101,
+   "kills": 1599,
    "mvp": 170
   },
   "beyouna": {
@@ -908,28 +908,28 @@
    "mvp": 405
   },
   "reffelexx": {
-   "maps": 108,
-   "kills": 1612,
+   "maps": 109,
+   "kills": 1614,
    "mvp": 219
   },
   "nifela": {
-   "maps": 171,
-   "kills": 3241,
-   "mvp": 482
+   "maps": 172,
+   "kills": 3242,
+   "mvp": 483
   },
   "acroblaze": {
-   "maps": 192,
-   "kills": 3282,
+   "maps": 193,
+   "kills": 3283,
    "mvp": 431
   },
   "ehsten": {
-   "maps": 165,
-   "kills": 3012,
-   "mvp": 398
+   "maps": 166,
+   "kills": 3016,
+   "mvp": 399
   },
   "yuuki-ps": {
-   "maps": 177,
-   "kills": 3142,
+   "maps": 178,
+   "kills": 3143,
    "mvp": 439
   },
   "ebi": {
@@ -2596,6 +2596,7 @@
   "upset:pistol-palace:4-18",
   "upset:pistol-palace:4-20",
   "upset:pistol-palace:4-21",
+  "upset:pistol-palace:4-24",
   "upset:pistol-palace:4-5",
   "upset:pistol-palace:4-6",
   "upset:pistol-palace:5-10",
