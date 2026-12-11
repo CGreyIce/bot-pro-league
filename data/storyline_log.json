@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:scorpium:kills:1000",
-  "type": "milestone",
-  "ts": 1795638688,
-  "date": "2026-11-26",
-  "title": "Scorpium: 1000 career kills",
-  "text": "Scorpium reached 1000 career kills",
-  "link": "#/player/scorpium"
- },
- {
   "id": "milestone:kai:kills:1000",
   "type": "milestone",
   "ts": 1795638688,
@@ -1798,5 +1789,14 @@
   "title": "0v3 stun Aimpunch",
   "text": "6-4 at Pistol Palace",
   "link": "#/match/pistol-palace/2-27"
+ },
+ {
+  "id": "milestone:lenette:maps:150",
+  "type": "milestone",
+  "ts": 1796994179,
+  "date": "2026-12-11",
+  "title": "lenette: 150 maps played",
+  "text": "lenette reached 150 maps played",
+  "link": "#/player/lenette"
  }
 ]

@@ -620,8 +620,9 @@
      "round": 6,
      "a": "Bluebird",
      "b": "Caelum Scala",
-     "sa": null,
-     "sb": null
+     "sa": 0,
+     "sb": 2,
+     "ts": 1796994171
     },
     {
      "id": 29,
