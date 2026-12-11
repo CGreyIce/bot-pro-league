@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:evikuroneko:maps:50",
-  "type": "milestone",
-  "ts": 1796275561,
-  "date": "2026-12-03",
-  "title": "EviKuroneko: 50 maps played",
-  "text": "EviKuroneko reached 50 maps played",
-  "link": "#/player/evikuroneko"
- },
- {
-  "id": "milestone:ebi:mvp:200",
-  "type": "milestone",
-  "ts": 1796275561,
-  "date": "2026-12-03",
-  "title": "ebi: 200 MVP rounds",
-  "text": "ebi reached 200 MVP rounds",
-  "link": "#/player/ebi"
- },
- {
   "id": "milestone:jhjj80:mvp:100",
   "type": "milestone",
   "ts": 1796277710,
@@ -1797,6 +1779,24 @@
   "date": "2026-12-12",
   "title": "akuluvr: 100 maps played",
   "text": "akuluvr reached 100 maps played",
+  "link": "#/player/akuluvr"
+ },
+ {
+  "id": "milestone:kenzieyii:maps:150",
+  "type": "milestone",
+  "ts": 1797023949,
+  "date": "2026-12-12",
+  "title": "kenzieyii: 150 maps played",
+  "text": "kenzieyii reached 150 maps played",
+  "link": "#/player/kenzieyii"
+ },
+ {
+  "id": "milestone:akuluvr:mvp:200",
+  "type": "milestone",
+  "ts": 1797023949,
+  "date": "2026-12-12",
+  "title": "akuluvr: 200 MVP rounds",
+  "text": "akuluvr reached 200 MVP rounds",
   "link": "#/player/akuluvr"
  }
 ]
