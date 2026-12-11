@@ -2011,8 +2011,9 @@
      "round": 6,
      "a": "Technomancy",
      "b": "Special Forces",
-     "sa": null,
-     "sb": null
+     "sa": 2,
+     "sb": 0,
+     "ts": 1797003692
     },
     {
      "id": 28,
