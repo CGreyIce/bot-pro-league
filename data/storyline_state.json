@@ -158,29 +158,29 @@
  },
  "milestones": {
   "navikuun": {
-   "maps": 120,
-   "kills": 2084,
+   "maps": 121,
+   "kills": 2089,
    "mvp": 290
   },
   "zenn1sm": {
-   "maps": 124,
-   "kills": 2179,
-   "mvp": 291
+   "maps": 125,
+   "kills": 2182,
+   "mvp": 292
   },
   "potatodepresso": {
-   "maps": 114,
-   "kills": 1845,
-   "mvp": 240
+   "maps": 115,
+   "kills": 1853,
+   "mvp": 241
   },
   "pearlim": {
-   "maps": 156,
-   "kills": 2646,
-   "mvp": 346
+   "maps": 157,
+   "kills": 2658,
+   "mvp": 348
   },
   "milkenut": {
-   "maps": 154,
-   "kills": 2892,
-   "mvp": 380
+   "maps": 155,
+   "kills": 2904,
+   "mvp": 382
   },
   "solaonix": {
    "maps": 165,
@@ -283,24 +283,24 @@
    "mvp": 235
   },
   "chiai-fujikawa": {
-   "maps": 157,
-   "kills": 2855,
+   "maps": 158,
+   "kills": 2860,
    "mvp": 404
   },
   "sketch": {
-   "maps": 196,
-   "kills": 4110,
+   "maps": 197,
+   "kills": 4114,
    "mvp": 607
   },
   "balililmao": {
-   "maps": 204,
-   "kills": 3716,
-   "mvp": 489
+   "maps": 205,
+   "kills": 3726,
+   "mvp": 490
   },
   "idiot-angelcrutcher": {
-   "maps": 196,
-   "kills": 3317,
-   "mvp": 444
+   "maps": 197,
+   "kills": 3324,
+   "mvp": 446
   },
   "mond33": {
    "maps": 188,
@@ -1608,9 +1608,9 @@
    "mvp": 146
   },
   "aranionja": {
-   "maps": 104,
-   "kills": 1450,
-   "mvp": 194
+   "maps": 105,
+   "kills": 1460,
+   "mvp": 195
   },
   "rittan0x0": {
    "maps": 53,
@@ -2576,6 +2576,7 @@
   "upset:pistol-palace:2-24",
   "upset:pistol-palace:2-25",
   "upset:pistol-palace:2-26",
+  "upset:pistol-palace:2-27",
   "upset:pistol-palace:2-3",
   "upset:pistol-palace:2-5",
   "upset:pistol-palace:2-7",
@@ -2691,6 +2692,7 @@
   "upset:pistol-palace:2-11",
   "upset:pistol-palace:2-19",
   "upset:pistol-palace:2-25",
+  "upset:pistol-palace:2-27",
   "upset:pistol-palace:2-5",
   "upset:pistol-palace:2-7",
   "upset:pistol-palace:3-1",
