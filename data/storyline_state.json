@@ -145,6 +145,7 @@
   "5percent",
   "nightshade",
   "special-forces",
+  "ember-wolves",
   "cyanide",
   "lunar-cadence",
   "syzygy",
@@ -458,29 +459,29 @@
    "mvp": 320
   },
   "lenette": {
-   "maps": 150,
-   "kills": 2665,
+   "maps": 151,
+   "kills": 2667,
    "mvp": 377
   },
   "nyuii": {
-   "maps": 101,
-   "kills": 1564,
-   "mvp": 225
+   "maps": 102,
+   "kills": 1571,
+   "mvp": 227
   },
   "baer": {
-   "maps": 160,
-   "kills": 2871,
-   "mvp": 368
+   "maps": 161,
+   "kills": 2875,
+   "mvp": 370
   },
   "4-naru": {
-   "maps": 109,
-   "kills": 1633,
+   "maps": 110,
+   "kills": 1638,
    "mvp": 199
   },
   "kyyltn": {
-   "maps": 175,
-   "kills": 2733,
-   "mvp": 340
+   "maps": 176,
+   "kills": 2744,
+   "mvp": 341
   },
   "sneakyyyyy": {
    "maps": 137,
@@ -1158,29 +1159,29 @@
    "mvp": 218
   },
   "dudriduo": {
-   "maps": 66,
-   "kills": 1008,
+   "maps": 67,
+   "kills": 1013,
    "mvp": 137
   },
   "kellyxleox": {
-   "maps": 154,
-   "kills": 2955,
+   "maps": 155,
+   "kills": 2959,
    "mvp": 400
   },
   "sakami": {
-   "maps": 178,
-   "kills": 3194,
-   "mvp": 446
+   "maps": 179,
+   "kills": 3200,
+   "mvp": 447
   },
   "wo4tk": {
-   "maps": 62,
-   "kills": 1090,
-   "mvp": 143
+   "maps": 63,
+   "kills": 1094,
+   "mvp": 144
   },
   "joshiwahhh": {
-   "maps": 149,
-   "kills": 2550,
-   "mvp": 317
+   "maps": 150,
+   "kills": 2557,
+   "mvp": 318
   },
   "tapiyokaaa": {
    "maps": 77,
@@ -1552,6 +1553,26 @@
    "kills": 554,
    "mvp": 75
   },
+  "mkakili": {
+   "maps": 70,
+   "kills": 1154,
+   "mvp": 178
+  },
+  "spicywolfie": {
+   "maps": 44,
+   "kills": 631,
+   "mvp": 94
+  },
+  "miyomille": {
+   "maps": 40,
+   "kills": 470,
+   "mvp": 60
+  },
+  "aoi-chibi": {
+   "maps": 39,
+   "kills": 551,
+   "mvp": 81
+  },
   "choya-hanabi": {
    "maps": 67,
    "kills": 994,
@@ -1581,11 +1602,6 @@
    "maps": 71,
    "kills": 972,
    "mvp": 120
-  },
-  "mkakili": {
-   "maps": 70,
-   "kills": 1154,
-   "mvp": 178
   },
   "asumi-sena": {
    "maps": 45,
@@ -2082,11 +2098,6 @@
    "kills": 289,
    "mvp": 38
   },
-  "aoi-chibi": {
-   "maps": 39,
-   "kills": 551,
-   "mvp": 81
-  },
   "sayupurin": {
    "maps": 50,
    "kills": 741,
@@ -2177,11 +2188,6 @@
    "kills": 491,
    "mvp": 64
   },
-  "miyomille": {
-   "maps": 40,
-   "kills": 470,
-   "mvp": 60
-  },
   "reigyuuvt": {
    "maps": 19,
    "kills": 293,
@@ -2261,11 +2267,6 @@
    "maps": 25,
    "kills": 431,
    "mvp": 57
-  },
-  "spicywolfie": {
-   "maps": 44,
-   "kills": 631,
-   "mvp": 94
   },
   "kimhuaying": {
    "maps": 18,
@@ -2651,6 +2652,7 @@
   "promotion:beehyve",
   "promotion:crystal-laurels",
   "promotion:eiromancers",
+  "promotion:ember-wolves",
   "promotion:g-i-jokes",
   "promotion:nightfang-covenant",
   "promotion:northwind",

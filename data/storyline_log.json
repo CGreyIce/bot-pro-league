@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:nifela:mvp:200",
-  "type": "milestone",
-  "ts": 1796254218,
-  "date": "2026-12-03",
-  "title": "Nifela: 200 MVP rounds",
-  "text": "Nifela reached 200 MVP rounds",
-  "link": "#/player/nifela"
- },
- {
-  "id": "milestone:historia:kills:1000",
-  "type": "milestone",
-  "ts": 1796256067,
-  "date": "2026-12-03",
-  "title": "Historia: 1000 career kills",
-  "text": "Historia reached 1000 career kills",
-  "link": "#/player/historia"
- },
- {
   "id": "milestone:kellyxleox:kills:1000",
   "type": "milestone",
   "ts": 1796263236,
@@ -1798,5 +1780,23 @@
   "title": "sayupurin: 50 maps played",
   "text": "sayupurin reached 50 maps played",
   "link": "#/player/sayupurin"
+ },
+ {
+  "id": "promotion:ember-wolves",
+  "type": "promotion",
+  "ts": 1797007976,
+  "date": "2026-12-12",
+  "title": "Ember Wolves join the pro ranks",
+  "text": "New pro team [EW], 5 players",
+  "link": "#/team/ember-wolves"
+ },
+ {
+  "id": "milestone:joshiwahhh:maps:150",
+  "type": "milestone",
+  "ts": 1797007976,
+  "date": "2026-12-12",
+  "title": "Joshiwahhh: 150 maps played",
+  "text": "Joshiwahhh reached 150 maps played",
+  "link": "#/player/joshiwahhh"
  }
 ]
