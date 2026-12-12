@@ -2702,5 +2702,6 @@
   "label": "MR1, MR1 overtime, pistols only"
  },
  "ratingWeight": 0.1,
- "finalBestOf": 5
+ "finalBestOf": 5,
+ "completed": true
 }
