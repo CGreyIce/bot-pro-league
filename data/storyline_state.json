@@ -37,6 +37,7 @@
   }
  },
  "champions": [
+  "pistol-palace",
   "bot-pro-minor-league-16",
   "the-heritage-cup",
   "maigo-s-rookie-roulette",
@@ -91,71 +92,71 @@
   "BotProLeague1"
  ],
  "proTeams": [
-  "cosmos",
   "aimpunch",
+  "cosmos",
   "kiedz",
   "the-gigarage",
   "opal",
   "artisian",
   "nullpoint",
+  "pastel-mocha",
   "neverland",
-  "bloom-e-sports",
-  "aspire",
-  "new-jade",
-  "sacred-raven",
-  "alcheministry",
-  "prism-divide",
-  "setting-sun",
-  "degree",
+  "technomancy",
   "xplosiv",
-  "entity",
+  "prism-divide",
   "aetherline",
-  "infernum-e-sports",
   "lemon-tree",
   "divide-conquer",
+  "sacred-raven",
+  "bloom-e-sports",
+  "fruit-basket",
+  "alcheministry",
+  "masmark",
+  "setting-sun",
+  "aspire",
+  "new-jade",
   "bluebird",
+  "degree",
+  "infernum-e-sports",
+  "raven-song",
+  "pepegax",
+  "entity",
+  "moonlit-tempo",
+  "the-nomads",
   "flood-flashers",
   "division20",
-  "raven-song",
-  "fruit-basket",
-  "pepegax",
-  "moonlit-tempo",
-  "technomancy",
-  "99lives",
-  "pastel-mocha",
-  "the-nomads",
-  "masmark",
   "caelum-scala",
-  "eiromancers",
   "round-loss-bonus",
-  "unforgettable",
-  "diamondones",
-  "apex-space-station",
-  "ukiyo",
-  "mourningstar",
-  "team-neverseen",
+  "99lives",
   "northwind",
-  "beehyve",
-  "crystal-laurels",
-  "g-i-jokes",
+  "diamondones",
+  "unforgettable",
+  "team-neverseen",
   "aeternum",
   "wraithborne",
+  "ukiyo",
+  "astral-bloom",
+  "eiromancers",
+  "5percent",
+  "mourningstar",
+  "beehyve",
+  "apex-space-station",
+  "ember-wolves",
   "0v3",
   "solstice",
-  "5percent",
+  "syzygy",
+  "crystal-laurels",
+  "g-i-jokes",
   "nightshade",
-  "special-forces",
-  "ember-wolves",
   "cyanide",
   "lunar-cadence",
-  "syzygy",
-  "nightfang-covenant",
-  "astral-bloom"
+  "special-forces",
+  "nightfang-covenant"
  ],
  "movesSeen": 364,
  "top": {
   "player": "zuann",
-  "team": "cosmos"
+  "team": "aimpunch"
  },
  "milestones": {
   "navikuun": {
@@ -384,8 +385,8 @@
    "mvp": 112
   },
   "tachibana-hinano": {
-   "maps": 83,
-   "kills": 1116,
+   "maps": 84,
+   "kills": 1117,
    "mvp": 169
   },
   "shiranami-ramune": {
@@ -394,9 +395,9 @@
    "mvp": 111
   },
   "remia-aotsuki": {
-   "maps": 73,
-   "kills": 885,
-   "mvp": 124
+   "maps": 74,
+   "kills": 894,
+   "mvp": 125
   },
   "tsumugi-kokage": {
    "maps": 71,
@@ -1354,29 +1355,29 @@
    "mvp": 176
   },
   "niamocha": {
-   "maps": 75,
-   "kills": 1111,
+   "maps": 76,
+   "kills": 1112,
    "mvp": 195
   },
   "rdarius": {
-   "maps": 48,
-   "kills": 460,
-   "mvp": 56
+   "maps": 49,
+   "kills": 463,
+   "mvp": 57
   },
   "dotematian": {
-   "maps": 97,
-   "kills": 1362,
+   "maps": 98,
+   "kills": 1364,
    "mvp": 210
   },
   "kenzieyii": {
-   "maps": 158,
-   "kills": 2709,
-   "mvp": 354
+   "maps": 159,
+   "kills": 2712,
+   "mvp": 355
   },
   "itzsune": {
-   "maps": 48,
-   "kills": 462,
-   "mvp": 68
+   "maps": 49,
+   "kills": 467,
+   "mvp": 69
   },
   "tigeraxd": {
    "maps": 60,
@@ -1619,8 +1620,8 @@
    "mvp": 202
   },
   "kogara-toto": {
-   "maps": 75,
-   "kills": 980,
+   "maps": 76,
+   "kills": 983,
    "mvp": 149
   },
   "aranionja": {
@@ -1874,7 +1875,7 @@
    "mvp": 86
   },
   "yumeno-akari": {
-   "maps": 63,
+   "maps": 64,
    "kills": 729,
    "mvp": 97
   },
@@ -1959,7 +1960,7 @@
    "mvp": 62
   },
   "ginjo-saine": {
-   "maps": 69,
+   "maps": 70,
    "kills": 885,
    "mvp": 151
   },
@@ -2637,6 +2638,7 @@
   "upset:pistol-palace:6-34",
   "upset:pistol-palace:6-35",
   "upset:pistol-palace:6-9",
+  "upset:pistol-palace:7-15",
   "upset:pistol-palace:7-8",
   "upset:second-wind-invitational-i:1-12",
   "upset:second-wind-invitational-i:1-13",
@@ -2656,6 +2658,7 @@
   "champion:bpl-legends-stage-2026",
   "champion:maigo-s-rookie-roulette",
   "champion:phase-shift-invitational-i",
+  "champion:pistol-palace",
   "champion:second-wind-invitational-i",
   "champion:the-heritage-cup",
   "promotion:apex-space-station",
@@ -2682,6 +2685,7 @@
   "top:player:rebebx:2026-10-14",
   "top:player:sanctuary:2026-10-16",
   "top:player:zuann:2026-12-07",
+  "top:team:aimpunch:2026-12-12",
   "top:team:cosmos:2026-10-14",
   "transfer:aimpunch:2026-10-04:aranionja+mond33",
   "transfer:aspire:2026-09-30:chisascarlett+mikuryne+moira+stylus",

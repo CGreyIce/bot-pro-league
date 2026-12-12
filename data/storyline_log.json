@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:anony:maps:50",
-  "type": "milestone",
-  "ts": 1796281503,
-  "date": "2026-12-03",
-  "title": "Anony: 50 maps played",
-  "text": "Anony reached 50 maps played",
-  "link": "#/player/anony"
- },
- {
-  "id": "milestone:airawwr:maps:50",
-  "type": "milestone",
-  "ts": 1796286619,
-  "date": "2026-12-03",
-  "title": "airawwr: 50 maps played",
-  "text": "airawwr reached 50 maps played",
-  "link": "#/player/airawwr"
- },
- {
   "id": "milestone:yuuschan:mvp:150",
   "type": "milestone",
   "ts": 1796286619,
@@ -1798,5 +1780,23 @@
   "title": "Ginjo Saine: 150 MVP rounds",
   "text": "Ginjo Saine reached 150 MVP rounds",
   "link": "#/player/ginjo-saine"
+ },
+ {
+  "id": "champion:pistol-palace",
+  "type": "champion",
+  "ts": 1797037366,
+  "date": "2026-12-12",
+  "title": "Pastel Mocha win Pistol Palace",
+  "text": "Champions of Pistol Palace, beating Astral Bloom in the final",
+  "link": "#/tournament/pistol-palace"
+ },
+ {
+  "id": "top:team:aimpunch:2026-12-12",
+  "type": "top",
+  "ts": 1797037375,
+  "date": "2026-12-12",
+  "title": "Aimpunch take over #1",
+  "text": "Top of the BPL ranking with 844 points",
+  "link": "#/team/aimpunch"
  }
 ]
