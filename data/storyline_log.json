@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:heyimkaiwen:maps:50",
-  "type": "milestone",
-  "ts": 1796279972,
-  "date": "2026-12-03",
-  "title": "HeyImKaiWen: 50 maps played",
-  "text": "HeyImKaiWen reached 50 maps played",
-  "link": "#/player/heyimkaiwen"
- },
- {
   "id": "milestone:anony:maps:50",
   "type": "milestone",
   "ts": 1796281503,
@@ -1798,5 +1789,14 @@
   "title": "MizukiiMoon: 100 maps played",
   "text": "MizukiiMoon reached 100 maps played",
   "link": "#/player/mizukiimoon"
+ },
+ {
+  "id": "milestone:ginjo-saine:mvp:150",
+  "type": "milestone",
+  "ts": 1797036876,
+  "date": "2026-12-12",
+  "title": "Ginjo Saine: 150 MVP rounds",
+  "text": "Ginjo Saine reached 150 MVP rounds",
+  "link": "#/player/ginjo-saine"
  }
 ]
