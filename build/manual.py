@@ -866,7 +866,9 @@ def to_standard(man):
         # false: the maps count for team results only, never for player stats, Rating Points or records
         **({"playerStats": False} if man.get("playerStats") is False else {}),
         # Rating Points from these maps x this, rounded away from zero (Pistol Palace 0.1; elo.py)
-        **({"ratingWeight": man["ratingWeight"]} if man.get("ratingWeight") is not None else {}),
+        # "ratingWeightPlayoffs": the same for its playoff maps (0.2), "formWeight": how much its matches move
+        # the teams' results Elo (0.3; team_rank.py). Both the user's, 12 Dec 2026.
+        **({k: man[k] for k in ("ratingWeight", "ratingWeightPlayoffs", "formWeight") if man.get(k) is not None}),
         "groupTiebreak": "maps" if _maps_first(man) else "rounds",   # how level teams are split (see _rank_teams)
         # Before the groups are drawn: who's in (by name) and the slots still to be decided, each
         # filled from another event's final standings ({"tbc": true, "from": <event slug>, "place": n}).

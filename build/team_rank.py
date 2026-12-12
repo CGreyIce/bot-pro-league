@@ -12,6 +12,8 @@ HLTV-style core rule and a 2-year half-life.
          move team rankings until they finish). Ad-hoc / national squads have no page or Elo of their
          own: their strength comes from their five players' Rating Points. Ratings fade back toward
          1500 with the same 2-year half-life while a team is inactive.
+         An event's "formWeight" scales how far its matches move it (Pistol Palace, MR1 pistols: 0.3,
+         the user 12 Dec 2026); its placement points stay whole.
   CORE   a result keeps full value while 3+ of the 5 players who earned it are still on the team;
          2 remaining -> 60%, 1 -> 35%, none -> 20% (credit to the organization).
 
@@ -53,6 +55,7 @@ def apply(teams, tournaments, players, tier_mult, placement_points, group_points
     # ---------------------------------------------------------------- one chronological pass
     elo, last = defaultdict(lambda: 1500.0), {}
     beaten, faced, field, ev_roster = defaultdict(list), defaultdict(list), {}, {}
+    form = defaultdict(list)                               # team -> [(event slug, date, Elo it moved them)]
     snaps = {}                                             # date -> (elo copy, last copy) after that date
 
     def decayed(s, when):
@@ -74,7 +77,8 @@ def apply(teams, tournaments, players, tier_mult, placement_points, group_points
             return (1500 + ALPHA * (sum(ps) / len(ps) - 1150), 1.0) if len(ps) >= 3 else (1500.0, 0.5)
         ms = ([(st["id"] * 1000 + rd["round"], m) for st in tr["stages"] for rd in st["rounds"] for m in rd["matches"]]
               if tr.get("stages") else [(rd["round"], m) for rd in tr.get("bracket", []) for m in rd["matches"]])
-        strengths = []
+        strengths, moved = [], defaultdict(float)
+        fw = 1.0 if tr.get("formWeight") is None else float(tr["formWeight"])
         for _, m in sorted(ms, key=lambda x: (x[0], x[1].get("ts") or 0)):
             if m.get("w") not in (1, 2) or "(bye)" in (m.get("a"), m.get("b")):
                 continue
@@ -86,15 +90,17 @@ def apply(teams, tournaments, players, tier_mult, placement_points, group_points
             E = 1 / (1 + 10 ** ((eb - ea) / SCALE))
             m["tE"] = round(E, 3)                 # team A's pre-match chance from results Elo (yearly Best Upset)
             y = 1 if m["w"] == 1 else 0
-            wgt = min(wa, wb)
+            wgt = min(wa, wb) * fw
             if sa:
-                elo[sa] += K * wgt * (y - E); faced[(sa, tr["slug"])].append(eb)
+                elo[sa] += K * wgt * (y - E); moved[sa] += K * wgt * (y - E); faced[(sa, tr["slug"])].append(eb)
                 if y == 1:
                     beaten[(sa, tr["slug"])].append(eb)
             if sb:
-                elo[sb] -= K * wgt * (y - E); faced[(sb, tr["slug"])].append(ea)
+                elo[sb] -= K * wgt * (y - E); moved[sb] -= K * wgt * (y - E); faced[(sb, tr["slug"])].append(ea)
                 if y == 0:
                     beaten[(sb, tr["slug"])].append(ea)
+        for s, v in moved.items():
+            form[s].append((tr["slug"], when, v))
         field[tr["slug"]] = sum(strengths) / len(strengths) if strengths else 1500.0
         if i == len(done) - 1 or done[i + 1]["date"] != tr["date"]:
             snaps[tr["date"]] = (dict(elo), dict(last))
@@ -157,6 +163,15 @@ def apply(teams, tournaments, players, tier_mult, placement_points, group_points
         r = now.get(t["slug"])
         t["rank_points"] = round(r["total"]) if r else 0
         t["points_breakdown"] = sorted(bd.get(t["slug"], []), key=lambda b: -b["points"])
+        # what each event's results added to (or took off) the form part, so Tournament Results can show both
+        # halves: the Elo it moved them, faded to today like the Elo itself. They add up to eloPart, except for
+        # a team whose form penalty is capped (the page says so: formCapped).
+        fm = {ev: BETA * r["core"] * v * 0.5 ** ((_pdate(ref_now) - when).days / HALF)
+              for ev, when, v in form.get(t["slug"], [])} if r else {}
+        whole = sum(fm.values())
+        t["formCapped"] = bool(r and r["eloPart"] > whole + 0.5)
+        for b in t["points_breakdown"]:
+            b["form"] = round(fm.get(b["slug"], 0.0), 1)
         t["teamElo"] = round(r["elo"]) if r else 1500
         t["eloPart"] = round(r["eloPart"]) if r else 0
         t["coreNow"] = r["core"] if r else 1.0

@@ -833,15 +833,15 @@ function renderTeam(slug){
           return `
         <h2 class="section-title" style="margin-top:22px"><span class="accent-bar"></span>Tournament Results <span class="muted" style="font-size:11px">(${t.events.length})</span></h2>
         <div class="tablewrap"><table class="data">
-          <thead><tr><th class="no-sort">Date</th><th class="no-sort">Tier</th><th class="no-sort">Event</th><th class="no-sort">Placement</th><th class="no-sort" title="Ranking points earned">Pts</th></tr></thead>
-          <tbody>${t.events.map(e=>`<tr>
+          <thead><tr><th class="no-sort">Date</th><th class="no-sort">Tier</th><th class="no-sort">Event</th><th class="no-sort">Placement</th><th class="no-sort" title="What the event is worth to their ranking points today: where they finished, plus form (what their wins and losses there added or cost)">Pts</th></tr></thead>
+          <tbody>${t.events.map(e=>{ const b=pbd[e.slug], fp=b&&b.form!=null?b.form:null, tot=b?pb[e.slug]+(fp||0):null, sg=v=>{ const r=Math.round(v); return r<0?'−'+(-r):'+'+r; }; return `<tr>
             <td class="mono">${fmtDate(e.date)}</td>
             <td><span class="event-tier ${TIER_CLASS[e.tier]}">${esc(e.tierLabel.toUpperCase())}</span></td>
             <td class="name-cell"><a href="#/tournament/${e.slug}">${esc(e.name)}</a></td>
             <td>${e.isChampion?'<span class="star">★</span> <strong>Champion</strong>':(e.placementLabel?esc(e.placementLabel):'#'+e.placement)}</td>
-            <td class="mono" style="color:var(--accent)"${tip(pbd[e.slug])}>${pb[e.slug]!=null?'+'+Math.round(pb[e.slug]):'—'}${mult(pbd[e.slug])}</td>
-          </tr>`).join("")}</tbody></table></div>
-        ${t.teamElo?`<div class="muted" style="font-size:11px;margin-top:6px">Ranking points = placements (decaying over 2 years) × field strength × core rule, plus results form: ${t.eloPart>=0?'+':''}${t.eloPart} pts from a ${t.teamElo} results Elo.</div>`:''}`;})():''}
+            <td class="mono" style="color:var(--accent)"${tip(b)}>${tot!=null?sg(tot):'—'}${mult(b)}${fp!=null?`<div class="pts-split">${Math.round(pb[e.slug])} ${fp<-0.5?'−':'+'} ${Math.abs(Math.round(fp))} form</div>`:''}</td>
+          </tr>`; }).join("")}</tbody></table></div>
+        ${t.teamElo?`<div class="muted" style="font-size:11px;margin-top:6px">Ranking points = placements (decaying over 2 years) × field strength × core rule, plus results form: ${t.eloPart>=0?'+':''}${t.eloPart} pts from a ${t.teamElo} results Elo.${t.formCapped?' Their form losses add up to more than that, but form can only cost a team half of its placement points.':''}</div>`:''}`;})():''}
         <h2 class="section-title" style="margin-top:22px"><span class="accent-bar"></span>Playoff & S-Tier History</h2>
         ${playoffHtml}
         ${(t.h2h&&t.h2h.length)?`
@@ -1268,8 +1268,8 @@ function renderRankings(){
 
 // ---------- Results feed ----------
 let _allMatches = null, _allMapScores = null;
-// an event with its own short maps (Pistol Palace, MR1 pistols): its maps count for careers and (at 10%) Rating
-// Points, but never for map stats, single-map records, form or Player of the Month
+// an event with its own short maps (Pistol Palace, MR1 pistols): its maps count for careers and (at 10%, 20% in the
+// playoffs) Rating Points, but never for map stats, single-map records, form or Player of the Month
 const shortMaps = tr=>!!(tr&&tr.rules&&tr.rules.maxRounds&&tr.rules.maxRounds<24);
 // every played map's round score: the per-map scoreboards where recorded (so each map of a Bo3
 // counts), else the match score when it IS a round score (a Bo1: 13+ total rounds, not "2-1")
@@ -5476,7 +5476,7 @@ function renderTournament(slug){
       <div class="ph-main">
         <h1>${esc(tr.name)} ${tierBadgeEvent(tr)}</h1>
         <div class="ph-sub">${fmtDate(tr.date)} · ${tr.format} · ${tr.participantCount} teams${LIVE.seen[tr.slug]?' · '+livePill(tr.slug):''}</div>
-        ${tr.rules&&tr.rules.label?`<div class="tp-prize">Rules: <b>${esc(tr.rules.label)}</b>${tr.playerStats===false?' <span class="muted" style="font-size:12px">· team results only: these maps count for no player stats, Rating Points or records</span>':tr.ratingWeight!=null&&tr.ratingWeight!==1?` <span class="muted" style="font-size:12px">· player stats count; Rating Points at ${Math.round(tr.ratingWeight*100)}%; no map stats or single-map records</span>`:''}</div>`:''}
+        ${tr.rules&&tr.rules.label?`<div class="tp-prize">Rules: <b>${esc(tr.rules.label)}</b>${tr.playerStats===false?' <span class="muted" style="font-size:12px">· team results only: these maps count for no player stats, Rating Points or records</span>':tr.ratingWeight!=null&&tr.ratingWeight!==1?` <span class="muted" style="font-size:12px">· player stats count; Rating Points at ${Math.round(tr.ratingWeight*100)}%${tr.ratingWeightPlayoffs!=null&&tr.ratingWeightPlayoffs!==tr.ratingWeight?` (${Math.round(tr.ratingWeightPlayoffs*100)}% in the playoffs)`:''}${tr.formWeight!=null&&tr.formWeight!==1?`; team form at ${Math.round(tr.formWeight*100)}%`:''}; no map stats or single-map records</span>`:''}</div>`:''}
         ${tr.prizePool||_adminOn?`<div class="tp-prize">Prize pool: <b>${tr.prizePool?fmtUSD(tr.prizePool):'<span class="muted">not set</span>'}</b>
           ${_adminOn?`<span class="tp-edit"><input id="tp-prize" class="adm-in" inputmode="numeric" value="${tr.prizePool||''}" placeholder="$ prize pool" title="${esc(PRIZE_HINT)}"><button id="tp-prize-save" class="loadmore">Save</button><span id="tp-prize-msg" class="muted"></span></span>`:''}</div>`:''}
         ${upcoming ? '' : `<div style="margin-top:12px;font-size:15px">${champLabel(tr)}:

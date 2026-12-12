@@ -779,7 +779,7 @@ def main():
         if not smap:
             continue
         # "playerStats": false: team results only. The scoreboards still show on the match pages, but add nothing
-        # to anyone's career, Rating Points or rank arrows. (Pistol Palace counts, its Rating Points at 10%:
+        # to anyone's career, Rating Points or rank arrows. (Pistol Palace counts, its Rating Points at 10%, 20% in the playoffs:
         # "ratingWeight" in elo.py; its MR1 maps stay out of map stats and single-map records.)
         counts = tr.get("playerStats") is not False
         for st in tr.get("stages", []):

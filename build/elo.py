@@ -17,7 +17,8 @@ SCALE and EDGE were calibrated on the 519 recorded maps (2026-10-05): favourites
 ~55% of maps in this league, so a points gap is worth far less than in chess (SCALE 2000, not 400).
 Players with no recorded maps keep their career rating. Levels/tiers follow the points as before.
 An event's "ratingWeight" scales the change from each of its maps (Pistol Palace, MR1 pistols: 0.1, the user
-10 Dec 2026), rounded away from zero: a +27 map gives +3, a -27 map costs -3.
+10 Dec 2026), rounded away from zero: a +27 map gives +3, a -27 map costs -3. "ratingWeightPlayoffs" is the
+weight of its playoff maps when they count differently (Pistol Palace: 0.2, the user 12 Dec 2026).
 """
 import math
 from collections import defaultdict
@@ -45,6 +46,12 @@ def series_chance(p, bo):
     return sum(comb(need - 1 + k, k) * p ** need * (1 - p) ** k for k in range(need))
 
 
+def playoff_matches(tr):
+    """id() of every match in the event's elimination stages."""
+    return {id(m) for st in tr.get("stages") or [] if st.get("format") in ("single_elim", "double_elim")
+            for rd in st["rounds"] for m in rd["matches"]}
+
+
 def _key(tr, m):
     if m.get("ts"):
         return m["ts"]
@@ -62,15 +69,19 @@ def apply(pro, tournaments, avg, weights, tier_fn, level_cuts, contrib_fn, norm_
     idx = {s: i for i, s in enumerate(order)}
 
     # recorded matches, in the order they were entered
-    recorded = []
+    recorded, weight = [], {}                      # weight: id(match) -> what its changes are scaled by
     for tr in tournaments:
         if tr.get("playerStats") is False:         # team results only: no Rating Points from it
             continue
+        w_ev = tr.get("ratingWeight")
+        w_po = tr.get("ratingWeightPlayoffs")
+        po = playoff_matches(tr) if w_po is not None else set()
         ms = ([m for st in tr["stages"] for rd in st["rounds"] for m in rd["matches"]] if tr.get("stages")
               else [m for rd in tr.get("bracket", []) for m in rd["matches"]])
         for m in ms:
             if m.get("stats") and m.get("w") in (1, 2):
                 recorded.append((_key(tr, m), tr, m))
+                weight[id(m)] = w_po if id(m) in po else w_ev
     recorded.sort(key=lambda x: x[0])
 
     # seeds: everyone with a recorded map starts at the league average, sheet-counted ("base") lines
@@ -121,7 +132,7 @@ def apply(pro, tournaments, avg, weights, tier_fn, level_cuts, contrib_fn, norm_
         maps_won = defaultdict(lambda: [0, 0])
         before = {}
         path = {}                                           # slug -> rating after each map (match page swings)
-        w = tr.get("ratingWeight")                          # Pistol Palace: 0.1 (see the top)
+        w = weight[id(m)]                                   # Pistol Palace: 0.1, playoffs 0.2 (see the top)
         w = 1.0 if w is None else float(w)
         side_of = {}
         for mi, mp in enumerate(m["stats"]["maps"]):
