@@ -164,14 +164,23 @@ def apply(teams, tournaments, players, tier_mult, placement_points, group_points
         t["rank_points"] = round(r["total"]) if r else 0
         t["points_breakdown"] = sorted(bd.get(t["slug"], []), key=lambda b: -b["points"])
         # what each event's results added to (or took off) the form part, so Tournament Results can show both
-        # halves: the Elo it moved them, faded to today like the Elo itself. They add up to eloPart, except for
-        # a team whose form penalty is capped (the page says so: formCapped).
+        # halves: the Elo it moved them, faded to today like the Elo itself. Walked through the events in order
+        # with the cap on the penalty applied after each, so a row shows what reached their points: wins that only
+        # climb back to the cap add nothing (Astral Bloom at Pistol Palace: +41 form, 27 of it under the cap).
+        # The rows always add up to eloPart.
         fm = {ev: BETA * r["core"] * v * 0.5 ** ((_pdate(ref_now) - when).days / HALF)
               for ev, when, v in form.get(t["slug"], [])} if r else {}
-        whole = sum(fm.values())
-        t["formCapped"] = bool(r and r["eloPart"] > whole + 0.5)
-        for b in t["points_breakdown"]:
-            b["form"] = round(fm.get(b["slug"], 0.0), 1)
+        row = {b["slug"]: b for b in t["points_breakdown"]}
+        place = whole = part = owed = 0.0
+        for ev in (tr["slug"] for tr in done):
+            if ev not in row and ev not in fm:
+                continue
+            place += row[ev]["points"] if ev in row else 0.0
+            whole += fm.get(ev, 0.0)
+            was, part = part, max(whole, -FORM_FLOOR * place)
+            owed += part - was                            # (an event with no row of its own goes to the next one)
+            if ev in row:
+                row[ev]["form"], owed = round(owed, 1) + 0.0, 0.0
         t["teamElo"] = round(r["elo"]) if r else 1500
         t["eloPart"] = round(r["eloPart"]) if r else 0
         t["coreNow"] = r["core"] if r else 1.0

@@ -841,7 +841,7 @@ function renderTeam(slug){
             <td>${e.isChampion?'<span class="star">★</span> <strong>Champion</strong>':(e.placementLabel?esc(e.placementLabel):'#'+e.placement)}</td>
             <td class="mono" style="color:var(--accent)"${tip(b)}>${tot!=null?sg(tot):'—'}${mult(b)}${fp!=null?`<div class="pts-split">${Math.round(pb[e.slug])} ${fp<-0.5?'−':'+'} ${Math.abs(Math.round(fp))} form</div>`:''}</td>
           </tr>`; }).join("")}</tbody></table></div>
-        ${t.teamElo?`<div class="muted" style="font-size:11px;margin-top:6px">Ranking points = placements (decaying over 2 years) × field strength × core rule, plus results form: ${t.eloPart>=0?'+':''}${t.eloPart} pts from a ${t.teamElo} results Elo.${t.formCapped?' Their form losses add up to more than that, but form can only cost a team half of its placement points.':''}</div>`:''}`;})():''}
+        ${t.teamElo?`<div class="muted" style="font-size:11px;margin-top:6px">Ranking points = placements (decaying over 2 years) × field strength × core rule, plus results form: ${t.eloPart>=0?'+':''}${t.eloPart} pts from a ${t.teamElo} results Elo. Form can cost a team at most half of its placement points.</div>`:''}`;})():''}
         <h2 class="section-title" style="margin-top:22px"><span class="accent-bar"></span>Playoff & S-Tier History</h2>
         ${playoffHtml}
         ${(t.h2h&&t.h2h.length)?`
