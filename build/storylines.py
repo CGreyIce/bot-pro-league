@@ -392,6 +392,12 @@ class Storylines:
     def detect_promotions(self):
         cur = [t for t in self.d["teams"] if not t.get("provisional")]
         seen = set(self.state.get("proTeams", []))
+        was_pro = {wikilinks.norm(s) for s in seen}
+        # a renamed pro team has a new slug but isn't new (13 Dec 2026)
+        for old in _load(os.path.join(self.dir, "team_changes.json"), {}):
+            hit = self.ix.by_kind["team"].get(wikilinks.norm(old))
+            if hit and wikilinks.norm(old) in was_pro:
+                seen.add(hit[0])
         self.new_pro = set()
         if not self.first:
             for t in cur:

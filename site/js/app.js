@@ -13,6 +13,10 @@ const initials = n => (n||"?").replace(/[^A-Za-z0-9 ]/g,"").trim().split(/\s+/).
 const teamBySlug = s => DATA.teams.find(t=>t.slug===s);
 const teamByName = n => DATA.teams.find(t=>t.key===normKey(n));
 const normKey = s => String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+// a team's name today, for a name (or slug) it had before (data/team_changes.json)
+const teamNow = n => { const old=Object.keys(DATA.teamRenames||{}).find(o=>normKey(o)===normKey(n)); return old?DATA.teamRenames[old]:n; };
+const scrimTeamsNow = l => (Array.isArray(l)?l:[]).map(s=>({...s, a:teamNow(s.a), b:teamNow(s.b),
+  maps:(s.maps||[]).map(m=>({...m, players:(m.players||[]).map(p=>p.team?{...p, team:teamNow(p.team)}:p)}))}));
 function allPlayers(){ return [].concat(DATA.players.pro, DATA.players.amateur, DATA.players.solo); }
 function playerBySlug(s){ return allPlayers().find(p=>p.slug===s); }
 
@@ -702,7 +706,7 @@ function teamMeetings(slugA, slugB){
 }
 
 function renderTeam(slug){
-  const t = teamBySlug(slug);
+  const t = teamBySlug(slug) || teamByName(teamNow(slug));     // a link to a renamed team's old page still works
   if(!t){ app.innerHTML = notFound("Team"); return; }
   const roster = t.roster||[];
   const rosterHtml = roster.map(p=>`<a class="pcard-mini" href="#/player/${p.slug}">
@@ -1348,7 +1352,7 @@ function renderScrims(){
   app.innerHTML = `<h2 class="section-title"><span class="accent-bar"></span>Scrims</h2><p class="muted">Loading…</p>`;
   fetch("scrims.json", {cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(list=>{
     if(parseHash().route!=="scrims") return;
-    _scrims = (Array.isArray(list)?list:[]).slice().sort((a,b)=>(b.time||0)-(a.time||0));
+    _scrims = scrimTeamsNow(list).sort((a,b)=>(b.time||0)-(a.time||0));
     drawScrims();
   });
 }
@@ -1717,7 +1721,7 @@ function loadWeapons(){ return _weaponsP=_weaponsP||fetch("weapons.json?x="+enco
 const PLAY_SOLO_MAX=0.35, PLAY_SOLO_HALF=10;
 const PRACTICE={weight:0.25,mapMax:8,cap:50,fadePerWeek:0.95,scale:800,officialScale:2000,res:24,perf:30,edge:0.8};
 let _scrimsJsonP=null;
-function loadScrimsJson(){ return _scrimsJsonP=_scrimsJsonP||fetch("scrims.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(l=>Array.isArray(l)?l:[]); }
+function loadScrimsJson(){ return _scrimsJsonP=_scrimsJsonP||fetch("scrims.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(scrimTeamsNow); }
 function practiceBonuses(scrims){
   const byName=new Map(); [...(DATA.players.pro||[]),...(DATA.players.solo||[])].forEach(p=>{ const k=p.name.toLowerCase(); if(!byName.has(k)) byName.set(k,p); });
   const ptsOf=n=>(byName.get(String(n).toLowerCase())||{}).ratingPoints||0;

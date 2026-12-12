@@ -710,6 +710,22 @@ def main():
                     for p in _mp.get("players", []):
                         if norm_key(p.get("name", "")) in _b:
                             p["base"] = 1
+    # A team renamed since the match (data/team_changes.json): its scoreboard lines and veto notes get today's
+    # name, like the match's own sides do. Otherwise its players match neither side and their wins turn into
+    # losses (13 Dec 2026, Pastel Mocha -> Honeybark).
+    def team_now(name):
+        new = team_map.get(team_alias.get(norm_key(name or "")))
+        return new["name"] if new else name
+    with open(os.path.join(DATA, "team_changes.json"), encoding="utf-8") as _f:
+        old_teams = [o for o in json.load(_f) if team_now(o) != o]
+    def veto_now(v):
+        steps = []
+        for s in v.get("steps") or []:
+            why = s.get("reason") or ""
+            for o in old_teams:
+                why = re.sub(rf"(?<!\w){re.escape(o)}(?='s | are )", lambda _m, o=o: team_now(o), why)
+            steps.append({**s, "reason": why} if "reason" in s else s)
+        return {**v, "steps": steps} if "steps" in v else v
     def resolve_sb_players(players):
         out = []
         for p in players:
@@ -718,13 +734,15 @@ def main():
             info = nat.get(norm_key(cur["name"]) if cur else k, {})
             out.append({**p, "name": cur["name"] if cur else p["name"],
                         "slug": cur["slug"] if cur else None, "iso": info.get("iso", "")})
+            if p.get("team"):
+                out[-1]["team"] = team_now(p["team"])
         return out
     def resolve_sb(rec):
         maps = rec["maps"] if "maps" in rec else [{"map": rec.get("map", ""), "players": rec.get("players", [])}]
         out = {"maps": [{"map": mp.get("map", ""), "scoreA": mp.get("scoreA"), "scoreB": mp.get("scoreB"),
                          "players": resolve_sb_players(mp.get("players", []))} for mp in maps]}
         if rec.get("veto"):
-            out["veto"] = rec["veto"]                    # the BPL Bots launcher's map veto for the match
+            out["veto"] = veto_now(rec["veto"])          # the BPL Bots launcher's map veto for the match
         return out
     slug_to_team = {t["slug"]: t for t in teams}
     def overtime_periods(sa, sb):
@@ -2215,6 +2233,7 @@ def main():
     player_pictures.attach(pro + amateur + solo, solo_humans, SITE, DATA)
     data["dle"] = extras.dle(pro, DATA)
     # build time (ms): live scores pushed from admin after this build are newer than this data.json
+    data["teamRenames"] = {o: team_now(o) for o in old_teams}     # old links (#/team/<old slug>) and old scrims
     data["builtAt"] = int(time.time() * 1000)
 
     # ---- yearly awards + Player of the Month (build/awards.py) ----

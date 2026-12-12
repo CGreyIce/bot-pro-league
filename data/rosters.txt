@@ -214,9 +214,9 @@ Nullpoint (BPL Challengers Stage 2026 champion)
 bot_add "0PT zhizyii"; bot_add "0PT candybar_isblue"; bot_add "0PT UtsuhoNull"; bot_add "0PT ssseiso"; bot_add "0PT Kaito_Oshino";
 bot_add_ct "0PT zhizyii"; bot_add_ct "0PT candybar_isblue"; bot_add_ct "0PT UtsuhoNull"; bot_add_ct "0PT ssseiso"; bot_add_ct "0PT Kaito_Oshino";
 
-Pastel Mocha (BPL Challengers Stage 2026 runner-up)
-bot_add "PaMo Niamocha"; bot_add "PaMo RDarius"; bot_add "PaMo Dotematian"; bot_add "PaMo kenzieyii"; bot_add "PaMo ItzSune";
-bot_add_ct "PaMo Niamocha"; bot_add_ct "PaMo RDarius"; bot_add_ct "PaMo Dotematian"; bot_add_ct "PaMo kenzieyii"; bot_add_ct "PaMo ItzSune";
+Honeybark (BPL Challengers Stage 2026 runner-up)
+bot_add "HNY Niamocha"; bot_add "HNY RDarius"; bot_add "HNY Dotematian"; bot_add "HNY kenzieyii"; bot_add "HNY ItzSune";
+bot_add_ct "HNY Niamocha"; bot_add_ct "HNY RDarius"; bot_add_ct "HNY Dotematian"; bot_add_ct "HNY kenzieyii"; bot_add_ct "HNY ItzSune";
 
 Crystal Laurels (BPL Legends Stage 2026 6th place)
 bot_add "CL Laurel"; bot_add "CL cwstalVT"; bot_add "CL CryingNutz"; bot_add "CL Jenakai"; bot_add "CL xaeela";
