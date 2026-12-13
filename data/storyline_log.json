@@ -1,23 +1,5 @@
 [
  {
-  "id": "upset:the-heritage-cup:1-10",
-  "type": "upset",
-  "ts": 1796296454,
-  "date": "2026-12-03",
-  "title": "Neverland stun Artisian",
-  "text": "2-0 at The Heritage Cup",
-  "link": "#/match/the-heritage-cup/1-10"
- },
- {
-  "id": "upset:the-heritage-cup:1-11",
-  "type": "upset",
-  "ts": 1796301962,
-  "date": "2026-12-03",
-  "title": "Alcheministry stun Opal",
-  "text": "2-1 at The Heritage Cup",
-  "link": "#/match/the-heritage-cup/1-11"
- },
- {
   "id": "milestone:tanykeat:maps:50",
   "type": "milestone",
   "ts": 1796301966,
@@ -1798,5 +1780,23 @@
   "title": "Sadgeboi: 200 MVP rounds",
   "text": "Sadgeboi reached 200 MVP rounds",
   "link": "#/player/sadgeboi"
+ },
+ {
+  "id": "milestone:crimsynflames:kills:2000",
+  "type": "milestone",
+  "ts": 1797176939,
+  "date": "2026-12-13",
+  "title": "CrimsynFlames: 2000 career kills",
+  "text": "CrimsynFlames reached 2000 career kills",
+  "link": "#/player/crimsynflames"
+ },
+ {
+  "id": "milestone:perk:maps:100",
+  "type": "milestone",
+  "ts": 1797176939,
+  "date": "2026-12-13",
+  "title": "perk: 100 maps played",
+  "text": "perk reached 100 maps played",
+  "link": "#/player/perk"
  }
 ]
