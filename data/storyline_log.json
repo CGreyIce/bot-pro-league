@@ -1,14 +1,5 @@
 [
  {
-  "id": "champion:the-heritage-cup",
-  "type": "champion",
-  "ts": 1796333853,
-  "date": "2026-12-04",
-  "title": "Kiedz win The Heritage Cup",
-  "text": "Champions of The Heritage Cup, beating Neverland in the final",
-  "link": "#/tournament/the-heritage-cup"
- },
- {
   "id": "milestone:resent:kills:1000",
   "type": "milestone",
   "ts": 1796333859,
@@ -1798,5 +1789,14 @@
   "title": "L2Strike: 50 maps played",
   "text": "L2Strike reached 50 maps played",
   "link": "#/player/l2strike"
+ },
+ {
+  "id": "milestone:sayucchi:mvp:100",
+  "type": "milestone",
+  "ts": 1797205181,
+  "date": "2026-12-14",
+  "title": "Sayucchi: 100 MVP rounds",
+  "text": "Sayucchi reached 100 MVP rounds",
+  "link": "#/player/sayucchi"
  }
 ]
