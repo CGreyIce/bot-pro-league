@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:tanykeat:maps:50",
-  "type": "milestone",
-  "ts": 1796301966,
-  "date": "2026-12-03",
-  "title": "tanykeat: 50 maps played",
-  "text": "tanykeat reached 50 maps played",
-  "link": "#/player/tanykeat"
- },
- {
   "id": "milestone:hikopiko:maps:50",
   "type": "milestone",
   "ts": 1796301966,
@@ -1798,5 +1789,14 @@
   "title": "perk: 100 maps played",
   "text": "perk reached 100 maps played",
   "link": "#/player/perk"
+ },
+ {
+  "id": "milestone:4-naru:mvp:200",
+  "type": "milestone",
+  "ts": 1797180461,
+  "date": "2026-12-14",
+  "title": "4_naru: 200 MVP rounds",
+  "text": "4_naru reached 200 MVP rounds",
+  "link": "#/player/4-naru"
  }
 ]
