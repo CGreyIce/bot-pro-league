@@ -1,32 +1,5 @@
 [
  {
-  "id": "milestone:nekosoji:maps:50",
-  "type": "milestone",
-  "ts": 1796313453,
-  "date": "2026-12-03",
-  "title": "NekoSoji: 50 maps played",
-  "text": "NekoSoji reached 50 maps played",
-  "link": "#/player/nekosoji"
- },
- {
-  "id": "milestone:chiai-fujikawa:mvp:200",
-  "type": "milestone",
-  "ts": 1796322287,
-  "date": "2026-12-04",
-  "title": "Chiai Fujikawa: 200 MVP rounds",
-  "text": "Chiai Fujikawa reached 200 MVP rounds",
-  "link": "#/player/chiai-fujikawa"
- },
- {
-  "id": "milestone:balililmao:mvp:150",
-  "type": "milestone",
-  "ts": 1796322287,
-  "date": "2026-12-04",
-  "title": "balililmao: 150 MVP rounds",
-  "text": "balililmao reached 150 MVP rounds",
-  "link": "#/player/balililmao"
- },
- {
   "id": "milestone:illus:mvp:200",
   "type": "milestone",
   "ts": 1796324631,
@@ -1798,5 +1771,32 @@
   "title": "siddnely: 400 MVP rounds",
   "text": "siddnely reached 400 MVP rounds",
   "link": "#/player/siddnely"
+ },
+ {
+  "id": "milestone:leveti:maps:150",
+  "type": "milestone",
+  "ts": 1797193336,
+  "date": "2026-12-14",
+  "title": "Leveti: 150 maps played",
+  "text": "Leveti reached 150 maps played",
+  "link": "#/player/leveti"
+ },
+ {
+  "id": "milestone:88exp:kills:1000",
+  "type": "milestone",
+  "ts": 1797193336,
+  "date": "2026-12-14",
+  "title": "88EXP: 1000 career kills",
+  "text": "88EXP reached 1000 career kills",
+  "link": "#/player/88exp"
+ },
+ {
+  "id": "milestone:strigidaevt:mvp:150",
+  "type": "milestone",
+  "ts": 1797193336,
+  "date": "2026-12-14",
+  "title": "StrigidaeVT: 150 MVP rounds",
+  "text": "StrigidaeVT reached 150 MVP rounds",
+  "link": "#/player/strigidaevt"
  }
 ]
