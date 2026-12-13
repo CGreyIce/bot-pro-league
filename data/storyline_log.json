@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:d-chong:maps:50",
-  "type": "milestone",
-  "ts": 1796313453,
-  "date": "2026-12-03",
-  "title": "d.chong: 50 maps played",
-  "text": "d.chong reached 50 maps played",
-  "link": "#/player/d-chong"
- },
- {
   "id": "milestone:nekosoji:maps:50",
   "type": "milestone",
   "ts": 1796313453,
@@ -1798,5 +1789,14 @@
   "title": "balililmao: 500 MVP rounds",
   "text": "balililmao reached 500 MVP rounds",
   "link": "#/player/balililmao"
+ },
+ {
+  "id": "milestone:siddnely:mvp:400",
+  "type": "milestone",
+  "ts": 1797191454,
+  "date": "2026-12-14",
+  "title": "siddnely: 400 MVP rounds",
+  "text": "siddnely reached 400 MVP rounds",
+  "link": "#/player/siddnely"
  }
 ]
