@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:yuuschan:mvp:150",
-  "type": "milestone",
-  "ts": 1796286619,
-  "date": "2026-12-03",
-  "title": "yuuschan: 150 MVP rounds",
-  "text": "yuuschan reached 150 MVP rounds",
-  "link": "#/player/yuuschan"
- },
- {
   "id": "milestone:mango:kills:1000",
   "type": "milestone",
   "ts": 1796286619,
@@ -1789,5 +1780,23 @@
   "title": "Pastel Mocha win Pistol Palace",
   "text": "Champions of Pistol Palace, beating Astral Bloom in the final",
   "link": "#/tournament/pistol-palace"
+ },
+ {
+  "id": "milestone:sketch:maps:200",
+  "type": "milestone",
+  "ts": 1797153478,
+  "date": "2026-12-13",
+  "title": "Sketch: 200 maps played",
+  "text": "Sketch reached 200 maps played",
+  "link": "#/player/sketch"
+ },
+ {
+  "id": "milestone:idiot-angelcrutcher:maps:200",
+  "type": "milestone",
+  "ts": 1797153478,
+  "date": "2026-12-13",
+  "title": "[Idiot] AngelCrutcher: 200 maps played",
+  "text": "[Idiot] AngelCrutcher reached 200 maps played",
+  "link": "#/player/idiot-angelcrutcher"
  }
 ]
