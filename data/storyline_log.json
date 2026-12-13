@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:zuann:mvp:200",
-  "type": "milestone",
-  "ts": 1796305712,
-  "date": "2026-12-03",
-  "title": "zuann_: 200 MVP rounds",
-  "text": "zuann_ reached 200 MVP rounds",
-  "link": "#/player/zuann"
- },
- {
   "id": "milestone:d-chong:maps:50",
   "type": "milestone",
   "ts": 1796313453,
@@ -1798,5 +1789,14 @@
   "title": "Aranionja: 200 MVP rounds",
   "text": "Aranionja reached 200 MVP rounds",
   "link": "#/player/aranionja"
+ },
+ {
+  "id": "milestone:balililmao:mvp:500",
+  "type": "milestone",
+  "ts": 1797188932,
+  "date": "2026-12-14",
+  "title": "balililmao: 500 MVP rounds",
+  "text": "balililmao reached 500 MVP rounds",
+  "link": "#/player/balililmao"
  }
 ]
