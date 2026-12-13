@@ -32,6 +32,16 @@
       "wear": "Factory New",
       "stattrak": false,
       "pattern": 670
+    },
+    "M4A1-S": {
+      "skin": "Knight",
+      "wear": "Factory New",
+      "stattrak": false
+    },
+    "M4A4": {
+      "skin": "Howl",
+      "wear": "Factory New",
+      "stattrak": false
     }
   },
   "Nikorasu": {
