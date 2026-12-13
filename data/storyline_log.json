@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:ice:kills:1000",
-  "type": "milestone",
-  "ts": 1796294100,
-  "date": "2026-12-03",
-  "title": "Ice: 1000 career kills",
-  "text": "Ice reached 1000 career kills",
-  "link": "#/player/ice"
- },
- {
   "id": "milestone:ice:mvp:150",
   "type": "milestone",
   "ts": 1796294100,
@@ -1798,5 +1789,14 @@
   "title": "Infernum E-Sports stun Flood Flashers",
   "text": "2-0 at Bot Pro League Major 1",
   "link": "#/match/bot-pro-league-major-1/1-2"
+ },
+ {
+  "id": "milestone:karasu:kills:1500",
+  "type": "milestone",
+  "ts": 1797160142,
+  "date": "2026-12-13",
+  "title": "Karasu: 1500 career kills",
+  "text": "Karasu reached 1500 career kills",
+  "link": "#/player/karasu"
  }
 ]
