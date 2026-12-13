@@ -166,7 +166,7 @@ Rules:
 - About {words} words.
 
 How the league works (use this, don't contradict it):
-- Event tiers: the Major (the biggest title; the Conquerors Stage each year is the Major), S-Tier (big events; S-Tier 1 is bigger than S-Tier 2), A-Tier (smaller events such as the Bot Pro Minor Leagues).
+- Event tiers: the Major (the biggest title; the Conquerors Stage each year is the Major), S-Tier (big events; S-Tier 1 is bigger than S-Tier 2), A-Tier (smaller events such as the Bot Pro League Minors).
 - The 2026 season: the Challengers Stage (amateur and smaller teams; its top 15 go on) feeds the Legends Stage (48 teams; its top 16 go on), which feeds the Conquerors Stage 2026, the Major (the top 16 pro teams plus those 16).
 - Teams with a page are pro teams with a BPL ranking. Amateur teams have no page and no ranking points.
 - Rating Points rate a player (around 1000 is average, 1500+ is excellent). "Rank #N" is their place among all players.
