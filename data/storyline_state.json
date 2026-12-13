@@ -660,28 +660,28 @@
    "mvp": 199
   },
   "cassiopeiarawr": {
-   "maps": 76,
-   "kills": 1187,
+   "maps": 77,
+   "kills": 1194,
    "mvp": 162
   },
   "emily-melody": {
-   "maps": 78,
-   "kills": 1280,
+   "maps": 79,
+   "kills": 1287,
    "mvp": 188
   },
   "komori-met": {
-   "maps": 66,
-   "kills": 1005,
-   "mvp": 134
+   "maps": 67,
+   "kills": 1020,
+   "mvp": 137
   },
   "shizuyaumiko": {
-   "maps": 90,
-   "kills": 1422,
-   "mvp": 197
+   "maps": 91,
+   "kills": 1437,
+   "mvp": 199
   },
   "shinomiya-runa": {
-   "maps": 91,
-   "kills": 1370,
+   "maps": 92,
+   "kills": 1380,
    "mvp": 170
   },
   "hakase": {
@@ -710,29 +710,29 @@
    "mvp": 302
   },
   "historia": {
-   "maps": 174,
-   "kills": 3300,
-   "mvp": 459
+   "maps": 175,
+   "kills": 3312,
+   "mvp": 460
   },
   "soapdax": {
-   "maps": 64,
-   "kills": 790,
-   "mvp": 91
+   "maps": 65,
+   "kills": 803,
+   "mvp": 94
   },
   "chiyoriinn": {
-   "maps": 177,
-   "kills": 3316,
-   "mvp": 422
+   "maps": 178,
+   "kills": 3337,
+   "mvp": 424
   },
   "dirfun": {
-   "maps": 186,
-   "kills": 3460,
-   "mvp": 480
+   "maps": 187,
+   "kills": 3480,
+   "mvp": 486
   },
   "siddnely": {
-   "maps": 175,
-   "kills": 3041,
-   "mvp": 391
+   "maps": 176,
+   "kills": 3050,
+   "mvp": 392
   },
   "elfy-mint": {
    "maps": 167,
@@ -2437,6 +2437,7 @@
  },
  "upsetsSeen": [
   "upset:audax-esse-bpl-invitational-2026:7-11",
+  "upset:bot-pro-league-major-1:1-2",
   "upset:bot-pro-minor-league-16:1-1",
   "upset:bot-pro-minor-league-16:1-18",
   "upset:bot-pro-minor-league-16:1-22",
@@ -2703,6 +2704,7 @@
   "transfer:newjade:2026-10-16:kojadayo",
   "transfer:thenomads:2026-10-09:l2strike+mominichi+redandb1ue+sadgeboi",
   "upset:audax-esse-bpl-invitational-2026:7-11",
+  "upset:bot-pro-league-major-1:1-2",
   "upset:bpl-conquerors-stage-2026:2-18",
   "upset:bpl-conquerors-stage-2026:2-2",
   "upset:bpl-conquerors-stage-2026:2-9",

@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:idiot-angelcrutcher:kills:1000",
-  "type": "milestone",
-  "ts": 1796292153,
-  "date": "2026-12-03",
-  "title": "[Idiot] AngelCrutcher: 1000 career kills",
-  "text": "[Idiot] AngelCrutcher reached 1000 career kills",
-  "link": "#/player/idiot-angelcrutcher"
- },
- {
   "id": "milestone:ice:kills:1000",
   "type": "milestone",
   "ts": 1796294100,
@@ -1798,5 +1789,14 @@
   "title": "Komori Met: 1000 career kills",
   "text": "Komori Met reached 1000 career kills",
   "link": "#/player/komori-met"
+ },
+ {
+  "id": "upset:bot-pro-league-major-1:1-2",
+  "type": "upset",
+  "ts": 1797157928,
+  "date": "2026-12-13",
+  "title": "Infernum E-Sports stun Flood Flashers",
+  "text": "2-0 at Bot Pro League Major 1",
+  "link": "#/match/bot-pro-league-major-1/1-2"
  }
 ]
