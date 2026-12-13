@@ -735,29 +735,29 @@
    "mvp": 403
   },
   "elfy-mint": {
-   "maps": 170,
-   "kills": 3177,
-   "mvp": 433
+   "maps": 171,
+   "kills": 3188,
+   "mvp": 434
   },
   "illus": {
-   "maps": 171,
-   "kills": 3275,
-   "mvp": 495
+   "maps": 172,
+   "kills": 3285,
+   "mvp": 496
   },
   "kairi": {
-   "maps": 180,
-   "kills": 2983,
-   "mvp": 398
+   "maps": 181,
+   "kills": 2989,
+   "mvp": 399
   },
   "declaration": {
-   "maps": 171,
-   "kills": 2859,
-   "mvp": 358
+   "maps": 172,
+   "kills": 2873,
+   "mvp": 359
   },
   "zuann": {
-   "maps": 199,
-   "kills": 3753,
-   "mvp": 512
+   "maps": 200,
+   "kills": 3764,
+   "mvp": 513
   },
   "luminmochi": {
    "maps": 120,
@@ -1110,19 +1110,19 @@
    "mvp": 433
   },
   "rethnap": {
-   "maps": 123,
-   "kills": 2269,
-   "mvp": 328
+   "maps": 124,
+   "kills": 2284,
+   "mvp": 331
   },
   "luciddoob": {
-   "maps": 136,
-   "kills": 2281,
-   "mvp": 290
+   "maps": 137,
+   "kills": 2297,
+   "mvp": 293
   },
   "nikorasu": {
-   "maps": 126,
-   "kills": 2310,
-   "mvp": 314
+   "maps": 127,
+   "kills": 2329,
+   "mvp": 315
   },
   "redandb1ue": {
    "maps": 144,
@@ -1590,9 +1590,9 @@
    "mvp": 192
   },
   "sadgeboi": {
-   "maps": 89,
-   "kills": 1574,
-   "mvp": 209
+   "maps": 90,
+   "kills": 1584,
+   "mvp": 211
   },
   "xmeijixx": {
    "maps": 142,
@@ -1915,9 +1915,9 @@
    "mvp": 102
   },
   "l2strike": {
-   "maps": 49,
-   "kills": 720,
-   "mvp": 119
+   "maps": 50,
+   "kills": 736,
+   "mvp": 123
   },
   "swoopsy": {
    "maps": 101,
@@ -2437,6 +2437,7 @@
  },
  "upsetsSeen": [
   "upset:audax-esse-bpl-invitational-2026:7-11",
+  "upset:bot-pro-league-major-1:1-11",
   "upset:bot-pro-league-major-1:1-2",
   "upset:bot-pro-minor-league-16:1-1",
   "upset:bot-pro-minor-league-16:1-18",
@@ -2704,6 +2705,7 @@
   "transfer:newjade:2026-10-16:kojadayo",
   "transfer:thenomads:2026-10-09:l2strike+mominichi+redandb1ue+sadgeboi",
   "upset:audax-esse-bpl-invitational-2026:7-11",
+  "upset:bot-pro-league-major-1:1-11",
   "upset:bot-pro-league-major-1:1-2",
   "upset:bpl-conquerors-stage-2026:2-18",
   "upset:bpl-conquerors-stage-2026:2-2",

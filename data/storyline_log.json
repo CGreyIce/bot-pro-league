@@ -1,32 +1,5 @@
 [
  {
-  "id": "milestone:illus:mvp:200",
-  "type": "milestone",
-  "ts": 1796324631,
-  "date": "2026-12-04",
-  "title": "Illus: 200 MVP rounds",
-  "text": "Illus reached 200 MVP rounds",
-  "link": "#/player/illus"
- },
- {
-  "id": "milestone:simply-perezoso:kills:1000",
-  "type": "milestone",
-  "ts": 1796324631,
-  "date": "2026-12-04",
-  "title": "simply_perezoso: 1000 career kills",
-  "text": "simply_perezoso reached 1000 career kills",
-  "link": "#/player/simply-perezoso"
- },
- {
-  "id": "milestone:simply-perezoso:mvp:150",
-  "type": "milestone",
-  "ts": 1796324631,
-  "date": "2026-12-04",
-  "title": "simply_perezoso: 150 MVP rounds",
-  "text": "simply_perezoso reached 150 MVP rounds",
-  "link": "#/player/simply-perezoso"
- },
- {
   "id": "champion:the-heritage-cup",
   "type": "champion",
   "ts": 1796333853,
@@ -1798,5 +1771,32 @@
   "title": "StrigidaeVT: 150 MVP rounds",
   "text": "StrigidaeVT reached 150 MVP rounds",
   "link": "#/player/strigidaevt"
+ },
+ {
+  "id": "upset:bot-pro-league-major-1:1-11",
+  "type": "upset",
+  "ts": 1797199907,
+  "date": "2026-12-14",
+  "title": "The Nomads stun Kiedz",
+  "text": "2-0 at Bot Pro League Major 1",
+  "link": "#/match/bot-pro-league-major-1/1-11"
+ },
+ {
+  "id": "milestone:zuann:maps:200",
+  "type": "milestone",
+  "ts": 1797199917,
+  "date": "2026-12-14",
+  "title": "zuann_: 200 maps played",
+  "text": "zuann_ reached 200 maps played",
+  "link": "#/player/zuann"
+ },
+ {
+  "id": "milestone:l2strike:maps:50",
+  "type": "milestone",
+  "ts": 1797199917,
+  "date": "2026-12-14",
+  "title": "L2Strike: 50 maps played",
+  "text": "L2Strike reached 50 maps played",
+  "link": "#/player/l2strike"
  }
 ]
