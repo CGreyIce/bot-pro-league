@@ -33,5 +33,14 @@
       "stattrak": false,
       "pattern": 670
     }
+  },
+  "Nikorasu": {
+    "_note": "The Nomads (13 Dec 2026): Sapphire Karambit",
+    "knife": {
+      "skin": "Karambit | Doppler (Sapphire)",
+      "wear": "Factory New",
+      "stattrak": false,
+      "pattern": 102
+    }
   }
 }
