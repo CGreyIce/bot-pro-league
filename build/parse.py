@@ -2255,7 +2255,7 @@ def main():
 
     # ---- yearly awards + Player of the Month (build/awards.py) ----
     import awards
-    data.update(awards.run(tournaments, pro + amateur + solo, teams, articles))
+    data.update(awards.run(tournaments, pro + amateur + solo, teams, articles, data.get("historyEvents")))
 
     # ---- storylines + auto news drafts (build/storylines.py): what just happened since the last build ----
     import storylines

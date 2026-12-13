@@ -3,14 +3,19 @@
 
 Yearly awards, for every finished year (2020-2025 now; 2026 only once "BPL Conquerors Stage 2026" has a champion,
 the same rule as the Top 20 countdown):
-  Player of the Year   the #1 of that year's Top 20 countdown (the published articles), else the formula #1
+  Player of the Year   up to 2025 the formula #1 (the Top 20 lists follow it, 13 Dec 2026); from 2026 the #1 of that
+                       year's Top 20 countdown (the published articles), else the formula #1
   Rookie of the Year   the best player whose first BPL event was that year
   Most Improved        the biggest climb on the year's player list versus the year before (top 20 this year)
   Team of the Year     the most placement points won that year (Major 5x, S-Tier 2.5x / sub-tier, A-Tier 1x)
   Best Upset           the winner with the lowest pre-match chance (player-Elo odds where recorded, else the
                        team results Elo from build/team_rank.py)
-The player list uses the Top 20 "Balanced" formula: team success x (pre-2026 career rating / 1150)^1.5, with plain
-tier weights up to 2025 (as published); from 2026 the prize-pool sub-tier weights and the current Rating Points.
+The player list uses the Top 20 "Balanced" formula: team success x (rating / 1150)^1.5, with plain tier weights up
+to 2025; from 2026 the prize-pool sub-tier weights and the current Rating Points. Up to 2025 the rating is the
+player's Rating Points at the end of that year, from the Elo replay's history (13 Dec 2026, user: after the replay
+from 2020 the old pre-2026 seed was gone and the lists had fallen back to today's Rating Points).
+Top 20 Players chips: up to 2025 the formula's top 20 (each links to its countdown article once one names them);
+from 2026 the published countdown articles (the 2026 list is its own "blend").
 
 Player of the Month: the best average map rating in a calendar month of recorded scoreboards (match record
 time), minimum 8 maps.
@@ -21,6 +26,7 @@ from datetime import datetime
 
 TIER = {"major": 5.0, "s": 2.5, "a": 1.0}
 MAJOR_2026 = "bplconquerorsstage2026"
+_EV_DATES = []          # historyEvents' dates (build/history.py), for each player's rating at the end of a year
 POTM_MIN_MAPS = 8
 
 
@@ -47,6 +53,12 @@ def _rating(pl, R):
 def _seed(p, year):
     if year >= 2026:
         return p.get("ratingPoints") or 1150
+    if _EV_DATES:                      # their Rating Points after their last map of that year; 1150 before their first
+        last = None
+        for e, pts, *_ in p.get("rh") or []:
+            if 0 <= e < len(_EV_DATES) and _EV_DATES[e] and _EV_DATES[e] < f"{year + 1}":
+                last = pts
+        return last or 1150
     rh = p.get("rh") or []
     if rh and rh[0][4] == "S":
         return rh[0][1]
@@ -148,7 +160,9 @@ def player_of_month(tournaments, by_slug):
     return out
 
 
-def run(tournaments, players, teams, articles):
+def run(tournaments, players, teams, articles, history_events=None):
+    global _EV_DATES
+    _EV_DATES = [e[2] if len(e) > 2 else "" for e in history_events or []]
     by_slug = {p["slug"]: p for p in players}
     team_by = {t["slug"]: t for t in teams}
     for p in players:
@@ -166,7 +180,7 @@ def run(tournaments, players, teams, articles):
                     debut[pl["slug"]] = y
     years = sorted({int(t["date"][:4]) for t in tournaments if t.get("date") and t.get("champion")})
     major26 = any(_norm(t["name"]) == MAJOR_2026 and t.get("champion") for t in tournaments)
-    out, prev_rank = {}, {}
+    out, prev_rank, lists = {}, {}, {}
     for y in years:
         if y >= 2026 and not (y == 2026 and major26):
             continue
@@ -174,8 +188,9 @@ def run(tournaments, players, teams, articles):
         if not ranked:
             continue
         rank = {s: i + 1 for i, s in enumerate(ranked)}
+        lists[y] = ranked[:20]
         aw = {}
-        name1 = _top20_no1(articles, y)
+        name1 = _top20_no1(articles, y) if y >= 2026 else None    # up to 2025 the formula's #1 (the lists follow it)
         # the article may use a later tag ("#1 chreyll" is 4twnty), so match former names too
         poy = next((s for s in ranked if name1 and _norm(name1) in
                     {_norm(by_slug[s]["name"]), *(_norm(a) for a in by_slug[s].get("aka") or [])}), ranked[0])
@@ -203,13 +218,14 @@ def run(tournaments, players, teams, articles):
     potm = player_of_month(tournaments, by_slug)
     for x in potm:
         give(x["slug"], "Player of the Month", x["month"])
-    # Top 20 Players of the Year (the published countdown articles): every listed player gets their placing.
-    # The #1 already holds Player of the Year for that year, so they don't get a second chip for it.
+    # Top 20 Players of the Year: every listed player gets their placing. Up to 2025 the formula's top 20, linking to
+    # the countdown article that names them at that place (none yet while the articles are being rewritten); from
+    # 2026 the published countdown articles. The #1 already holds Player of the Year, so no second chip for it.
     by_name = {}
     for p in players:
         for nm in [p["name"]] + list(p.get("aka") or []):
             by_name.setdefault(_norm(nm), p["slug"])
-    t20 = 0
+    placings, article_at = [], {}
     for a in articles:
         m = re.match(r"top-20-players-(\d{4})-(\d{2})-", a.get("slug", ""))
         nm = re.search(r"#\d+ (.+)$", a.get("title", ""))
@@ -218,10 +234,20 @@ def run(tournaments, players, teams, articles):
         year, rank, slug = int(m.group(1)), int(m.group(2)), by_name.get(_norm(nm.group(1)))
         if not slug:
             continue
+        article_at[(year, rank, slug)] = a["slug"]
+        if year >= 2026:
+            placings.append((year, rank, slug))
+    for year, top in lists.items():
+        if year <= 2025:
+            placings += [(year, i + 1, s) for i, s in enumerate(top)]
+    t20 = 0
+    for year, rank, slug in sorted(placings):
         if rank == 1 and any(x["award"] == "Player of the Year" and x["year"] == year for x in by_slug[slug].get("awards", [])):
             continue
-        by_slug[slug].setdefault("awards", []).append({"award": f"Top 20 Players of {year}", "year": year, "rank": rank,
-                                                       "link": f"#/article/{a['slug']}"})
+        chip = {"award": f"Top 20 Players of {year}", "year": year, "rank": rank}
+        if (year, rank, slug) in article_at:
+            chip["link"] = f"#/article/{article_at[(year, rank, slug)]}"
+        by_slug[slug].setdefault("awards", []).append(chip)
         t20 += 1
     print(f"awards: {len(out)} years of awards, {len(potm)} Players of the Month, {t20} Top 20 placings")
     return {"yearAwards": out, "playerOfMonth": potm}
