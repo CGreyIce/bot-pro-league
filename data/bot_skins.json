@@ -1,0 +1,37 @@
+{
+  "_how": [
+    "Skins picked by hand for a player's bot in BPL Bots. Anything not listed keeps the skin it rolls from the player's earnings.",
+    "Key = the player's name as on the site. Value = weapon -> skin, written like the game writes item names.",
+    "knife: 'Karambit | Fade', 'StatTrak Karambit | Doppler (Phase 2) (Factory New)', or just 'Karambit' for a vanilla one.",
+    "guns: 'Redline', 'StatTrak Redline (Field-Tested)', 'plain' for no skin. Short weapon names work too: AK, Deagle, USP, M4A1, Glock, Scout.",
+    "Or an object: { \"skin\": \"Asiimov\", \"wear\": 0.18, \"stattrak\": false, \"pattern\": 661 }. Wear = a wear name or 0-1, pattern 0-1000.",
+    "Keys starting with _ are ignored. After a push, the laptop picks it up the next time START-BPL opens."
+  ],
+  "_example": {
+    "knife": "Karambit | Fade (Factory New)",
+    "AK-47": "StatTrak Redline (Field-Tested)",
+    "M4A1-S": "Printstream",
+    "AWP": {
+      "skin": "Asiimov",
+      "wear": 0.18,
+      "stattrak": false
+    },
+    "Deagle": "Blaze",
+    "USP-S": "Kill Confirmed (Minimal Wear)"
+  },
+  "Ice": {
+    "_note": "Blue gems (13 Dec 2026): his most expensive skins",
+    "knife": {
+      "skin": "Nomad Knife | Case Hardened",
+      "wear": "Factory New",
+      "stattrak": false,
+      "pattern": 577
+    },
+    "AK-47": {
+      "skin": "Case Hardened",
+      "wear": "Factory New",
+      "stattrak": false,
+      "pattern": 670
+    }
+  }
+}

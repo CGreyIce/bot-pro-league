@@ -2232,6 +2232,23 @@ def main():
     import player_pictures
     player_pictures.attach(pro + amateur + solo, solo_humans, SITE, DATA)
     data["dle"] = extras.dle(pro, DATA)
+    # ---- skins picked by hand for a player's bot (data/bot_skins.json, by player name; 13 Dec 2026) ----
+    # BPL Bots (lib/skins.js) reads them from here by slug, so a change needs no BPL Bots update.
+    data["botSkins"] = {}
+    _bs_path = os.path.join(DATA, "bot_skins.json")
+    if os.path.exists(_bs_path):
+        with open(_bs_path, encoding="utf-8") as f:
+            _bs = json.load(f)
+        _bs_slugs = defaultdict(list)
+        for p in pro + amateur + solo:
+            _bs_slugs[norm_key(p["name"])].append(p["slug"])
+        for k, v in _bs.items():
+            if k.startswith("_") or not isinstance(v, dict):
+                continue
+            if not _bs_slugs.get(norm_key(k)):
+                print(f"  bot_skins.json: no player called {k!r}")
+            for s in _bs_slugs.get(norm_key(k), []):
+                data["botSkins"][s] = v
     # build time (ms): live scores pushed from admin after this build are newer than this data.json
     data["teamRenames"] = {o: team_now(o) for o in old_teams}     # old links (#/team/<old slug>) and old scrims
     data["builtAt"] = int(time.time() * 1000)
