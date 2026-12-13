@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:ice:mvp:150",
-  "type": "milestone",
-  "ts": 1796294100,
-  "date": "2026-12-03",
-  "title": "Ice: 150 MVP rounds",
-  "text": "Ice reached 150 MVP rounds",
-  "link": "#/player/ice"
- },
- {
   "id": "upset:the-heritage-cup:1-10",
   "type": "upset",
   "ts": 1796296454,
@@ -1798,5 +1789,14 @@
   "title": "Karasu: 1500 career kills",
   "text": "Karasu reached 1500 career kills",
   "link": "#/player/karasu"
+ },
+ {
+  "id": "milestone:sadgeboi:mvp:200",
+  "type": "milestone",
+  "ts": 1797175141,
+  "date": "2026-12-13",
+  "title": "Sadgeboi: 200 MVP rounds",
+  "text": "Sadgeboi reached 200 MVP rounds",
+  "link": "#/player/sadgeboi"
  }
 ]
