@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:hikopiko:maps:50",
-  "type": "milestone",
-  "ts": 1796301966,
-  "date": "2026-12-03",
-  "title": "hikopiko_: 50 maps played",
-  "text": "hikopiko_ reached 50 maps played",
-  "link": "#/player/hikopiko"
- },
- {
-  "id": "milestone:declaration:kills:1000",
-  "type": "milestone",
-  "ts": 1796304127,
-  "date": "2026-12-03",
-  "title": "declaration__: 1000 career kills",
-  "text": "declaration__ reached 1000 career kills",
-  "link": "#/player/declaration"
- },
- {
   "id": "milestone:zuann:mvp:200",
   "type": "milestone",
   "ts": 1796305712,
@@ -1798,5 +1780,23 @@
   "title": "4_naru: 200 MVP rounds",
   "text": "4_naru reached 200 MVP rounds",
   "link": "#/player/4-naru"
+ },
+ {
+  "id": "milestone:aranionja:kills:1500",
+  "type": "milestone",
+  "ts": 1797187083,
+  "date": "2026-12-14",
+  "title": "Aranionja: 1500 career kills",
+  "text": "Aranionja reached 1500 career kills",
+  "link": "#/player/aranionja"
+ },
+ {
+  "id": "milestone:aranionja:mvp:200",
+  "type": "milestone",
+  "ts": 1797187083,
+  "date": "2026-12-14",
+  "title": "Aranionja: 200 MVP rounds",
+  "text": "Aranionja reached 200 MVP rounds",
+  "link": "#/player/aranionja"
  }
 ]
