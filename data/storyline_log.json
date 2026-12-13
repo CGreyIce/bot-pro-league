@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:mango:kills:1000",
-  "type": "milestone",
-  "ts": 1796286619,
-  "date": "2026-12-03",
-  "title": "Mango: 1000 career kills",
-  "text": "Mango reached 1000 career kills",
-  "link": "#/player/mango"
- },
- {
   "id": "milestone:idiot-angelcrutcher:kills:1000",
   "type": "milestone",
   "ts": 1796292153,
@@ -1798,5 +1789,14 @@
   "title": "[Idiot] AngelCrutcher: 200 maps played",
   "text": "[Idiot] AngelCrutcher reached 200 maps played",
   "link": "#/player/idiot-angelcrutcher"
+ },
+ {
+  "id": "milestone:komori-met:kills:1000",
+  "type": "milestone",
+  "ts": 1797156062,
+  "date": "2026-12-13",
+  "title": "Komori Met: 1000 career kills",
+  "text": "Komori Met reached 1000 career kills",
+  "link": "#/player/komori-met"
  }
 ]
