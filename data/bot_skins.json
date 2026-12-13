@@ -66,5 +66,23 @@
       "wear": "Factory New",
       "stattrak": false
     }
+  },
+  "Baer": {
+    "_note": "Caelum Scala (14 Dec 2026): Black Pearl Butterfly, Hyper Beast, StatTrak Bloodsport (Searing Rage was asked for first, but it's CS2-only)",
+    "knife": {
+      "skin": "Butterfly Knife | Doppler (Black Pearl)",
+      "wear": "Factory New",
+      "stattrak": false
+    },
+    "M4A1-S": {
+      "skin": "Hyper Beast",
+      "wear": "Factory New",
+      "stattrak": false
+    },
+    "AK-47": {
+      "skin": "Bloodsport",
+      "wear": "Factory New",
+      "stattrak": true
+    }
   }
 }
