@@ -52,5 +52,19 @@
       "stattrak": false,
       "pattern": 102
     }
+  },
+  "Resent": {
+    "_note": "Neverland (13 Dec 2026): Emerald Gamma Doppler Bayonet + Wild Lotus",
+    "knife": {
+      "skin": "Bayonet | Gamma Doppler (Emerald)",
+      "wear": "Factory New",
+      "stattrak": false,
+      "pattern": 269
+    },
+    "AK-47": {
+      "skin": "Wild Lotus",
+      "wear": "Factory New",
+      "stattrak": false
+    }
   }
 }
