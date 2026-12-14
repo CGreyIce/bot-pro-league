@@ -251,5 +251,6 @@
  "finalBestOf": 5,
  "formatLabel": "16-team single elimination",
  "formatNote": "The 16 Bot Pro League Minor champions, one for each Minor from 1 to 16, invited as the teams that won them. Seeded by BPL ranking: 1 plays 16, 2 plays 15 and so on. Single elimination, every match a Bo3 apart from the Bo5 final, with a Bo3 third-place match. Despite the name, it is an S-Tier 1 event, not a Major.",
- "predictionsLocked": true
+ "predictionsLocked": true,
+ "completed": true
 }
