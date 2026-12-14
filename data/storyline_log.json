@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:aleaka:maps:50",
-  "type": "milestone",
-  "ts": 1796619841,
-  "date": "2026-12-07",
-  "title": "Aleaka: 50 maps played",
-  "text": "Aleaka reached 50 maps played",
-  "link": "#/player/aleaka"
- },
- {
   "id": "milestone:zero-macabre:kills:500",
   "type": "milestone",
   "ts": 1796622260,
@@ -1798,5 +1789,14 @@
   "title": "Chiai Fujikawa: 3000 career kills",
   "text": "Chiai Fujikawa reached 3000 career kills",
   "link": "#/player/chiai-fujikawa"
+ },
+ {
+  "id": "milestone:tokieshepherdvt:kills:1500",
+  "type": "milestone",
+  "ts": 1797227300,
+  "date": "2026-12-14",
+  "title": "TokieShepherdVT: 1500 career kills",
+  "text": "TokieShepherdVT reached 1500 career kills",
+  "link": "#/player/tokieshepherdvt"
  }
 ]
