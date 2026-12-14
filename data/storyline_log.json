@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:resent:kills:1000",
-  "type": "milestone",
-  "ts": 1796333859,
-  "date": "2026-12-04",
-  "title": "Resent: 1000 career kills",
-  "text": "Resent reached 1000 career kills",
-  "link": "#/player/resent"
- },
- {
   "id": "milestone:sayucchi:maps:50",
   "type": "milestone",
   "ts": 1796333859,
@@ -1798,5 +1789,14 @@
   "title": "Sayucchi: 100 MVP rounds",
   "text": "Sayucchi reached 100 MVP rounds",
   "link": "#/player/sayucchi"
+ },
+ {
+  "id": "milestone:tapiyokaaa:mvp:200",
+  "type": "milestone",
+  "ts": 1797208443,
+  "date": "2026-12-14",
+  "title": "tapiyokaaa: 200 MVP rounds",
+  "text": "tapiyokaaa reached 200 MVP rounds",
+  "link": "#/player/tapiyokaaa"
  }
 ]
