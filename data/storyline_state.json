@@ -37,6 +37,7 @@
   }
  },
  "champions": [
+  "bot-pro-league-major-1",
   "pistol-palace",
   "bot-pro-minor-league-16",
   "the-heritage-cup",
@@ -92,17 +93,21 @@
   "BotProLeague1"
  ],
  "proTeams": [
-  "cosmos",
   "aimpunch",
   "kiedz",
+  "cosmos",
+  "xplosiv",
   "the-gigarage",
   "opal",
+  "neverland",
   "artisian",
   "nullpoint",
-  "neverland",
+  "the-nomads",
   "bloom-e-sports",
+  "divide-conquer",
+  "infernum-e-sports",
+  "setting-sun",
   "honeybark",
-  "xplosiv",
   "prism-divide",
   "sacred-raven",
   "aspire",
@@ -111,12 +116,9 @@
   "aetherline",
   "technomancy",
   "lemon-tree",
-  "setting-sun",
-  "divide-conquer",
   "degree",
-  "entity",
   "fruit-basket",
-  "infernum-e-sports",
+  "entity",
   "bluebird",
   "flood-flashers",
   "raven-song",
@@ -124,26 +126,25 @@
   "pepegax",
   "masmark",
   "moonlit-tempo",
-  "the-nomads",
-  "99lives",
   "caelum-scala",
+  "99lives",
   "round-loss-bonus",
+  "unforgettable",
   "diamondones",
   "eiromancers",
   "northwind",
-  "unforgettable",
+  "apex-space-station",
   "ukiyo",
   "team-neverseen",
-  "apex-space-station",
   "mourningstar",
+  "aeternum",
   "beehyve",
   "wraithborne",
-  "aeternum",
+  "5percent",
   "crystal-laurels",
   "g-i-jokes",
-  "5percent",
-  "solstice",
   "0v3",
+  "solstice",
   "ember-wolves",
   "astral-bloom",
   "nightshade",
@@ -156,7 +157,7 @@
  "movesSeen": 364,
  "top": {
   "player": "zuann",
-  "team": "cosmos"
+  "team": "aimpunch"
  },
  "milestones": {
   "navikuun": {
@@ -1110,18 +1111,18 @@
    "mvp": 433
   },
   "rethnap": {
-   "maps": 129,
-   "kills": 2367,
+   "maps": 130,
+   "kills": 2377,
    "mvp": 345
   },
   "luciddoob": {
-   "maps": 142,
-   "kills": 2368,
+   "maps": 143,
+   "kills": 2378,
    "mvp": 301
   },
   "nikorasu": {
-   "maps": 132,
-   "kills": 2397,
+   "maps": 133,
+   "kills": 2405,
    "mvp": 322
   },
   "redandb1ue": {
@@ -1185,29 +1186,29 @@
    "mvp": 323
   },
   "tapiyokaaa": {
-   "maps": 93,
-   "kills": 1446,
-   "mvp": 214
+   "maps": 94,
+   "kills": 1466,
+   "mvp": 218
   },
   "tokieshepherdvt": {
-   "maps": 91,
-   "kills": 1519,
-   "mvp": 249
+   "maps": 92,
+   "kills": 1533,
+   "mvp": 252
   },
   "cursiffe": {
-   "maps": 90,
-   "kills": 1384,
-   "mvp": 191
+   "maps": 91,
+   "kills": 1398,
+   "mvp": 192
   },
   "88exp": {
-   "maps": 83,
-   "kills": 1089,
-   "mvp": 147
+   "maps": 84,
+   "kills": 1099,
+   "mvp": 150
   },
   "strigidaevt": {
-   "maps": 94,
-   "kills": 1352,
-   "mvp": 165
+   "maps": 95,
+   "kills": 1361,
+   "mvp": 167
   },
   "afayctionate": {
    "maps": 115,
@@ -1590,9 +1591,9 @@
    "mvp": 192
   },
   "sadgeboi": {
-   "maps": 95,
-   "kills": 1665,
-   "mvp": 228
+   "maps": 96,
+   "kills": 1674,
+   "mvp": 229
   },
   "xmeijixx": {
    "maps": 142,
@@ -1915,8 +1916,8 @@
    "mvp": 102
   },
   "l2strike": {
-   "maps": 55,
-   "kills": 798,
+   "maps": 56,
+   "kills": 800,
    "mvp": 127
   },
   "swoopsy": {
@@ -2656,6 +2657,7 @@
  ],
  "v": 1,
  "drafted": [
+  "champion:bot-pro-league-major-1",
   "champion:bot-pro-minor-league-16",
   "champion:bpl-challengers-stage-2026",
   "champion:bpl-legends-stage-2026",
@@ -2689,6 +2691,7 @@
   "top:player:sanctuary:2026-10-16",
   "top:player:zuann:2026-12-07",
   "top:team:aimpunch:2026-12-12",
+  "top:team:aimpunch:2026-12-14",
   "top:team:cosmos:2026-10-14",
   "transfer:aimpunch:2026-10-04:aranionja+mond33",
   "transfer:aspire:2026-09-30:chisascarlett+mikuryne+moira+stylus",

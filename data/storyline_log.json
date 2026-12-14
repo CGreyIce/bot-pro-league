@@ -1,41 +1,5 @@
 [
  {
-  "id": "milestone:zero-macabre:kills:500",
-  "type": "milestone",
-  "ts": 1796622260,
-  "date": "2026-12-07",
-  "title": "zero_macabre: 500 career kills",
-  "text": "zero_macabre reached 500 career kills",
-  "link": "#/player/zero-macabre"
- },
- {
-  "id": "milestone:kanarivt:kills:1000",
-  "type": "milestone",
-  "ts": 1796625405,
-  "date": "2026-12-07",
-  "title": "kanarivt: 1000 career kills",
-  "text": "kanarivt reached 1000 career kills",
-  "link": "#/player/kanarivt"
- },
- {
-  "id": "milestone:xmeijixx:mvp:150",
-  "type": "milestone",
-  "ts": 1796628610,
-  "date": "2026-12-07",
-  "title": "xmeijixx: 150 MVP rounds",
-  "text": "xmeijixx reached 150 MVP rounds",
-  "link": "#/player/xmeijixx"
- },
- {
-  "id": "milestone:jackgia2002:kills:500",
-  "type": "milestone",
-  "ts": 1796628610,
-  "date": "2026-12-07",
-  "title": "jackgia2002: 500 career kills",
-  "text": "jackgia2002 reached 500 career kills",
-  "link": "#/player/jackgia2002"
- },
- {
   "id": "top:player:zuann:2026-12-07",
   "type": "top",
   "ts": 1796630502,
@@ -1798,5 +1762,41 @@
   "title": "TokieShepherdVT: 1500 career kills",
   "text": "TokieShepherdVT reached 1500 career kills",
   "link": "#/player/tokieshepherdvt"
+ },
+ {
+  "id": "champion:bot-pro-league-major-1",
+  "type": "champion",
+  "ts": 1797230859,
+  "date": "2026-12-14",
+  "title": "xPlosiv win Bot Pro League Major 1",
+  "text": "Champions of Bot Pro League Major 1, beating The Nomads in the final",
+  "link": "#/tournament/bot-pro-league-major-1"
+ },
+ {
+  "id": "top:team:aimpunch:2026-12-14",
+  "type": "top",
+  "ts": 1797230868,
+  "date": "2026-12-14",
+  "title": "Aimpunch take over #1",
+  "text": "Top of the BPL ranking with 942 points",
+  "link": "#/team/aimpunch"
+ },
+ {
+  "id": "milestone:tokieshepherdvt:mvp:250",
+  "type": "milestone",
+  "ts": 1797230868,
+  "date": "2026-12-14",
+  "title": "TokieShepherdVT: 250 MVP rounds",
+  "text": "TokieShepherdVT reached 250 MVP rounds",
+  "link": "#/player/tokieshepherdvt"
+ },
+ {
+  "id": "milestone:88exp:mvp:150",
+  "type": "milestone",
+  "ts": 1797230868,
+  "date": "2026-12-14",
+  "title": "88EXP: 150 MVP rounds",
+  "text": "88EXP reached 150 MVP rounds",
+  "link": "#/player/88exp"
  }
 ]
