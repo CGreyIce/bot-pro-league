@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:sayucchi:maps:50",
-  "type": "milestone",
-  "ts": 1796333859,
-  "date": "2026-12-04",
-  "title": "Sayucchi: 50 maps played",
-  "text": "Sayucchi reached 50 maps played",
-  "link": "#/player/sayucchi"
- },
- {
   "id": "milestone:nyxcatto:maps:50",
   "type": "milestone",
   "ts": 1796607096,
@@ -1798,5 +1789,14 @@
   "title": "tapiyokaaa: 200 MVP rounds",
   "text": "tapiyokaaa reached 200 MVP rounds",
   "link": "#/player/tapiyokaaa"
+ },
+ {
+  "id": "milestone:resent:mvp:400",
+  "type": "milestone",
+  "ts": 1797215424,
+  "date": "2026-12-14",
+  "title": "Resent: 400 MVP rounds",
+  "text": "Resent reached 400 MVP rounds",
+  "link": "#/player/resent"
  }
 ]
