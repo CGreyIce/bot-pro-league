@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:nyxcatto:maps:50",
-  "type": "milestone",
-  "ts": 1796607096,
-  "date": "2026-12-07",
-  "title": "nyxcatto: 50 maps played",
-  "text": "nyxcatto reached 50 maps played",
-  "link": "#/player/nyxcatto"
- },
- {
-  "id": "milestone:mominichi:mvp:100",
-  "type": "milestone",
-  "ts": 1796609233,
-  "date": "2026-12-07",
-  "title": "mominichi: 100 MVP rounds",
-  "text": "mominichi reached 100 MVP rounds",
-  "link": "#/player/mominichi"
- },
- {
   "id": "milestone:bajiru-en:mvp:100",
   "type": "milestone",
   "ts": 1796610968,
@@ -1798,5 +1780,23 @@
   "title": "Resent: 400 MVP rounds",
   "text": "Resent reached 400 MVP rounds",
   "link": "#/player/resent"
+ },
+ {
+  "id": "milestone:resent:kills:3000",
+  "type": "milestone",
+  "ts": 1797217033,
+  "date": "2026-12-14",
+  "title": "Resent: 3000 career kills",
+  "text": "Resent reached 3000 career kills",
+  "link": "#/player/resent"
+ },
+ {
+  "id": "milestone:luciddoob:mvp:300",
+  "type": "milestone",
+  "ts": 1797217033,
+  "date": "2026-12-14",
+  "title": "luciddoob: 300 MVP rounds",
+  "text": "luciddoob reached 300 MVP rounds",
+  "link": "#/player/luciddoob"
  }
 ]
