@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:bajiru-en:mvp:100",
-  "type": "milestone",
-  "ts": 1796610968,
-  "date": "2026-12-07",
-  "title": "Bajiru_EN: 100 MVP rounds",
-  "text": "Bajiru_EN reached 100 MVP rounds",
-  "link": "#/player/bajiru-en"
- },
- {
   "id": "milestone:aleaka:maps:50",
   "type": "milestone",
   "ts": 1796619841,
@@ -1798,5 +1789,14 @@
   "title": "luciddoob: 300 MVP rounds",
   "text": "luciddoob reached 300 MVP rounds",
   "link": "#/player/luciddoob"
+ },
+ {
+  "id": "milestone:chiai-fujikawa:kills:3000",
+  "type": "milestone",
+  "ts": 1797220861,
+  "date": "2026-12-14",
+  "title": "Chiai Fujikawa: 3000 career kills",
+  "text": "Chiai Fujikawa reached 3000 career kills",
+  "link": "#/player/chiai-fujikawa"
  }
 ]

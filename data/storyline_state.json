@@ -285,24 +285,24 @@
    "mvp": 235
   },
   "chiai-fujikawa": {
-   "maps": 168,
-   "kills": 2995,
-   "mvp": 428
+   "maps": 169,
+   "kills": 3021,
+   "mvp": 433
   },
   "sketch": {
-   "maps": 207,
-   "kills": 4262,
-   "mvp": 626
+   "maps": 208,
+   "kills": 4276,
+   "mvp": 628
   },
   "balililmao": {
-   "maps": 215,
-   "kills": 3886,
-   "mvp": 511
+   "maps": 216,
+   "kills": 3908,
+   "mvp": 514
   },
   "idiot-angelcrutcher": {
-   "maps": 207,
-   "kills": 3454,
-   "mvp": 468
+   "maps": 208,
+   "kills": 3471,
+   "mvp": 469
   },
   "mond33": {
    "maps": 188,
@@ -835,29 +835,29 @@
    "mvp": 195
   },
   "simply-perezoso": {
-   "maps": 173,
-   "kills": 3443,
-   "mvp": 490
+   "maps": 174,
+   "kills": 3456,
+   "mvp": 491
   },
   "resent": {
-   "maps": 170,
-   "kills": 3010,
-   "mvp": 406
+   "maps": 171,
+   "kills": 3024,
+   "mvp": 408
   },
   "ice": {
-   "maps": 172,
-   "kills": 3240,
-   "mvp": 449
+   "maps": 173,
+   "kills": 3259,
+   "mvp": 452
   },
   "adrina-ii": {
-   "maps": 178,
-   "kills": 2938,
-   "mvp": 384
+   "maps": 179,
+   "kills": 2955,
+   "mvp": 386
   },
   "sayucchi": {
-   "maps": 65,
-   "kills": 860,
-   "mvp": 105
+   "maps": 66,
+   "kills": 878,
+   "mvp": 110
   },
   "vplh": {
    "maps": 136,
@@ -1625,8 +1625,8 @@
    "mvp": 149
   },
   "aranionja": {
-   "maps": 115,
-   "kills": 1553,
+   "maps": 116,
+   "kills": 1563,
    "mvp": 205
   },
   "rittan0x0": {
@@ -2438,6 +2438,7 @@
  "upsetsSeen": [
   "upset:audax-esse-bpl-invitational-2026:7-11",
   "upset:bot-pro-league-major-1:1-11",
+  "upset:bot-pro-league-major-1:1-16",
   "upset:bot-pro-league-major-1:1-2",
   "upset:bot-pro-minor-league-16:1-1",
   "upset:bot-pro-minor-league-16:1-18",
