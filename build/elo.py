@@ -19,13 +19,28 @@ Players with no recorded maps keep their career rating. Levels/tiers follow the 
 An event's "ratingWeight" scales the change from each of its maps (Pistol Palace, MR1 pistols: 0.1, the user
 10 Dec 2026), rounded away from zero: a +27 map gives +3, a -27 map costs -3. "ratingWeightPlayoffs" is the
 weight of its playoff maps when they count differently (Pistol Palace: 0.2, the user 12 Dec 2026).
+
+Softening (the user, 16 Dec 2026; maps from SOFT_FROM on, older maps keep the points they gave): when the
+change goes the expected way, a higher-rated player gaining or a lower-rated player losing, it is scaled by
+SOFT_GAP / (SOFT_GAP + gap), gap = the player's own points vs the other team's average. Half the points at
+a 300-point gap, 75% at 100. Upsets (an underdog gaining, a favourite losing) stay in full. This stops the
+top from running away and lets lower-rated players keep their points against much stronger teams.
 """
 import math
 from collections import defaultdict
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 K_RES, K_PERF, EDGE, CAP, SCALE = 24, 30, 0.8, 60, 2000
 DEFAULT, PLACEMENT, PLACE_MAPS = 1150, 1.5, 8
+SOFT_GAP = 300
+SOFT_FROM = datetime(2026, 12, 16, tzinfo=timezone(timedelta(hours=8))).timestamp()   # 16 Dec 2026, Malaysia time
+
+
+def soften(d, gap):
+    """Scale an expected-way change (higher-rated gaining / lower-rated losing) down by the points gap."""
+    if (gap > 0 and d > 0) or (gap < 0 and d < 0):
+        return d * SOFT_GAP / (SOFT_GAP + abs(gap))
+    return d
 
 
 def match_rating(k, a, d, score, R):
@@ -134,6 +149,7 @@ def apply(pro, tournaments, avg, weights, tier_fn, level_cuts, contrib_fn, norm_
         path = {}                                           # slug -> rating after each map (match page swings)
         w = weight[id(m)]                                   # Pistol Palace: 0.1, playoffs 0.2 (see the top)
         w = 1.0 if w is None else float(w)
+        soft = key >= SOFT_FROM
         side_of = {}
         for mi, mp in enumerate(m["stats"]["maps"]):
             sa, sb = mp.get("scoreA"), mp.get("scoreB")
@@ -172,6 +188,8 @@ def apply(pro, tournaments, avg, weights, tier_fn, level_cuts, contrib_fn, norm_
                     d = res + perf
                     if not seeded.get(s) and played[s] < PLACE_MAPS:
                         d *= PLACEMENT
+                    if soft:
+                        d = soften(d, elo[s] - avg_pts[opp])
                     d = max(-CAP, min(CAP, d))
                     if w != 1 and d:                        # scaled, then rounded away from zero (27 -> 3, -27 -> -3)
                         d = math.copysign(math.ceil(round(abs(d) * w, 6)), d)

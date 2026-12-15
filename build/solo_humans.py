@@ -148,10 +148,13 @@ def slug_for(name):
 
 
 def build(profiles, solo_sb, avg, rating_fn, points_for, tier_for, level_for, norm_key,
-          taken_names, bot_ratings, min_maps):
+          taken_names, bot_ratings, min_maps, weights=None):
     """One entry per profile: solo totals, rating on the bots' scale, recent games.
     taken_names: normalized names of every BPL player (a profile can't share one).
-    bot_ratings: the rated solo bots' ratings, to show where a human would place among them."""
+    bot_ratings: the rated solo bots' ratings, to show where a human would place among them.
+    weights: {(game id, norm name): weight} of the softened games (build/solo_seasons.py, 16 Dec 2026): they
+    count as part of a game in the win rate. h["_adj"] keeps [dw, dn] for parse.py's per-game gains."""
+    from solo_seasons import eff_wins
     by_key, out = {}, []
     for pr in profiles:
         k = norm_key(pr["name"])
@@ -179,6 +182,11 @@ def build(profiles, solo_sb, avg, rating_fn, points_for, tier_for, level_for, no
             k, d, a, m = (int(pl.get(x, 0)) for x in ("k", "d", "a", "mvp"))
             h["kills"] += k; h["deaths"] += d; h["assists"] += a; h["mvp"] += m
             h["wins"] += 1 if won else 0; h["losses"] += 0 if won else 1
+            f = (weights or {}).get((str(g.get("id")), norm_key(pl.get("name", ""))), 1.0)
+            if f != 1.0:
+                adj = h.setdefault("_adj", [0.0, 0.0])
+                adj[0] += (f - 1) if won else 0
+                adj[1] += f - 1
             h["games"].append({"id": g.get("id"), "date": g.get("date"), "map": g.get("map"),
                                "k": k, "d": d, "a": a, "mvp": m, "won": won})
 
@@ -193,7 +201,8 @@ def build(profiles, solo_sb, avg, rating_fn, points_for, tier_for, level_for, no
             h["rating"] = h["ratingPoints"] = h["tier"] = h["level"] = None
             h["placeAmongBots"] = None
             continue
-        r = rating_fn(h["kills"], h["deaths"], h["assists"], h["mvp"], h["wins"], h["losses"], avg)
+        w = eff_wins(h["wins"], h["losses"], *(h.get("_adj") or (0.0, 0.0)))
+        r = rating_fn(h["kills"], h["deaths"], h["assists"], h["mvp"], w, h["maps"] - w, avg)
         h["rating"] = round(r, 3)
         h["ratingPoints"] = points_for(r)
         h["tier"] = tier_for(r)

@@ -366,9 +366,11 @@ def _solo_rating_value(kills, deaths, assists, mvp, wins, losses, avg):
     win_dev = (wins / maps) - 0.5                                 # above/below a 50% baseline
     return 1.0 + SOLO_WIN_A * win_dev * conf * gate + SOLO_PERF_B * (perf - 1.0)
 
-def compute_solo_ratings(players, min_maps=0):
+def compute_solo_ratings(players, min_maps=0, adj=None):
     """Solo Queue variant of compute_ratings: win-rate-led, volume-rewarded, frag-gated.
-    Players under min_maps stay unrated ('provisional'). Returns pool means {kdr, kpm, mvp}."""
+    Players under min_maps stay unrated ('provisional'). Returns pool means {kdr, kpm, mvp}.
+    adj: {slug: [dw, dn]}, the softened games' change to the weighted win rate (build/solo_seasons.py)."""
+    from solo_seasons import eff_wins
     for p in players:
         p["maps"] = p["wins"] + p["losses"]
         p["kdr"] = round(p["kills"] / p["deaths"], 2) if p["deaths"] else 0.0
@@ -385,7 +387,8 @@ def compute_solo_ratings(players, min_maps=0):
             p["rating"] = None; p["ratingPoints"] = None; p["tier"] = None; p["level"] = None
             p["provisional"] = p["maps"] > 0
             continue
-        rating = _solo_rating_value(p["kills"], p["deaths"], p["assists"], p["mvp"], p["wins"], p["losses"], a)
+        w = eff_wins(p["wins"], p["losses"], *(adj or {}).get(p["slug"], (0.0, 0.0)))
+        rating = _solo_rating_value(p["kills"], p["deaths"], p["assists"], p["mvp"], w, p["maps"] - w, a)
         p["rating"] = round(rating, 3)
         p["ratingPoints"] = points_for(rating)
         p["tier"] = tier_for(rating)
@@ -393,9 +396,11 @@ def compute_solo_ratings(players, min_maps=0):
         p["kpm"] = round(p["kills"] / p["maps"], 1)
     return a
 
-def compute_player_deltas(players, avg, contrib, rating_fn=_rating_value):
+def compute_player_deltas(players, avg, contrib, rating_fn=_rating_value, adj=None):
     """Set p['rankDelta'] = places moved in the pool's rating order vs. before the most
-    recent recorded match (whose per-player stat contributions are in `contrib`)."""
+    recent recorded match (whose per-player stat contributions are in `contrib`).
+    adj: Solo Queue's softened-games win-rate change {slug: [dw, dn]} (contrib then carries its own dw/dn)."""
+    from solo_seasons import eff_wins
     rated = [p for p in players if p.get("rating") is not None]
     if not rated:
         return
@@ -407,8 +412,13 @@ def compute_player_deltas(players, avg, contrib, rating_fn=_rating_value):
         if not c:
             prev_val[p["slug"]] = p["rating"]        # not in the last match -> unchanged
         else:
+            wb, lb = p["wins"] - c["w"], p["losses"] - c["l"]
+            if adj and p["slug"] in adj:
+                a = adj[p["slug"]]
+                wb = eff_wins(wb, lb, a[0] - c.get("dw", 0.0), a[1] - c.get("dn", 0.0))
+                lb = p["wins"] - c["w"] + p["losses"] - c["l"] - wb
             r = rating_fn(p["kills"] - c["k"], p["deaths"] - c["d"], p["assists"] - c["a"],
-                          p["mvp"] - c["mvp"], p["wins"] - c["w"], p["losses"] - c["l"], avg)
+                          p["mvp"] - c["mvp"], wb, lb, avg)
             prev_val[p["slug"]] = r if r is not None else p["rating"]
     prev_order = sorted(rated, key=lambda p: (-prev_val[p["slug"]], cur_rank[p["slug"]]))
     prev_rank = {p["slug"]: i + 1 for i, p in enumerate(prev_order)}
@@ -938,6 +948,18 @@ def main():
         print(f"Solo Queue: {len(_added)} tournament players not on the solo sheet, counted from their games")
     # the solo sheet's own totals, before any game: where the Preseason starts (build/solo_seasons.py)
     solo_base = {k: {f: p[f] for f in ("kills", "deaths", "assists", "mvp", "wins", "losses")} for k, p in solo_by_name.items()}
+    # Softening (16 Dec 2026, user; the rule is in build/solo_seasons.py): from then on, a game that went the
+    # expected way counts as part of a game in the Overall view's win rate too, from everyone's Overall points
+    # going into it. solo_w8: {(game id, norm name): weight}; solo_adj: {slug: [dw, dn]} for the formula.
+    import solo_seasons as _soft
+    def _overall_key(name):
+        k = norm_key(name); nn = old2new.get(k)
+        bk = norm_key(nn) if nn else k
+        return bk if bk in solo_by_name else "human:" + k
+    solo_w8 = _soft.overall_weights(solo_sb, solo_base, _overall_key, _solo_rating_value, norm_key)
+    solo_adj = {}
+    def _w8_of(g, pl):
+        return solo_w8.get((str(g.get("id")), norm_key(pl.get("name", ""))), 1.0)
     for g in solo_sb:
         for pl in g.get("players", []):
             k = norm_key(pl.get("name", "")); nn = old2new.get(k)
@@ -947,11 +969,16 @@ def main():
             tgt["kills"] += int(pl.get("k", 0)); tgt["deaths"] += int(pl.get("d", 0))
             tgt["assists"] += int(pl.get("a", 0)); tgt["mvp"] += int(pl.get("mvp", 0))
             tgt["wins"] += 1 if pl.get("won") else 0; tgt["losses"] += 0 if pl.get("won") else 1
+            _sf = _w8_of(g, pl)
+            if _sf != 1.0:
+                _sa = solo_adj.setdefault(tgt["slug"], [0.0, 0.0])
+                _sa[0] += (_sf - 1) if pl.get("won") else 0
+                _sa[1] += _sf - 1
             add_xs(tgt, pl)
 
     # per-player contributions from the MOST RECENT solo game -> drives the solo tab's rank arrows
     # (the tournament scoreboard equivalent, latest_contrib, is built below for the pro/amateur tabs)
-    solo_contrib = defaultdict(lambda: {"k": 0, "a": 0, "d": 0, "mvp": 0, "w": 0, "l": 0})
+    solo_contrib = defaultdict(lambda: {"k": 0, "a": 0, "d": 0, "mvp": 0, "w": 0, "l": 0, "dw": 0.0, "dn": 0.0})
     if solo_sb:
         latest_solo = max(enumerate(solo_sb), key=lambda t: (t[1].get("date") or "", t[0]))[1]
         for pl in latest_solo.get("players", []):
@@ -963,13 +990,16 @@ def main():
             o["k"] += int(pl.get("k", 0)); o["d"] += int(pl.get("d", 0))
             o["a"] += int(pl.get("a", 0)); o["mvp"] += int(pl.get("mvp", 0))
             o["w"] += 1 if pl.get("won") else 0; o["l"] += 0 if pl.get("won") else 1
+            _sf = _w8_of(latest_solo, pl)
+            o["dw"] += (_sf - 1) if pl.get("won") else 0
+            o["dn"] += _sf - 1
 
     # ---- ratings (computed AFTER scoreboards are merged into totals) ----
     # Solo Queue needs a placement minimum: many players have only a game or two, and an
     # extreme small-sample K/D would otherwise top the board over a proven high-volume player.
     SOLO_MIN_MAPS = 5
     pro_avg = compute_ratings(pro); am_avg = compute_ratings(amateur)
-    solo_avg = compute_solo_ratings(solo, min_maps=SOLO_MIN_MAPS)   # win-rate-led, frag-gated
+    solo_avg = compute_solo_ratings(solo, min_maps=SOLO_MIN_MAPS, adj=solo_adj)   # win-rate-led, frag-gated
 
     # ---- player rank movement vs. before the most recent recorded match ----
     def scoreboard_contrib(m):
@@ -1000,7 +1030,7 @@ def main():
     _elo = elo.apply(pro, tournaments, pro_avg, WEIGHTS, tier_for, _LEVEL_CUTS, scoreboard_contrib, norm_key,
                      now_ts=_time.time())
     compute_player_deltas(amateur, am_avg, latest_contrib)
-    compute_player_deltas(solo, solo_avg, solo_contrib, rating_fn=_solo_rating_value)   # solo arrows follow the last solo game
+    compute_player_deltas(solo, solo_avg, solo_contrib, rating_fn=_solo_rating_value, adj=solo_adj)   # solo arrows follow the last solo game
 
     # ---- fold solo-queue stats into tournament profiles; keep only solo-ONLY players standalone ----
     solo_ranked = sorted([p for p in solo if p.get("rating") is not None], key=lambda p: -p["rating"])
@@ -1019,10 +1049,12 @@ def main():
             tgt = solo_by_name.get(norm_key(nn) if nn else k)
             if not tgt or tgt.get("ratingPoints") is None:
                 continue
+            _swb, _slb = tgt["wins"] - (1 if pl.get("won") else 0), tgt["losses"] - (0 if pl.get("won") else 1)
+            _sa, _sf = solo_adj.get(tgt["slug"], (0.0, 0.0)), _w8_of(g, pl)
+            _sew = _soft.eff_wins(_swb, _slb, _sa[0] - ((_sf - 1) if pl.get("won") else 0), _sa[1] - (_sf - 1))
             r_before = _solo_rating_value(tgt["kills"] - int(pl.get("k", 0)), tgt["deaths"] - int(pl.get("d", 0)),
                                           tgt["assists"] - int(pl.get("a", 0)), tgt["mvp"] - int(pl.get("mvp", 0)),
-                                          tgt["wins"] - (1 if pl.get("won") else 0),
-                                          tgt["losses"] - (0 if pl.get("won") else 1), solo_avg)
+                                          _sew, _swb + _slb - _sew, solo_avg)
             pts_before = points_for(r_before) or 0
             entry[k] = {"gain": tgt["ratingPoints"] - pts_before, "ratingPoints": tgt["ratingPoints"],
                         "soloRank": tgt.get("soloRank")}
@@ -1034,7 +1066,7 @@ def main():
     import solo_humans as _sh
     solo_humans = _sh.build(_sh.load(DATA), solo_sb, solo_avg, _solo_rating_value, points_for, tier_for, level_for,
                             norm_key, {norm_key(p["name"]) for p in pro + amateur + solo},
-                            [p["rating"] for p in solo_ranked], SOLO_MIN_MAPS)
+                            [p["rating"] for p in solo_ranked], SOLO_MIN_MAPS, weights=solo_w8)
     hum_by = {norm_key(h["name"]): h for h in solo_humans}
     for g in solo_sb:                            # their advanced stats, like the bots'
         for pl in g.get("players", []):
@@ -1047,13 +1079,18 @@ def main():
     for h in solo_humans:                        # their rating-point change per game, for the game popups
         if h["ratingPoints"] is None:
             continue
+        _sa = h.get("_adj") or (0.0, 0.0)
         for gm in h["games"]:
+            _swb, _slb = h["wins"] - (1 if gm["won"] else 0), h["losses"] - (0 if gm["won"] else 1)
+            _sf = solo_w8.get((str(gm["id"]), norm_key(h["name"])), 1.0)
+            _sew = _soft.eff_wins(_swb, _slb, _sa[0] - ((_sf - 1) if gm["won"] else 0), _sa[1] - (_sf - 1))
             r_before = _solo_rating_value(h["kills"] - gm["k"], h["deaths"] - gm["d"], h["assists"] - gm["a"],
-                                          h["mvp"] - gm["mvp"], h["wins"] - (1 if gm["won"] else 0),
-                                          h["losses"] - (0 if gm["won"] else 1), solo_avg)
+                                          h["mvp"] - gm["mvp"], _sew, _swb + _slb - _sew, solo_avg)
             solo_game_stats.setdefault(str(gm["id"]), {})[norm_key(h["name"])] = {
                 "gain": h["ratingPoints"] - (points_for(r_before) or 0), "ratingPoints": h["ratingPoints"],
                 "soloRank": None, "human": h["kind"]}
+    for h in solo_humans:
+        h.pop("_adj", None)                      # the softening's working numbers stay out of the site data
     # humans on a team: their tournament scoreboard lines -> their own Pro block (rated with the pro
     # averages, no Elo), and the team page lists them beside the bots (t["humans"]).
     _sh.attach_pro(solo_humans, tournaments, norm_key, _rating_value, pro_avg, points_for, tier_for, level_for,

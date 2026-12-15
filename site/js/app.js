@@ -429,15 +429,41 @@ function storylinesHtml(){
 
 // ---- News / Articles ----
 function fmtArticleDate(d){ if(!d) return ''; const dt=new Date(d+'T00:00:00'); return isNaN(dt)?d:dt.toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'}); }
+// Formulas (16 Dec 2026): a paragraph wrapped in $$ … $$ is a typeset TeX formula, and \( … \) inside a
+// paragraph is an inline one. KaTeX draws them (typesetMath, loaded from the CDN only when an article has one);
+// until it loads, or if it can't, the TeX shows as plain code. Single $ signs stay money ("$50k").
 function articleBodyHtml(body){
   const e = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  const inline = s => e(s)
-    .replace(/\[([^\]]+)\]\((#[^)\s]+|https?:\/\/[^)\s]+)\)/g,(m,t,h)=>`<a href="${h}">${t}</a>`)  // [text](#/… or https://…)
-    .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
-    .replace(/\*([^*]+)\*/g,'<em>$1</em>');
-  return (body||'').split(/\n\s*\n/).filter(p=>p.trim()).map(p=>`<p>${inline(p.trim()).replace(/\n/g,'<br>')}</p>`).join('');
+  const attr = s => e(s).replace(/"/g,'&quot;');
+  const inline = s => { const math = [];
+    s = s.replace(/\\\((.+?)\\\)/g, (m, t) => { math.push(t); return `\u0000${math.length - 1}\u0000`; });
+    return e(s)
+      .replace(/\[([^\]]+)\]\((#[^)\s]+|https?:\/\/[^)\s]+)\)/g,(m,t,h)=>`<a href="${h}">${t}</a>`)  // [text](#/… or https://…)
+      .replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>')
+      .replace(/\*([^*]+)\*/g,'<em>$1</em>')
+      .replace(/\u0000(\d+)\u0000/g, (m, i) => `<span class="math-inline" data-tex="${attr(math[+i])}">${e(math[+i])}</span>`); };
+  return (body||'').split(/\n\s*\n/).filter(p=>p.trim()).map(p=>{
+    const t = p.trim(), mth = /^\$\$([\s\S]+)\$\$$/.exec(t);
+    if(mth) return `<div class="math-block" data-tex="${attr(mth[1].trim())}"><code>${e(mth[1].trim())}</code></div>`;
+    return `<p>${inline(t).replace(/\n/g,'<br>')}</p>`;
+  }).join('');
 }
-function stripMd(s){ return String(s||"").replace(/\[([^\]]+)\]\([^)]+\)/g,"$1").replace(/\*\*([^*]+)\*\*/g,"$1").replace(/\*/g,""); }
+const KATEX_V = '0.16.11';
+let _katexReady = null;
+function typesetMath(root){
+  const els = [...root.querySelectorAll('.math-block[data-tex], .math-inline[data-tex]')];
+  if(!els.length) return;
+  if(!_katexReady){
+    const css = document.createElement('link'); css.rel = 'stylesheet';
+    css.href = `https://cdn.jsdelivr.net/npm/katex@${KATEX_V}/dist/katex.min.css`; document.head.appendChild(css);
+    _katexReady = fbScript(`https://cdn.jsdelivr.net/npm/katex@${KATEX_V}/dist/katex.min.js`).then(()=>window.katex);
+  }
+  _katexReady.then(k=>els.forEach(el=>{
+    if(!el.isConnected) return;
+    try{ k.render(el.dataset.tex, el, {displayMode: el.classList.contains('math-block'), throwOnError: false}); el.classList.add('typeset'); }catch(_){}
+  })).catch(()=>{});
+}
+function stripMd(s){ return String(s||"").replace(/\$\$[\s\S]*?\$\$/g,"").replace(/\\\((.+?)\\\)/g,"$1").replace(/\[([^\]]+)\]\([^)]+\)/g,"$1").replace(/\*\*([^*]+)\*\*/g,"$1").replace(/\*/g,""); }
 function newsCard(a){
   const snip = stripMd(a.snippet || a.body || "");
   return `<a class="news-card" href="#/article/${esc(a.slug)}">
@@ -489,6 +515,7 @@ function renderArticle(slug){
     </article>
     ${others.length?`<h2 class="section-title" style="margin-top:26px"><span class="accent-bar"></span>More news</h2>
       <div class="news-list">${others.map(newsCard).join('')}</div>`:''}`;
+  typesetMath(app);
 }
 
 function renderTeams(arg){

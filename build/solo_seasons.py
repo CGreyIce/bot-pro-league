@@ -19,6 +19,11 @@ The rules, the same for everyone:
 - Peak: their best rating points and their best rank while ranked, each with the date it happened, checked
   after every game of the season (a human's rank is where they'd sit on the bots' board).
 - Final standings lock GRACE_DAYS after a season ends (data/solo_season_finals.json) and never change.
+- Softening (the user, 16 Dec 2026; games from SOFT_FROM on, older games count as before): a game that went
+  the expected way (a player beating a weaker team, or losing to a stronger one) counts as only part of a
+  game in the win rate: SOFT_GAP / (SOFT_GAP + gap), gap = the player's season points vs the other team's
+  average, the same rule as the tournament rating (build/elo.py). Half a game at a 300-point gap. Upsets count
+  in full. Kills, MVPs and the games count for volume stay whole, and the shown W-L record stays the real one.
 
 Career solo stats never reset: the Overall views and BPL Bots' play rating (which reads them) stay all-time.
 """
@@ -32,6 +37,77 @@ GRACE_DAYS = 3          # late games (a PC that synced late) still count this lo
 PLACEMENT_K = 15.0      # the solo formula's own win-rate half-weight, so the placement fades as the results come in
 LEVEL_CUTS = [501, 751, 901, 1051, 1201, 1351, 1531, 1751, 2001]   # parse.py _LEVEL_CUTS: Level 2..10 start here
 TOTALS = ("kills", "deaths", "assists", "mvp", "wins", "losses")
+SOFT_GAP = 300          # build/elo.py SOFT_GAP
+SOFT_FROM = "2026-12-16"
+
+
+def soft_factor(gap, won):
+    """How much of a game an expected result counts as (1 = a full game): a player beating a team
+    `gap` points below them, or losing to one above them. Upsets count in full."""
+    if (gap > 0 and won) or (gap < 0 and not won):
+        return SOFT_GAP / (SOFT_GAP + abs(gap))
+    return 1.0
+
+
+def eff_wins(wins, losses, dw=0.0, dn=0.0):
+    """Wins on the weighted win rate, spread over the real number of games (dw/dn: what the softened
+    games took off the weighted wins / games)."""
+    n = wins + losses
+    return n * (wins + dw) / (n + dn) if dn and n + dn > 0 else wins
+
+
+def overall_weights(games, base, key_of, rating_fn, name_key):
+    """The Overall (all-time) view's softening: {(game id, norm name): weight} for every softened line of
+    the games from SOFT_FROM on, from each player's Overall points going into the game. base: the bots'
+    sheet totals {key: {...}}; key_of(scoreboard name) -> the totals key (a bot's or a human's) or None;
+    name_key: how the result is keyed (parse.py's norm_key of the scoreboard name)."""
+    soft = sorted(((g.get("date") or "", i, g) for i, g in enumerate(games) if (g.get("date") or "") >= SOFT_FROM),
+                  key=lambda x: (x[0], x[1]))
+    if not soft:
+        return {}
+    zero = lambda: {k: 0 for k in TOTALS}
+    tot = {k: dict(v) for k, v in base.items()}
+
+    def add(k, pl):
+        t = tot.setdefault(k, zero())
+        t["kills"] += int(pl.get("k", 0)); t["deaths"] += int(pl.get("d", 0))
+        t["assists"] += int(pl.get("a", 0)); t["mvp"] += int(pl.get("mvp", 0))
+        t["wins"] += 1 if pl.get("won") else 0; t["losses"] += 0 if pl.get("won") else 1
+    soft_ids = {id(g) for _, _, g in soft}
+    for g in games:                                       # everything before the cutoff counts in full
+        if id(g) not in soft_ids:
+            for pl in g.get("players", []):
+                k = key_of(pl.get("name", ""))
+                if k:
+                    add(k, pl)
+    avg = _means([tot[k] for k in base if k in tot])
+    adj, out = {}, {}
+
+    def pts(k):
+        t = tot.get(k)
+        if not t or t["wins"] + t["losses"] == 0 or t["deaths"] <= 0:
+            return 1150                                   # no record yet: the league average
+        w = eff_wins(t["wins"], t["losses"], *adj.get(k, (0.0, 0.0)))
+        r = rating_fn(t["kills"], t["deaths"], t["assists"], t["mvp"], w, t["wins"] + t["losses"] - w, avg)
+        return 1150 + ((r if r is not None else 1.0) - 1.0) * 3900
+    for _d, _i, g in soft:
+        ps = [(pl, key_of(pl.get("name", ""))) for pl in g.get("players", [])]
+        before = {id(pl): pts(k) for pl, k in ps if k}
+        for pl, k in ps:
+            if not k:
+                continue
+            won = bool(pl.get("won"))
+            opp = [before[id(o)] for o, ok in ps if ok and bool(o.get("won")) != won]
+            f = soft_factor(before[id(pl)] - sum(opp) / len(opp), won) if opp else 1.0
+            if f != 1.0:
+                out[(str(g.get("id")), name_key(pl.get("name", "")))] = f
+                a = adj.setdefault(k, [0.0, 0.0])
+                a[0] += (f - 1) if won else 0
+                a[1] += f - 1
+        for pl, k in ps:
+            if k:
+                add(k, pl)
+    return out
 
 
 def _date(s):
@@ -176,6 +252,8 @@ def _season(s, prev_final, games, bots, base, humans, resolve, rating_fn, points
                     seed[who] = (start_r if start_r is not None else drop_level(r["rating"], points_for), r)
                     tot.setdefault(who, zero())
 
+    adj = {}             # who -> [weighted-wins change, weighted-games change] from softened games
+
     def value(who, t, avg):
         n = t["wins"] + t["losses"]
         prior = seed[who][0] if who in seed else start_r
@@ -183,7 +261,8 @@ def _season(s, prev_final, games, bots, base, humans, resolve, rating_fn, points
             return prior
         if pre:
             return rating_fn(t["kills"], t["deaths"], t["assists"], t["mvp"], t["wins"], t["losses"], avg)
-        r = rating_fn(t["kills"], max(1, t["deaths"]), t["assists"], t["mvp"], t["wins"], t["losses"], avg)
+        wins = eff_wins(t["wins"], t["losses"], *adj.get(who, (0.0, 0.0)))   # the weighted win rate
+        r = rating_fn(t["kills"], max(1, t["deaths"]), t["assists"], t["mvp"], wins, n - wins, avg)
         return r + (prior - 1.0) * PLACEMENT_K / (n + PLACEMENT_K) if prior is not None else r
 
     def board():
@@ -218,6 +297,15 @@ def _season(s, prev_final, games, bots, base, humans, resolve, rating_fn, points
     prev_rk = dict(rk)
     for date, _i, g in games:
         who_in = []
+        pts_in = {}          # softening: each player's season points going into the game, and their team
+        if not pre and date >= SOFT_FROM:
+            for pl in g.get("players", []):
+                w = resolve(pl.get("name", ""))
+                if w:
+                    r = rt.get(w)
+                    if r is None:
+                        r = seed[w][0] if w in seed and seed[w][0] is not None else (start_r if start_r is not None else 1.0)
+                    pts_in[id(pl)] = (1150 + (r - 1.0) * 3900, bool(pl.get("won")))   # the two teams: won / lost
         for pl in g.get("players", []):
             w = resolve(pl.get("name", ""))
             if not w:
@@ -226,6 +314,14 @@ def _season(s, prev_final, games, bots, base, humans, resolve, rating_fn, points
             t["kills"] += int(pl.get("k", 0)); t["deaths"] += int(pl.get("d", 0))
             t["assists"] += int(pl.get("a", 0)); t["mvp"] += int(pl.get("mvp", 0))
             won = bool(pl.get("won"))
+            if id(pl) in pts_in:
+                own, team = pts_in[id(pl)]
+                opp = [p for p, tm in pts_in.values() if tm != team]
+                f = soft_factor(own - sum(opp) / len(opp), won) if opp else 1.0
+                if f != 1.0:
+                    a = adj.setdefault(w, [0.0, 0.0])
+                    a[0] += (f - 1) if won else 0
+                    a[1] += f - 1
             t["wins"] += 1 if won else 0; t["losses"] += 0 if won else 1
             if int(pl.get("rnd") or 0) > 0:
                 x = xs.setdefault(w, {k: 0 for k in xs_keys + ["k", "maps"]})

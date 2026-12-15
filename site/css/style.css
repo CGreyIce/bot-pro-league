@@ -998,6 +998,13 @@ textarea.adm-in{resize:vertical;font-family:inherit}
 .article-body{font-size:15.5px;line-height:1.7}
 .article-body p{margin:0 0 15px}
 .article-body a{color:var(--link)}
+/* formulas ($$ … $$ blocks, \( … \) inline; KaTeX, see typesetMath in app.js) */
+.article-body .math-block{margin:4px 0 18px;padding:16px 18px;border:1px solid var(--border);border-radius:10px;
+  background:linear-gradient(180deg,var(--panel-top),var(--panel));overflow-x:auto;text-align:center}
+.article-body .math-block code{display:block;text-align:left;white-space:pre-wrap;font-size:12.5px;color:var(--muted)}
+.article-body .math-block .katex-display{margin:0}
+.article-body .math-block .katex{font-size:1.15em}
+.article-body .math-inline code,.article-body .math-inline:not(.typeset){font-family:ui-monospace,Consolas,monospace;font-size:.92em;color:var(--muted)}
 /* map veto simulator */
 .veto-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .veto-controls .adm-in{max-width:240px;margin:0}
