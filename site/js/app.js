@@ -313,6 +313,7 @@ const routes = {
   "compareteams": renderTeamCompare, "stats": renderStats,
   "admin": renderAdmin, "match": renderMatch, "predict": renderPredict, "prophets": renderProphets, "fantasy": renderFantasy, "rivalries": renderRivalries, "dle": renderDle, "solo": renderSoloGames,
   "news": renderNews, "article": renderArticle,
+  "trackers": renderTrackers, "skins": renderSkins,
 };
 function parseHash(){
   const h = location.hash.replace(/^#\/?/, "");
@@ -328,10 +329,7 @@ function router(){
   fn(arg);
   liveMarkUpdate();   // LIVE bars on matches being played right now
   renderPromo();   // re-roll the socials promo on each page for even exposure
-  document.querySelectorAll(".mainnav a").forEach(a=>{
-    const map={team:"teams",player:"players",human:"players",tournament:"tournaments",article:"news",heatmaps:"maps"};
-    a.classList.toggle("active", a.dataset.route === (map[route]||route));
-  });
+  navActive(route);                   // the menu: each link lists the pages it lights up on (NAV)
 }
 
 // ================= PAGES =================
@@ -367,6 +365,7 @@ function renderHome(){
   const byMvp    = [...proQ].sort((a,b)=>b.mvp-a.mvp).slice(0,5);
 
   app.innerHTML = `
+    ${followFeedHtml()}
     ${(DATA.articles&&DATA.articles.length)?`
     <div class="home-news">
       <h2 class="section-title"><span class="accent-bar"></span>Latest News
@@ -782,6 +781,7 @@ function renderTeam(slug){
       <div class="ph-main">
         <h1>${t.originIso?`<span class="th-flag" title="${esc(t.originCountry||'')}">${flag(t.originIso)}</span>`:''}${esc(t.name)} ${t.star?'<span class="star" title="Major winner">★</span>':''} ${t.tag?`<span class="tag">${esc(t.tag)}</span>`:''}${t.provisional?' <span class="prov-badge" title="Has a profile but is not a pro team yet">PROVISIONAL</span>':''}</h1>
         <div class="ph-sub">${t.region?`<span class="th-region">${esc(t.region)}</span>`:''}${t.provisional?' · <span class="muted">Not a pro team yet — profile only</span>':(t.origin?(' · Earned pro status: '+esc(t.origin)):'')}${t.notes?` · <span class="muted">${esc(t.notes)}</span>`:''}</div>
+        ${t.provisional?'':`<div class="ph-follow">${followBtn('t', t.slug, t.name)}</div>`}
       </div>
       ${t.provisional
         ? `<div class="ph-rank"><div class="big" style="font-size:15px;color:var(--muted)">Unranked</div><div class="lbl">Not yet pro</div></div>`
@@ -1126,6 +1126,7 @@ function renderPlayer(slug){
         <h1>${flag(p.iso)}${esc(p.name)}</h1>
         <div class="ph-sub">${p.nat?esc(p.nat)+' · ':''}${p.role?esc(roleText(p))+' · ':''}${t?`<a href="#/team/${t.slug}" style="color:var(--link)">${esc(t.name)}</a>`:esc(p.team||'Teamless')} · ${poolName}</div>
         <div style="margin-top:10px">${p.level?`${levelChip(p.level)}<span class="levelchip" style="margin-left:8px">Level ${p.level}</span>`:'<span class="muted">Unranked</span>'}${genBadge(p)}</div>
+        <div class="ph-follow">${followBtn('p', p.slug, p.name)}</div>
       </div>
       ${pr?`<div class="ph-rank"${peakAttr(p.peak)}><div class="big">#${pr.rank}</div><div class="lbl">Pro Rank</div></div>`:''}
       <div class="ph-rank"><div class="big">${p.ratingPoints!=null?p.ratingPoints:'—'}</div><div class="lbl">Rating Points</div></div>
@@ -1150,6 +1151,7 @@ function renderPlayer(slug){
         <div class="ib-row"><span class="k">Maps</span><span class="v">${p.maps}</span></div>
         ${p.marketValue?`<div class="ib-row" title="${esc(valueTip(p))}"><span class="k">Market value</span><span class="v">${fmtUSD(p.marketValue)}</span></div>`:''}
         ${p.earnings?`<div class="ib-row"><span class="k">Earnings</span><span class="v">${fmtUSD(p.earnings)}</span></div>`:''}
+        <div class="ib-row"><span class="k">Skins</span><span class="v"><a href="#/skins/${p.slug}" style="color:var(--link)">Open their locker →</a></span></div>
         ${p.playsWith?`<div class="ib-row"><span class="k">Plays with</span><span class="v"><a href="#/player/${p.playsWith.slug}" style="color:var(--link)">${flag(p.playsWith.iso)}${esc(p.playsWith.name)}</a> <span class="muted" style="font-size:11px">· ${p.playsWith.games} solo game${p.playsWith.games===1?'':'s'}</span></span></div>`:''}
       </div>
       ${((p.awards&&p.awards.length)||(p.mvpAwards&&p.mvpAwards.length))?`<div class="infobox prize-box"><div class="ib-title">Awards</div>
@@ -1212,6 +1214,7 @@ function renderPlayer(slug){
           ].join('');
           return `<h2 class="section-title" style="margin-top:18px"><span class="accent-bar"></span>Maps</h2>
             <div class="pmap-cards">${cards}</div>`; })()}
+        ${playerDuosHtml(p)}
         ${(()=>{
           const med = playerMedals(p);
           if(!med.all.length) return '';      // (event MVPs sit with the other awards, in the Awards box)
@@ -1359,7 +1362,8 @@ function renderResults(){
     </tr>`).join("");
   const tab=(k,l)=>`<button data-rt="${k}" class="${k===resultsFilter.tier?'active':''}">${l}</button>`;
   app.innerHTML = `
-    <h2 class="section-title"><span class="accent-bar"></span>Results <span class="muted" style="font-size:11px">(${list.length} matches)</span></h2>
+    <h2 class="section-title"><span class="accent-bar"></span>Matches</h2>${pageTabs(MATCH_TABS, "res")}
+    <h3 class="rec-group">All results <span class="muted" style="font-size:11px">(${list.length} matches)</span></h3>
     <div class="tabs" style="align-items:center">
       ${tab("all","All")}${tab("major","Majors")}${tab("s","S-Tier")}${tab("a","A-Tier")}
       <input id="results-q" class="rq" type="text" placeholder="Filter by team…" value="${esc(resultsFilter.q)}">
@@ -2266,20 +2270,7 @@ function renderTransfers(){
 
 // ---------- Matches & schedule ----------
 function renderMatches(){
-  const upcoming=[];
-  (DATA.tournaments||[]).forEach(tr=>{
-    if(tr.champion) return;                 // event finished -> no upcoming matches
-    const scan=(rounds,stName,stId)=>rounds.forEach(rd=>rd.matches.forEach(m=>{
-      if(m.w===1||m.w===2) return;          // decided
-      if(!m.a && !m.b) return;              // fully TBD (both unknown)
-      upcoming.push({event:tr.name,eventSlug:tr.slug,date:tr.date,tier:tr.tier,tierLabel:tr.tierLabel,
-        ongoing:true, stage:stName, round:rd.title,
-        a:m.a,aTeam:m.aTeam,b:m.b,bTeam:m.bTeam,odds:m.odds,
-        ref: stId!=null ? `${stId}-${m.i}` : (m.i!=null?`${m.i}`:null)});
-    }));
-    if(tr.stages) tr.stages.forEach(st=>scan(st.rounds,st.name,st.id));
-    else scan(tr.bracket||[],'',null);
-  });
+  const upcoming=upcomingList();
   const byEvent={};
   upcoming.forEach(u=>{ (byEvent[u.eventSlug]=byEvent[u.eventSlug]||{name:u.event,slug:u.eventSlug,date:u.date,
     tier:u.tier,tierLabel:u.tierLabel,ongoing:u.ongoing,items:[]}).items.push(u); });
@@ -2301,8 +2292,8 @@ function renderMatches(){
             <span class="mt-b">${teamSide(u.b,u.bTeam)}</span>
           </span>${oddsChip(u)}
         </div>`).join("")}
-      </div>`).join("") : '<p class="muted">No upcoming or live matches. See <a href="#/results">Results</a>.</p>';
-  const recent = allMatches().slice(0,12);
+      </div>`).join("") : '<p class="muted">No upcoming or live matches right now.</p>';
+  const recent = allMatches().slice(0,8);
   const recentHtml = recent.map(m=>`<tr>
       <td class="mono muted">${fmtDate(m.date)}</td>
       <td style="text-align:right">${teamSide(m.a,m.aTeam)}</td>
@@ -2311,12 +2302,12 @@ function renderMatches(){
       <td class="name-cell"><a href="#/tournament/${m.eventSlug}" class="muted" style="font-size:12px">${esc(m.event)}</a></td>
     </tr>`).join("");
   app.innerHTML = `
-    <h2 class="section-title"><span class="accent-bar"></span>Matches</h2>
+    <h2 class="section-title"><span class="accent-bar"></span>Matches</h2>${pageTabs(MATCH_TABS, "up")}
     <h3 class="rec-group">Upcoming &amp; Live <span class="muted" style="font-size:11px">(${upcoming.length})</span></h3>
     <div class="mt-list">${upHtml}</div>
-    <h3 class="rec-group" style="margin-top:26px">Recent Results</h3>
+    ${upcoming.length ? '' : `<h3 class="rec-group" style="margin-top:26px">Latest Results</h3>
     <div class="tablewrap"><table class="data results-table"><tbody>${recentHtml}</tbody></table></div>
-    <div style="margin-top:10px"><a href="#/results" class="muted">View all results →</a></div>`;
+    <div style="margin-top:10px"><a href="#/results" class="muted">All results →</a></div>`}`;
   app.querySelectorAll(".mt-row[data-href]").forEach(el=>el.addEventListener("click",e=>{
     if(e.target.closest("a")) return;               // let team links work
     const ref = el.dataset.href.endsWith("/") ? el.dataset.fallback : el.dataset.href;
@@ -2499,12 +2490,14 @@ function renderMaps(){
       <a href="#/heatmaps" class="hm-link">Kill heatmaps →</a></h2>
     <h3 class="rec-group">Map Pool</h3>
     <div class="rec-grid">${mapCards}</div>
+    <div id="map-meta">${mapMetaHtml()}</div>
     <h3 class="rec-group" style="margin-top:24px">Team Map Records</h3>
     <div class="tablewrap"><table class="data"><thead><tr>
       <th class="no-sort">Team</th><th class="no-sort">Overall</th><th class="no-sort">By map</th></tr></thead>
       <tbody>${trecHtml}</tbody></table></div>
     <h3 class="rec-group" style="margin-top:24px">Map Results</h3>
     <div class="tablewrap"><table class="data results-table"><tbody>${resHtml}</tbody></table></div>`;
+  setupMapMeta();
 }
 
 // ---------- Kill heatmaps (6 Nov 2026; build/heatmaps.py) ----------
@@ -3581,7 +3574,7 @@ function renderSfMaps(match){
 
 // ---------- Admin (local editing) ----------
 let adminEditing = null, _adminTeams = [], _adminOn = false;
-async function reloadData(){ try{ DATA = await loadData(5); _allMatches=null; _rivals=null; _allMapScores=null; _proSlugs=null; _soloLeague=null; livePushDirty(); }catch(e){} }
+async function reloadData(){ try{ DATA = await loadData(5); _allMatches=null; _rivals=null; _allMapScores=null; _plogs=null; _rtl=null; _duos=null; _upsAll=null; _skinWealth=null; _proSlugs=null; _soloLeague=null; livePushDirty(); }catch(e){} }
 function apiPost(p, body){ return fetch(p,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(body)}).then(r=>r.json())
   .then(res=>{ if(res && res.ok && body && body.slug && LIVE_PATHS.test(p)) LivePush.dirty.add(body.slug); return res; })   // sent live after the reload
   .catch(e=>({ok:false,error:String(e)})); }
@@ -5755,7 +5748,7 @@ function liveApply(doc){
   if(doc.noStats) liveKeepStats(DATA.tournaments[i], tr);
   liveKeepModel(DATA.tournaments[i], tr);
   DATA.tournaments[i] = tr; LIVE.seen[doc.slug] = doc.builtAt;
-  _allMatches = null; _allMapScores = null; _rivals = null;
+  _allMatches = null; _allMapScores = null; _rivals = null; _plogs = null; _rtl = null; _duos = null; _upsAll = null;
   liveRerender();
 }
 // a very large event is sent without its scoreboards: keep the ones this page already has
@@ -6318,6 +6311,703 @@ function renderDle(){
   inp.focus();
 }
 
+// ---------- Skins Locker core (17 Dec 2026): every bot's knife and skins, worked out here exactly the way BPL Bots' ----------
+// bpl_skins plugin rolls them in game: each item is rolled from the player's slug, aimed at a price tier set by
+// their earnings rank among all BPL players (1 + 5 x rank, give or take one), with cleaner floats and more
+// StatTrak for the rich. Skins picked by hand (data/bot_skins.json -> DATA.botSkins) replace the roll for that
+// item, matched by name the way BPL Bots' lib/skins.js does. The roll tables and pictures are site/skin_catalog.json
+// (build/make_skin_catalog.py), fetched only on the pages that show skins.
+const SKIN_RARITY = {1:'#b0c3d9', 2:'#5e98d9', 3:'#4b69ff', 4:'#8847ff', 5:'#d32ce6', 6:'#eb4b4b', 7:'#e4ae39'};
+const SKIN_RARITY_NAME = {1:'Consumer', 2:'Industrial', 3:'Mil-Spec', 4:'Restricted', 5:'Classified', 6:'Covert', 7:'Contraband'};
+const SKIN_GEM = {phase1:'Phase 1', phase2:'Phase 2', phase3:'Phase 3', phase4:'Phase 4', ruby:'Ruby', sapphire:'Sapphire', blackpearl:'Black Pearl', emerald:'Emerald'};
+const SKIN_MAIN = [7, 16, 60, 9, 1, 61, 4];     // AK-47, M4A4, M4A1-S, AWP, Desert Eagle, USP-S, Glock-18
+const SKIN_WEARS = {'factory new':0.03, 'minimal wear':0.1, 'field-tested':0.25, 'well-worn':0.41, 'battle-scarred':0.6,
+  fn:0.03, mw:0.1, ft:0.25, ww:0.41, bs:0.6};
+const SKIN_ALIASES = {ak:'ak47', deagle:'deserteagle', deag:'deserteagle', usp:'usps', glock:'glock18', scout:'ssg08',
+  m4a1:'m4a1s', m4:'m4a4', cz:'cz75auto', cz75:'cz75auto', five7:'fiveseven', r8:'r8revolver', revolver:'r8revolver',
+  dualies:'dualberettas', berettas:'dualberettas', duals:'dualberettas', bizon:'ppbizon', galil:'galilar', krieg:'sg553',
+  sg:'sg553', mp5:'mp5sd', xm:'xm1014', p2k:'p2000', zeus:'zeusx27', butterfly:'butterflyknife', bfk:'butterflyknife',
+  m9:'m9bayonet', daggers:'shadowdaggers', huntsman:'huntsmanknife'};
+const SKIN_GEMS_IN = {'phase 1':'phase1', 'phase 2':'phase2', 'phase 3':'phase3', 'phase 4':'phase4', ruby:'ruby',
+  sapphire:'sapphire', 'black pearl':'blackpearl', emerald:'emerald'};
+const skinNorm = s => String(s||'').toLowerCase().replace(/[^a-z0-9]+/g, '');
+const F32 = Math.fround;
+// the plugin's integer hashing (SourcePawn ints are 32-bit, so every step wraps like Math.imul)
+function skinHash(s){ let h = 0x811C9DC5|0; for(const c of new TextEncoder().encode(String(s))){ h ^= c; h = Math.imul(h, 0x01000193); } return h|0; }
+function skinMix(h){ h ^= h>>>16; h = Math.imul(h, 0x7FEB352D); h ^= h>>>15; h = Math.imul(h, 0x846CA68B|0); h ^= h>>>16; return h|0; }
+function skinRoll(seed, item, what){ return skinMix(seed ^ skinMix((Math.imul(item, 0x9E3779B1|0) + Math.imul(what, 0x85EBCA77|0))|0)); }
+function skinPick(seed, item, what, n){ return n>0 ? (skinRoll(seed, item, what) & 0x7FFFFFFF) % n : 0; }
+function skinFrac(seed, item, what){ return F32((skinRoll(seed, item, what) & 0xFFFFFF) / 16777216); }
+function skinWant(seed, w, item, what, lowest){        // the tier this item aims at (floats are 32-bit in the plugin)
+  const t = F32(F32(1 + F32(F32(w)*5)) + F32(F32(skinFrac(seed, item, what) - 0.5) * F32(2.2)));
+  const i = t>=0 ? Math.floor(t+0.5) : -Math.floor(-t+0.5);
+  return i<lowest ? lowest : i>6 ? 6 : i;
+}
+function skinPickTier(tiers, want, seed, item, what){  // one of the entries nearest the wanted tier
+  const n = tiers.length;
+  for(let d=0; d<=6; d++){
+    const hit = []; tiers.forEach((t,i)=>{ if(t===want-d || t===want+d) hit.push(i); });
+    if(hit.length) return hit[skinPick(seed, item, what, hit.length)];
+  }
+  return n ? skinPick(seed, item, what, n) : -1;
+}
+// a player's earnings as a rank among every BPL player (0-100), as BPL Bots works it out (lib/match.js)
+let _skinWealth = null;
+function skinWealthOf(earnings){
+  if(!_skinWealth){ const seen = new Set();
+    _skinWealth = [...(DATA.players.pro||[]), ...(DATA.players.solo||[])].filter(p=>!seen.has(p.slug) && seen.add(p.slug))
+      .map(p=>p.earnings||0).sort((a,b)=>a-b); }
+  const e = _skinWealth; if(e.length<2) return 50;
+  let lo = 0; while(lo<e.length && e[lo]<earnings) lo++;
+  return Math.round(100*lo/(e.length-1));
+}
+function skinFindWeapon(cat, name, knife){
+  let k = skinNorm(name); k = SKIN_ALIASES[k] || k;
+  const pool = Object.entries(cat.w).filter(([d,w])=>!!w.k===knife).map(([d,w])=>({def:+d, key:skinNorm(w.n)}));
+  const hit = pool.find(w=>w.key===k) || pool.find(w=>w.key===k+'knife') || pool.find(w=>w.key.replace(/knife$/,'')===k);
+  return hit ? hit.def : null;
+}
+function skinParse(text){
+  let s = String(text||'').replace(/★/g,'').trim(); const out = {};
+  const st = s.match(/^stat\s*trak(™)?\s*/i); if(st){ out.stattrak = true; s = s.slice(st[0].length); }
+  const wear = s.match(/\s*\(([^()]+)\)\s*$/);
+  if(wear && SKIN_WEARS[wear[1].trim().toLowerCase()]!==undefined){ out.wear = SKIN_WEARS[wear[1].trim().toLowerCase()]; s = s.slice(0, wear.index); }
+  out.skin = s.trim(); return out;
+}
+function skinSpec(v){
+  if(typeof v==='string') return skinParse(v);
+  const o = v||{}, spec = skinParse(o.skin||'');
+  ['wear','stattrak','pattern'].forEach(k=>{ if(o[k]!==undefined) spec[k] = o[k]; });
+  return spec;
+}
+function skinFindPaint(cat, def, skin){
+  let s = String(skin||'').trim();
+  if(!s || /^(plain|none|vanilla|default|stock|no skin)$/i.test(s)) return 0;
+  let gem = null; const m = s.match(/^(.*?)\s*\(([^()]+)\)$/);
+  if(m && SKIN_GEMS_IN[m[2].trim().toLowerCase()]){ gem = SKIN_GEMS_IN[m[2].trim().toLowerCase()]; s = m[1]; }
+  const hits = (cat.w[def].all||[]).filter(pd=>cat.p[pd] && skinNorm(cat.p[pd][0])===skinNorm(s));
+  if(!hits.length) return null;
+  if(gem){ const g = hits.find(pd=>cat.p[pd][2]===gem); return g==null ? null : g; }
+  return hits[0];
+}
+// the hand-picked part of a player's set: {knife: def, <def>: {paint, wear, stattrak, pattern}} (unreadable names are skipped, as in game)
+function skinChosen(cat, entry){
+  const out = {}; if(!entry || typeof entry!=='object') return out;
+  const num = (v,lo,hi)=> typeof v==='number' && v>=lo && v<=hi ? v : null;
+  const item = (def, spec)=>{
+    const paint = skinFindPaint(cat, def, spec.skin); if(paint===null) return null;
+    let wear = spec.wear; if(typeof wear==='string') wear = SKIN_WEARS[wear.trim().toLowerCase()];
+    return {paint, wear:num(wear,0,1), stattrak:spec.stattrak===undefined?null:!!spec.stattrak,
+      pattern:spec.pattern===undefined?null:num(Number(spec.pattern),0,1000)};
+  };
+  Object.entries(entry).forEach(([key, value])=>{
+    if(key.startsWith('_')) return;
+    if(skinNorm(key)==='knife'){
+      const spec = skinSpec(value); const [kn, fin=''] = spec.skin.split('|').map(x=>x.trim());
+      const def = skinFindWeapon(cat, kn, true); if(def==null) return;
+      out.knife = def; const it = item(def, {...spec, skin:fin}); if(it) out[def] = it;
+      return;
+    }
+    const def = skinFindWeapon(cat, key, false); if(def==null) return;
+    const it = item(def, skinSpec(value)); if(it) out[def] = it;
+  });
+  return out;
+}
+function skinWearName(f){ return f<0.07?'Factory New':f<0.15?'Minimal Wear':f<0.38?'Field-Tested':f<0.45?'Well-Worn':'Battle-Scarred'; }
+// one player's whole set: {wealth, knife: item, guns: {def: item}}; an item = {def, weapon, paint, finish, rarity, wear, stattrak, pattern, chosen, img}
+function skinLoadout(cat, p){
+  const wealth = skinWealthOf(p.earnings||0), w = F32(wealth/100), seed = skinHash(p.slug);
+  const own = skinChosen(cat, (DATA.botSkins||{})[p.slug]);
+  const itemOf = def=>{
+    const wp = cat.w[def]; if(!wp) return null;
+    const c = own[def];
+    let paint;
+    if(c) paint = c.paint;
+    else { const i = skinPickTier(wp.r.map(x=>x[1]), skinWant(seed, w, def, 2, 0), seed, def, 12); paint = i===-1 ? 0 : wp.r[i][0]; }
+    const f = skinFrac(seed, def, 3);
+    const wear = c && c.wear!=null ? c.wear : F32(F32(0.001) + F32(F32(f*f) * F32(F32(0.15) + F32(F32(0.5)*F32(1-w)))));
+    const st = c && c.stattrak!=null ? c.stattrak : skinFrac(seed, def, 14) < F32(F32(0.05) + F32(F32(0.4)*w));
+    const pm = paint ? cat.p[paint] : null;
+    const gem = pm && pm[2] ? SKIN_GEM[pm[2]] : '';
+    return {def, weapon:wp.n, knife:!!wp.k, paint, finish: pm ? pm[0]+(gem?` (${gem})`:'') : '', rarity: pm ? pm[1] : 0,
+      wear: paint ? wear : null, stattrak: !!(paint||wp.k) && st, pattern: c && c.pattern!=null ? c.pattern : null,
+      chosen: !!c || (wp.k && own.knife===def), img: paint && cat.i[def+'_'+paint] ? cat.img+cat.i[def+'_'+paint] : null};
+  };
+  let kdef = own.knife;
+  if(kdef==null){ const i = skinPickTier(cat.knives.map(k=>k[2]), skinWant(seed, w, 0, 1, 2), seed, 0, 11); kdef = i===-1 ? 42 : cat.knives[i][0]; }
+  const guns = {};
+  Object.keys(cat.w).forEach(d=>{ if(!cat.w[d].k) guns[d] = itemOf(+d); });
+  return {wealth, knife: itemOf(kdef) || {def:42, weapon:'Knife', knife:true, paint:0, finish:'', rarity:0, wear:null, stattrak:false, chosen:false, img:null}, guns};
+}
+
+// ================= 17 Dec 2026 (user): grouped menu, follows, Trackers, map meta, Skins Locker =================
+
+// ---------- the top menu: 8 items, most with a dropdown. Drawn here rather than in index.html (a build-written
+// file, where a merge can keep another PC's copy), straight away, before data.json loads. routes: the pages
+// each link lights up on. ----------
+const NAV = [
+  {label:"Home", href:"#/", routes:"home"},
+  {label:"News", href:"#/news", routes:"news article"},
+  {label:"Matches", href:"#/matches", items:[["Upcoming & live","#/matches","matches match"],["Results","#/results","results"],
+    ["Scrims","#/scrims","scrims"],["Solo Queue","#/solo","solo"]]},
+  {label:"Tournaments", href:"#/tournaments", routes:"tournaments tournament"},
+  {label:"Teams", href:"#/teams", items:[["Teams","#/teams","teams team compareteams rivalries"],["Rankings","#/rankings","rankings"],
+    ["Transfers","#/transfers","transfers"]]},
+  {label:"Players", href:"#/players", items:[["Players","#/players","players player human compare"],["Skins","#/skins","skins"]]},
+  {label:"Stats", href:"#/stats", items:[["League stats","#/stats","stats"],["Records","#/records","records"],["Maps","#/maps","maps heatmaps"],
+    ["Awards","#/awards","awards"],["Trackers","#/trackers","trackers"]]},
+  {label:"Play", href:"#/prophets", items:[["Prophets","#/prophets","prophets predict"],["Fantasy","#/fantasy","fantasy"],["BPL-dle","#/dle","dle"]]},
+];
+function buildNav(){
+  const nav = document.getElementById("mainnav"); if(!nav) return;
+  nav.innerHTML = NAV.map(g=> g.items
+    ? `<div class="navgrp"><a href="${g.href}" class="navtop" data-routes="${g.items.map(i=>i[2]).join(' ')}" aria-haspopup="true">${esc(g.label)}<span class="navcaret" aria-hidden="true">▾</span></a>
+        <div class="navdrop">${g.items.map(([l,h,r])=>`<a href="${h}" data-routes="${r}">${esc(l)}</a>`).join("")}</div></div>`
+    : `<a href="${g.href}" class="navtop" data-routes="${g.routes}">${esc(g.label)}</a>`).join("");
+  // after a pick, the dropdown shuts until the mouse leaves it (it opens on hover)
+  nav.querySelectorAll(".navgrp").forEach(g=>{
+    g.addEventListener("click", e=>{ if(e.target.closest(".navdrop a")) g.classList.add("shut"); });
+    g.addEventListener("mouseleave", ()=>g.classList.remove("shut"));
+  });
+}
+function navActive(route){
+  document.querySelectorAll(".mainnav a").forEach(a=>a.classList.toggle("active", (a.dataset.routes||"").split(" ").includes(route)));
+}
+
+// ---------- tabs that are links: each tab is its own page (its own URL) ----------
+function pageTabs(items, active){
+  return `<div class="tabs page-tabs">${items.map(([k,l,h])=>`<a href="${h}" class="${k===active?'active':''}">${esc(l)}</a>`).join("")}</div>`;
+}
+const MATCH_TABS = [["up","Upcoming & live","#/matches"],["res","Results","#/results"]];
+
+// ---------- unplayed matches of running events (the Matches page and the Following feed) ----------
+function upcomingList(){
+  const upcoming=[];
+  (DATA.tournaments||[]).forEach(tr=>{
+    if(tr.champion) return;                 // event finished -> no upcoming matches
+    const scan=(rounds,stName,stId)=>rounds.forEach(rd=>rd.matches.forEach(m=>{
+      if(m.w===1||m.w===2) return;          // decided
+      if(!m.a && !m.b) return;              // fully TBD (both unknown)
+      upcoming.push({event:tr.name,eventSlug:tr.slug,date:tr.date,tier:tr.tier,tierLabel:tr.tierLabel,
+        ongoing:true, stage:stName, round:rd.title,
+        a:m.a,aTeam:m.aTeam,b:m.b,bTeam:m.bTeam,odds:m.odds,
+        ref: stId!=null ? `${stId}-${m.i}` : (m.i!=null?`${m.i}`:null)});
+    }));
+    if(tr.stages) tr.stages.forEach(st=>scan(st.rounds,st.name,st.id));
+    else scan(tr.bracket||[],'',null);
+  });
+  return upcoming;
+}
+
+// ---------- shared: every played match with its event and match-page ref; every player's map log ----------
+function eventMatches(tr){         // [{m, ref}] of one event, stages or a plain bracket
+  return (tr.stages&&tr.stages.length) ? tr.stages.flatMap(st=>st.rounds.flatMap(rd=>rd.matches.map(m=>({m, ref:`${st.id}-${m.i}`, stage:st.name, round:rd.title}))))
+    : (tr.bracket||[]).flatMap(rd=>rd.matches.map(m=>({m, ref:m.i!=null?`${m.i}`:null, stage:'', round:rd.title})));
+}
+const SGT_DAY = d => Date.parse((d||'')+'T00:00:00+08:00') || 0;
+const tsDay = ts => new Date(ts*1000 + 8*3600e3).toISOString().slice(0,10);   // a match time's day in BPL time (UTC+8)
+let _plogs = null;
+function allPlayerLogs(){          // slug -> every recorded map, oldest first (as playerFormLog, in one pass)
+  if(_plogs) return _plogs;
+  const by = {};
+  (DATA.tournaments||[]).filter(tr=>tr.playerStats!==false&&!shortMaps(tr)).forEach(tr=>{
+    eventMatches(tr).forEach(({m, ref})=>{
+      if(!m.stats || !m.stats.maps) return;
+      m.stats.maps.forEach(mp=>{
+        const tot=(mp.scoreA||0)+(mp.scoreB||0); if(!tot) return;
+        (mp.players||[]).forEach(pl=>{
+          if(!pl.slug) return;
+          const onA = normKey(pl.team)===normKey(m.a);
+          const won = mp.scoreA===mp.scoreB ? null : (onA ? mp.scoreA>mp.scoreB : mp.scoreB>mp.scoreA);
+          (by[pl.slug]=by[pl.slug]||[]).push({ date:tr.date||'', ts:m.ts||0, event:tr.name, eventSlug:tr.slug, ref,
+            opp:(onA?m.b:m.a)||'', score:(onA?`${mp.scoreA}-${mp.scoreB}`:`${mp.scoreB}-${mp.scoreA}`), map:mp.map||'',
+            rtg:matchRating(pl.k,pl.a,pl.d,pl.score,tot), won, k:pl.k, d:pl.d });
+        });
+      });
+    });
+  });
+  const key = x => x.ts ? x.ts*1000 : (Date.parse(x.date||'')||0);
+  Object.values(by).forEach(a=>a.sort((x,y)=>key(x)-key(y)));
+  return _plogs = by;
+}
+const logTime = x => x.ts ? x.ts*1000 : SGT_DAY(x.date);
+// Rating Points over time, from build/elo.py's per-match paths (m.elo[slug] = [before, after map 1, ...]).
+// Older matches have no recorded time: they sit on their event's day, in bracket order.
+let _rtl = null;
+function ratingTimeline(){
+  if(_rtl) return _rtl;
+  const by = {};
+  (DATA.tournaments||[]).forEach(tr=>{
+    const day = SGT_DAY(tr.date);
+    eventMatches(tr).forEach(({m}, i)=>{
+      if(!m.elo || (m.w!==1 && m.w!==2)) return;
+      const t = m.ts ? m.ts*1000 : day + i;
+      Object.entries(m.elo).forEach(([slug, path])=>{
+        if(!path || path[0]==null) return;
+        const to = [...path].reverse().find(v=>v!=null); if(to==null) return;
+        (by[slug]=by[slug]||[]).push({t, from:path[0], to});
+      });
+    });
+  });
+  Object.values(by).forEach(a=>a.sort((x,y)=>x.t-y.t));
+  return _rtl = by;
+}
+// a player's Rating Points at time T, and whether they'd played before it
+function ratingAt(slug, T){
+  const tl = ratingTimeline()[slug]; if(!tl || !tl.length) return null;
+  let v = null; for(const e of tl){ if(e.t < T) v = e.to; else break; }
+  return v!=null ? {pts:v, debut:false} : {pts:tl[0].from, debut:true};
+}
+
+// ---------- a small hover box for the new charts: any element with data-tip (plain text, \n = new line) ----------
+let _chTip = null;
+function setupChartTip(){
+  if(_chTip) return;
+  _chTip = document.createElement("div"); _chTip.className = "ch-tip"; document.body.appendChild(_chTip);
+  const place = e=>{ const r=_chTip.getBoundingClientRect();
+    let x=e.clientX+14, y=e.clientY+14;
+    if(x+r.width>window.innerWidth-8) x=e.clientX-r.width-14;
+    if(y+r.height>window.innerHeight-8) y=e.clientY-r.height-14;
+    _chTip.style.left=x+"px"; _chTip.style.top=y+"px"; };
+  document.addEventListener("mouseover", e=>{
+    const t = e.target.closest && e.target.closest("[data-tip]");
+    if(!t){ _chTip.style.display="none"; return; }
+    _chTip.textContent = t.dataset.tip; _chTip.style.display="block"; place(e);
+  });
+  document.addEventListener("mousemove", e=>{ if(_chTip.style.display==="block") place(e); });
+  window.addEventListener("hashchange", ()=>{ _chTip.style.display="none"; });
+}
+const sgn = (d, digits) => (d>0?'+':d<0?'−':'±') + Math.abs(d).toFixed(digits||0);
+const deltaCls = d => d>0 ? 'up' : d<0 ? 'down' : '';
+function playerCellMini(p){
+  const t = p.team ? teamByName(p.team) : null;
+  return `<span class="trk-p">${playerLink(p)}${t?` <a class="trk-team" href="#/team/${t.slug}">${esc(t.tag||t.name)}</a>`:''}</span>`;
+}
+
+// =============== Follow players & teams: stars kept in this browser, a feed at the top of Home ===============
+function followGet(){
+  try{ const f = JSON.parse(localStorage.getItem("bpl_follow")||"{}");
+    return {p:Array.isArray(f.p)?f.p:[], t:Array.isArray(f.t)?f.t:[]}; }catch(e){ return {p:[], t:[]}; }
+}
+function followSet(f){ try{ localStorage.setItem("bpl_follow", JSON.stringify(f)); }catch(e){} }
+function followBtn(kind, slug, name){
+  const on = followGet()[kind].includes(slug);
+  return `<button type="button" class="follow-btn${on?' on':''}" data-fk="${kind}" data-fs="${esc(slug)}" aria-pressed="${on}"
+    title="${esc((on?'Stop following ':'Follow ')+(name||'')+': followed teams and players show at the top of the home page (saved in this browser)')}">${on?'★ Following':'☆ Follow'}</button>`;
+}
+document.addEventListener("click", e=>{
+  const b = e.target.closest && e.target.closest(".follow-btn, .fw-x"); if(!b) return;
+  e.preventDefault(); e.stopPropagation();
+  const kind = b.dataset.fk, slug = b.dataset.fs, f = followGet(), list = f[kind];
+  if(!list) return;
+  const i = list.indexOf(slug); if(i>=0) list.splice(i,1); else list.push(slug);
+  followSet(f);
+  if(b.classList.contains("fw-x")){ const box=document.getElementById("follow-feed"); if(box) box.outerHTML = followFeedHtml(); return; }
+  const on = i<0; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); b.textContent = on ? '★ Following' : '☆ Follow';
+});
+function followNextHtml(teamSlug, up){
+  const u = up.find(x=>x.aTeam===teamSlug || x.bTeam===teamSlug); if(!u) return '';
+  const isA = u.aTeam===teamSlug, opp = isA ? u.b : u.a, oppSlug = isA ? u.bTeam : u.aTeam;
+  const ch = u.odds!=null ? Math.round((isA?u.odds:1-u.odds)*100) : null;
+  const href = u.ref ? `#/match/${u.eventSlug}/${u.ref}` : `#/tournament/${u.eventSlug}`;
+  return `<a class="fw-line" href="${href}"><span class="fw-k">Next</span><span class="fw-v">vs ${esc(opp||'TBD')}${ch!=null?` <span class="muted">· ${ch}% to win</span>`:''}
+    <span class="fw-sub">${esc(u.event)}${u.round?' · '+esc(u.round):''}</span></span></a>`;
+}
+function followTeamCard(t, up){
+  // their latest match by when it was played (an event's start date can be older than its last match)
+  const when = m => m.ts ? m.ts*1000 : SGT_DAY(m.date);
+  const last = allMatches().filter(m=>m.aTeam===t.slug || m.bTeam===t.slug).sort((x,y)=>when(y)-when(x))[0];
+  let lastHtml = '';
+  if(last){ const isA = last.aTeam===t.slug, won = isA ? last.w===1 : last.w===2;
+    const sc = isA ? `${last.sa}-${last.sb}` : `${last.sb}-${last.sa}`;
+    lastHtml = `<a class="fw-line" href="#/tournament/${last.eventSlug}"><span class="fw-k">Last</span><span class="fw-v"><b class="fw-res ${won?'w':'l'}">${won?'W':'L'}</b> ${esc(sc)} vs ${esc(isA?last.b:last.a)}
+      <span class="fw-sub">${esc(last.event)} · ${fmtDate(last.ts?tsDay(last.ts):last.date)}</span></span></a>`; }
+  return `<div class="fw-card"><button type="button" class="fw-x" data-fk="t" data-fs="${esc(t.slug)}" title="Stop following ${esc(t.name)}" aria-label="Stop following ${esc(t.name)}">×</button>
+    <a class="fw-head" href="#/team/${t.slug}">${t.logo?`<img src="${esc(t.logo)}" alt="">`:'<span class="fw-noimg"></span>'}<span><b>${esc(t.name)}</b>
+      <span class="fw-sub">${t.provisional?'Provisional':`#${t.rank} · ${t.rank_points} pts`}</span></span></a>
+    ${followNextHtml(t.slug, up) || '<div class="fw-line muted"><span class="fw-k">Next</span><span class="fw-v">No match scheduled</span></div>'}
+    ${lastHtml}</div>`;
+}
+function followPlayerCard(p, up){
+  const log = allPlayerLogs()[p.slug] || [];
+  const wk = ratingAt(p.slug, Date.now() - 7*864e5);
+  const d7 = wk && p.ratingPoints!=null ? p.ratingPoints - wk.pts : 0;
+  const t = p.team ? teamByName(p.team) : null;
+  const last = log[log.length-1];
+  return `<div class="fw-card"><button type="button" class="fw-x" data-fk="p" data-fs="${esc(p.slug)}" title="Stop following ${esc(p.name)}" aria-label="Stop following ${esc(p.name)}">×</button>
+    <a class="fw-head" href="#/player/${p.slug}">${miniAvatar(p.name, p.photo)}<span><b>${flag(p.iso)}${esc(p.name)}</b>
+      <span class="fw-sub">${esc(t?t.name:(p.team||'Teamless'))}</span></span></a>
+    <div class="fw-line"><span class="fw-k">Rating</span><span class="fw-v">${p.ratingPoints!=null?p.ratingPoints:'—'}
+      ${d7?`<span class="trk-d ${deltaCls(d7)}" title="Change in the last 7 days">${sgn(d7)} this week</span>`:'<span class="muted" style="font-size:11px">no change this week</span>'}</span></div>
+    ${last?`<div class="fw-line"><span class="fw-k">Form</span><span class="fw-v">${formDots(log.slice(-6))}</span></div>`:''}
+    ${t?followNextHtml(t.slug, up):''}</div>`;
+}
+function followFeedHtml(){
+  const f = followGet();
+  const teams = f.t.map(s=>teamBySlug(s)).filter(Boolean), players = f.p.map(s=>playerBySlug(s)).filter(Boolean);
+  if(!teams.length && !players.length) return '<div id="follow-feed"></div>';
+  const up = upcomingList();
+  return `<div id="follow-feed" class="follow-feed"><h2 class="section-title"><span class="accent-bar"></span>Following
+      <span class="muted" style="font-size:11px">saved in this browser · ☆ Follow on any team or player page</span></h2>
+    <div class="fw-grid">${teams.map(t=>followTeamCard(t, up)).join("")}${players.map(p=>followPlayerCard(p, up)).join("")}</div></div>`;
+}
+
+// =============== Trackers (#/trackers/movers | upsets | duos) ===============
+const TRK_TABS = [["movers","Movers & form","#/trackers/movers"],["upsets","Upsets & accuracy","#/trackers/upsets"],["duos","Best duos","#/trackers/duos"]];
+let _trkWin = 30, _upYear = "all", _duoSort = "lift", _duoMin = 25, _duoNow = false;
+function renderTrackers(arg){
+  setupChartTip();
+  const tab = TRK_TABS.some(t=>t[0]===arg) ? arg : "movers";
+  const draw = ()=>{
+    const body = tab==="upsets" ? upsetsHtml() : tab==="duos" ? duosHtml() : moversHtml();
+    app.innerHTML = `<h2 class="section-title"><span class="accent-bar"></span>Trackers</h2>${pageTabs(TRK_TABS, tab)}${body}`;
+    app.querySelectorAll("[data-trkwin]").forEach(b=>b.onclick=()=>{ _trkWin=+b.dataset.trkwin; draw(); });
+    app.querySelectorAll("[data-upyear]").forEach(b=>b.onclick=()=>{ _upYear=b.dataset.upyear; draw(); });
+    app.querySelectorAll("[data-duosort]").forEach(b=>b.onclick=()=>{ _duoSort=b.dataset.duosort; draw(); });
+    const mn=$("#duo-min"); if(mn) mn.onchange=()=>{ _duoMin=+mn.value; draw(); };
+    const cur=$("#duo-now"); if(cur) cur.onchange=()=>{ _duoNow=cur.checked; draw(); };
+    app.querySelectorAll(".trk-row[data-href]").forEach(r=>r.onclick=e=>{ if(!e.target.closest("a")) location.hash=r.dataset.href; });
+  };
+  draw();
+}
+
+// ----- Movers & form -----
+function moversRows(days){
+  const T = Date.now() - days*864e5, tl = ratingTimeline(), out = [];
+  (DATA.players.pro||[]).forEach(p=>{
+    const a = tl[p.slug]; if(!a || p.ratingPoints==null) return;
+    const inWin = a.filter(e=>e.t>=T); if(!inWin.length) return;
+    const at = ratingAt(p.slug, T);
+    out.push({p, d:p.ratingPoints-at.pts, from:at.pts, debut:at.debut, n:inWin.length, path:[at.pts, ...inWin.map(e=>e.to)]});
+  });
+  return out;
+}
+function sparkPath(vals, w, h){
+  if(vals.length<2) return '';
+  const lo=Math.min(...vals), hi=Math.max(...vals), sp=(hi-lo)||1;
+  const pts=vals.map((v,i)=>`${(i*(w-4)/(vals.length-1)+2).toFixed(1)},${(h-2-(v-lo)*(h-4)/sp).toFixed(1)}`);
+  return `<svg class="trk-spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts.join(' ')}" fill="none" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+}
+function moversTable(rows, title, note){
+  if(!rows.length) return `<div class="trk-col"><h3 class="rec-group">${title}</h3><p class="muted">Nobody yet.</p></div>`;
+  return `<div class="trk-col"><h3 class="rec-group">${title}</h3>
+    <div class="tablewrap"><table class="data trk-table"><thead><tr><th class="no-sort rankcol">#</th><th class="no-sort">Player</th>
+      <th class="no-sort" title="Rating Points now">Now</th><th class="no-sort">Change</th><th class="no-sort trk-hide" title="Rated matches in this time">Matches</th><th class="no-sort trk-hide"></th></tr></thead>
+    <tbody>${rows.map((r,i)=>`<tr><td class="rankcol">${i+1}</td><td class="name-cell">${playerCellMini(r.p)}${r.debut?' <span class="trk-new" title="Played their first rated match in this time">NEW</span>':''}</td>
+      <td class="mono">${r.p.ratingPoints}</td><td class="mono"><span class="trk-d ${deltaCls(r.d)}" data-tip="${esc(`${r.p.name}: ${r.from} → ${r.p.ratingPoints} Rating Points`)}">${sgn(r.d)}</span></td>
+      <td class="mono trk-hide">${r.n}</td><td class="trk-hide ${deltaCls(r.d)}">${sparkPath(r.path, 64, 22)}</td></tr>`).join("")}</tbody></table></div>
+    ${note?`<div class="hc-note">${note}</div>`:''}</div>`;
+}
+function formRows(){
+  const logs = allPlayerLogs();
+  let latest = 0; Object.values(logs).forEach(l=>{ const t=logTime(l[l.length-1]); if(t>latest) latest=t; });
+  const out = [];
+  (DATA.players.pro||[]).forEach(p=>{
+    const log = logs[p.slug]; if(!log || log.length<20) return;
+    if(logTime(log[log.length-1]) < latest - 45*864e5) return;          // not playing lately
+    const last = log.slice(-10), avg = last.reduce((a,x)=>a+x.rtg,0)/last.length;
+    const career = log.reduce((a,x)=>a+x.rtg,0)/log.length;
+    out.push({p, log, last, avg, career, d:avg-career});
+  });
+  return out;
+}
+function formTable(rows, title){
+  return `<div class="trk-col"><h3 class="rec-group">${title}</h3>
+    <div class="tablewrap"><table class="data trk-table"><thead><tr><th class="no-sort rankcol">#</th><th class="no-sort">Player</th>
+      <th class="no-sort" title="Average rating over their last 10 maps">Last 10</th><th class="no-sort" title="Average rating over every recorded map">Career</th><th class="no-sort">Diff</th><th class="no-sort trk-hide">Last 10 maps</th></tr></thead>
+    <tbody>${rows.map((r,i)=>`<tr><td class="rankcol">${i+1}</td><td class="name-cell">${playerCellMini(r.p)}</td>
+      <td class="mono" style="color:${rtgColor(r.avg)}">${r.avg.toFixed(2)}</td><td class="mono muted">${r.career.toFixed(2)}</td>
+      <td class="mono"><span class="trk-d ${deltaCls(r.d)}">${sgn(r.d,2)}</span></td><td class="trk-hide">${formDots(r.last)}</td></tr>`).join("")}</tbody></table></div></div>`;
+}
+function moversHtml(){
+  const wins = [[7,"7 days"],[30,"30 days"],[90,"90 days"],[365,"1 year"]];
+  const rows = moversRows(_trkWin);
+  const up = rows.filter(r=>r.d>0).sort((a,b)=>b.d-a.d).slice(0,15), down = rows.filter(r=>r.d<0).sort((a,b)=>a.d-b.d).slice(0,15);
+  const fr = formRows();
+  const hot = [...fr].sort((a,b)=>b.d-a.d).slice(0,10).filter(r=>r.d>0), cold = [...fr].sort((a,b)=>a.d-b.d).slice(0,10).filter(r=>r.d<0);
+  return `<p class="trk-intro muted">Who's climbing and who's sliding on the Rating Points ladder, and who's playing above or below their usual level.</p>
+    <div class="tabs" style="align-items:center"><span class="muted" style="font-size:12px;margin-right:4px">Rating Points change over the last</span>
+      ${wins.map(([d,l])=>`<button data-trkwin="${d}" class="${d===_trkWin?'active':''}">${l}</button>`).join("")}</div>
+    <div class="trk-two">${moversTable(up, "▲ Biggest risers")}${moversTable(down, "▼ Biggest fallers")}</div>
+    <h2 class="section-title" style="margin-top:26px"><span class="accent-bar"></span>Form <span class="muted" style="font-size:11px">last 10 maps against their own career average · players with 20+ maps who've played in the last 45 days</span></h2>
+    <div class="trk-two trk-stack">${formTable(hot, "🔥 Hot")}${formTable(cold, "🧊 Cold")}</div>`;
+}
+
+// ----- Upsets & how good the pre-match chances are -----
+let _upsAll = null;
+function oddsMatches(){            // every played match with a pre-match chance, newest first
+  if(_upsAll) return _upsAll;
+  const out = [];
+  (DATA.tournaments||[]).forEach(tr=>eventMatches(tr).forEach(({m, ref, stage, round})=>{
+    if(m.odds==null || (m.w!==1 && m.w!==2) || !m.a || !m.b || m.a==="(bye)" || m.b==="(bye)") return;
+    const day = m.ts ? tsDay(m.ts) : (tr.date||'');
+    const win = m.w===1 ? m.odds : 1-m.odds;
+    out.push({tr, m, ref, stage, round, day, year:day.slice(0,4), win, fav:Math.max(m.odds, 1-m.odds), favWon: m.odds===0.5 ? null : win>0.5,
+      t: m.ts ? m.ts*1000 : SGT_DAY(tr.date)});
+  }));
+  out.sort((a,b)=>b.t-a.t);
+  return _upsAll = out;
+}
+function barChartSvg(groups, opts){
+  // groups: [{label, v (0-1), mark (0-1, optional), n, tip}]: vertical bars from 0 to 100%, recessive grid, a 50% line
+  const W = 640, H = 244, L = 40, R = 10, T = 26, B = 44, ph = H-T-B, gw = (W-L-R)/groups.length, bw = Math.min(46, gw*0.5);
+  const y = v => T + ph*(1-v);
+  const grid = [0, .25, .5, .75, 1].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" class="${v===.5?'ch-ref':'ch-grid'}"/>
+    <text x="${L-6}" y="${y(v)+4}" class="ch-ax" text-anchor="end">${Math.round(v*100)}%</text>`).join("");
+  const bars = groups.map((g,i)=>{
+    const cx = L + gw*(i+.5), x = cx-bw/2, top = y(g.v), h = Math.max(0, y(0)-top), r = Math.min(4, h);
+    const bar = h>0 ? `<path d="M${x},${y(0)} V${top+r} Q${x},${top} ${x+r},${top} H${x+bw-r} Q${x+bw},${top} ${x+bw},${top+r} V${y(0)} Z" class="ch-bar"/>` : '';
+    const mark = g.mark!=null ? `<line x1="${x-6}" x2="${x+bw+6}" y1="${y(g.mark)}" y2="${y(g.mark)}" class="ch-mark"/>` : '';
+    return `<g data-tip="${esc(g.tip)}"><rect x="${cx-gw/2}" y="${T}" width="${gw}" height="${ph+B}" fill="transparent"/>${bar}${mark}
+      <text x="${cx}" y="${Math.min(top, g.mark!=null?y(g.mark):top)-7}" class="ch-val" text-anchor="middle">${Math.round(g.v*100)}%</text>
+      <text x="${cx}" y="${H-B+17}" class="ch-ax" text-anchor="middle">${esc(g.label)}</text>
+      <text x="${cx}" y="${H-B+32}" class="ch-ax ch-n" text-anchor="middle">${g.n} match${g.n===1?'':'es'}</text></g>`;
+  }).join("");
+  return `<svg class="ch-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opts.label)}">${grid}${bars}</svg>`;
+}
+function upsetsHtml(){
+  const all = oddsMatches(), dec = all.filter(x=>x.favWon!=null);
+  const rate = a => a.length ? a.filter(x=>x.favWon).length/a.length : 0;
+  const yr = String(new Date().getFullYear()), thisYr = dec.filter(x=>x.year===yr);
+  const ups = all.filter(x=>x.win<0.4);
+  const biggest = [...all].sort((a,b)=>a.win-b.win)[0];
+  const tile = (big, lbl, sub) => `<div class="trk-tile"><div class="big">${big}</div><div class="lbl">${lbl}</div>${sub?`<div class="sub">${sub}</div>`:''}</div>`;
+  // the chances, grouped: does a 60% favourite really win about 60% of the time?
+  const B = [[.5,.55,"50–55%"],[.55,.6,"55–60%"],[.6,.65,"60–65%"],[.65,.7,"65–70%"],[.7,1.01,"70%+"]];
+  const cal = B.map(([lo,hi,label])=>{ const a = dec.filter(x=>x.fav>lo-1e-9 && x.fav<hi); if(!a.length) return null;
+    const exp = a.reduce((s,x)=>s+x.fav,0)/a.length, act = rate(a);
+    return {label, v:act, mark:exp, n:a.length, tip:`Favourite given ${label}\nWon ${Math.round(act*100)}% of ${a.length} matches\nThe chances said ${Math.round(exp*100)}% on average`}; }).filter(Boolean);
+  const years = [...new Set(dec.map(x=>x.year))].sort();
+  const byYear = years.map(y=>{ const a = dec.filter(x=>x.year===y), act = rate(a), exp = a.reduce((s,x)=>s+x.fav,0)/a.length;
+    return {label:y, v:act, mark:exp, n:a.length, tip:`${y}\nFavourites won ${Math.round(act*100)}% of ${a.length} matches\nThe chances said ${Math.round(exp*100)}% on average`}; });
+  const listYears = ["all", ...[...new Set(all.map(x=>x.year))].sort().reverse()];
+  const list = all.filter(x=>x.win<0.5 && (_upYear==="all" || x.year===_upYear)).sort((a,b)=>a.win-b.win || b.t-a.t).slice(0,30);
+  const side = (name, slug, win) => { const tm = slug?teamBySlug(slug):null;
+    return `<span class="team-inline ${win?'rwin':''}">${tm&&tm.logo?`<img src="${esc(tm.logo)}" alt="">`:''}<span>${slug?`<a href="#/team/${slug}">${esc(name)}</a>`:esc(name)}</span></span>`; };
+  const legend = `<div class="ch-legend"><span><i class="lg-bar"></i>How often the favourite won</span><span><i class="lg-mark"></i>What the chances said (average)</span></div>`;
+  return `<p class="trk-intro muted">Every match since 2020 has a pre-match win chance from the two line-ups' Rating Points. Here's how often it was right, and the biggest times it wasn't.</p>
+    <div class="trk-tiles">
+      ${tile(Math.round(rate(dec)*100)+'%', 'Favourites won', `${dec.length} matches since 2020`)}
+      ${thisYr.length?tile(Math.round(rate(thisYr)*100)+'%', `Favourites won in ${yr}`, `${thisYr.length} matches`):''}
+      ${tile(ups.length, 'Upsets', `the winner had under 40% · ${Math.round(ups.length/all.length*100)}% of matches`)}
+      ${biggest?tile(Math.round(biggest.win*100)+'%', 'Biggest upset', `${esc(biggest.m.w===1?biggest.m.a:biggest.m.b)} over ${esc(biggest.m.w===1?biggest.m.b:biggest.m.a)}, ${esc(biggest.year)}`):''}
+    </div>
+    <div class="trk-two">
+      <div class="trk-col"><h3 class="rec-group">Do the chances hold up?</h3>${legend}${barChartSvg(cal, {label:"Favourite win rate by pre-match chance"})}
+        <div class="hc-note">Matches grouped by the favourite's pre-match chance. When the bar meets its line, the chances were spot on.</div></div>
+      <div class="trk-col"><h3 class="rec-group">Favourites by year</h3>${legend}${barChartSvg(byYear, {label:"Favourite win rate by year"})}
+        <div class="hc-note">From 16 Dec 2026 favourites gain fewer points and underdogs lose fewer (<a href="#/article/rating-points-explained-favourites-gain-less-underdogs-lose-less" style="color:var(--link)">how Rating Points work</a>), so the ladder should stay closer from 2027.</div></div>
+    </div>
+    <h2 class="section-title" style="margin-top:26px"><span class="accent-bar"></span>Biggest upsets</h2>
+    <div class="tabs">${listYears.map(y=>`<button data-upyear="${y}" class="${y===_upYear?'active':''}">${y==="all"?"All-time":y}</button>`).join("")}</div>
+    <div class="tablewrap"><table class="data results-table trk-ups"><thead><tr><th class="no-sort">Date</th><th class="no-sort" style="text-align:right">Winner</th><th class="no-sort"></th><th class="no-sort">Beat</th>
+      <th class="no-sort" title="The winner's pre-match chance">Chance</th><th class="no-sort trk-hide">Event</th></tr></thead><tbody>
+    ${list.map(x=>{ const m=x.m, aw=m.w===1;
+      const href = x.ref ? `#/match/${x.tr.slug}/${x.ref}` : `#/tournament/${x.tr.slug}`;
+      return `<tr class="trk-row" data-href="${href}"><td class="mono muted">${fmtDate(x.day)}</td>
+        <td style="text-align:right">${side(aw?m.a:m.b, aw?m.aTeam:m.bTeam, true)}</td>
+        <td class="mono rscore">${aw?m.sa:m.sb} <span class="muted">:</span> ${aw?m.sb:m.sa}</td>
+        <td>${side(aw?m.b:m.a, aw?m.bTeam:m.aTeam, false)}</td>
+        <td class="mono"><b class="trk-chance">${Math.round(x.win*100)}%</b></td>
+        <td class="name-cell trk-hide"><a href="${href}" class="muted" style="font-size:12px">${esc(x.tr.name)}${x.round?' · '+esc(x.round):''}</a></td></tr>`; }).join("")
+      || '<tr><td colspan="6" class="muted">No upsets that year.</td></tr>'}</tbody></table></div>`;
+}
+
+// ----- Best duos: two players on the same team, every recorded map they played together -----
+let _duos = null;
+function duoStats(){
+  if(_duos) return _duos;
+  const pair = {}, one = {};
+  (DATA.tournaments||[]).filter(tr=>tr.playerStats!==false&&!shortMaps(tr)).forEach(tr=>{
+    eventMatches(tr).forEach(({m})=>{
+      if(!m.stats || !m.stats.maps) return;
+      m.stats.maps.forEach(mp=>{
+        const tot=(mp.scoreA||0)+(mp.scoreB||0); if(!tot || mp.scoreA===mp.scoreB) return;
+        const sides = {a:[], b:[]};
+        (mp.players||[]).forEach(pl=>{ if(!pl.slug) return; const s = normKey(pl.team)===normKey(m.a) ? 'a' : 'b';
+          if(!sides[s].some(x=>x.slug===pl.slug)) sides[s].push({slug:pl.slug, rtg:matchRating(pl.k,pl.a,pl.d,pl.score,tot)}); });
+        ['a','b'].forEach(s=>{
+          const won = s==='a' ? mp.scoreA>mp.scoreB : mp.scoreB>mp.scoreA, ps = sides[s];
+          ps.forEach(x=>{ const o = one[x.slug] = one[x.slug] || {maps:0, w:0}; o.maps++; if(won) o.w++; });
+          for(let i=0;i<ps.length;i++) for(let j=i+1;j<ps.length;j++){
+            const [x,y] = ps[i].slug<ps[j].slug ? [ps[i],ps[j]] : [ps[j],ps[i]];
+            const d = pair[x.slug+'|'+y.slug] = pair[x.slug+'|'+y.slug] || {a:x.slug, b:y.slug, maps:0, w:0, rtg:0, last:''};
+            d.maps++; if(won) d.w++; d.rtg += (x.rtg+y.rtg)/2; if((tr.date||'')>d.last) d.last = tr.date||'';
+          }
+        });
+      });
+    });
+  });
+  const list = Object.values(pair).map(d=>{
+    const A = one[d.a], B = one[d.b], am = A.maps+B.maps-2*d.maps, aw = A.w+B.w-2*d.w;
+    return {...d, wr:d.w/d.maps, rtg:d.rtg/d.maps, apartMaps:am, apart: am ? aw/am : null};
+  });
+  return _duos = {list, one};
+}
+function duoPeople(d){ return [playerBySlug(d.a), playerBySlug(d.b)]; }
+function duosHtml(){
+  const sorts = [["lift","Better together"],["wr","Best win rate"],["rtg","Best rating"],["maps","Most maps"]];
+  let rows = duoStats().list.filter(d=>d.maps>=_duoMin);
+  if(_duoNow) rows = rows.filter(d=>{ const [x,y] = duoPeople(d); return x && y && x.team && x.team===y.team; });
+  if(_duoSort==="lift") rows = rows.filter(d=>d.apartMaps>=20);
+  const key = {maps:d=>d.maps, wr:d=>d.wr, lift:d=>d.wr-d.apart, rtg:d=>d.rtg}[_duoSort];
+  rows = rows.sort((x,y)=>key(y)-key(x) || y.maps-x.maps).slice(0,40);
+  return `<p class="trk-intro muted">Two players on the same team, over every recorded map they played together. <b>Better together</b>: how much more often they win together than each of them does without the other.</p>
+    <div class="tabs" style="align-items:center">${sorts.map(([k,l])=>`<button data-duosort="${k}" class="${k===_duoSort?'active':''}">${l}</button>`).join("")}
+      <label class="trk-opt">Min maps <select id="duo-min">${[10,25,50,100].map(n=>`<option value="${n}"${n===_duoMin?' selected':''}>${n}</option>`).join("")}</select></label>
+      <label class="trk-opt"><input type="checkbox" id="duo-now"${_duoNow?' checked':''}> Current teammates only</label></div>
+    <div class="tablewrap"><table class="data trk-table"><thead><tr><th class="no-sort rankcol">#</th><th class="no-sort">Duo</th><th class="no-sort trk-hide">Team now</th>
+      <th class="no-sort">Maps</th><th class="no-sort">W-L</th><th class="no-sort">Win %</th><th class="no-sort" title="How often they win together, against how often each wins without the other">Together vs apart</th>
+      <th class="no-sort trk-hide" title="The two players' average rating on their maps together">Rating</th></tr></thead><tbody>
+    ${rows.map((d,i)=>{ const [x,y] = duoPeople(d); if(!x||!y) return '';
+      const same = x.team && x.team===y.team ? teamByName(x.team) : null, lift = d.apart==null ? null : d.wr-d.apart;
+      return `<tr><td class="rankcol">${i+1}</td><td class="name-cell"><span class="trk-duo">${playerLink(x)}<span class="muted">&amp;</span>${playerLink(y)}</span></td>
+        <td class="trk-hide">${same?teamCell(same.name):'<span class="muted">—</span>'}</td>
+        <td class="mono">${d.maps}</td><td class="mono">${d.w}-${d.maps-d.w}</td><td class="mono">${Math.round(d.wr*100)}%</td>
+        <td class="mono">${lift==null||d.apartMaps<5?'<span class="muted">—</span>':`<span class="trk-d ${deltaCls(lift)}" data-tip="${esc(`Together: ${Math.round(d.wr*100)}% of ${d.maps} maps\nApart: ${Math.round(d.apart*100)}% of ${d.apartMaps} maps`)}">${sgn(Math.round(lift*100))} pts</span>`}</td>
+        <td class="mono trk-hide" style="color:${rtgColor(d.rtg)}">${d.rtg.toFixed(2)}</td></tr>`; }).join("")
+      || '<tr><td colspan="8" class="muted">No duos with that many maps.</td></tr>'}</tbody></table></div>`;
+}
+function playerDuosHtml(p){        // the player page: who they've played the most maps with
+  const mine = duoStats().list.filter(d=>(d.a===p.slug || d.b===p.slug) && d.maps>=3).sort((x,y)=>y.maps-x.maps).slice(0,6);
+  if(!mine.length) return '';
+  return `<h2 class="section-title" style="margin-top:18px"><span class="accent-bar"></span>Duos <span class="muted" style="font-size:11px">most maps together · <a href="#/trackers/duos" style="color:var(--link)">best duos</a></span></h2>
+    <div class="tablewrap"><table class="data trk-table"><thead><tr><th class="no-sort">With</th><th class="no-sort">Maps</th><th class="no-sort">W-L</th><th class="no-sort">Win %</th></tr></thead><tbody>
+    ${mine.map(d=>{ const o = playerBySlug(d.a===p.slug ? d.b : d.a); if(!o) return '';
+      return `<tr><td class="name-cell">${playerCellMini(o)}</td><td class="mono">${d.maps}</td><td class="mono">${d.w}-${d.maps-d.w}</td><td class="mono">${Math.round(d.wr*100)}%</td></tr>`; }).join("")}
+    </tbody></table></div>`;
+}
+
+// =============== Map meta over time (the Maps page) ===============
+let _mmView = "pick";
+function heatCell(v, max, tip){
+  const a = max>0 ? 0.08 + 0.8*(v/max) : 0.08;
+  return `<td class="mm-cell" style="background:rgba(56,214,255,${a.toFixed(3)});color:${a>0.5?'#0b1120':'var(--text)'}" data-tip="${esc(tip)}">${v>=0.005?Math.round(v*100)+'%':v>0?'<1%':'–'}</td>`;
+}
+function heatLegend(max){
+  return `<div class="mm-legend"><span>0%</span><i></i><span>${Math.round(max*100)}%</span></div>`;
+}
+function mapMetaHtml(){
+  const byYear = {}, maps = new Set(), vetoEv = [];
+  (DATA.tournaments||[]).filter(tr=>tr.playerStats!==false&&!shortMaps(tr)).forEach(tr=>{
+    let ev = null;
+    eventMatches(tr).forEach(({m})=>{
+      if(!m.stats) return;
+      ((m.stats.maps)||[]).forEach(mp=>{ const n=(mp.map||'').trim(); if(!n) return; maps.add(n);
+        const y = (m.ts ? tsDay(m.ts) : (tr.date||'')).slice(0,4);
+        const e = byYear[y] = byYear[y] || {tot:0}; e.tot++; e[n] = (e[n]||0)+1; });
+      const st = m.stats.veto && m.stats.veto.steps; if(!st || !st.length) return;
+      ev = ev || {name:tr.name, slug:tr.slug, date:tr.date||'', n:0, pick:{}, ban:{}, decider:{}};
+      ev.n++;
+      st.forEach(s=>{ if(ev[s.action] && s.map){ ev[s.action][s.map] = (ev[s.action][s.map]||0)+1; maps.add(s.map); } });
+    });
+    if(ev) vetoEv.push(ev);
+  });
+  const years = Object.keys(byYear).sort();
+  if(!years.length) return '';
+  const total = n => years.reduce((s,y)=>s+(byYear[y][n]||0),0);
+  const mapList = [...maps].sort((a,b)=>total(b)-total(a) || a.localeCompare(b));
+  // played: each map's share of that year's maps
+  let pmax = 0; years.forEach(y=>mapList.forEach(n=>{ pmax = Math.max(pmax, (byYear[y][n]||0)/byYear[y].tot); }));
+  const played = `<div class="tablewrap"><table class="data mm-table"><thead><tr><th class="no-sort">Map</th>${years.map(y=>`<th class="no-sort">${y}</th>`).join("")}</tr></thead><tbody>
+    ${mapList.filter(n=>total(n)>0).map(n=>`<tr><td class="name-cell">${esc(n)}</td>${years.map(y=>{ const c=byYear[y][n]||0, v=c/byYear[y].tot;
+      return heatCell(v, pmax, `${n} in ${y}: ${c} of ${byYear[y].tot} maps (${Math.round(v*100)}%)`); }).join("")}</tr>`).join("")}</tbody></table></div>${heatLegend(pmax)}`;
+  // the veto, event by event (recorded since the BPL Bots map veto, Legends Stage 2026)
+  vetoEv.sort((a,b)=>a.date.localeCompare(b.date));
+  const V = {pick:["Picked","picked by a team"], ban:["Banned","banned"], decider:["Decider","left over as the decider"]};
+  let vmax = 0; vetoEv.forEach(e=>mapList.forEach(n=>{ vmax = Math.max(vmax, (e[_mmView][n]||0)/e.n); }));
+  const short = s => s.replace(/^BPL |^Bot Pro League /,'').replace(/ 20\d\d$/,'').replace(/ Invitational( I+)?$/,'').replace(/ Stage$/,'');
+  const veto = vetoEv.length ? `<h3 class="rec-group" style="margin-top:22px">The veto, event by event</h3>
+    <div class="tabs" id="mm-tabs">${Object.entries(V).map(([k,[l]])=>`<button data-mm="${k}" class="${k===_mmView?'active':''}">${l}</button>`).join("")}</div>
+    <div class="tablewrap"><table class="data mm-table"><thead><tr><th class="no-sort">Map</th>${vetoEv.map(e=>`<th class="no-sort mm-ev"><a href="#/tournament/${e.slug}" title="${esc(e.name)}">${esc(short(e.name))}</a></th>`).join("")}</tr></thead><tbody>
+    ${mapList.filter(n=>vetoEv.some(e=>e.pick[n]||e.ban[n]||e.decider[n])).map(n=>`<tr><td class="name-cell">${esc(n)}</td>${vetoEv.map(e=>{ const c=e[_mmView][n]||0, v=c/e.n;
+      return heatCell(v, vmax, `${n} at ${e.name}: ${V[_mmView][1]} in ${c} of ${e.n} matches (${Math.round(v*100)}%)`); }).join("")}</tr>`).join("")}</tbody></table></div>
+    ${heatLegend(vmax)}<div class="hc-note">Share of each event's matches where the map was ${V[_mmView][1]}. The veto is recorded from Legends Stage 2026 on.</div>` : '';
+  return `<h3 class="rec-group" style="margin-top:24px">Map meta over time</h3>
+    <div class="hc-note" style="margin:-4px 0 10px">Each map's share of the maps played that year.</div>${played}${veto}`;
+}
+function setupMapMeta(){
+  setupChartTip();
+  const box = document.getElementById("map-meta"); if(!box) return;
+  box.querySelectorAll("[data-mm]").forEach(b=>b.onclick=()=>{ _mmView=b.dataset.mm; box.innerHTML=mapMetaHtml(); setupMapMeta(); });
+}
+
+// =============== Skins Locker (#/skins, #/skins/<player>) ===============
+let _skinCatP = null;
+function loadSkinCatalog(){
+  return _skinCatP = _skinCatP || fetch("skin_catalog.json?v="+encodeURIComponent(DATA.builtAt||"")).then(r=>{ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+    .catch(e=>{ _skinCatP = null; throw e; });
+}
+let skinsQ = "", skinsSort = "rich", skinsShown = 60;
+const skinImg = (url, size) => url ? url + "/" + size : null;
+function skinItemHtml(it, big){
+  if(!it) return '';
+  const col = it.knife && it.paint ? '#e4ae39' : SKIN_RARITY[it.rarity] || 'var(--border2)';
+  const name = it.knife ? '★ '+it.weapon : it.weapon;
+  const finish = it.paint ? it.finish : (it.knife ? 'Vanilla' : 'No skin');
+  const tags = [it.stattrak?'<span class="sk-tag st">StatTrak™</span>':'', it.chosen?'<span class="sk-tag pick" title="Picked by hand, not rolled">Picked</span>':''].join("");
+  const img = skinImg(it.img, big ? "512fx384f" : "256fx192f");
+  return `<div class="sk-item${big?' big':''}" style="--rc:${col}">
+    <div class="sk-pic">${img?`<img src="${esc(img)}" alt="${esc(name+' | '+finish)}" loading="lazy">`:`<span class="sk-none">${esc(it.knife?'★':'—')}</span>`}</div>
+    <div class="sk-body"><div class="sk-w">${esc(name)}</div><div class="sk-f">${esc(finish)}</div>
+      <div class="sk-meta">${it.wear!=null?`<span title="Float ${it.wear.toFixed(4)}">${esc(skinWearName(it.wear))} · ${it.wear.toFixed(3)}</span>`:''}${it.pattern!=null?`<span>Pattern ${it.pattern}</span>`:''}
+        ${it.rarity && !it.knife?`<span>${esc(SKIN_RARITY_NAME[it.rarity]||'')}</span>`:''}${tags}</div></div></div>`;
+}
+function renderSkins(arg){
+  app.innerHTML = `<div class="loading">Opening the locker…</div>`;
+  loadSkinCatalog().then(cat=>{
+    if(parseHash().route!=="skins") return;              // they've moved on
+    if(arg) drawSkinPlayer(cat, arg); else drawSkinList(cat);
+  }).catch(e=>{ app.innerHTML = `<div class="notice"><h2>Couldn't open the locker</h2><p class="muted">${esc(e.message)}</p></div>`; });
+}
+function drawSkinList(cat){
+  let list = (DATA.players.pro||[]).filter(p=>p.slug);
+  const q = skinsQ.toLowerCase();
+  if(q) list = list.filter(p=>(p.name||"").toLowerCase().includes(q) || (p.team||"").toLowerCase().includes(q));
+  const rows = list.map(p=>({p, L:skinLoadout(cat, p)}));
+  if(skinsSort==="rich") rows.sort((a,b)=>(b.p.earnings||0)-(a.p.earnings||0) || a.p.name.localeCompare(b.p.name));
+  else if(skinsSort==="name") rows.sort((a,b)=>a.p.name.localeCompare(b.p.name));
+  else rows.sort((a,b)=>(a.p.team||"~").localeCompare(b.p.team||"~") || a.p.name.localeCompare(b.p.name));
+  const shown = rows.slice(0, skinsShown);
+  const thumb = it => { const u = skinImg(it && it.img, "128fx96f");
+    return u ? `<img src="${esc(u)}" alt="${esc(it.weapon+' | '+it.finish)}" title="${esc(it.weapon+' | '+it.finish)}" loading="lazy">` : `<span class="sk-none" title="${esc((it?it.weapon:'')+': no skin')}">—</span>`; };
+  app.innerHTML = `<h2 class="section-title"><span class="accent-bar"></span>Skins Locker <span class="muted" style="font-size:11px">${rows.length} bots</span></h2>
+    <p class="trk-intro muted">What every BPL bot carries into its matches. The more prize money a player has won, the pricier the knife and skins (and the cleaner the floats); a few are picked by hand. The set follows the player, not the team.</p>
+    <div class="tabs" style="align-items:center">
+      ${[["rich","Richest first"],["name","A–Z"],["team","By team"]].map(([k,l])=>`<button data-sks="${k}" class="${k===skinsSort?'active':''}">${l}</button>`).join("")}
+      <input id="skins-q" class="rq" type="text" placeholder="Find a player or team…" value="${esc(skinsQ)}">
+    </div>
+    <div class="sk-grid">${shown.map(({p, L})=>{ const k = L.knife, t = p.team ? teamByName(p.team) : null;
+      return `<a class="sk-card" href="#/skins/${p.slug}" style="--rc:${k.paint?'#e4ae39':'var(--border2)'}">
+        <div class="sk-pic">${k.img?`<img src="${esc(skinImg(k.img,"256fx192f"))}" alt="${esc(k.weapon+' | '+k.finish)}" loading="lazy">`:'<span class="sk-none">★</span>'}</div>
+        <div class="sk-card-b"><b>${flag(p.iso)}${esc(p.name)}</b><span class="muted">${esc(t?t.name:(p.team||'Teamless'))}</span>
+          <span class="sk-f">★ ${esc(k.weapon)}${k.paint?' | '+esc(k.finish):''}</span>
+          <span class="sk-thumbs">${thumb(L.guns[7])}${thumb(L.guns[60])}${thumb(L.guns[9])}</span></div></a>`; }).join("")}</div>
+    ${shown.length<rows.length?`<div style="text-align:center;margin-top:14px"><button id="skins-more" class="loadmore">Show more (${rows.length-shown.length} left)</button></div>`:''}`;
+  app.querySelectorAll("[data-sks]").forEach(b=>b.onclick=()=>{ skinsSort=b.dataset.sks; skinsShown=60; drawSkinList(cat); });
+  const qi = $("#skins-q"); if(qi) qi.oninput=()=>{ skinsQ=qi.value.trim(); skinsShown=60; drawSkinList(cat);
+    setTimeout(()=>{ const e=$("#skins-q"); if(e){ e.focus(); e.setSelectionRange(e.value.length, e.value.length); } },0); };
+  const mb = $("#skins-more"); if(mb) mb.onclick=()=>{ skinsShown+=60; drawSkinList(cat); };
+}
+function drawSkinPlayer(cat, slug){
+  const p = playerBySlug(slug);
+  if(!p || p.human){ app.innerHTML = notFound("Player"); return; }
+  const L = skinLoadout(cat, p), t = p.team ? teamByName(p.team) : null;
+  const main = SKIN_MAIN.map(d=>L.guns[d]).filter(Boolean);
+  const rest = Object.values(L.guns).filter(it=>it && !SKIN_MAIN.includes(it.def)).sort((a,b)=>a.weapon.localeCompare(b.weapon));
+  app.innerHTML = `<div class="crumb"><a href="#/skins">Skins</a><span class="sep">/</span>${esc(p.name)}</div>
+    <div class="profile-head">${bigAvatar(p)}<div class="ph-main"><h1>${flag(p.iso)}${esc(p.name)}</h1>
+      <div class="ph-sub">${t?`<a href="#/team/${t.slug}" style="color:var(--link)">${esc(t.name)}</a> · `:''}<a href="#/player/${p.slug}" style="color:var(--link)">Player profile</a></div></div>
+      <div class="ph-rank"><div class="big">${fmtUSD(p.earnings||0)}</div><div class="lbl">Earnings</div></div>
+      <div class="ph-rank" title="Their prize money against every BPL player's: it sets how pricey their skins are"><div class="big">${L.wealth}%</div><div class="lbl">Richer than</div></div></div>
+    <div class="sk-knife">${skinItemHtml(L.knife, true)}</div>
+    <h3 class="rec-group" style="margin-top:20px">Main guns</h3>
+    <div class="sk-items">${main.map(it=>skinItemHtml(it)).join("")}</div>
+    <h3 class="rec-group" style="margin-top:20px">Every other gun</h3>
+    <div class="sk-items">${rest.map(it=>skinItemHtml(it)).join("")}</div>
+    <div class="hc-note" style="margin-top:14px">The same set every match, from their name and prize money: it only changes when their earnings rank moves enough to tip an item into another price range. Pictures: Steam.</div>`;
+}
+
 // ---------- boot ----------
 async function loadData(tries){          // the local server can reset the big data.json; retry transient failures
   tries = tries || 5;
@@ -6336,6 +7026,7 @@ function setupNav(){
   });
   menu.addEventListener("click", e=>{ if(e.target.closest("a")) close(); });   // close after picking a link
   window.addEventListener("hashchange", close);                                 // and on any route change
+  window.addEventListener("hashchange", ()=>{ const a=document.activeElement; if(a && a.closest && a.closest(".mainnav")) a.blur(); });   // shut a dropdown opened by focus
 }
 // ================= FANTASY BPL =================
 // Per event, HLTV-style: pick 5 players from the teams attending, under a $1,000,000 budget, max 2 from one
@@ -7090,6 +7781,7 @@ function renderPromo(){
     </div>`;
 }
 
+buildNav();                      // the menu draws before the (big) data.json arrives
 loadData().then(async d=>{
   DATA = d;
   try{ _adminOn = ((await (await fetch("/api/state")).json()).admin === true); }catch(e){ _adminOn = false; }

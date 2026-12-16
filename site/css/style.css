@@ -64,8 +64,6 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;letter-spacing:.4px;
 .search-results a:last-child{border-bottom:0}
 .search-results a:hover{background:var(--panel2)}
 .search-results .sr-type{margin-left:auto;font-size:11px;color:var(--muted2);text-transform:uppercase}
-/* Just above the collapsed menu (1391-1480px wide) the full menu + search didn't quite fit: a bit tighter there */
-@media(min-width:1391px) and (max-width:1480px){.mainnav a{padding:8px 5px}.search input{width:118px}}
 
 /* ---- responsive nav (hamburger) ---- */
 .nav-collapse{display:contents}
@@ -74,7 +72,7 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;letter-spacing:.4px;
 .navtoggle[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
 .navtoggle[aria-expanded="true"] span:nth-child(2){opacity:0}
 .navtoggle[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-@media(max-width:1390px){
+@media(max-width:1000px){
   .navtoggle{display:flex}
   .nav-collapse{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;
     background:var(--panel);border-bottom:1px solid var(--border);padding:10px 14px 14px;gap:10px;
@@ -1629,3 +1627,139 @@ tr:has(.gc-out) .name-cell{opacity:.75}
 .profile-head .avatar.ph-ini,.profile-head .avatar.ph-photo{width:88px;height:88px;border-radius:14px;flex-shrink:0;position:relative;z-index:1}
 .profile-head .avatar.ph-ini{display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--border);font-family:'Chakra Petch';font-weight:700;color:var(--muted);font-size:34px}
 .profile-head .avatar.ph-photo{display:block;object-fit:cover;background:var(--panel2);box-shadow:0 0 0 1px var(--border)}
+/* ================= 17 Dec 2026: grouped menu, follows, Trackers, map meta, Skins Locker ================= */
+/* ---- the menu's dropdowns: open on hover (or keyboard focus); the phone menu lists them open ---- */
+.mainnav{align-items:center}
+.navgrp{position:relative}
+.navcaret{font-size:9px;margin-left:4px;opacity:.6;display:inline-block;transform:translateY(-1px)}
+.navdrop{display:none;position:absolute;top:100%;left:0;min-width:190px;padding:6px;background:var(--panel);border:1px solid var(--border);border-radius:10px;box-shadow:0 16px 32px rgba(0,0,0,.5);z-index:60}
+.navgrp:hover .navdrop,.navgrp:focus-within .navdrop{display:block}
+.navgrp.shut .navdrop{display:none}
+.mainnav .navdrop a{display:block;text-transform:none;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;letter-spacing:0;padding:8px 10px;border-radius:6px;color:var(--muted)}
+.mainnav .navdrop a:hover{background:rgba(255,255,255,.05);color:var(--text)}
+.mainnav .navdrop a.active{color:var(--text);background:rgba(255,106,61,.10)}
+.mainnav .navdrop a.active::after{display:none}
+@media(max-width:1000px){
+  .mainnav{align-items:stretch}
+  .navgrp{width:100%}
+  .navcaret{display:none}
+  .navdrop,.navgrp.shut .navdrop{display:grid;position:static;grid-template-columns:1fr 1fr;gap:2px;min-width:0;padding:0 0 6px 12px;background:none;border:0;box-shadow:none}
+  .mainnav .navdrop a{font-size:14px;padding:8px 10px}
+}
+
+/* ---- tabs that are pages (Matches / Results, the Trackers): underlined, unlike the filter buttons ---- */
+.page-tabs{gap:2px;border-bottom:1px solid var(--border);margin:-2px 0 18px}
+.page-tabs a{color:var(--muted);padding:8px 14px;margin-bottom:-1px;border-bottom:2px solid transparent;font-family:'Chakra Petch';font-weight:600;font-size:14px;letter-spacing:.5px;transition:.15s}
+.page-tabs a:hover{color:var(--text)}
+.page-tabs a.active{color:var(--text);border-bottom-color:var(--accent)}
+
+/* ---- follow a team or player; the Following feed on Home ---- */
+.ph-follow{margin-top:10px}
+.follow-btn{background:var(--panel);border:1px solid var(--border2);color:var(--text);padding:5px 12px;border-radius:7px;font-family:var(--font-display);font-weight:600;font-size:13px;letter-spacing:.3px;cursor:pointer;transition:.15s}
+.follow-btn:hover{border-color:var(--accent)}
+.follow-btn.on{background:rgba(255,176,61,.12);border-color:#ffb03d;color:#ffd27a}
+.follow-feed{margin-bottom:24px}
+.fw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.fw-card{position:relative;background:linear-gradient(180deg,var(--panel-top),var(--panel));border:1px solid var(--border);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.fw-x{position:absolute;top:6px;right:8px;background:none;border:0;color:var(--muted2);font-size:18px;line-height:1;cursor:pointer;padding:2px 5px;border-radius:5px}
+.fw-x:hover{color:var(--text);background:rgba(255,255,255,.06)}
+.fw-head{display:flex;align-items:center;gap:10px;padding-right:20px;min-width:0}
+.fw-head img:not(.flag),.fw-head .avatar,.fw-noimg{width:38px;height:38px;flex:0 0 38px;border-radius:8px;object-fit:contain}
+.fw-head .avatar{background:var(--accent-grad);display:flex;align-items:center;justify-content:center;font-family:'Chakra Petch';font-weight:700;color:#0b1120;object-fit:cover}
+.fw-noimg{background:var(--chip)}
+.fw-head b{display:block;font-family:var(--font-display);font-size:15px;line-height:1.2}
+.fw-head:hover b{color:var(--link)}
+.fw-sub{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.fw-line{display:flex;gap:10px;font-size:13px;align-items:baseline;min-width:0}
+.fw-k{flex:0 0 42px;font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted2)}
+.fw-v{min-width:0}
+a.fw-line:hover .fw-v{color:var(--link)}
+.fw-line .form-dots{flex-wrap:wrap}
+.fw-res{display:inline-block;min-width:18px;text-align:center;border-radius:4px;font-size:11px;padding:0 4px}
+.fw-res.w{background:rgba(46,230,166,.15);color:var(--good)}
+.fw-res.l{background:rgba(255,61,100,.15);color:var(--accent2)}
+
+/* ---- Trackers: movers, form, upsets, duos ---- */
+.trk-intro{margin:-4px 0 14px;max-width:780px}
+.trk-two{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media(min-width:1200px){.trk-two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.trk-two.trk-stack{grid-template-columns:minmax(0,1fr)}}
+.trk-col{min-width:0}
+.trk-table td,.trk-table th{white-space:nowrap}
+.trk-p{display:inline-flex;align-items:center}
+.trk-team{margin-left:7px;font-size:11px;color:var(--muted2)}
+.trk-team:hover{color:var(--text)}
+.trk-d{font-weight:600}
+.trk-d.up{color:var(--good)}
+.trk-d.down{color:var(--accent2)}
+.trk-new{font-size:9px;font-weight:700;letter-spacing:.5px;padding:1px 4px;border-radius:4px;background:rgba(56,214,255,.15);color:var(--cool);vertical-align:1px}
+.trk-spark{display:block}
+.trk-spark polyline{stroke:var(--muted)}
+td.up .trk-spark polyline{stroke:var(--good)}
+td.down .trk-spark polyline{stroke:var(--accent2)}
+.trk-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:20px}
+.trk-tile{background:linear-gradient(180deg,var(--panel-top),var(--panel));border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+.trk-tile .big{font-family:var(--font-display);font-size:28px;font-weight:700;line-height:1.1}
+.trk-tile .lbl{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-top:4px}
+.trk-tile .sub{font-size:12px;color:var(--muted2);margin-top:2px}
+.trk-chance{color:var(--cool)}
+.trk-row{cursor:pointer}
+.trk-row:hover td{background:rgba(255,255,255,.025)}
+.trk-duo{display:inline-flex;align-items:center;gap:8px}
+.trk-opt{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-left:8px;cursor:pointer}
+.trk-opt select{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:4px 6px;font:inherit}
+@media(max-width:640px){.trk-hide{display:none}.trk-opt{margin-left:0}}
+@media(max-width:480px){.trk-team{display:none}.trk-table td,.trk-table th{padding-left:7px;padding-right:7px}}
+
+/* ---- the charts: bars from 0, a recessive grid, a dashed 50% line, a hover box ---- */
+.ch-svg{width:100%;height:auto;display:block;background:linear-gradient(180deg,var(--panel-top),var(--panel));border:1px solid var(--border);border-radius:12px}
+.ch-grid{stroke:rgba(255,255,255,.06);stroke-width:1}
+.ch-ref{stroke:rgba(255,255,255,.22);stroke-width:1;stroke-dasharray:4 4}
+.ch-ax{fill:var(--muted);font-size:11px;font-family:'Inter',sans-serif}
+.ch-n{fill:var(--muted2);font-size:10px}
+.ch-val{fill:var(--text);font-size:11px;font-weight:600;font-family:'Inter',sans-serif}
+.ch-bar{fill:#38d6ff}
+.ch-mark{stroke:#eef2fa;stroke-width:2.5;stroke-linecap:round}
+.ch-svg g[data-tip]:hover .ch-bar{fill:#7fe5ff}
+.ch-legend{display:flex;gap:16px;font-size:12px;color:var(--muted);margin:0 0 8px;flex-wrap:wrap}
+.ch-legend i{display:inline-block;vertical-align:middle;margin-right:6px}
+.lg-bar{width:12px;height:12px;border-radius:3px;background:#38d6ff}
+.lg-mark{width:16px;height:3px;background:#eef2fa;border-radius:2px}
+.ch-tip{position:fixed;z-index:200;display:none;pointer-events:none;background:var(--panel2);border:1px solid var(--border2);border-radius:8px;padding:7px 10px;font-size:12px;line-height:1.45;white-space:pre-line;box-shadow:0 10px 24px rgba(0,0,0,.5);max-width:300px;color:var(--text)}
+
+/* ---- map meta over time: one-hue heat tables ---- */
+.mm-table th{text-align:center}
+.mm-table th:first-child{text-align:left}
+.mm-table td.mm-cell{text-align:center;font-variant-numeric:tabular-nums;font-size:12px;font-weight:600;min-width:58px;box-shadow:inset 2px 0 0 var(--panel)}
+.mm-ev a{color:var(--muted);font-size:11px}
+.mm-ev a:hover{color:var(--text)}
+.mm-legend{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);margin:8px 0 0}
+.mm-legend i{width:120px;height:8px;border-radius:4px;background:linear-gradient(90deg,rgba(56,214,255,.08),rgba(56,214,255,.88))}
+
+/* ---- Skins Locker ---- */
+.sk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.sk-card{display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel-top),var(--panel));border:1px solid var(--border);border-top:3px solid var(--rc);border-radius:12px;overflow:hidden;transition:.15s;min-width:0}
+.sk-card:hover{border-color:var(--border2);border-top-color:var(--rc);transform:translateY(-1px)}
+.sk-pic{aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 60%,rgba(255,255,255,.07),transparent 70%)}
+.sk-pic img{width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+.sk-none{font-size:28px;color:var(--muted2)}
+.sk-card-b{padding:8px 12px 12px;display:flex;flex-direction:column;gap:1px;min-width:0}
+.sk-card-b b{font-family:var(--font-display);font-size:15px}
+.sk-card-b .muted{font-size:12px}
+.sk-card .sk-f{font-size:12px;color:var(--text);opacity:.85;margin-top:3px}
+.sk-thumbs{display:flex;gap:6px;margin-top:8px}
+.sk-thumbs img,.sk-thumbs .sk-none{width:56px;height:42px;object-fit:contain;background:rgba(255,255,255,.035);border-radius:6px}
+.sk-thumbs .sk-none{display:flex;align-items:center;justify-content:center;font-size:14px}
+.sk-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.sk-item{display:flex;flex-direction:column;background:linear-gradient(180deg,var(--panel-top),var(--panel));border:1px solid var(--border);border-bottom:3px solid var(--rc);border-radius:12px;overflow:hidden;min-width:0}
+.sk-item.big{flex-direction:row;align-items:center;max-width:760px}
+.sk-item.big .sk-pic{flex:0 0 55%}
+.sk-body{padding:8px 12px 12px;min-width:0}
+.sk-w{font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.sk-item .sk-f{font-family:var(--font-display);font-size:16px;font-weight:600;color:var(--text);line-height:1.25}
+.sk-item.big .sk-f{font-size:26px}
+.sk-item.big .sk-body{padding:16px 18px}
+.sk-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.sk-tag{padding:1px 6px;border-radius:4px;font-weight:700;font-size:10px;letter-spacing:.4px;text-transform:uppercase}
+.sk-tag.st{background:rgba(255,138,61,.16);color:#ff9a5a}
+.sk-tag.pick{background:rgba(56,214,255,.15);color:var(--cool)}
+@media(max-width:620px){.sk-item.big{flex-direction:column}.sk-item.big .sk-pic{flex:none;width:100%}.sk-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
