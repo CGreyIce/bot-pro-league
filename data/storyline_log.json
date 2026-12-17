@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:vyphogrid:kills:1500",
-  "type": "milestone",
-  "ts": 1796672914,
-  "date": "2026-12-08",
-  "title": "Vyphogrid: 1500 career kills",
-  "text": "Vyphogrid reached 1500 career kills",
-  "link": "#/player/vyphogrid"
- },
- {
-  "id": "milestone:yarimell:maps:50",
-  "type": "milestone",
-  "ts": 1796675224,
-  "date": "2026-12-08",
-  "title": "Yarimell: 50 maps played",
-  "text": "Yarimell reached 50 maps played",
-  "link": "#/player/yarimell"
- },
- {
   "id": "milestone:mkakili:kills:1000",
   "type": "milestone",
   "ts": 1796682039,
@@ -1798,5 +1780,23 @@
   "title": "cwstalVT: 1000 career kills",
   "text": "cwstalVT reached 1000 career kills",
   "link": "#/player/cwstalvt"
+ },
+ {
+  "id": "milestone:sashimigoesbloop:kills:2500",
+  "type": "milestone",
+  "ts": 1797516775,
+  "date": "2026-12-17",
+  "title": "SashimiGoesBloop: 2500 career kills",
+  "text": "SashimiGoesBloop reached 2500 career kills",
+  "link": "#/player/sashimigoesbloop"
+ },
+ {
+  "id": "milestone:featbri:mvp:200",
+  "type": "milestone",
+  "ts": 1797516775,
+  "date": "2026-12-17",
+  "title": "FeatBri: 200 MVP rounds",
+  "text": "FeatBri reached 200 MVP rounds",
+  "link": "#/player/featbri"
  }
 ]
