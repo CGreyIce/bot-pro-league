@@ -399976,6 +399976,523 @@
      }
     ]
    }
+  },
+  "1-5": {
+   "maps": [
+    {
+     "map": "Anubis",
+     "scoreA": 16,
+     "scoreB": 14,
+     "players": [
+      {
+       "team": "Mirai Fates",
+       "name": "Soapbox_Danny",
+       "k": 24,
+       "a": 3,
+       "d": 26,
+       "mvp": 4,
+       "score": 65,
+       "dmg": 2705,
+       "ud": 0,
+       "hs": 21,
+       "fk": 6,
+       "fd": 4,
+       "tk": 3,
+       "k2": 7,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 23,
+       "rnd": 30
+      },
+      {
+       "team": "Mirai Fates",
+       "name": "tomomosalt",
+       "k": 27,
+       "a": 3,
+       "d": 20,
+       "mvp": 3,
+       "score": 65,
+       "dmg": 2750,
+       "ud": 0,
+       "hs": 20,
+       "fk": 2,
+       "fd": 1,
+       "tk": 7,
+       "k2": 3,
+       "k3": 2,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 25,
+       "rnd": 30
+      },
+      {
+       "team": "Mirai Fates",
+       "name": "HiguVT",
+       "k": 27,
+       "a": 1,
+       "d": 17,
+       "mvp": 6,
+       "score": 64,
+       "dmg": 2752,
+       "ud": 14,
+       "hs": 27,
+       "fk": 4,
+       "fd": 2,
+       "tk": 4,
+       "k2": 6,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 3,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 22,
+       "rnd": 30
+      },
+      {
+       "team": "Mirai Fates",
+       "name": "NattUnknown",
+       "k": 22,
+       "a": 4,
+       "d": 21,
+       "mvp": 2,
+       "score": 58,
+       "dmg": 2341,
+       "ud": 1,
+       "hs": 22,
+       "fk": 4,
+       "fd": 3,
+       "tk": 12,
+       "k2": 2,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 25,
+       "rnd": 30
+      },
+      {
+       "team": "Mirai Fates",
+       "name": "ZoAstro",
+       "k": 17,
+       "a": 1,
+       "d": 20,
+       "mvp": 1,
+       "score": 39,
+       "dmg": 1534,
+       "ud": 30,
+       "hs": 17,
+       "fk": 1,
+       "fd": 3,
+       "tk": 4,
+       "k2": 5,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 21,
+       "rnd": 30
+      },
+      {
+       "team": "Sampaguita",
+       "name": "anju_o",
+       "k": 26,
+       "a": 2,
+       "d": 25,
+       "mvp": 4,
+       "score": 63,
+       "dmg": 2724,
+       "ud": 0,
+       "hs": 25,
+       "fk": 7,
+       "fd": 2,
+       "tk": 7,
+       "k2": 3,
+       "k3": 2,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 21,
+       "rnd": 30
+      },
+      {
+       "team": "Sampaguita",
+       "name": "Vyphogrid",
+       "k": 19,
+       "a": 1,
+       "d": 24,
+       "mvp": 5,
+       "score": 61,
+       "dmg": 1910,
+       "ud": 0,
+       "hs": 17,
+       "fk": 1,
+       "fd": 7,
+       "tk": 7,
+       "k2": 2,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 30
+      },
+      {
+       "team": "Sampaguita",
+       "name": "SeaEmV",
+       "k": 26,
+       "a": 0,
+       "d": 23,
+       "mvp": 4,
+       "score": 58,
+       "dmg": 2476,
+       "ud": 49,
+       "hs": 24,
+       "fk": 1,
+       "fd": 2,
+       "tk": 9,
+       "k2": 5,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 21,
+       "rnd": 30
+      },
+      {
+       "team": "Sampaguita",
+       "name": "Juno Umezono",
+       "k": 20,
+       "a": 3,
+       "d": 23,
+       "mvp": 1,
+       "score": 45,
+       "dmg": 2271,
+       "ud": 0,
+       "hs": 19,
+       "fk": 4,
+       "fd": 3,
+       "tk": 1,
+       "k2": 3,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 1,
+       "c4": 0,
+       "c5": 0,
+       "kast": 22,
+       "rnd": 30
+      },
+      {
+       "team": "Sampaguita",
+       "name": "ruamamiya",
+       "k": 13,
+       "a": 1,
+       "d": 22,
+       "mvp": 0,
+       "score": 37,
+       "dmg": 1316,
+       "ud": 0,
+       "hs": 7,
+       "fk": 0,
+       "fd": 3,
+       "tk": 4,
+       "k2": 0,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 30
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       2,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       3,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       4,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       5,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       6,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       7,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       8,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       9,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       11,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       12,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       13,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       14,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       15,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       16,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       17,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       18,
+       "b",
+       "CT",
+       "t"
+      ],
+      [
+       19,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       20,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       21,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       22,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       23,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       24,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       25,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       26,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       27,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       28,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       29,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       30,
+       "a",
+       "CT",
+       "d"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo1",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Mirage",
+      "reason": "removes Sampaguita's best map (61.8%)",
+      "wrA": 0,
+      "wrB": 0.618
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Dust2",
+      "reason": "removes Mirai Fates's best map (100.0%)",
+      "wrA": 1,
+      "wrB": 0.5
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Ancient",
+      "reason": "removes Sampaguita's best map (50.0%)",
+      "wrA": 0.5,
+      "wrB": 0.5
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Vertigo",
+      "reason": "removes Mirai Fates's best map (66.7%)",
+      "wrA": 0.667,
+      "wrB": 0.284
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Inferno",
+      "reason": "Mirai Fates are weakest here (20.0%)",
+      "wrA": 0.2,
+      "wrB": 0.405
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Cache",
+      "reason": "Mirai Fates are strong here (63.5%)",
+      "wrA": 0.635,
+      "wrB": 0.367
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Anubis",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.5,
+      "wrB": 0.329,
+      "sideAB": "a",
+      "startSide": "CT",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }

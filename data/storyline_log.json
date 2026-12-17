@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:yakumo-beni:maps:50",
-  "type": "milestone",
-  "ts": 1796683869,
-  "date": "2026-12-08",
-  "title": "Yakumo Beni: 50 maps played",
-  "text": "Yakumo Beni reached 50 maps played",
-  "link": "#/player/yakumo-beni"
- },
- {
   "id": "milestone:penguchi:mvp:100",
   "type": "milestone",
   "ts": 1796689306,
@@ -1798,5 +1789,14 @@
   "title": "scorn: 100 MVP rounds",
   "text": "scorn reached 100 MVP rounds",
   "link": "#/player/scorn"
+ },
+ {
+  "id": "milestone:ruamamiya:maps:50",
+  "type": "milestone",
+  "ts": 1797532568,
+  "date": "2026-12-18",
+  "title": "ruamamiya: 50 maps played",
+  "text": "ruamamiya reached 50 maps played",
+  "link": "#/player/ruamamiya"
  }
 ]
