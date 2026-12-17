@@ -399062,6 +399062,487 @@
      }
     ]
    }
+  },
+  "1-3": {
+   "maps": [
+    {
+     "map": "Vertigo",
+     "scoreA": 13,
+     "scoreB": 11,
+     "players": [
+      {
+       "team": "Starling Coven",
+       "name": "scorn",
+       "k": 23,
+       "a": 1,
+       "d": 16,
+       "mvp": 5,
+       "score": 60,
+       "dmg": 2545,
+       "ud": 0,
+       "hs": 22,
+       "fk": 3,
+       "fd": 2,
+       "tk": 5,
+       "k2": 4,
+       "k3": 3,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 24
+      },
+      {
+       "team": "Starling Coven",
+       "name": "RumiRumi",
+       "k": 24,
+       "a": 1,
+       "d": 18,
+       "mvp": 4,
+       "score": 56,
+       "dmg": 2482,
+       "ud": 0,
+       "hs": 24,
+       "fk": 5,
+       "fd": 5,
+       "tk": 1,
+       "k2": 5,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 19,
+       "rnd": 24
+      },
+      {
+       "team": "Starling Coven",
+       "name": "nyxcatto",
+       "k": 14,
+       "a": 1,
+       "d": 18,
+       "mvp": 2,
+       "score": 34,
+       "dmg": 1338,
+       "ud": 0,
+       "hs": 13,
+       "fk": 3,
+       "fd": 1,
+       "tk": 6,
+       "k2": 0,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 24
+      },
+      {
+       "team": "Starling Coven",
+       "name": "sakistars",
+       "k": 15,
+       "a": 0,
+       "d": 15,
+       "mvp": 0,
+       "score": 34,
+       "dmg": 1486,
+       "ud": 0,
+       "hs": 11,
+       "fk": 1,
+       "fd": 1,
+       "tk": 5,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 24
+      },
+      {
+       "team": "Starling Coven",
+       "name": "afayctionate",
+       "k": 8,
+       "a": 2,
+       "d": 19,
+       "mvp": 2,
+       "score": 27,
+       "dmg": 967,
+       "ud": 0,
+       "hs": 7,
+       "fk": 1,
+       "fd": 2,
+       "tk": 4,
+       "k2": 0,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 12,
+       "rnd": 24
+      },
+      {
+       "team": "Silver Magpies",
+       "name": "AkiraTsukiyono",
+       "k": 28,
+       "a": 0,
+       "d": 17,
+       "mvp": 3,
+       "score": 63,
+       "dmg": 2748,
+       "ud": 0,
+       "hs": 25,
+       "fk": 4,
+       "fd": 1,
+       "tk": 4,
+       "k2": 2,
+       "k3": 2,
+       "k4": 1,
+       "k5": 1,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 24
+      },
+      {
+       "team": "Silver Magpies",
+       "name": "Choya Hanabi",
+       "k": 25,
+       "a": 2,
+       "d": 17,
+       "mvp": 4,
+       "score": 57,
+       "dmg": 2647,
+       "ud": 0,
+       "hs": 24,
+       "fk": 3,
+       "fd": 2,
+       "tk": 2,
+       "k2": 1,
+       "k3": 3,
+       "k4": 2,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 24
+      },
+      {
+       "team": "Silver Magpies",
+       "name": "Kaminari Qpi",
+       "k": 14,
+       "a": 1,
+       "d": 16,
+       "mvp": 1,
+       "score": 33,
+       "dmg": 1555,
+       "ud": 114,
+       "hs": 13,
+       "fk": 1,
+       "fd": 3,
+       "tk": 7,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 24
+      },
+      {
+       "team": "Silver Magpies",
+       "name": "Shuvimo",
+       "k": 10,
+       "a": 1,
+       "d": 18,
+       "mvp": 2,
+       "score": 27,
+       "dmg": 1107,
+       "ud": 0,
+       "hs": 10,
+       "fk": 2,
+       "fd": 4,
+       "tk": 1,
+       "k2": 2,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 24
+      },
+      {
+       "team": "Silver Magpies",
+       "name": "Sendo Yuuhi",
+       "k": 7,
+       "a": 1,
+       "d": 18,
+       "mvp": 1,
+       "score": 23,
+       "dmg": 909,
+       "ud": 8,
+       "hs": 9,
+       "fk": 1,
+       "fd": 3,
+       "tk": 2,
+       "k2": 1,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 24
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       2,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       3,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       4,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       5,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       6,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       7,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       8,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       9,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       11,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       12,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       13,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       14,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       15,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       16,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       17,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       18,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       19,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       20,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       21,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       22,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       23,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       24,
+       "a",
+       "CT",
+       "d"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo1",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Cache",
+      "reason": "removes Silver Magpies's best map (58.7%)",
+      "wrA": 0.5,
+      "wrB": 0.587
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Anubis",
+      "reason": "removes Starling Coven's best map (71.4%)",
+      "wrA": 0.714,
+      "wrB": 0.331
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Dust2",
+      "reason": "Starling Coven are weakest here (0.0%)",
+      "wrA": 0,
+      "wrB": 0.461
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Inferno",
+      "reason": "Silver Magpies are weakest here (32.5%)",
+      "wrA": 0.333,
+      "wrB": 0.325
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Mirage",
+      "reason": "Starling Coven are weakest here (25.0%)",
+      "wrA": 0.25,
+      "wrB": 0.294
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Ancient",
+      "reason": "Silver Magpies are weakest here (16.7%)",
+      "wrA": 0.133,
+      "wrB": 0.167
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Vertigo",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.667,
+      "wrB": 0.503,
+      "sideAB": "b",
+      "startSide": "CT",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }
