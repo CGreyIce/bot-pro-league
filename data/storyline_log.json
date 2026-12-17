@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:tedstyx:kills:500",
-  "type": "milestone",
-  "ts": 1796722054,
-  "date": "2026-12-08",
-  "title": "tedstyx: 500 career kills",
-  "text": "tedstyx reached 500 career kills",
-  "link": "#/player/tedstyx"
- },
- {
-  "id": "milestone:tedstyx:mvp:100",
-  "type": "milestone",
-  "ts": 1796723549,
-  "date": "2026-12-08",
-  "title": "tedstyx: 100 MVP rounds",
-  "text": "tedstyx reached 100 MVP rounds",
-  "link": "#/player/tedstyx"
- },
- {
   "id": "milestone:dianya:mvp:150",
   "type": "milestone",
   "ts": 1796727290,
@@ -1798,5 +1780,23 @@
   "title": "JustYoong: 150 MVP rounds",
   "text": "JustYoong reached 150 MVP rounds",
   "link": "#/player/justyoong"
+ },
+ {
+  "id": "milestone:koohaaruuu:kills:500",
+  "type": "milestone",
+  "ts": 1797549263,
+  "date": "2026-12-18",
+  "title": "koohaaruuu: 500 career kills",
+  "text": "koohaaruuu reached 500 career kills",
+  "link": "#/player/koohaaruuu"
+ },
+ {
+  "id": "milestone:snowybluebell:kills:500",
+  "type": "milestone",
+  "ts": 1797549263,
+  "date": "2026-12-18",
+  "title": "snowybluebell: 500 career kills",
+  "text": "snowybluebell reached 500 career kills",
+  "link": "#/player/snowybluebell"
  }
 ]
