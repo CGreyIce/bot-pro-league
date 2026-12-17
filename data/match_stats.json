@@ -402297,6 +402297,487 @@
      }
     ]
    }
+  },
+  "1-10": {
+   "maps": [
+    {
+     "map": "Anubis",
+     "scoreA": 13,
+     "scoreB": 11,
+     "players": [
+      {
+       "team": "Snowlit Temple",
+       "name": "yxie",
+       "k": 22,
+       "a": 2,
+       "d": 15,
+       "mvp": 3,
+       "score": 60,
+       "dmg": 2293,
+       "ud": 0,
+       "hs": 18,
+       "fk": 1,
+       "fd": 4,
+       "tk": 3,
+       "k2": 7,
+       "k3": 0,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 19,
+       "rnd": 24
+      },
+      {
+       "team": "Snowlit Temple",
+       "name": "FumishiroYummy",
+       "k": 20,
+       "a": 0,
+       "d": 16,
+       "mvp": 3,
+       "score": 44,
+       "dmg": 1889,
+       "ud": 0,
+       "hs": 17,
+       "fk": 2,
+       "fd": 5,
+       "tk": 1,
+       "k2": 5,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 24
+      },
+      {
+       "team": "Snowlit Temple",
+       "name": "Arya Kuroha",
+       "k": 18,
+       "a": 2,
+       "d": 14,
+       "mvp": 4,
+       "score": 43,
+       "dmg": 2029,
+       "ud": 0,
+       "hs": 17,
+       "fk": 2,
+       "fd": 1,
+       "tk": 5,
+       "k2": 5,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 24
+      },
+      {
+       "team": "Snowlit Temple",
+       "name": "itzfrenzy",
+       "k": 15,
+       "a": 0,
+       "d": 15,
+       "mvp": 2,
+       "score": 40,
+       "dmg": 1490,
+       "ud": 0,
+       "hs": 13,
+       "fk": 1,
+       "fd": 1,
+       "tk": 3,
+       "k2": 2,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 24
+      },
+      {
+       "team": "Snowlit Temple",
+       "name": "iceenblue",
+       "k": 12,
+       "a": 1,
+       "d": 20,
+       "mvp": 1,
+       "score": 33,
+       "dmg": 1211,
+       "ud": 0,
+       "hs": 8,
+       "fk": 1,
+       "fd": 6,
+       "tk": 6,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 24
+      },
+      {
+       "team": "Sumination",
+       "name": "KinEto46",
+       "k": 24,
+       "a": 0,
+       "d": 15,
+       "mvp": 4,
+       "score": 68,
+       "dmg": 2227,
+       "ud": 0,
+       "hs": 22,
+       "fk": 4,
+       "fd": 3,
+       "tk": 7,
+       "k2": 4,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 1,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 24
+      },
+      {
+       "team": "Sumination",
+       "name": "ReigyuuVT",
+       "k": 17,
+       "a": 2,
+       "d": 18,
+       "mvp": 4,
+       "score": 50,
+       "dmg": 1754,
+       "ud": 0,
+       "hs": 13,
+       "fk": 3,
+       "fd": 1,
+       "tk": 6,
+       "k2": 4,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 24
+      },
+      {
+       "team": "Sumination",
+       "name": "Kaga Sumire",
+       "k": 17,
+       "a": 1,
+       "d": 19,
+       "mvp": 2,
+       "score": 38,
+       "dmg": 1744,
+       "ud": 0,
+       "hs": 14,
+       "fk": 4,
+       "fd": 1,
+       "tk": 0,
+       "k2": 1,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 24
+      },
+      {
+       "team": "Sumination",
+       "name": "SachiMizora",
+       "k": 15,
+       "a": 2,
+       "d": 19,
+       "mvp": 1,
+       "score": 35,
+       "dmg": 1832,
+       "ud": 0,
+       "hs": 14,
+       "fk": 4,
+       "fd": 2,
+       "tk": 3,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 19,
+       "rnd": 24
+      },
+      {
+       "team": "Sumination",
+       "name": "Stylus",
+       "k": 7,
+       "a": 1,
+       "d": 16,
+       "mvp": 0,
+       "score": 22,
+       "dmg": 797,
+       "ud": 0,
+       "hs": 3,
+       "fk": 2,
+       "fd": 0,
+       "tk": 2,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 13,
+       "rnd": 24
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       2,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       3,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       4,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       5,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       6,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       7,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       8,
+       "b",
+       "CT",
+       "t"
+      ],
+      [
+       9,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       11,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       12,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       13,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       14,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       15,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       16,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       17,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       18,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       19,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       20,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       21,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       22,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       23,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       24,
+       "a",
+       "CT",
+       "t"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo1",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Ancient",
+      "reason": "removes Sumination's best map (86.7%)",
+      "wrA": 0.317,
+      "wrB": 0.867
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Inferno",
+      "reason": "removes Snowlit Temple's best map (100.0%)",
+      "wrA": 1,
+      "wrB": 0.307
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Cache",
+      "reason": "removes Sumination's best map (51.3%)",
+      "wrA": 0.5,
+      "wrB": 0.513
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Vertigo",
+      "reason": "removes Snowlit Temple's best map (75.1%)",
+      "wrA": 0.751,
+      "wrB": 0.326
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Dust2",
+      "reason": "Snowlit Temple are weakest here (32.7%)",
+      "wrA": 0.327,
+      "wrB": 0.48
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Mirage",
+      "reason": "Snowlit Temple are strong here (66.7%)",
+      "wrA": 0.667,
+      "wrB": 0.107
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Anubis",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.527,
+      "wrB": 0.428,
+      "sideAB": "b",
+      "startSide": "CT",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }
