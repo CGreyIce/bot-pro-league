@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:penguchi:mvp:100",
-  "type": "milestone",
-  "ts": 1796689306,
-  "date": "2026-12-08",
-  "title": "PenguChi: 100 MVP rounds",
-  "text": "PenguChi reached 100 MVP rounds",
-  "link": "#/player/penguchi"
- },
- {
   "id": "milestone:bloodbane:maps:50",
   "type": "milestone",
   "ts": 1796707364,
@@ -1798,5 +1789,14 @@
   "title": "ruamamiya: 50 maps played",
   "text": "ruamamiya reached 50 maps played",
   "link": "#/player/ruamamiya"
+ },
+ {
+  "id": "milestone:kaga-nazuna:kills:500",
+  "type": "milestone",
+  "ts": 1797533946,
+  "date": "2026-12-18",
+  "title": "Kaga Nazuna: 500 career kills",
+  "text": "Kaga Nazuna reached 500 career kills",
+  "link": "#/player/kaga-nazuna"
  }
 ]
