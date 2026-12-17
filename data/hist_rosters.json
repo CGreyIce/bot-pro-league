@@ -39613,5 +39613,968 @@
     }
    ]
   }
+ ],
+ "bot-pro-league-minor-17": [
+  {
+   "team": "Meiji Restoration",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "ostc.x",
+     "captain": false,
+     "curSlug": "ostc-x"
+    },
+    {
+     "name": "xmeijixx",
+     "captain": false,
+     "curSlug": "xmeijixx"
+    },
+    {
+     "name": "AKShiokla",
+     "captain": false,
+     "curSlug": "akshiokla"
+    },
+    {
+     "name": "byeolyuna",
+     "captain": false,
+     "curSlug": "byeolyuna"
+    },
+    {
+     "name": "MiruuxdVT",
+     "captain": false,
+     "curSlug": "miruuxdvt"
+    }
+   ]
+  },
+  {
+   "team": "Dreamstate",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "yumezukiyomi",
+     "captain": false,
+     "curSlug": "yumezukiyomi"
+    },
+    {
+     "name": "SoapiiSereia",
+     "captain": false,
+     "curSlug": "soapiisereia"
+    },
+    {
+     "name": "bloodbane",
+     "captain": false,
+     "curSlug": "bloodbane"
+    },
+    {
+     "name": "vixi",
+     "captain": false,
+     "curSlug": "vixi"
+    },
+    {
+     "name": "Bajiru_EN",
+     "captain": false,
+     "curSlug": "bajiru-en"
+    }
+   ]
+  },
+  {
+   "team": "From The Ashes",
+   "teamSlug": "from-the-ashes",
+   "players": [
+    {
+     "name": "mond33__",
+     "captain": false,
+     "curSlug": "mond33"
+    },
+    {
+     "name": "obvMX",
+     "captain": false,
+     "curSlug": "obvmx"
+    },
+    {
+     "name": "JustYoong",
+     "captain": false,
+     "curSlug": "justyoong"
+    },
+    {
+     "name": "kimonra",
+     "captain": false,
+     "curSlug": "kimonra"
+    },
+    {
+     "name": "thehidz",
+     "captain": false,
+     "curSlug": "thehidz"
+    }
+   ]
+  },
+  {
+   "team": "Hanabusa Estate",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "Asumi Sena",
+     "captain": false,
+     "curSlug": "asumi-sena"
+    },
+    {
+     "name": "TRPaki",
+     "captain": false,
+     "curSlug": "trpaki"
+    },
+    {
+     "name": "Hanabusa Lisa",
+     "captain": false,
+     "curSlug": "hanabusa-lisa"
+    },
+    {
+     "name": "Miki Nakai",
+     "captain": false,
+     "curSlug": "miki-nakai"
+    },
+    {
+     "name": "GreatMoonAroma",
+     "captain": false,
+     "curSlug": "greatmoonaroma"
+    }
+   ]
+  },
+  {
+   "team": "Frostbyte",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "emmabutnormal",
+     "captain": false,
+     "curSlug": "emmabutnormal"
+    },
+    {
+     "name": "shirou_kitakami",
+     "captain": false,
+     "curSlug": "shirou-kitakami"
+    },
+    {
+     "name": "itswinter__",
+     "captain": false,
+     "curSlug": "itswinter"
+    },
+    {
+     "name": "SoSlim_",
+     "captain": false,
+     "curSlug": "soslim"
+    },
+    {
+     "name": "Kritial",
+     "captain": false,
+     "curSlug": "kritial"
+    }
+   ]
+  },
+  {
+   "team": "Defiant Order",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "Nataleste",
+     "captain": false,
+     "curSlug": "nataleste"
+    },
+    {
+     "name": "lukedefabio",
+     "captain": false,
+     "curSlug": "lukedefabio"
+    },
+    {
+     "name": "dla.wo",
+     "captain": false,
+     "curSlug": "dla-wo"
+    },
+    {
+     "name": "koohaaruuu",
+     "captain": false,
+     "curSlug": "koohaaruuu"
+    },
+    {
+     "name": "snowybluebell",
+     "captain": false,
+     "curSlug": "snowybluebell"
+    }
+   ]
+  },
+  {
+   "team": "Snowlit Temple",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "FumishiroYummy",
+     "captain": false,
+     "curSlug": "fumishiroyummy"
+    },
+    {
+     "name": "Arya Kuroha",
+     "captain": false,
+     "curSlug": "arya-kuroha"
+    },
+    {
+     "name": "iceenblue",
+     "captain": false,
+     "curSlug": "iceenblue"
+    },
+    {
+     "name": "yxie",
+     "captain": false,
+     "curSlug": "yxie"
+    },
+    {
+     "name": "itzfrenzy",
+     "captain": false,
+     "curSlug": "itzfrenzy"
+    }
+   ]
+  },
+  {
+   "team": "Ashen Styx",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "PenguChi",
+     "captain": false,
+     "curSlug": "penguchi"
+    },
+    {
+     "name": "boopydoopy",
+     "captain": false,
+     "curSlug": "boopydoopy"
+    },
+    {
+     "name": "Mokaiyu_",
+     "captain": false,
+     "curSlug": "mokaiyu"
+    },
+    {
+     "name": "tedstyx",
+     "captain": false,
+     "curSlug": "tedstyx"
+    },
+    {
+     "name": "renren.",
+     "captain": false,
+     "curSlug": "renren"
+    }
+   ]
+  },
+  {
+   "team": "Starling Coven",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "afayctionate",
+     "captain": false,
+     "curSlug": "afayctionate"
+    },
+    {
+     "name": "nyxcatto",
+     "captain": false,
+     "curSlug": "nyxcatto"
+    },
+    {
+     "name": "RumiRumi",
+     "captain": false,
+     "curSlug": "rumirumi"
+    },
+    {
+     "name": "scorn",
+     "captain": false,
+     "curSlug": "scorn"
+    },
+    {
+     "name": "sakistars",
+     "captain": false,
+     "curSlug": "sakistars"
+    }
+   ]
+  },
+  {
+   "team": "Audax Esse",
+   "teamSlug": "audax-esse",
+   "players": [
+    {
+     "name": "Hanyachi",
+     "captain": false,
+     "curSlug": "hanyachi"
+    },
+    {
+     "name": "Sportsocke",
+     "captain": false,
+     "curSlug": "sportsocke"
+    },
+    {
+     "name": "ChiyoAqua",
+     "captain": false,
+     "curSlug": "chiyoaqua"
+    },
+    {
+     "name": "RaivyRain",
+     "captain": false,
+     "curSlug": "raivyrain"
+    },
+    {
+     "name": "zero_macabre",
+     "captain": false,
+     "curSlug": "zero-macabre"
+    }
+   ]
+  },
+  {
+   "team": "Invictus",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "deedeepup_vt",
+     "captain": false,
+     "curSlug": "deedeepup-vt"
+    },
+    {
+     "name": "arctrooperfives2755555",
+     "captain": false,
+     "curSlug": "arctrooperfives2755555"
+    },
+    {
+     "name": "colour",
+     "captain": false,
+     "curSlug": "colour"
+    },
+    {
+     "name": "Nico",
+     "captain": false,
+     "curSlug": "nico"
+    },
+    {
+     "name": "SUMMER",
+     "captain": false,
+     "curSlug": "summer"
+    }
+   ]
+  },
+  {
+   "team": "Neon Frontier",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "Dianya",
+     "captain": false,
+     "curSlug": "dianya"
+    },
+    {
+     "name": "yukihimeowo",
+     "captain": false,
+     "curSlug": "yukihimeowo"
+    },
+    {
+     "name": "MoriSottoVT",
+     "captain": false,
+     "curSlug": "morisottovt"
+    },
+    {
+     "name": "stitchkyui",
+     "captain": false,
+     "curSlug": "stitchkyui"
+    },
+    {
+     "name": "rinamizuu",
+     "captain": false,
+     "curSlug": "rinamizuu"
+    }
+   ]
+  },
+  {
+   "team": "Mirai Fates",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "HiguVT",
+     "captain": false,
+     "curSlug": "higuvt"
+    },
+    {
+     "name": "Soapbox_Danny",
+     "captain": false,
+     "curSlug": "soapbox-danny"
+    },
+    {
+     "name": "tomomosalt",
+     "captain": false,
+     "curSlug": "tomomosalt"
+    },
+    {
+     "name": "NattUnknown",
+     "captain": false,
+     "curSlug": "nattunknown"
+    },
+    {
+     "name": "ZoAstro",
+     "captain": false,
+     "curSlug": "zoastro"
+    }
+   ]
+  },
+  {
+   "team": "Lone Pine",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "voxslefthorn",
+     "captain": false,
+     "curSlug": "voxslefthorn"
+    },
+    {
+     "name": "CodedEcho",
+     "captain": false,
+     "curSlug": "codedecho"
+    },
+    {
+     "name": "jootdaee",
+     "captain": false,
+     "curSlug": "jootdaee"
+    },
+    {
+     "name": "sozu",
+     "captain": false,
+     "curSlug": "sozu"
+    },
+    {
+     "name": "Aoi_ShizukiVT",
+     "captain": false,
+     "curSlug": "aoi-shizukivt"
+    }
+   ]
+  },
+  {
+   "team": "Thousand Cranes",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "Tosaki Mimi",
+     "captain": false,
+     "curSlug": "tosaki-mimi"
+    },
+    {
+     "name": "Kurumi Noah",
+     "captain": false,
+     "curSlug": "kurumi-noah"
+    },
+    {
+     "name": "Nekota Tsuna",
+     "captain": false,
+     "curSlug": "nekota-tsuna"
+    },
+    {
+     "name": "Amayui Moka",
+     "captain": false,
+     "curSlug": "amayui-moka"
+    },
+    {
+     "name": "Ichinose Uruha",
+     "captain": false,
+     "curSlug": "ichinose-uruha"
+    }
+   ]
+  },
+  {
+   "team": "Perfectly Abnormal",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "LeilaMayadah",
+     "captain": false,
+     "curSlug": "leilamayadah"
+    },
+    {
+     "name": "haze_vt",
+     "captain": false,
+     "curSlug": "haze-vt"
+    },
+    {
+     "name": "AnjuValse",
+     "captain": false,
+     "curSlug": "anjuvalse"
+    },
+    {
+     "name": "chinnievt",
+     "captain": false,
+     "curSlug": "chinnievt"
+    },
+    {
+     "name": "FireTheSummoner",
+     "captain": false,
+     "curSlug": "firethesummoner"
+    }
+   ]
+  },
+  {
+   "team": "darkmatter",
+   "teamSlug": "darkmatter",
+   "players": [
+    {
+     "name": "Yakumo Beni",
+     "captain": false,
+     "curSlug": "yakumo-beni"
+    },
+    {
+     "name": "azumiying",
+     "captain": false,
+     "curSlug": "azumiying"
+    },
+    {
+     "name": "miruaamaochi",
+     "captain": false,
+     "curSlug": "miruaamaochi"
+    },
+    {
+     "name": "ixc999",
+     "captain": false,
+     "curSlug": "ixc999"
+    },
+    {
+     "name": "IcyCrowVT",
+     "captain": false,
+     "curSlug": "icycrowvt"
+    }
+   ]
+  },
+  {
+   "team": "Lux Brumalis",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "estellyy.",
+     "captain": false,
+     "curSlug": "estellyy"
+    },
+    {
+     "name": "bodexx",
+     "captain": false,
+     "curSlug": "bodexx"
+    },
+    {
+     "name": "qebo",
+     "captain": false,
+     "curSlug": "qebo"
+    },
+    {
+     "name": "nevesten",
+     "captain": false,
+     "curSlug": "nevesten"
+    },
+    {
+     "name": "frozonemonke",
+     "captain": false,
+     "curSlug": "frozonemonke"
+    }
+   ]
+  },
+  {
+   "team": "Murder of the Universe",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "rittan0x0",
+     "captain": false,
+     "curSlug": "rittan0x0"
+    },
+    {
+     "name": "Xevaria",
+     "captain": false,
+     "curSlug": "xevaria"
+    },
+    {
+     "name": "StrandedPond",
+     "captain": false,
+     "curSlug": "strandedpond"
+    },
+    {
+     "name": "Loonatic",
+     "captain": false,
+     "curSlug": "loonatic"
+    },
+    {
+     "name": "Vale_Kuroshio",
+     "captain": false,
+     "curSlug": "vale-kuroshio"
+    }
+   ]
+  },
+  {
+   "team": "Sampaguita",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "ruamamiya",
+     "captain": false,
+     "curSlug": "ruamamiya"
+    },
+    {
+     "name": "Vyphogrid",
+     "captain": false,
+     "curSlug": "vyphogrid"
+    },
+    {
+     "name": "anju_o",
+     "captain": false,
+     "curSlug": "anju-o"
+    },
+    {
+     "name": "Juno Umezono",
+     "captain": false,
+     "curSlug": "juno-umezono"
+    },
+    {
+     "name": "SeaEmV",
+     "captain": false,
+     "curSlug": "seaemv"
+    }
+   ]
+  },
+  {
+   "team": "Harbourlight",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "mominichi",
+     "captain": false,
+     "curSlug": "mominichi"
+    },
+    {
+     "name": "AuraSinVT",
+     "captain": false,
+     "curSlug": "aurasinvt"
+    },
+    {
+     "name": "Zarlard",
+     "captain": false,
+     "curSlug": "zarlard"
+    },
+    {
+     "name": "AmaneZenVT",
+     "captain": false,
+     "curSlug": "amanezenvt"
+    },
+    {
+     "name": "kimhuaying",
+     "captain": false,
+     "curSlug": "kimhuaying"
+    }
+   ]
+  },
+  {
+   "team": "Pariah",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "Ryujin",
+     "captain": false,
+     "curSlug": "ryujin"
+    },
+    {
+     "name": "Nightveil Lycoris",
+     "captain": false,
+     "curSlug": "nightveil-lycoris"
+    },
+    {
+     "name": "kimmixd",
+     "captain": false,
+     "curSlug": "kimmixd"
+    },
+    {
+     "name": "ErineRurie",
+     "captain": false,
+     "curSlug": "erinerurie"
+    },
+    {
+     "name": "Reruzensky",
+     "captain": false,
+     "curSlug": "reruzensky"
+    }
+   ]
+  },
+  {
+   "team": "Twin Theory",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "djsalty_",
+     "captain": false,
+     "curSlug": "djsalty"
+    },
+    {
+     "name": "itswendy_",
+     "captain": false,
+     "curSlug": "itswendy"
+    },
+    {
+     "name": "wushii",
+     "captain": false,
+     "curSlug": "wushii"
+    },
+    {
+     "name": "Aweberry",
+     "captain": false,
+     "curSlug": "aweberry"
+    },
+    {
+     "name": "DarkLite",
+     "captain": false,
+     "curSlug": "darklite"
+    }
+   ]
+  },
+  {
+   "team": "Silver Magpies",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "Shuvimo",
+     "captain": false,
+     "curSlug": "shuvimo"
+    },
+    {
+     "name": "Choya Hanabi",
+     "captain": false,
+     "curSlug": "choya-hanabi"
+    },
+    {
+     "name": "Sendo Yuuhi",
+     "captain": false,
+     "curSlug": "sendo-yuuhi"
+    },
+    {
+     "name": "Kaminari Qpi",
+     "captain": false,
+     "curSlug": "kaminari-qpi"
+    },
+    {
+     "name": "AkiraTsukiyono",
+     "captain": false,
+     "curSlug": "akiratsukiyono"
+    }
+   ]
+  },
+  {
+   "team": "Ravenmoor",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "PSYSTRA",
+     "captain": false,
+     "curSlug": "psystra"
+    },
+    {
+     "name": "Aleaka",
+     "captain": false,
+     "curSlug": "aleaka"
+    },
+    {
+     "name": "somebodynewish",
+     "captain": false,
+     "curSlug": "somebodynewish"
+    },
+    {
+     "name": "wizstara",
+     "captain": false,
+     "curSlug": "wizstara"
+    },
+    {
+     "name": "diabet0_",
+     "captain": false,
+     "curSlug": "diabet0"
+    }
+   ]
+  },
+  {
+   "team": "Sumination",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "Stylus",
+     "captain": false,
+     "curSlug": "stylus"
+    },
+    {
+     "name": "SachiMizora",
+     "captain": false,
+     "curSlug": "sachimizora"
+    },
+    {
+     "name": "Kaga Sumire",
+     "captain": false,
+     "curSlug": "kaga-sumire"
+    },
+    {
+     "name": "ReigyuuVT",
+     "captain": false,
+     "curSlug": "reigyuuvt"
+    },
+    {
+     "name": "KinEto46",
+     "captain": false,
+     "curSlug": "kineto46"
+    }
+   ]
+  },
+  {
+   "team": "Kabar",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "tiger.lark",
+     "captain": false,
+     "curSlug": "tiger-lark"
+    },
+    {
+     "name": "kyomikoo",
+     "captain": false,
+     "curSlug": "kyomikoo"
+    },
+    {
+     "name": "FLAVA",
+     "captain": false,
+     "curSlug": "flava"
+    },
+    {
+     "name": "jackgia2002",
+     "captain": false,
+     "curSlug": "jackgia2002"
+    },
+    {
+     "name": "suoh",
+     "captain": false,
+     "curSlug": "suoh"
+    }
+   ]
+  },
+  {
+   "team": "Royal Union",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "HakoP",
+     "captain": false,
+     "curSlug": "hakop"
+    },
+    {
+     "name": "Yano Kuromu",
+     "captain": false,
+     "curSlug": "yano-kuromu"
+    },
+    {
+     "name": "Kaga Nazuna",
+     "captain": false,
+     "curSlug": "kaga-nazuna"
+    },
+    {
+     "name": "Aizawa Ema",
+     "captain": false,
+     "curSlug": "aizawa-ema"
+    },
+    {
+     "name": "Narin Mikure",
+     "captain": false,
+     "curSlug": "narin-mikure"
+    }
+   ]
+  },
+  {
+   "team": "Golden Arrows",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "Moira",
+     "captain": false,
+     "curSlug": "moira"
+    },
+    {
+     "name": "kanarivt",
+     "captain": false,
+     "curSlug": "kanarivt"
+    },
+    {
+     "name": "VSSMB",
+     "captain": false,
+     "curSlug": "vssmb"
+    },
+    {
+     "name": "swoopsy",
+     "captain": false,
+     "curSlug": "swoopsy"
+    },
+    {
+     "name": "Michimouto",
+     "captain": false,
+     "curSlug": "michimouto"
+    }
+   ]
+  },
+  {
+   "team": "Orchid Circuit",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "kkayyteeee",
+     "captain": false,
+     "curSlug": "kkayyteeee"
+    },
+    {
+     "name": "crazywhoopies",
+     "captain": false,
+     "curSlug": "crazywhoopies"
+    },
+    {
+     "name": "okjustsmd",
+     "captain": false,
+     "curSlug": "okjustsmd"
+    },
+    {
+     "name": "rach.elx_",
+     "captain": false,
+     "curSlug": "rach-elx"
+    },
+    {
+     "name": "Hamzyy",
+     "captain": false,
+     "curSlug": "hamzyy"
+    }
+   ]
+  },
+  {
+   "team": "Oscillate",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "Redandb1ue",
+     "captain": false,
+     "curSlug": "redandb1ue"
+    },
+    {
+     "name": "NOTORIOUS47",
+     "captain": false,
+     "curSlug": "notorious47"
+    },
+    {
+     "name": "Kamito",
+     "captain": false,
+     "curSlug": "kamito"
+    },
+    {
+     "name": "sURF",
+     "captain": false,
+     "curSlug": "surf"
+    },
+    {
+     "name": "KrinoJ",
+     "captain": false,
+     "curSlug": "krinoj"
+    }
+   ]
+  }
  ]
 }
