@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:dianya:mvp:150",
-  "type": "milestone",
-  "ts": 1796727290,
-  "date": "2026-12-08",
-  "title": "Dianya: 150 MVP rounds",
-  "text": "Dianya reached 150 MVP rounds",
-  "link": "#/player/dianya"
- },
- {
-  "id": "milestone:stitchkyui:mvp:100",
-  "type": "milestone",
-  "ts": 1796727290,
-  "date": "2026-12-08",
-  "title": "stitchkyui: 100 MVP rounds",
-  "text": "stitchkyui reached 100 MVP rounds",
-  "link": "#/player/stitchkyui"
- },
- {
   "id": "milestone:leilamayadah:maps:50",
   "type": "milestone",
   "ts": 1796727290,
@@ -1798,5 +1780,23 @@
   "title": "snowybluebell: 500 career kills",
   "text": "snowybluebell reached 500 career kills",
   "link": "#/player/snowybluebell"
+ },
+ {
+  "id": "milestone:ryujin:maps:150",
+  "type": "milestone",
+  "ts": 1797550892,
+  "date": "2026-12-18",
+  "title": "Ryujin: 150 maps played",
+  "text": "Ryujin reached 150 maps played",
+  "link": "#/player/ryujin"
+ },
+ {
+  "id": "milestone:deedeepup-vt:kills:500",
+  "type": "milestone",
+  "ts": 1797550892,
+  "date": "2026-12-18",
+  "title": "deedeepup_vt: 500 career kills",
+  "text": "deedeepup_vt reached 500 career kills",
+  "link": "#/player/deedeepup-vt"
  }
 ]
