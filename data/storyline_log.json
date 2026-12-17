@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:yakumo-beni:mvp:100",
-  "type": "milestone",
-  "ts": 1796642619,
-  "date": "2026-12-07",
-  "title": "Yakumo Beni: 100 MVP rounds",
-  "text": "Yakumo Beni reached 100 MVP rounds",
-  "link": "#/player/yakumo-beni"
- },
- {
   "id": "milestone:boopydoopy:maps:50",
   "type": "milestone",
   "ts": 1796652720,
@@ -1798,5 +1789,14 @@
   "title": "Kogara Toto: 150 MVP rounds",
   "text": "Kogara Toto reached 150 MVP rounds",
   "link": "#/player/kogara-toto"
+ },
+ {
+  "id": "milestone:yumeno-akari:mvp:100",
+  "type": "milestone",
+  "ts": 1797501186,
+  "date": "2026-12-17",
+  "title": "Yumeno Akari: 100 MVP rounds",
+  "text": "Yumeno Akari reached 100 MVP rounds",
+  "link": "#/player/yumeno-akari"
  }
 ]
