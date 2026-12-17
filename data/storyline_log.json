@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:dazeido:maps:50",
-  "type": "milestone",
-  "ts": 1796717313,
-  "date": "2026-12-08",
-  "title": "Dazeido: 50 maps played",
-  "text": "Dazeido reached 50 maps played",
-  "link": "#/player/dazeido"
- },
- {
   "id": "milestone:tedstyx:kills:500",
   "type": "milestone",
   "ts": 1796722054,
@@ -1798,5 +1789,14 @@
   "title": "Aweberry: 50 maps played",
   "text": "Aweberry reached 50 maps played",
   "link": "#/player/aweberry"
+ },
+ {
+  "id": "milestone:justyoong:mvp:150",
+  "type": "milestone",
+  "ts": 1797545373,
+  "date": "2026-12-18",
+  "title": "JustYoong: 150 MVP rounds",
+  "text": "JustYoong reached 150 MVP rounds",
+  "link": "#/player/justyoong"
  }
 ]
