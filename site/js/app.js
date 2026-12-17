@@ -326,7 +326,10 @@ function router(){
   document.body.dataset.route = route;   // per-page layout tweaks (e.g. the wider player leaderboard)
   window.scrollTo(0,0);
   PAGE_ROSTERS = []; PAGE_MAPSCORES = [];
+  pageTheme(null);                    // team/player/tournament pages set their own colour (team-colour pages)
   fn(arg);
+  heroJumps();                        // "jump to" links in the page's banner
+  pageEnter();                        // fade in + count the banner's numbers up (only on a new page)
   liveMarkUpdate();   // LIVE bars on matches being played right now
   renderPromo();   // re-roll the socials promo on each page for even exposure
   navActive(route);                   // the menu: each link lists the pages it lights up on (NAV)
@@ -734,6 +737,7 @@ function teamMeetings(slugA, slugB){
 function renderTeam(slug){
   const t = teamBySlug(slug) || teamByName(teamNow(slug));     // a link to a renamed team's old page still works
   if(!t){ app.innerHTML = notFound("Team"); return; }
+  pageTheme(t.color, t.colorText);
   const roster = t.roster||[];
   const rosterHtml = roster.map(p=>`<a class="pcard-mini" href="#/player/${p.slug}">
       ${miniAvatar(p.name, p.photo || photoOf(p.slug))}
@@ -775,9 +779,9 @@ function renderTeam(slug){
 
   app.innerHTML = `
     <div class="crumb"><a href="#/teams">Teams</a><span class="sep">/</span>${esc(t.name)}</div>
-    <div class="profile-head${t.color?' tc':''}"${t.color?` style="--tc:${esc(t.color)};--tct:${esc(t.colorText||t.color)}"`:''}>
+    <div class="profile-head hero" style="${heroVars(t.color, t.colorText)}">
       ${t.logo?`<img class="ph-mark" src="${esc(t.logo)}" alt="" aria-hidden="true">`:''}
-      ${t.logo?`<img class="crest" src="${esc(t.logo)}" alt="">`:''}
+      ${t.logo?`<div class="ph-crest"><img class="crest" src="${esc(t.logo)}" alt=""></div>`:''}
       <div class="ph-main">
         <h1>${t.originIso?`<span class="th-flag" title="${esc(t.originCountry||'')}">${flag(t.originIso)}</span>`:''}${esc(t.name)} ${t.star?'<span class="star" title="Major winner">★</span>':''} ${t.tag?`<span class="tag">${esc(t.tag)}</span>`:''}${t.provisional?' <span class="prov-badge" title="Has a profile but is not a pro team yet">PROVISIONAL</span>':''}</h1>
         <div class="ph-sub">${t.region?`<span class="th-region">${esc(t.region)}</span>`:''}${t.provisional?' · <span class="muted">Not a pro team yet — profile only</span>':(t.origin?(' · Earned pro status: '+esc(t.origin)):'')}${t.notes?` · <span class="muted">${esc(t.notes)}</span>`:''}</div>
@@ -787,6 +791,7 @@ function renderTeam(slug){
         ? `<div class="ph-rank"><div class="big" style="font-size:15px;color:var(--muted)">Unranked</div><div class="lbl">Not yet pro</div></div>`
         : `<div class="ph-rank"${peakAttr(t.peak)}><div class="big">#${t.rank}</div><div class="lbl">BPL Rank</div></div>`}
       <div class="ph-rank"><div class="big">${t.rank_points}</div><div class="lbl">Points</div></div>
+      <div class="ph-jumps"></div>
     </div>
     ${_adminOn?`<div class="tc-edit"><span class="muted">Header colour</span><input type="color" id="tc-pick" value="${esc(t.color||'#ff6a3d')}">
       <button id="tc-save" class="loadmore">Save</button>${t.colorSource==='admin'?'<button id="tc-reset" class="loadmore">Use logo colour</button>':''}
@@ -1115,12 +1120,14 @@ function renderPlayer(slug){
   if(!p && (DATA.soloHumans||[]).some(h=>h.slug===slug)){ renderHuman(slug); return; }
   if(!p){ app.innerHTML = notFound("Player"); return; }
   const t = teamByName(p.team);
+  pageTheme(t&&t.color, t&&t.colorText);         // a player's page wears their team's colour
   const pr = proRankOf(p);
+  const spark = heroSpark(p);
   const stat = (v,l,acc)=>`<div class="stat${acc?' accent':''}"><div class="sv">${v}</div><div class="sl">${l}</div></div>`;
   const poolName = p.pool==="pro"?"Pro Circuit":p.pool==="amateur"?"Amateur":"Solo Queue";
   app.innerHTML = `
     <div class="crumb"><a href="#/players">Players</a><span class="sep">/</span>${esc(p.name)}</div>
-    <div class="profile-head">
+    <div class="profile-head hero" style="${heroVars(t&&t.color, t&&t.colorText)}">
       ${bigAvatar(p)}
       <div class="ph-main">
         <h1>${flag(p.iso)}${esc(p.name)}</h1>
@@ -1128,8 +1135,10 @@ function renderPlayer(slug){
         <div style="margin-top:10px">${p.level?`${levelChip(p.level)}<span class="levelchip" style="margin-left:8px">Level ${p.level}</span>`:'<span class="muted">Unranked</span>'}${genBadge(p)}</div>
         <div class="ph-follow">${followBtn('p', p.slug, p.name)}</div>
       </div>
+      ${spark?`<div class="ph-spark"><div class="ph-spark-h">Rating points, whole career</div>${spark}</div>`:''}
       ${pr?`<div class="ph-rank"${peakAttr(p.peak)}><div class="big">#${pr.rank}</div><div class="lbl">Pro Rank</div></div>`:''}
       <div class="ph-rank"><div class="big">${p.ratingPoints!=null?p.ratingPoints:'—'}</div><div class="lbl">Rating Points</div></div>
+      <div class="ph-jumps"></div>
     </div>
     ${p.bio?`<div class="player-bio">${esc(p.bio)}</div>`:''}
     <div class="profile-grid">
@@ -2856,21 +2865,8 @@ function renderMatch(){
   const headA = inProgress ? playedMaps.filter(m=>+m.scoreA > +m.scoreB).length : match.sa;
   const headB = inProgress ? playedMaps.filter(m=>+m.scoreB > +m.scoreA).length : match.sb;
   // pre-match preview: rankings + recent form (only when not yet played and both teams known)
-  let previewHtml = '';
-  if(match.w!==1 && match.w!==2 && match.aTeam && match.bTeam){
-    const ta = teamBySlug(match.aTeam), tb = teamBySlug(match.bTeam);
-    const formPills = t => (t.recentResults||[]).slice(-5).map(r=>
-      `<span class="formpill ${r.result==='W'?'fw':'fl'}" title="${esc((r.result==='W'?'Won':'Lost')+' vs '+(r.opp||'?'))}">${r.result}</span>`).join("");
-    const col = t => t?`<div class="mp-col">
-        <div class="mp-rank">#${t.rank}<span class="mp-rank-l">BPL RANK</span></div>
-        <div class="mp-team">${t.logo?`<img src="${esc(t.logo)}" alt="">`:''}<a href="#/team/${t.slug}">${esc(t.name)}</a></div>
-        <div class="mp-pts">${t.rank_points} pts</div>
-        <div class="mp-form">${formPills(t)||'<span class="muted">no recent games</span>'}</div>
-        <div class="mp-streak">${t.streak?('Streak: '+t.streak):''}</div>
-      </div>`:'<div class="mp-col"></div>';
-    previewHtml = `<h2 class="section-title" style="margin-top:22px"><span class="accent-bar"></span>Match Preview</h2>
-      <div class="mp-grid">${col(ta)}<div class="mp-vs">vs</div>${col(tb)}</div>`;
-  }
+  // pre-match preview (unplayed, both teams known): form, road here, players to watch, map pool
+  const previewHtml = (match.w!==1 && match.w!==2 && match.aTeam && match.bTeam) ? matchPreviewHtml(tr, match) : '';
   // rosters at this event (if available). Ad-hoc/amateur teams have no teamSlug,
   // so match those by team name — otherwise every slug-less side collapses onto
   // the first slug-less attending row.
@@ -2896,7 +2892,7 @@ function renderMatch(){
     <div class="crumb"><a href="#/tournaments">Tournaments</a><span class="sep">/</span>
       <a href="#/tournament/${esc(slug)}">${esc(tr.name)}</a><span class="sep">/</span>Match</div>
     <div class="m-context">${tierBadgeEvent(tr)} <span class="muted">${esc(stageName?stageName+' · ':'')}${esc(roundTitle)}${match.bo>1?' · Bo'+match.bo:''} · ${fmtDate(tr.date)}</span></div>
-    <div class="m-card"${match.w!==1 && match.w!==2 ? ' data-open="1"' : ''}>
+    <div class="m-card m-hero"${match.w!==1 && match.w!==2 ? ' data-open="1"' : ''} style="--ca:${heroBase((teamBySlug(match.aTeam)||{}).color)};--cb:${heroBase((teamBySlug(match.bTeam)||{}).color)}">
       ${side(match.a, match.aTeam, headA, match.w===1)}
       <div class="m-mid"><div class="m-vs">${(match.sa!=null&&match.sb!=null)?`${match.sa} : ${match.sb}`:'vs'}</div>
         ${match.w?`<div class="muted" style="font-size:12px">${esc(match.w===1?match.a:match.b)} won</div>`
@@ -2906,8 +2902,8 @@ function renderMatch(){
     <div id="m-stream" class="m-stream" inert></div>
     <div id="m-live"></div>
     ${oddsBarHtml(match)}
-    ${h2hHtml && vetoHtml ? `<div class="m-duo"><div>${h2hHtml}</div><div>${vetoHtml}</div></div>` : h2hHtml + vetoHtml}
     ${previewHtml}
+    ${h2hHtml && vetoHtml ? `<div class="m-duo"><div>${h2hHtml}</div><div>${vetoHtml}</div></div>` : h2hHtml + vetoHtml}
     ${sbHtml || (rosters?`<h2 class="section-title" style="margin-top:22px"><span class="accent-bar"></span>Rosters</h2><div class="m-rosters">${rosters}</div>`:'')}
     ${_adminOn?`<div style="margin-top:16px"><button id="m-editstats" class="loadmore">${match.stats?'Edit':'Record'} scoreboard</button></div><div id="m-statsform"></div>`:''}
     <div style="margin-top:20px"><a href="#/tournament/${esc(slug)}" class="muted">← back to ${esc(tr.name)}</a></div>`;
@@ -3574,7 +3570,7 @@ function renderSfMaps(match){
 
 // ---------- Admin (local editing) ----------
 let adminEditing = null, _adminTeams = [], _adminOn = false;
-async function reloadData(){ try{ DATA = await loadData(5); _allMatches=null; _rivals=null; _allMapScores=null; _plogs=null; _rtl=null; _duos=null; _upsAll=null; _skinWealth=null; _proSlugs=null; _soloLeague=null; livePushDirty(); }catch(e){} }
+async function reloadData(){ try{ DATA = await loadData(5); _allMatches=null; _rivals=null; _allMapScores=null; _plogs=null; _rtl=null; _duos=null; _upsAll=null; _vetoTend=null; _skinWealth=null; _proSlugs=null; _soloLeague=null; livePushDirty(); }catch(e){} }
 function apiPost(p, body){ return fetch(p,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(body)}).then(r=>r.json())
   .then(res=>{ if(res && res.ok && body && body.slug && LIVE_PATHS.test(p)) LivePush.dirty.add(body.slug); return res; })   // sent live after the reload
   .catch(e=>({ok:false,error:String(e)})); }
@@ -5226,6 +5222,7 @@ function renderTournament(slug){
   const tr = (DATA.tournaments||[]).find(t=>t.slug===slug);
   if(!tr){ app.innerHTML = notFound("Tournament"); return; }
   const champT = tr.championTeam ? teamBySlug(tr.championTeam) : null;
+  pageTheme(tr.champion && champT && champT.color, champT && champT.colorText);   // a finished event wears its champion's colour
 
   // index this event's attending rosters for hover popups (by team name + slug)
   const attByKey = {}, attBySlug = {};
@@ -5496,15 +5493,16 @@ function renderTournament(slug){
     </div>` : '';
   app.innerHTML = `
     <div class="crumb"><a href="#/tournaments">Tournaments</a><span class="sep">/</span>${esc(tr.name)}</div>
-    <div class="profile-head">
+    <div class="profile-head hero ev-hero" style="${heroVars(tr.champion && champT && champT.color, champT && champT.colorText)}">
+      ${tr.champion&&champT&&champT.logo?`<img class="ph-mark" src="${esc(champT.logo)}" alt="" aria-hidden="true">`:''}
       <div class="ph-main">
-        <h1>${esc(tr.name)} ${tierBadgeEvent(tr)}</h1>
-        <div class="ph-sub">${fmtDate(tr.date)} · ${tr.format} · ${tr.participantCount} teams${LIVE.seen[tr.slug]?' · '+livePill(tr.slug):''}</div>
+        <div class="ev-chips">${tierBadgeEvent(tr)}<span class="ev-chip">${fmtDate(tr.date)}</span><span class="ev-chip">${esc(tr.format)}</span><span class="ev-chip">${tr.participantCount} teams</span>${LIVE.seen[tr.slug]?livePill(tr.slug):''}</div>
+        <h1>${esc(tr.name)}</h1>
+        ${tr.prizePool&&!_adminOn?`<div class="ev-pool"><b>${fmtUSD(tr.prizePool)}</b><span>prize pool</span></div>`:''}
         ${tr.rules&&tr.rules.label?`<div class="tp-prize">Rules: <b>${esc(tr.rules.label)}</b>${tr.playerStats===false?' <span class="muted" style="font-size:12px">· team results only: these maps count for no player stats, Rating Points or records</span>':tr.ratingWeight!=null&&tr.ratingWeight!==1?` <span class="muted" style="font-size:12px">· player stats count; Rating Points at ${Math.round(tr.ratingWeight*100)}%${tr.ratingWeightPlayoffs!=null&&tr.ratingWeightPlayoffs!==tr.ratingWeight?` (${Math.round(tr.ratingWeightPlayoffs*100)}% in the playoffs)`:''}${tr.formWeight!=null&&tr.formWeight!==1?`; team form at ${Math.round(tr.formWeight*100)}%`:''}; no map stats or single-map records</span>`:''}</div>`:''}
-        ${tr.prizePool||_adminOn?`<div class="tp-prize">Prize pool: <b>${tr.prizePool?fmtUSD(tr.prizePool):'<span class="muted">not set</span>'}</b>
+        ${_adminOn?`<div class="tp-prize">Prize pool: <b>${tr.prizePool?fmtUSD(tr.prizePool):'<span class="muted">not set</span>'}</b>
           ${_adminOn?`<span class="tp-edit"><input id="tp-prize" class="adm-in" inputmode="numeric" value="${tr.prizePool||''}" placeholder="$ prize pool" title="${esc(PRIZE_HINT)}"><button id="tp-prize-save" class="loadmore">Save</button><span id="tp-prize-msg" class="muted"></span></span>`:''}</div>`:''}
-        ${upcoming ? '' : `<div style="margin-top:12px;font-size:15px">${champLabel(tr)}:
-          <strong style="font-size:18px;font-family:'Chakra Petch'">${crest(tr.champion, tr.championTeam)}</strong></div>`}
+        <!-- the champion has its own card on the right (ev-champ); a running event shows none -->
         ${tr.mvp ? `<div class="tourn-mvp">⭐ <span class="muted">${tr.champion?'Tournament MVP':'MVP so far'}:</span>
           <a href="#/player/${tr.mvp.slug}" class="tm-mvp-name">${flag(tr.mvp.iso)}${esc(tr.mvp.name)}</a>
           <span class="muted" style="font-size:12px">${tr.mvp.rating!=null?`${tr.mvp.rating.toFixed(2)} rating over ${tr.mvp.maps} maps`:`${tr.mvp.mvpRounds} MVP round${tr.mvp.mvpRounds===1?'':'s'}`}${tr.mvp.team&&tr.mvp.team!=='—'?' · '+esc(tr.mvp.team):''}</span></div>` : ''}
@@ -5512,7 +5510,9 @@ function renderTournament(slug){
           :predPlayoffsOnly(tr)&&!predSeeds(tr,{}).length?'Playoff predictions open after the groups':'Make your predictions'}</a>` : ''}
         ${fantasySupported(tr) ? `<a class="predict-btn fy-btn" href="#/fantasy/${tr.slug}">⚡ ${fantasyLock(tr).locked?'Fantasy leaderboard':'Pick your fantasy team'}</a>` : ''}
       </div>
-      ${champT&&champT.logo?`<img class="crest" src="${esc(champT.logo)}" alt="">`:''}
+      ${tr.champion?`<${tr.championTeam?`a href="#/team/${esc(tr.championTeam)}"`:'div'} class="ev-champ"><span class="ev-champ-k">${champLabel(tr)==='Champion'?'Champions':'Winners'}</span>
+        ${champT&&champT.logo?`<img src="${esc(champT.logo)}" alt="">`:(nationCrest(tr.champion,72)||`<span class="ev-champ-ini">${initials(tr.champion)}</span>`)}<b>${esc(tr.champion)}</b></${tr.championTeam?'a':'div'}>`:''}
+      <div class="ph-jumps"></div>
     </div>
     ${tr.stages ? '' : `<div class="profile-grid${hasPrizes?' pg-prize':''}">
       <div class="infobox">
@@ -5748,7 +5748,7 @@ function liveApply(doc){
   if(doc.noStats) liveKeepStats(DATA.tournaments[i], tr);
   liveKeepModel(DATA.tournaments[i], tr);
   DATA.tournaments[i] = tr; LIVE.seen[doc.slug] = doc.builtAt;
-  _allMatches = null; _allMapScores = null; _rivals = null; _plogs = null; _rtl = null; _duos = null; _upsAll = null;
+  _allMatches = null; _allMapScores = null; _rivals = null; _plogs = null; _rtl = null; _duos = null; _upsAll = null; _vetoTend = null;
   liveRerender();
 }
 // a very large event is sent without its scoreboards: keep the ones this page already has
@@ -5772,6 +5772,7 @@ function liveRerender(){
   const y = window.scrollY;
   PAGE_ROSTERS = []; PAGE_MAPSCORES = [];
   (routes[route]||renderHome)(arg);
+  heroJumps();
   liveMarkUpdate();
   window.scrollTo(0, y);
 }
@@ -7008,6 +7009,184 @@ function drawSkinPlayer(cat, slug){
     <div class="hc-note" style="margin-top:14px">The same set every match, from their name and prize money: it only changes when their earnings rank moves enough to tip an item into another price range. Pictures: Steam.</div>`;
 }
 
+// ================= team-colour pages + motion (17 Dec 2026) =================
+// Team, player, tournament and match pages take a team's logo colour (t.color / t.colorText from the
+// build): a coloured banner at the top, and the page's accents (section bars, big numbers) in that colour.
+const HERO_DEFAULT = "#36588f";            // banners with no team colour (teamless players, events still running)
+function _hexRgb(h){ h=String(h||"").replace("#",""); if(h.length===3) h=h.replace(/./g,"$&$&"); if(!/^[0-9a-f]{6}$/i.test(h)) return null; const n=parseInt(h,16); return [n>>16&255, n>>8&255, n&255]; }
+function _lum(c){ const f=v=>{ v/=255; return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055, 2.4); }; return 0.2126*f(c[0])+0.7152*f(c[1])+0.0722*f(c[2]); }
+const _rgbHex = c => "#"+c.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,"0")).join("");
+// the banner's base colour: the logo colour darkened until white text on it reads well (or lifted off black)
+function heroBase(hex){
+  let c = _hexRgb(hex) || _hexRgb(HERO_DEFAULT);
+  for(let i=0; i<60 && _lum(c)>0.10; i++) c = c.map(v=>v*0.94);
+  for(let i=0; i<60 && _lum(c)<0.028; i++) c = c.map(v=>v+(255-v)*0.05);
+  return _rgbHex(c);
+}
+// accent text on the dark page: the build's colorText, else the colour lifted until it reads on dark
+function heroText(hex, colorText){
+  let c = _hexRgb(colorText) || _hexRgb(hex) || _hexRgb(HERO_DEFAULT);
+  for(let i=0; i<60 && _lum(c)<0.22; i++) c = c.map(v=>v+(255-v)*0.08);
+  return _rgbHex(c);
+}
+function heroVars(color, colorText){
+  const c = _hexRgb(color) ? color : HERO_DEFAULT;
+  return `--tc:${c};--tct:${heroText(c, c===color?colorText:null)};--th:${heroBase(c)}`;
+}
+// the whole page (#app) in one team's colour; no colour = the site's own orange accents
+function pageTheme(color, colorText){
+  ["--tc","--tct","--th"].forEach(k=>app.style.removeProperty(k));
+  const on = !!_hexRgb(color);
+  app.classList.toggle("themed", on);
+  if(on) heroVars(color, colorText).split(";").forEach(kv=>{ const i=kv.indexOf(":"); app.style.setProperty(kv.slice(0,i), kv.slice(i+1)); });
+}
+
+// the career Rating Points line inside a player's banner (the full chart with events stays further down)
+function heroSpark(p){
+  const ser = playerHistorySeries(p).filter(x=>x.pts!=null);
+  if(ser.length < 4) return '';
+  const pts = ser.map(x=>x.pts), n = pts.length, W = 320, H = 92, pad = 6;
+  const top = Math.max(...pts); let lo = Math.min(...pts), hi = top; const span = (hi-lo)||1; lo -= span*.08; hi += span*.16;
+  const X = i => pad + i*(W-2*pad)/(n-1), Y = v => H - pad - (v-lo)/(hi-lo)*(H-2*pad);
+  const d = pts.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("");
+  const area = `${d}L${X(n-1).toFixed(1)},${H}L${X(0).toFixed(1)},${H}Z`;
+  const atHigh = pts[n-1] === top, pk = pts.indexOf(top);
+  const gid = "hs-" + String(p.slug).replace(/[^a-z0-9]/gi,"");
+  const anchor = x => x > W-70 ? "end" : x < 70 ? "start" : "middle";
+  const peak = atHigh
+    ? `<text x="${(X(n-1)-9).toFixed(1)}" y="${(Y(pts[n-1])+4).toFixed(1)}" text-anchor="end" class="hs-lbl">All-time high</text>`
+    : `<circle cx="${X(pk).toFixed(1)}" cy="${Y(top).toFixed(1)}" r="3.5" class="hs-peak"/><text x="${X(pk).toFixed(1)}" y="${(Y(top)-8).toFixed(1)}" text-anchor="${anchor(X(pk))}" class="hs-lbl">Peak ${top}</text>`;
+  const from = String(ser[0].date||'').slice(0,4);
+  return `<svg class="hs-svg" viewBox="0 0 ${W} ${H+16}" width="${W}" height="${H+16}" role="img" aria-label="Rating points over their career, now ${pts[n-1]}, highest ${top}">
+    <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+    <path d="${area}" fill="url(#${gid})"/><path d="${d}" class="hs-line"/>
+    ${peak}<circle cx="${X(n-1).toFixed(1)}" cy="${Y(pts[n-1]).toFixed(1)}" r="4.5" class="hs-now${atHigh?' hi':''}"/>
+    ${from?`<text x="0" y="${H+14}" class="hs-ax">${from}</text>`:''}<text x="${W}" y="${H+14}" text-anchor="end" class="hs-ax">Now · ${pts[n-1]}</text></svg>`;
+}
+
+// "jump to" links in a banner: one per section on the page (filled in after the page is drawn)
+const JUMP_SHORT = {"Trophy Cabinet":"Trophies","Recent Form":"Form","Tournament Results":"Results","Playoff & S-Tier History":"Playoffs",
+  "Head-to-Head":"Head-to-head","Player Leaderboard":"Leaderboard","Player Leaderboards":"Leaderboards","Former Players":"Former players",
+  "Recent Solo Queue games":"Solo Queue","Team Points Ladder":"Points ladder","Final Standings":"Standings","Match Results":"Results",
+  "Ranking History":"Ranking","Rating History":"Rating"};
+function heroJumps(){
+  const box = app.querySelector(".ph-jumps"); if(!box) return;
+  const seen = new Set(), items = [];
+  app.querySelectorAll("h2.section-title").forEach(h=>{
+    const txt = [...h.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(" ").replace(/\s+/g," ").trim();
+    const lbl = JUMP_SHORT[txt] || txt;
+    if(!lbl || seen.has(lbl) || items.length>=7 || h.closest(".profile-head")) return;
+    seen.add(lbl); items.push([lbl, h]);
+  });
+  if(items.length < 3){ box.remove(); return; }
+  box.innerHTML = items.map(([l],i)=>`<button type="button" data-jump="${i}">${esc(l)}</button>`).join("");
+  box.addEventListener("click", e=>{ const b = e.target.closest("[data-jump]"); if(!b) return;
+    items[+b.dataset.jump][1].scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block:"start"}); });
+}
+
+// ---------- match preview: an upcoming match with both teams known ----------
+let _vetoTend = null;
+function vetoTendencies(){            // team slug -> map -> {pick, ban}, from every recorded veto
+  if(_vetoTend) return _vetoTend;
+  const by = {};
+  (DATA.tournaments||[]).forEach(tr=>eventMatches(tr).forEach(({m})=>{
+    const st = m.stats && m.stats.veto && m.stats.veto.steps; if(!st) return;
+    st.forEach(s=>{ if(s.action!=='pick' && s.action!=='ban') return;
+      const slug = s.side==='a' ? m.aTeam : s.side==='b' ? m.bTeam : null; if(!slug || !s.map) return;
+      const t = (by[slug]=by[slug]||{}); const x = (t[s.map]=t[s.map]||{pick:0, ban:0}); x[s.action]++; });
+  }));
+  return _vetoTend = by;
+}
+function matchPreviewHtml(tr, match){
+  const ta = teamBySlug(match.aTeam), tb = teamBySlug(match.bTeam);
+  if(!ta || !tb) return '';
+  const logs = allPlayerLogs();
+  const lineup = t => { const row = (tr.attending||[]).find(r=>r.teamSlug===t.slug);
+    return (row ? row.players.map(x=>playerBySlug(x.slug)).filter(Boolean) : (t.roster||[]).map(x=>playerBySlug(x.slug)).filter(Boolean)); };
+  const recentAvg = slug => { const l=(logs[slug]||[]).slice(-10); return l.length>=5 ? {avg:l.reduce((a,x)=>a+x.rtg,0)/l.length, n:l.length} : null; };
+  const watch = t => {
+    const ps = lineup(t); if(!ps.length) return [];
+    const star = [...ps].sort((x,y)=>(y.ratingPoints||0)-(x.ratingPoints||0))[0];
+    const form = ps.filter(x=>x!==star).map(x=>({p:x, f:recentAvg(x.slug)})).filter(x=>x.f).sort((x,y)=>y.f.avg-x.f.avg)[0];
+    const out = [{p:star, why:"Highest rated", line:`${star.ratingPoints} Rating Points${proRankOf(star)?' · #'+proRankOf(star).rank+' pro':''}`}];
+    if(form) out.push({p:form.p, why:"In form", line:`${form.f.avg.toFixed(2)} rating over their last ${form.f.n} maps`});
+    return out;
+  };
+  const road = t => eventMatches(tr).filter(({m})=>(m.w===1||m.w===2) && (m.aTeam===t.slug||m.bTeam===t.slug)).map(({m, ref, round})=>{
+    const onA = m.aTeam===t.slug, won = (m.w===1)===onA, opp = onA?m.b:m.a;
+    return `<a class="mpv-road-row" href="#/match/${esc(tr.slug)}/${esc(ref)}"><span class="mpv-res ${won?'w':'l'}">${won?'W':'L'}</span>
+      <span class="mpv-sc">${onA?m.sa:m.sb}–${onA?m.sb:m.sa}</span><span class="mpv-opp">vs ${esc(opp||'?')}</span><span class="mpv-rd">${esc(round||'')}</span></a>`;
+  });
+  const col = (t, side) => {
+    const rr = (t.recentResults||[]).slice(-10);
+    const ws = watch(t), rd = road(t);
+    return `<div class="mpv-col" style="${heroVars(t.color, t.colorText)}">
+      <div class="mpv-head">${t.logo?`<img src="${esc(t.logo)}" alt="">`:''}<div><a class="mpv-name" href="#/team/${t.slug}">${esc(t.name)}</a>
+        <div class="mpv-sub">#${t.rank} in the BPL · ${t.rank_points} pts${t.streak?' · streak '+esc(t.streak):''}</div></div></div>
+      <div class="mpv-lbl">Last ${rr.length} series <span class="muted">oldest → newest</span></div>
+      <div class="mpv-form">${rr.map(r=>`<span class="mpv-res ${r.result==='W'?'w':'l'}" data-tip="${esc(`${r.result==='W'?'Won':'Lost'} ${r.sf}–${r.sa} vs ${r.opp}\n${r.event}`)}">${r.result}</span>`).join("")||'<span class="muted">No series yet</span>'}</div>
+      ${rd.length?`<div class="mpv-lbl">Their road here</div><div class="mpv-road">${rd.join("")}</div>`:''}
+      ${ws.length?`<div class="mpv-lbl">Players to watch</div>${ws.map(w=>`<a class="mpv-pl" href="#/player/${w.p.slug}">
+        ${miniAvatar(w.p.name, w.p.photo)}<div><div class="mpv-pn">${flag(w.p.iso)}${esc(w.p.name)} <span class="mpv-why">${w.why}</span></div>
+        <div class="mpv-pl-sub">${esc(roleText(w.p)||'')}${roleText(w.p)?' · ':''}${esc(w.line)}</div></div></a>`).join("")}`:''}
+    </div>`;
+  };
+  // map pool: each team's win rate on every map in the pool, and what they tend to pick or ban
+  const vt = vetoTendencies();
+  const tend = (t, map) => { const x = (vt[t.slug]||{})[map]; if(!x || x.pick+x.ban<2) return null;
+    const parts = []; if(x.pick) parts.push(`picked it ${x.pick}×`); if(x.ban) parts.push(`banned it ${x.ban}×`);
+    return {txt:parts.join(", "), tag: x.pick>x.ban ? "picks" : x.ban>x.pick ? "bans" : "picks & bans"}; };
+  const bar = (t, map, side) => {
+    const s = (t.mapStats||{})[map]; const g = s ? s.w+s.l : 0;
+    const wr = g ? s.w/g : null, w = wr==null ? 0 : Math.max(2, Math.round(wr*100));
+    const td = tend(t, map);
+    const tip = (g ? `${t.name} on ${map}: ${s.w}-${s.l} (${Math.round(wr*100)}%) over ${s.g||g} maps` : `${t.name} haven't played ${map}`) + (td?`\nIn recorded vetoes they ${td.txt}`:'');
+    return `<div class="mpv-bar ${side}${g&&g<5?' thin':''}" data-tip="${esc(tip+(g&&g<5?'\nOnly '+g+' map'+(g===1?'':'s')+': a small sample':''))}"><span class="mpv-bv">${wr==null?'–':Math.round(wr*100)+'%'}<small>${g?`${s.w}-${s.l}`:'no maps'}</small></span>
+      <span class="mpv-track"><i style="width:${w}%"></i><b class="mpv-half"></b></span>${td?`<span class="mpv-tend ${td.tag==='bans'?'ban':''}">${td.tag}</span>`:''}</div>`;
+  };
+  const maps = SF_MAP_POOL.map(mp=>`<div class="mpv-map">${bar(ta, mp, 'a')}<div class="mpv-mn">${esc(mp)}</div>${bar(tb, mp, 'b')}</div>`).join("");
+  return `<h2 class="section-title" style="margin-top:24px"><span class="accent-bar"></span>Match preview</h2>
+    <div class="mpv-grid">${col(ta,'a')}${col(tb,'b')}</div>
+    <h2 class="section-title" style="margin-top:24px"><span class="accent-bar"></span>Map pool
+      <span class="muted" style="font-size:11px;font-weight:400;text-transform:none;letter-spacing:0">win rate on each map, all-time · dashed line = 50% · faded = under 5 maps</span></h2>
+    <div class="mpv-maps" style="--ca:${heroText(ta.color, ta.colorText)};--cb:${heroText(tb.color, tb.colorText)}">
+      <div class="mpv-maphead"><span>${ta.logo?`<img src="${esc(ta.logo)}" alt="">`:''}${esc(ta.name)}</span><span></span><span>${esc(tb.name)}${tb.logo?`<img src="${esc(tb.logo)}" alt="">`:''}</span></div>
+      ${maps}</div>`;
+}
+
+// ---------- motion: page fade, numbers that count up, a skeleton while data.json loads ----------
+const _calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+let _lastHash = null;
+function pageEnter(){
+  const h = location.hash;
+  if(h === _lastHash) return; _lastHash = h;
+  if(_calm()) return;
+  app.classList.remove("pg-in"); void app.offsetWidth; app.classList.add("pg-in");
+  countUp([...app.querySelectorAll(".profile-head .ph-rank .big, .ev-pool b, .stat .sv")].filter(el=>el.getBoundingClientRect().top < innerHeight));
+}
+function countUp(els){
+  els.forEach(el=>{
+    if(el.children.length) return;                         // only plain numbers: "#7", "703", "52.1%", "$1,174,687"
+    const m = /^(\D{0,2})([\d,]+(?:\.\d+)?)(\D{0,3})$/.exec(el.textContent.trim()); if(!m) return;
+    const end = parseFloat(m[2].replace(/,/g,"")); if(!(end>0)) return;
+    const dec = (m[2].split(".")[1]||"").length, commas = m[2].includes(","), dur = 650, t0 = performance.now();
+    const fmt = v => { let s = v.toFixed(dec); if(commas) s = Number(s).toLocaleString("en-US",{minimumFractionDigits:dec, maximumFractionDigits:dec}); return m[1]+s+m[3]; };
+    const final = el.textContent;
+    const step = now => { const k = Math.min(1, (now-t0)/dur), e = 1-Math.pow(1-k, 3);
+      if(!el.isConnected) return;
+      el.textContent = k<1 ? fmt(end*e) : final; if(k<1) requestAnimationFrame(step); };
+    el.textContent = fmt(0); requestAnimationFrame(step);
+  });
+}
+function skeletonHtml(){
+  const bar = (w,h,mt) => `<div class="skl-b" style="width:${w};height:${h}px;margin-top:${mt||0}px"></div>`;
+  return `<div class="skel" aria-label="Loading Bot Pro League" role="status">
+    <div class="skl-hero">${bar('96px',96)}<div style="flex:1">${bar('38%',14)}${bar('55%',34,12)}${bar('30%',12,12)}</div></div>
+    <div class="skl-row">${[1,2,3,4].map(()=>`<div class="skl-card">${bar('40%',22)}${bar('70%',10,10)}</div>`).join("")}</div>
+    <div class="skl-row">${[1,2,3].map(()=>`<div class="skl-card tall">${bar('30%',10)}${bar('85%',16,12)}${bar('100%',10,14)}${bar('90%',10,8)}${bar('60%',10,8)}</div>`).join("")}</div>
+  </div>`;
+}
+
 // ---------- boot ----------
 async function loadData(tries){          // the local server can reset the big data.json; retry transient failures
   tries = tries || 5;
@@ -7782,6 +7961,7 @@ function renderPromo(){
 }
 
 buildNav();                      // the menu draws before the (big) data.json arrives
+app.innerHTML = skeletonHtml();  // grey shapes until it does
 loadData().then(async d=>{
   DATA = d;
   try{ _adminOn = ((await (await fetch("/api/state")).json()).admin === true); }catch(e){ _adminOn = false; }
