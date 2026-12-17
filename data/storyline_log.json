@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:boopydoopy:maps:50",
-  "type": "milestone",
-  "ts": 1796652720,
-  "date": "2026-12-07",
-  "title": "boopydoopy: 50 maps played",
-  "text": "boopydoopy reached 50 maps played",
-  "link": "#/player/boopydoopy"
- },
- {
   "id": "milestone:higuvt:kills:1500",
   "type": "milestone",
   "ts": 1796654523,
@@ -1798,5 +1789,14 @@
   "title": "Yumeno Akari: 100 MVP rounds",
   "text": "Yumeno Akari reached 100 MVP rounds",
   "link": "#/player/yumeno-akari"
+ },
+ {
+  "id": "milestone:tapiyokaaa:kills:1500",
+  "type": "milestone",
+  "ts": 1797504719,
+  "date": "2026-12-17",
+  "title": "tapiyokaaa: 1500 career kills",
+  "text": "tapiyokaaa reached 1500 career kills",
+  "link": "#/player/tapiyokaaa"
  }
 ]
