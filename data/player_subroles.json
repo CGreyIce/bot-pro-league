@@ -33,7 +33,7 @@
  "balililmao": "entry",
  "beyouna": "lurker",
  "bloodbane": "lurker",
- "bodexx": "entry",
+ "bodexx": "anchor",
  "briant": "support",
  "byeolyuna": "entry",
  "caarrietan": "lurker",
@@ -205,6 +205,7 @@
  "mrhakolympia": "entry",
  "muraskiiii": "entry",
  "nataleste": "lurker",
+ "nattunknown": "anchor",
  "nattyuwus": "lurker",
  "navikuun": "entry",
  "nekotatsuna": "anchor",
@@ -359,6 +360,5 @@
  "ziweiv": "entry",
  "zoastro": "entry",
  "zoweya": "anchor",
- "zuann": "anchor",
- "nattunknown": "anchor"
+ "zuann": "anchor"
 }
