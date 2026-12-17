@@ -398111,5 +398111,482 @@
     ]
    }
   }
+ },
+ "bot-pro-league-minor-17": {
+  "1-1": {
+   "maps": [
+    {
+     "map": "Ancient",
+     "scoreA": 10,
+     "scoreB": 13,
+     "players": [
+      {
+       "team": "Perfectly Abnormal",
+       "name": "haze_vt",
+       "k": 25,
+       "a": 1,
+       "d": 15,
+       "mvp": 4,
+       "score": 58,
+       "dmg": 2530,
+       "ud": 0,
+       "hs": 23,
+       "fk": 2,
+       "fd": 3,
+       "tk": 4,
+       "k2": 2,
+       "k3": 4,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 2,
+       "c4": 0,
+       "c5": 0,
+       "kast": 13,
+       "rnd": 23
+      },
+      {
+       "team": "Perfectly Abnormal",
+       "name": "AnjuValse",
+       "k": 20,
+       "a": 1,
+       "d": 18,
+       "mvp": 3,
+       "score": 46,
+       "dmg": 2090,
+       "ud": 0,
+       "hs": 18,
+       "fk": 3,
+       "fd": 1,
+       "tk": 4,
+       "k2": 3,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 1,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 23
+      },
+      {
+       "team": "Perfectly Abnormal",
+       "name": "FireTheSummoner",
+       "k": 11,
+       "a": 1,
+       "d": 19,
+       "mvp": 1,
+       "score": 38,
+       "dmg": 1273,
+       "ud": 35,
+       "hs": 8,
+       "fk": 1,
+       "fd": 2,
+       "tk": 3,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 23
+      },
+      {
+       "team": "Perfectly Abnormal",
+       "name": "LeilaMayadah",
+       "k": 14,
+       "a": 0,
+       "d": 16,
+       "mvp": 2,
+       "score": 34,
+       "dmg": 1401,
+       "ud": 0,
+       "hs": 10,
+       "fk": 2,
+       "fd": 4,
+       "tk": 3,
+       "k2": 2,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 23
+      },
+      {
+       "team": "Perfectly Abnormal",
+       "name": "chinnievt",
+       "k": 8,
+       "a": 0,
+       "d": 19,
+       "mvp": 0,
+       "score": 16,
+       "dmg": 816,
+       "ud": 0,
+       "hs": 7,
+       "fk": 2,
+       "fd": 3,
+       "tk": 3,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 23
+      },
+      {
+       "team": "darkmatter",
+       "name": "azumiying",
+       "k": 29,
+       "a": 1,
+       "d": 14,
+       "mvp": 6,
+       "score": 73,
+       "dmg": 2882,
+       "ud": 0,
+       "hs": 27,
+       "fk": 2,
+       "fd": 1,
+       "tk": 6,
+       "k2": 2,
+       "k3": 3,
+       "k4": 2,
+       "k5": 1,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 23
+      },
+      {
+       "team": "darkmatter",
+       "name": "Yakumo Beni",
+       "k": 20,
+       "a": 2,
+       "d": 16,
+       "mvp": 5,
+       "score": 55,
+       "dmg": 1839,
+       "ud": 0,
+       "hs": 18,
+       "fk": 1,
+       "fd": 1,
+       "tk": 4,
+       "k2": 5,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 23
+      },
+      {
+       "team": "darkmatter",
+       "name": "IcyCrowVT",
+       "k": 17,
+       "a": 3,
+       "d": 18,
+       "mvp": 0,
+       "score": 48,
+       "dmg": 1962,
+       "ud": 97,
+       "hs": 17,
+       "fk": 6,
+       "fd": 3,
+       "tk": 1,
+       "k2": 4,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 19,
+       "rnd": 23
+      },
+      {
+       "team": "darkmatter",
+       "name": "miruaamaochi",
+       "k": 10,
+       "a": 1,
+       "d": 12,
+       "mvp": 2,
+       "score": 36,
+       "dmg": 1025,
+       "ud": 0,
+       "hs": 9,
+       "fk": 2,
+       "fd": 3,
+       "tk": 5,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 23
+      },
+      {
+       "team": "darkmatter",
+       "name": "ixc999",
+       "k": 11,
+       "a": 2,
+       "d": 18,
+       "mvp": 0,
+       "score": 28,
+       "dmg": 1217,
+       "ud": 0,
+       "hs": 10,
+       "fk": 2,
+       "fd": 2,
+       "tk": 3,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 23
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       2,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       3,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       4,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       5,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       6,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       7,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       8,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       9,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       11,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       12,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       13,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       14,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       15,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       16,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       17,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       18,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       19,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       20,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       21,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       22,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       23,
+       "b",
+       "CT",
+       "d"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo1",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Cache",
+      "reason": "removes darkmatter's best map (83.3%)",
+      "wrA": 0.5,
+      "wrB": 0.833
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Anubis",
+      "reason": "removes Perfectly Abnormal's best map (60.0%)",
+      "wrA": 0.6,
+      "wrB": 0.4
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Inferno",
+      "reason": "Perfectly Abnormal are weakest here (0.0%)",
+      "wrA": 0,
+      "wrB": 0.5
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Dust2",
+      "reason": "Perfectly Abnormal are strong here (55.8%)",
+      "wrA": 0.558,
+      "wrB": 0
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Vertigo",
+      "reason": "Perfectly Abnormal are weakest here (38.9%)",
+      "wrA": 0.389,
+      "wrB": 0.4
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Mirage",
+      "reason": "darkmatter are weakest here (25.0%)",
+      "wrA": 0.158,
+      "wrB": 0.25
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Ancient",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.575,
+      "wrB": 0.667,
+      "sideAB": "a",
+      "startSide": "CT",
+      "coin": true
+     }
+    ]
+   }
+  }
  }
 }
