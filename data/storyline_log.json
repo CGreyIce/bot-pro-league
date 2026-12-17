@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:nerfox:kills:1000",
-  "type": "milestone",
-  "ts": 1796714184,
-  "date": "2026-12-08",
-  "title": "Nerfox: 1000 career kills",
-  "text": "Nerfox reached 1000 career kills",
-  "link": "#/player/nerfox"
- },
- {
   "id": "milestone:dazeido:maps:50",
   "type": "milestone",
   "ts": 1796717313,
@@ -1798,5 +1789,14 @@
   "title": "sURF: 50 maps played",
   "text": "sURF reached 50 maps played",
   "link": "#/player/surf"
+ },
+ {
+  "id": "milestone:aweberry:maps:50",
+  "type": "milestone",
+  "ts": 1797543834,
+  "date": "2026-12-18",
+  "title": "Aweberry: 50 maps played",
+  "text": "Aweberry reached 50 maps played",
+  "link": "#/player/aweberry"
  }
 ]
