@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:djsalty:maps:50",
-  "type": "milestone",
-  "ts": 1796711986,
-  "date": "2026-12-08",
-  "title": "djsalty_: 50 maps played",
-  "text": "djsalty_ reached 50 maps played",
-  "link": "#/player/djsalty"
- },
- {
   "id": "milestone:nerfox:kills:1000",
   "type": "milestone",
   "ts": 1796714184,
@@ -1798,5 +1789,14 @@
   "title": "mominichi: 250 MVP rounds",
   "text": "mominichi reached 250 MVP rounds",
   "link": "#/player/mominichi"
+ },
+ {
+  "id": "milestone:surf:maps:50",
+  "type": "milestone",
+  "ts": 1797537511,
+  "date": "2026-12-18",
+  "title": "sURF: 50 maps played",
+  "text": "sURF reached 50 maps played",
+  "link": "#/player/surf"
  }
 ]
