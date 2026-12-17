@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:itswendy:kills:1000",
-  "type": "milestone",
-  "ts": 1796670244,
-  "date": "2026-12-08",
-  "title": "itswendy_: 1000 career kills",
-  "text": "itswendy_ reached 1000 career kills",
-  "link": "#/player/itswendy"
- },
- {
   "id": "milestone:vyphogrid:kills:1500",
   "type": "milestone",
   "ts": 1796672914,
@@ -1798,5 +1789,14 @@
   "title": "CryingNutz: 100 maps played",
   "text": "CryingNutz reached 100 maps played",
   "link": "#/player/cryingnutz"
+ },
+ {
+  "id": "milestone:cwstalvt:kills:1000",
+  "type": "milestone",
+  "ts": 1797510750,
+  "date": "2026-12-17",
+  "title": "cwstalVT: 1000 career kills",
+  "text": "cwstalVT reached 1000 career kills",
+  "link": "#/player/cwstalvt"
  }
 ]
