@@ -1924,3 +1924,36 @@ a.ev-champ:hover{transform:translateY(-2px);background:rgba(6,10,20,.5)}
   .ev-pool b{font-size:24px}
   .m-card.m-hero .m-side img{height:56px;width:56px}
 }
+
+/* ---------- round history on match pages (17 Dec 2026): who won each round, and how ---------- */
+.rh{--rh-team:150px;background:linear-gradient(180deg,var(--panel-top),var(--panel));border:1px solid var(--border);border-radius:12px;padding:14px 16px 14px;margin:4px 0 16px}
+.rh-top{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.rh-title{font-family:'Chakra Petch';font-weight:700;font-size:15px;letter-spacing:.5px}
+.rh-legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+.rh-lg{display:inline-flex;align-items:center;gap:5px}
+.rh-lg svg{width:14px;height:14px;fill:none;stroke:var(--muted);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+.rh-lg svg .f{fill:var(--muted);stroke:none}
+.rh-scroll{overflow-x:auto;padding-bottom:2px}
+.rh-grid{display:grid;row-gap:6px;align-items:center;width:max-content}
+.rh-n,.rh-cells{display:grid;grid-template-columns:repeat(var(--n),28px);gap:4px}
+.rh-n{font:600 11px 'Chakra Petch';color:var(--muted2);text-align:center}
+.rh-hs{font:700 12px 'Chakra Petch';color:var(--muted);text-align:center}
+.rh-team{display:flex;align-items:center;gap:8px;font-family:'Chakra Petch';font-weight:600;font-size:14px;min-width:0;padding-right:8px}
+.rh-team img{width:22px;height:22px;object-fit:contain;flex:none}
+.rh-team span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rh-side{font:700 10px 'Chakra Petch';letter-spacing:.5px;text-align:center}
+.rh-side.t{color:#e8a54a}.rh-side.ct{color:#5b95e0}
+.rh-c{width:28px;height:28px;border-radius:6px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.05);display:grid;place-items:center}
+.rh-c.w{background:var(--c);border-color:transparent}
+.rh-c svg{width:16px;height:16px;fill:none;stroke:#0b1120;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.rh-c svg .f{fill:#0b1120;stroke:none}
+.rh-final{font:700 20px 'Chakra Petch';color:var(--muted);text-align:right}
+.rh-final.w{color:var(--good)}
+@media (max-width:640px){
+  .rh{--rh-team:34px;padding:12px 10px}
+  .rh-team span{display:none}
+  .rh-n,.rh-cells{grid-template-columns:repeat(var(--n),22px);gap:3px}
+  .rh-c{width:22px;height:22px;border-radius:5px}
+  .rh-c svg{width:13px;height:13px}
+  .rh-legend{gap:10px;font-size:11px}
+}

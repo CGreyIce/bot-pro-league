@@ -750,7 +750,8 @@ def main():
     def resolve_sb(rec):
         maps = rec["maps"] if "maps" in rec else [{"map": rec.get("map", ""), "players": rec.get("players", [])}]
         out = {"maps": [{"map": mp.get("map", ""), "scoreA": mp.get("scoreA"), "scoreB": mp.get("scoreB"),
-                         "players": resolve_sb_players(mp.get("players", []))} for mp in maps]}
+                         "players": resolve_sb_players(mp.get("players", [])),
+                         **({"rounds": mp["rounds"]} if mp.get("rounds") else {})} for mp in maps]}
         if rec.get("veto"):
             out["veto"] = veto_now(rec["veto"])          # the BPL Bots launcher's map veto for the match
         return out

@@ -1324,6 +1324,10 @@ def save_match_stats(slug, ref, maps, best_of=None, veto=None):
     save_kills(slug, ref, maps)          # the heatmaps' kills go to their own file, not into match_stats.json
     if maps:
         veto = veto or data[slug].get(str(ref), {}).get("veto")
+        old_maps = data[slug].get(str(ref), {}).get("maps", [])
+        for i, m in enumerate(maps):      # the round history (BPL Bots plugin): kept when a save comes without it
+            if not m.get("rounds") and i < len(old_maps) and old_maps[i].get("map") == m.get("map") and old_maps[i].get("rounds"):
+                m["rounds"] = old_maps[i]["rounds"]
         data[slug][str(ref)] = {"maps": maps, **({"veto": veto} if veto else {})}
     else:
         data[slug].pop(str(ref), None)

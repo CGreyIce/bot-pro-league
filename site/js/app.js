@@ -3308,8 +3308,10 @@ function renderScoreboard(){
       <button data-tab="all" class="${_sbTab==='all'?'active':''}">All maps</button>
       ${maps.map((mp,i)=>`<button data-tab="${i}" class="${_sbTab===i?'active':''}">Map ${i+1}${mp.map?' · '+esc(mp.map):''}${mp.scoreA!=null?` (${mp.scoreA}–${mp.scoreB})`:''}</button>`).join("")}
     </div>` : (maps[0].map?`<div class="muted" style="font-size:12px;margin-bottom:8px">${esc(maps[0].map)}${maps[0].scoreA!=null?` · ${maps[0].scoreA}–${maps[0].scoreB}`:''}</div>`:'');
+  // The round history of the map shown (BPL Bots plugin, maps played since 17 Dec 2026).
+  const rhMap = _sbTab === 'all' ? (maps.length === 1 ? maps[0] : null) : maps[_sbTab];
   // With the advanced columns two teams no longer fit side by side: one above the other.
-  c.innerHTML = tabs + `<div class="sb-wrap${hasXs?' sb-stack':''}">${block(match.a, match.aTeam)}${block(match.b, match.bTeam)}</div>`;
+  c.innerHTML = tabs + (rhMap ? roundHistoryHtml(match, rhMap) : '') + `<div class="sb-wrap${hasXs?' sb-stack':''}">${block(match.a, match.aTeam)}${block(match.b, match.bTeam)}</div>`;
   c.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{ _sbTab = b.dataset.tab==='all'?'all':+b.dataset.tab; renderScoreboard(); });
 }
 let _sfMaps = [];
@@ -7098,6 +7100,7 @@ function vetoTendencies(){            // team slug -> map -> {pick, ban}, from e
   return _vetoTend = by;
 }
 function matchPreviewHtml(tr, match){
+  setupChartTip();
   const ta = teamBySlug(match.aTeam), tb = teamBySlug(match.bTeam);
   if(!ta || !tb) return '';
   const logs = allPlayerLogs();
@@ -7184,6 +7187,77 @@ function skeletonHtml(){
     <div class="skl-hero">${bar('96px',96)}<div style="flex:1">${bar('38%',14)}${bar('55%',34,12)}${bar('30%',12,12)}</div></div>
     <div class="skl-row">${[1,2,3,4].map(()=>`<div class="skl-card">${bar('40%',22)}${bar('70%',10,10)}</div>`).join("")}</div>
     <div class="skl-row">${[1,2,3].map(()=>`<div class="skl-card tall">${bar('30%',10)}${bar('85%',16,12)}${bar('100%',10,14)}${bar('90%',10,8)}${bar('60%',10,8)}</div>`).join("")}</div>
+  </div>`;
+}
+
+// ---------- round history (17 Dec 2026): who won each round of a map, and how ----------
+// mp.rounds = [[round (1 = first), 'a'|'b' (the match's team), 'T'|'CT' (the winner's side), how], ...] from
+// the BPL Bots plugin, for maps played since it records them. how: e all opponents killed, b the bomb
+// exploded, d the bomb was defused, t time ran out, s a surrender. Each side's block (a half, an overtime
+// half) is a run of rounds with the same sides, so any format (MR12, overtime, MR1 pistols) lays out right.
+const RH_ICON = {
+  e:'<svg viewBox="0 0 16 16"><path d="M8 2C4.9 2 3 4.1 3 6.8c0 1.6.8 2.8 1.9 3.5V12.5h6.2V10.3C12.2 9.6 13 8.4 13 6.8 13 4.1 11.1 2 8 2z"/><circle cx="6.1" cy="7.1" r="1.05" class="f"/><circle cx="9.9" cy="7.1" r="1.05" class="f"/><path d="M7 12.5v1.5M9 12.5v1.5"/></svg>',
+  b:'<svg viewBox="0 0 16 16"><path d="M8 1.5l1.3 3.6 3.4-1.7-1.7 3.4 3.5 1.2-3.5 1.3 1.7 3.4-3.4-1.7L8 14.5 6.7 11 3.3 12.7 5 9.3 1.5 8 5 6.8 3.3 3.4 6.7 5.1z"/></svg>',
+  d:'<svg viewBox="0 0 16 16"><circle cx="4.6" cy="11.6" r="2"/><circle cx="11.4" cy="11.6" r="2"/><path d="M5.9 10.1L11 2.5M10.1 10.1L5 2.5"/></svg>',
+  t:'<svg viewBox="0 0 16 16"><path d="M4 2h8M4 14h8M5 2c0 3 3 3.6 3 6s-3 3-3 6M11 2c0 3-3 3.6-3 6s3 3 3 6"/></svg>',
+  s:'<svg viewBox="0 0 16 16"><path d="M4 14V2.5M4 3h8l-2 2.5 2 2.5H4"/></svg>',
+  x:'<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.2" class="f"/></svg>'
+};
+const RH_HOW = {e:"killed all opponents", b:"the bomb exploded", d:"defused the bomb", t:"time ran out", s:"the other team surrendered", x:"won the round"};
+const RH_LEGEND = [["e","Elimination"],["b","Bomb exploded"],["d","Defused"],["t","Time ran out"]];
+function roundHistoryHtml(match, mp){
+  const rs = (mp && mp.rounds || []).filter(r=>Array.isArray(r) && r[0]>0 && (r[1]==='a'||r[1]==='b'));
+  if(!rs.length) return '';
+  const other = s => s==='T' ? 'CT' : 'T';
+  const by = new Map(rs.map(r=>[r[0], r]));
+  const total = Math.max(rs[rs.length-1][0], (mp.scoreA||0)+(mp.scoreB||0));
+  // team a's side in each round (from the recorded ones; an unrecorded round takes the one before it)
+  const aSide = []; let last = null;
+  for(let n=1;n<=total;n++){ const r=by.get(n); if(r) last = r[1]==='a' ? r[2] : other(r[2]); aSide[n] = last; }
+  const firstKnown = aSide.find(s=>s); for(let n=1;n<=total&&!aSide[n];n++) aSide[n] = firstKnown;
+  // blocks: a half, an overtime half. Teams keep their sides into overtime and between overtimes, so the
+  // side runs are also cut at the end of regulation (2 halves of h, h = the first half's length: 12 in
+  // MR12, 1 in MR1) and after every 3 rounds of overtime (MR3).
+  let h = 1; while(h < total && aSide[h+1] === aSide[1]) h++; h = Math.min(h, 12);
+  const cut = n => n === h || n === 2*h || (n > 2*h && (n - 2*h) % 3 === 0);
+  const blocks = []; for(let n=1;n<=total;n++){ const b=blocks[blocks.length-1]; if(b && b.side===aSide[n] && !cut(n-1)) b.to=n; else blocks.push({from:n,to:n,side:aSide[n]}); }
+  const ta = match.aTeam ? teamBySlug(match.aTeam) : null, tb = match.bTeam ? teamBySlug(match.bTeam) : null;
+  const col = { a: ta&&ta.color ? heroText(ta.color, ta.colorText) : heroText(HERO_DEFAULT),
+                b: tb&&tb.color ? heroText(tb.color, tb.colorText) : '#c9cfdc' };
+  const name = { a: match.a, b: match.b }, logo = { a: ta&&ta.logo, b: tb&&tb.logo };
+  let sa=0, sb=0; const score = []; for(let n=1;n<=total;n++){ const r=by.get(n); if(r){ if(r[1]==='a') sa++; else sb++; } score[n]=[sa,sb]; }
+  const cell = (k, n)=>{
+    const r = by.get(n);
+    if(!r) return `<span class="rh-c" data-tip="${esc(`Round ${n}: not recorded`)}"></span>`;
+    if(r[1]!==k) return `<span class="rh-c"></span>`;
+    const how = RH_ICON[r[3]] ? r[3] : 'x';
+    const tip = `Round ${n}: ${name[k]} (${r[2]}) won, ${RH_HOW[how]}\n${name.a} ${score[n][0]}–${score[n][1]} ${name.b}`;
+    return `<span class="rh-c w" style="--c:${col[k]}" data-tip="${esc(tip)}">${RH_ICON[how]}</span>`;
+  };
+  const cols = blocks.map((b,i)=>(i?'46px ':'')+'26px max-content').join(' ');
+  const nums = blocks.map((b,i)=>{
+    const half = i ? `<div class="rh-hs">${score[blocks[i-1].to][0]}–${score[blocks[i-1].to][1]}</div>` : '';
+    let s=''; for(let n=b.from;n<=b.to;n++) s+=`<span>${n}</span>`;
+    return `${half}<div></div><div class="rh-n" style="--n:${b.to-b.from+1}">${s}</div>`;
+  }).join('');
+  const row = k => blocks.map((b,i)=>{
+    const side = k==='a' ? b.side : other(b.side);
+    let s=''; for(let n=b.from;n<=b.to;n++) s+=cell(k,n);
+    return `${i?'<div></div>':''}<span class="rh-side ${side==='T'?'t':'ct'}">${side}</span><div class="rh-cells" style="--n:${b.to-b.from+1}">${s}</div>`;
+  }).join('');
+  const fin = k => { const v = k==='a' ? mp.scoreA : mp.scoreB, o = k==='a' ? mp.scoreB : mp.scoreA;
+    return `<div class="rh-final${v!=null&&o!=null&&v>o?' w':''}">${v!=null?v:''}</div>`; };
+  const team = k => `<div class="rh-team">${logo[k]?`<img src="${esc(logo[k])}" alt="">`:''}<span>${esc(name[k]||'')}</span></div>`;
+  const used = new Set(rs.map(r=>RH_ICON[r[3]]?r[3]:'x'));
+  const legend = RH_LEGEND.concat(used.has('s')?[["s","Surrender"]]:[]).map(([k,l])=>`<span class="rh-lg">${RH_ICON[k]}${l}</span>`).join('');
+  setupChartTip();
+  return `<div class="rh">
+    <div class="rh-top"><span class="rh-title">Round history</span><span class="rh-legend">${legend}</span></div>
+    <div class="rh-scroll"><div class="rh-grid" style="grid-template-columns:var(--rh-team) ${cols} 40px">
+      <div></div>${nums}<div></div>
+      ${team('a')}${row('a')}${fin('a')}
+      ${team('b')}${row('b')}${fin('b')}
+    </div></div>
   </div>`;
 }
 
