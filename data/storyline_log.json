@@ -1,32 +1,5 @@
 [
  {
-  "id": "top:player:zuann:2026-12-07",
-  "type": "top",
-  "ts": 1796630502,
-  "date": "2026-12-07",
-  "title": "zuann_ is the new #1",
-  "text": "Top of the player rankings at 1833 points, passing candybar_isblue",
-  "link": "#/player/zuann"
- },
- {
-  "id": "milestone:kimonra:mvp:100",
-  "type": "milestone",
-  "ts": 1796631797,
-  "date": "2026-12-07",
-  "title": "kimonra: 100 MVP rounds",
-  "text": "kimonra reached 100 MVP rounds",
-  "link": "#/player/kimonra"
- },
- {
-  "id": "milestone:scorn:kills:500",
-  "type": "milestone",
-  "ts": 1796639992,
-  "date": "2026-12-07",
-  "title": "scorn: 500 career kills",
-  "text": "scorn reached 500 career kills",
-  "link": "#/player/scorn"
- },
- {
   "id": "milestone:yakumo-beni:mvp:100",
   "type": "milestone",
   "ts": 1796642619,
@@ -1798,5 +1771,32 @@
   "title": "88EXP: 150 MVP rounds",
   "text": "88EXP reached 150 MVP rounds",
   "link": "#/player/88exp"
+ },
+ {
+  "id": "milestone:rc-ia:kills:2500",
+  "type": "milestone",
+  "ts": 1797499291,
+  "date": "2026-12-17",
+  "title": "rc_ia: 2500 career kills",
+  "text": "rc_ia reached 2500 career kills",
+  "link": "#/player/rc-ia"
+ },
+ {
+  "id": "milestone:kogara-toto:kills:1000",
+  "type": "milestone",
+  "ts": 1797499291,
+  "date": "2026-12-17",
+  "title": "Kogara Toto: 1000 career kills",
+  "text": "Kogara Toto reached 1000 career kills",
+  "link": "#/player/kogara-toto"
+ },
+ {
+  "id": "milestone:kogara-toto:mvp:150",
+  "type": "milestone",
+  "ts": 1797499291,
+  "date": "2026-12-17",
+  "title": "Kogara Toto: 150 MVP rounds",
+  "text": "Kogara Toto reached 150 MVP rounds",
+  "link": "#/player/kogara-toto"
  }
 ]
