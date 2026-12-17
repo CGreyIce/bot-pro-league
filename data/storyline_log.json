@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:higuvt:kills:1500",
-  "type": "milestone",
-  "ts": 1796654523,
-  "date": "2026-12-07",
-  "title": "HiguVT: 1500 career kills",
-  "text": "HiguVT reached 1500 career kills",
-  "link": "#/player/higuvt"
- },
- {
   "id": "milestone:itswendy:kills:1000",
   "type": "milestone",
   "ts": 1796670244,
@@ -1798,5 +1789,14 @@
   "title": "tapiyokaaa: 1500 career kills",
   "text": "tapiyokaaa reached 1500 career kills",
   "link": "#/player/tapiyokaaa"
+ },
+ {
+  "id": "milestone:cryingnutz:maps:100",
+  "type": "milestone",
+  "ts": 1797509159,
+  "date": "2026-12-17",
+  "title": "CryingNutz: 100 maps played",
+  "text": "CryingNutz reached 100 maps played",
+  "link": "#/player/cryingnutz"
  }
 ]
