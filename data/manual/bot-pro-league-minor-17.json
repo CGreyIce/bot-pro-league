@@ -37,7 +37,7 @@
   "Orchid Circuit": 30,
   "Oscillate": 31
  },
- "predictionsLocked": false,
+ "predictionsLocked": true,
  "completed": false,
  "stages": [
   {
