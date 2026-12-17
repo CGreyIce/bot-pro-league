@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:bloodbane:maps:50",
-  "type": "milestone",
-  "ts": 1796707364,
-  "date": "2026-12-08",
-  "title": "bloodbane: 50 maps played",
-  "text": "bloodbane reached 50 maps played",
-  "link": "#/player/bloodbane"
- },
- {
   "id": "milestone:djsalty:maps:50",
   "type": "milestone",
   "ts": 1796711986,
@@ -1798,5 +1789,14 @@
   "title": "Kaga Nazuna: 500 career kills",
   "text": "Kaga Nazuna reached 500 career kills",
   "link": "#/player/kaga-nazuna"
+ },
+ {
+  "id": "milestone:mominichi:mvp:250",
+  "type": "milestone",
+  "ts": 1797535902,
+  "date": "2026-12-18",
+  "title": "mominichi: 250 MVP rounds",
+  "text": "mominichi reached 250 MVP rounds",
+  "link": "#/player/mominichi"
  }
 ]
