@@ -409696,6 +409696,487 @@
      }
     ]
    }
+  },
+  "1-18": {
+   "maps": [
+    {
+     "map": "Anubis",
+     "scoreA": 13,
+     "scoreB": 11,
+     "players": [
+      {
+       "team": "Hanabusa Estate",
+       "name": "Asumi Sena",
+       "k": 25,
+       "a": 1,
+       "d": 16,
+       "mvp": 6,
+       "score": 62,
+       "dmg": 2466,
+       "ud": 0,
+       "hs": 22,
+       "fk": 2,
+       "fd": 2,
+       "tk": 6,
+       "k2": 3,
+       "k3": 2,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 19,
+       "rnd": 24
+      },
+      {
+       "team": "Hanabusa Estate",
+       "name": "Miki Nakai",
+       "k": 17,
+       "a": 2,
+       "d": 16,
+       "mvp": 2,
+       "score": 45,
+       "dmg": 1748,
+       "ud": 0,
+       "hs": 14,
+       "fk": 3,
+       "fd": 5,
+       "tk": 5,
+       "k2": 2,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 24
+      },
+      {
+       "team": "Hanabusa Estate",
+       "name": "TRPaki",
+       "k": 15,
+       "a": 2,
+       "d": 16,
+       "mvp": 2,
+       "score": 44,
+       "dmg": 1588,
+       "ud": 107,
+       "hs": 14,
+       "fk": 2,
+       "fd": 3,
+       "tk": 7,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 20,
+       "rnd": 24
+      },
+      {
+       "team": "Hanabusa Estate",
+       "name": "GreatMoonAroma",
+       "k": 17,
+       "a": 2,
+       "d": 15,
+       "mvp": 2,
+       "score": 40,
+       "dmg": 1877,
+       "ud": 0,
+       "hs": 16,
+       "fk": 2,
+       "fd": 1,
+       "tk": 2,
+       "k2": 1,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 24
+      },
+      {
+       "team": "Hanabusa Estate",
+       "name": "Hanabusa Lisa",
+       "k": 12,
+       "a": 1,
+       "d": 16,
+       "mvp": 1,
+       "score": 34,
+       "dmg": 1278,
+       "ud": 0,
+       "hs": 11,
+       "fk": 2,
+       "fd": 2,
+       "tk": 4,
+       "k2": 0,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 20,
+       "rnd": 24
+      },
+      {
+       "team": "Mirai Fates",
+       "name": "Soapbox_Danny",
+       "k": 17,
+       "a": 1,
+       "d": 16,
+       "mvp": 3,
+       "score": 50,
+       "dmg": 1667,
+       "ud": 0,
+       "hs": 15,
+       "fk": 2,
+       "fd": 1,
+       "tk": 5,
+       "k2": 2,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 24
+      },
+      {
+       "team": "Mirai Fates",
+       "name": "HiguVT",
+       "k": 22,
+       "a": 0,
+       "d": 15,
+       "mvp": 4,
+       "score": 48,
+       "dmg": 2204,
+       "ud": 0,
+       "hs": 22,
+       "fk": 4,
+       "fd": 1,
+       "tk": 4,
+       "k2": 4,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 21,
+       "rnd": 24
+      },
+      {
+       "team": "Mirai Fates",
+       "name": "NattUnknown",
+       "k": 14,
+       "a": 2,
+       "d": 18,
+       "mvp": 3,
+       "score": 35,
+       "dmg": 1736,
+       "ud": 0,
+       "hs": 13,
+       "fk": 3,
+       "fd": 4,
+       "tk": 5,
+       "k2": 2,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 13,
+       "rnd": 24
+      },
+      {
+       "team": "Mirai Fates",
+       "name": "tomomosalt",
+       "k": 14,
+       "a": 0,
+       "d": 18,
+       "mvp": 1,
+       "score": 32,
+       "dmg": 1222,
+       "ud": 0,
+       "hs": 8,
+       "fk": 2,
+       "fd": 2,
+       "tk": 3,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 20,
+       "rnd": 24
+      },
+      {
+       "team": "Mirai Fates",
+       "name": "ZoAstro",
+       "k": 12,
+       "a": 1,
+       "d": 19,
+       "mvp": 0,
+       "score": 29,
+       "dmg": 1345,
+       "ud": 0,
+       "hs": 12,
+       "fk": 2,
+       "fd": 3,
+       "tk": 3,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 24
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       2,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       3,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       4,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       5,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       6,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       7,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       8,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       9,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       11,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       12,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       13,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       14,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       15,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       16,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       17,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       18,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       19,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       20,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       21,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       22,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       23,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       24,
+       "a",
+       "T",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo1",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Dust2",
+      "reason": "removes Mirai Fates's best map (100.0%)",
+      "wrA": 0.562,
+      "wrB": 1
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Cache",
+      "reason": "removes Hanabusa Estate's best map (66.7%)",
+      "wrA": 0.667,
+      "wrB": 0.635
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Vertigo",
+      "reason": "Mirai Fates are strong here (66.7%)",
+      "wrA": 0.506,
+      "wrB": 0.667
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Mirage",
+      "reason": "Hanabusa Estate are strong here (60.0%)",
+      "wrA": 0.6,
+      "wrB": 0
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Ancient",
+      "reason": "Hanabusa Estate are weakest here (40.0%)",
+      "wrA": 0.4,
+      "wrB": 0.5
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Inferno",
+      "reason": "Mirai Fates are weakest here (20.0%)",
+      "wrA": 0.536,
+      "wrB": 0.2
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Anubis",
+      "reason": "the map left after all vetoes",
+      "wrA": 1,
+      "wrB": 0.667,
+      "sideAB": "b",
+      "startSide": "T",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }

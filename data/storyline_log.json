@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:nico:kills:500",
-  "type": "milestone",
-  "ts": 1796764004,
-  "date": "2026-12-09",
-  "title": "Nico: 500 career kills",
-  "text": "Nico reached 500 career kills",
-  "link": "#/player/nico"
- },
- {
-  "id": "milestone:vixi:kills:1000",
-  "type": "milestone",
-  "ts": 1796766279,
-  "date": "2026-12-09",
-  "title": "vixi: 1000 career kills",
-  "text": "vixi reached 1000 career kills",
-  "link": "#/player/vixi"
- },
- {
   "id": "milestone:bajiru-en:maps:50",
   "type": "milestone",
   "ts": 1796766279,
@@ -1798,5 +1780,23 @@
   "title": "afayctionate: 300 MVP rounds",
   "text": "afayctionate reached 300 MVP rounds",
   "link": "#/player/afayctionate"
+ },
+ {
+  "id": "milestone:asumi-sena:mvp:100",
+  "type": "milestone",
+  "ts": 1797609610,
+  "date": "2026-12-19",
+  "title": "Asumi Sena: 100 MVP rounds",
+  "text": "Asumi Sena reached 100 MVP rounds",
+  "link": "#/player/asumi-sena"
+ },
+ {
+  "id": "milestone:miki-nakai:mvp:100",
+  "type": "milestone",
+  "ts": 1797609610,
+  "date": "2026-12-19",
+  "title": "Miki Nakai: 100 MVP rounds",
+  "text": "Miki Nakai reached 100 MVP rounds",
+  "link": "#/player/miki-nakai"
  }
 ]
