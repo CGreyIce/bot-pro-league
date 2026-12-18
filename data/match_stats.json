@@ -236094,6 +236094,487 @@
      }
     ]
    }
+  },
+  "5-6": {
+   "maps": [
+    {
+     "map": "Mirage",
+     "scoreA": 10,
+     "scoreB": 13,
+     "players": [
+      {
+       "team": "Technomancy",
+       "name": "teckiyo",
+       "k": 23,
+       "a": 3,
+       "d": 20,
+       "mvp": 4,
+       "score": 62,
+       "dmg": 2578,
+       "ud": 0,
+       "hs": 19,
+       "fk": 6,
+       "fd": 1,
+       "tk": 5,
+       "k2": 3,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 23
+      },
+      {
+       "team": "Technomancy",
+       "name": "OchakoKiyomi",
+       "k": 23,
+       "a": 1,
+       "d": 18,
+       "mvp": 3,
+       "score": 53,
+       "dmg": 2198,
+       "ud": 0,
+       "hs": 23,
+       "fk": 4,
+       "fd": 1,
+       "tk": 5,
+       "k2": 5,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 23
+      },
+      {
+       "team": "Technomancy",
+       "name": "SkuxxNinja44",
+       "k": 16,
+       "a": 2,
+       "d": 17,
+       "mvp": 3,
+       "score": 45,
+       "dmg": 1687,
+       "ud": 0,
+       "hs": 12,
+       "fk": 0,
+       "fd": 2,
+       "tk": 3,
+       "k2": 2,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 23
+      },
+      {
+       "team": "Technomancy",
+       "name": "nicsman",
+       "k": 13,
+       "a": 3,
+       "d": 17,
+       "mvp": 0,
+       "score": 39,
+       "dmg": 1339,
+       "ud": 0,
+       "hs": 11,
+       "fk": 3,
+       "fd": 2,
+       "tk": 3,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 23
+      },
+      {
+       "team": "Technomancy",
+       "name": "carv",
+       "k": 13,
+       "a": 2,
+       "d": 16,
+       "mvp": 0,
+       "score": 32,
+       "dmg": 1253,
+       "ud": 0,
+       "hs": 6,
+       "fk": 2,
+       "fd": 2,
+       "tk": 2,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 23
+      },
+      {
+       "team": "Prism Divide",
+       "name": "XueQiii",
+       "k": 21,
+       "a": 1,
+       "d": 18,
+       "mvp": 3,
+       "score": 59,
+       "dmg": 1998,
+       "ud": 0,
+       "hs": 20,
+       "fk": 2,
+       "fd": 1,
+       "tk": 4,
+       "k2": 1,
+       "k3": 2,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 23
+      },
+      {
+       "team": "Prism Divide",
+       "name": "Codiant",
+       "k": 22,
+       "a": 1,
+       "d": 16,
+       "mvp": 3,
+       "score": 56,
+       "dmg": 2254,
+       "ud": 0,
+       "hs": 21,
+       "fk": 2,
+       "fd": 5,
+       "tk": 7,
+       "k2": 3,
+       "k3": 1,
+       "k4": 1,
+       "k5": 1,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 23
+      },
+      {
+       "team": "Prism Divide",
+       "name": "sayupurin",
+       "k": 13,
+       "a": 2,
+       "d": 18,
+       "mvp": 3,
+       "score": 40,
+       "dmg": 1478,
+       "ud": 0,
+       "hs": 13,
+       "fk": 1,
+       "fd": 6,
+       "tk": 5,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 3,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 23
+      },
+      {
+       "team": "Prism Divide",
+       "name": "Syrrith",
+       "k": 16,
+       "a": 2,
+       "d": 17,
+       "mvp": 1,
+       "score": 37,
+       "dmg": 1571,
+       "ud": 0,
+       "hs": 14,
+       "fk": 2,
+       "fd": 1,
+       "tk": 6,
+       "k2": 4,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 23
+      },
+      {
+       "team": "Prism Divide",
+       "name": "AkanersVT",
+       "k": 16,
+       "a": 1,
+       "d": 19,
+       "mvp": 3,
+       "score": 36,
+       "dmg": 1712,
+       "ud": 0,
+       "hs": 14,
+       "fk": 1,
+       "fd": 2,
+       "tk": 5,
+       "k2": 3,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 23
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       2,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       3,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       4,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       5,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       6,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       7,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       8,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       9,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       11,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       12,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       13,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       14,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       15,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       16,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       17,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       18,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       19,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       20,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       21,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       22,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       23,
+       "b",
+       "T",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo3",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Ancient",
+      "reason": "removes Prism Divide's best map (100.0%)",
+      "wrA": 0.388,
+      "wrB": 1
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Cache",
+      "reason": "removes Technomancy's best map (80.0%)",
+      "wrA": 0.8,
+      "wrB": 0.2
+     },
+     {
+      "side": "a",
+      "action": "pick",
+      "map": "Mirage",
+      "reason": "Technomancy's best map (73.3%)",
+      "wrA": 0.733,
+      "wrB": 0.846,
+      "sideAB": "b",
+      "startSide": "CT",
+      "coin": false
+     },
+     {
+      "side": "b",
+      "action": "pick",
+      "map": "Vertigo",
+      "reason": "Prism Divide's strongest left (80.0%)",
+      "wrA": 0.467,
+      "wrB": 0.8,
+      "sideAB": "a",
+      "startSide": "CT",
+      "coin": false
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Dust2",
+      "reason": "Prism Divide are strong here (60.0%)",
+      "wrA": 0.5,
+      "wrB": 0.6
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Anubis",
+      "reason": "Prism Divide are weakest here (60.0%)",
+      "wrA": 0.5,
+      "wrB": 0.6
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Inferno",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.444,
+      "wrB": 0.4,
+      "sideAB": "a",
+      "startSide": "T",
+      "coin": true
+     }
+    ]
+   }
   }
  },
  "phase-shift-invitational-i": {
