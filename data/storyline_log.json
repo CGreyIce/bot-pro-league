@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:just-ansel:mvp:150",
-  "type": "milestone",
-  "ts": 1796794367,
-  "date": "2026-12-09",
-  "title": "Just_Ansel: 150 MVP rounds",
-  "text": "Just_Ansel reached 150 MVP rounds",
-  "link": "#/player/just-ansel"
- },
- {
   "id": "milestone:dazeido:mvp:100",
   "type": "milestone",
   "ts": 1796794367,
@@ -1798,5 +1789,14 @@
   "title": "jootdaee: 500 career kills",
   "text": "jootdaee reached 500 career kills",
   "link": "#/player/jootdaee"
+ },
+ {
+  "id": "milestone:nightveil-lycoris:mvp:200",
+  "type": "milestone",
+  "ts": 1797620761,
+  "date": "2026-12-19",
+  "title": "Nightveil Lycoris: 200 MVP rounds",
+  "text": "Nightveil Lycoris reached 200 MVP rounds",
+  "link": "#/player/nightveil-lycoris"
  }
 ]
