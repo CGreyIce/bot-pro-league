@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:bloodbane:kills:1000",
-  "type": "milestone",
-  "ts": 1796788996,
-  "date": "2026-12-09",
-  "title": "bloodbane: 1000 career kills",
-  "text": "bloodbane reached 1000 career kills",
-  "link": "#/player/bloodbane"
- },
- {
-  "id": "milestone:bloodbane:mvp:150",
-  "type": "milestone",
-  "ts": 1796791554,
-  "date": "2026-12-09",
-  "title": "bloodbane: 150 MVP rounds",
-  "text": "bloodbane reached 150 MVP rounds",
-  "link": "#/player/bloodbane"
- },
- {
   "id": "milestone:just-ansel:mvp:150",
   "type": "milestone",
   "ts": 1796794367,
@@ -1798,5 +1780,23 @@
   "title": "Ichinose Uruha: 500 career kills",
   "text": "Ichinose Uruha reached 500 career kills",
   "link": "#/player/ichinose-uruha"
+ },
+ {
+  "id": "milestone:voxslefthorn:kills:500",
+  "type": "milestone",
+  "ts": 1797618546,
+  "date": "2026-12-19",
+  "title": "voxslefthorn: 500 career kills",
+  "text": "voxslefthorn reached 500 career kills",
+  "link": "#/player/voxslefthorn"
+ },
+ {
+  "id": "milestone:jootdaee:kills:500",
+  "type": "milestone",
+  "ts": 1797618546,
+  "date": "2026-12-19",
+  "title": "jootdaee: 500 career kills",
+  "text": "jootdaee reached 500 career kills",
+  "link": "#/player/jootdaee"
  }
 ]

@@ -411548,6 +411548,487 @@
      }
     ]
    }
+  },
+  "1-22": {
+   "maps": [
+    {
+     "map": "Inferno",
+     "scoreA": 11,
+     "scoreB": 13,
+     "players": [
+      {
+       "team": "From The Ashes",
+       "name": "thehidz",
+       "k": 29,
+       "a": 0,
+       "d": 16,
+       "mvp": 2,
+       "score": 71,
+       "dmg": 3102,
+       "ud": 0,
+       "hs": 29,
+       "fk": 6,
+       "fd": 2,
+       "tk": 8,
+       "k2": 4,
+       "k3": 5,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 24
+      },
+      {
+       "team": "From The Ashes",
+       "name": "obvMX",
+       "k": 11,
+       "a": 0,
+       "d": 14,
+       "mvp": 2,
+       "score": 42,
+       "dmg": 1164,
+       "ud": 0,
+       "hs": 10,
+       "fk": 3,
+       "fd": 1,
+       "tk": 1,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 24
+      },
+      {
+       "team": "From The Ashes",
+       "name": "mond33__",
+       "k": 15,
+       "a": 0,
+       "d": 19,
+       "mvp": 3,
+       "score": 34,
+       "dmg": 1569,
+       "ud": 0,
+       "hs": 8,
+       "fk": 1,
+       "fd": 1,
+       "tk": 6,
+       "k2": 1,
+       "k3": 3,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 24
+      },
+      {
+       "team": "From The Ashes",
+       "name": "JustYoong",
+       "k": 14,
+       "a": 1,
+       "d": 18,
+       "mvp": 4,
+       "score": 34,
+       "dmg": 1678,
+       "ud": 0,
+       "hs": 14,
+       "fk": 4,
+       "fd": 1,
+       "tk": 2,
+       "k2": 2,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 24
+      },
+      {
+       "team": "From The Ashes",
+       "name": "kimonra",
+       "k": 9,
+       "a": 0,
+       "d": 19,
+       "mvp": 0,
+       "score": 22,
+       "dmg": 1114,
+       "ud": 0,
+       "hs": 9,
+       "fk": 2,
+       "fd": 3,
+       "tk": 1,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 24
+      },
+      {
+       "team": "Lone Pine",
+       "name": "voxslefthorn",
+       "k": 19,
+       "a": 3,
+       "d": 16,
+       "mvp": 3,
+       "score": 54,
+       "dmg": 2094,
+       "ud": 0,
+       "hs": 19,
+       "fk": 4,
+       "fd": 1,
+       "tk": 7,
+       "k2": 3,
+       "k3": 0,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 24
+      },
+      {
+       "team": "Lone Pine",
+       "name": "Aoi_ShizukiVT",
+       "k": 18,
+       "a": 2,
+       "d": 16,
+       "mvp": 1,
+       "score": 45,
+       "dmg": 1854,
+       "ud": 4,
+       "hs": 16,
+       "fk": 2,
+       "fd": 3,
+       "tk": 2,
+       "k2": 5,
+       "k3": 0,
+       "k4": 0,
+       "k5": 1,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 20,
+       "rnd": 24
+      },
+      {
+       "team": "Lone Pine",
+       "name": "CodedEcho",
+       "k": 18,
+       "a": 0,
+       "d": 16,
+       "mvp": 3,
+       "score": 41,
+       "dmg": 1346,
+       "ud": 0,
+       "hs": 12,
+       "fk": 0,
+       "fd": 3,
+       "tk": 6,
+       "k2": 5,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 24
+      },
+      {
+       "team": "Lone Pine",
+       "name": "sozu",
+       "k": 16,
+       "a": 2,
+       "d": 14,
+       "mvp": 3,
+       "score": 41,
+       "dmg": 1809,
+       "ud": 0,
+       "hs": 16,
+       "fk": 2,
+       "fd": 4,
+       "tk": 6,
+       "k2": 3,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 20,
+       "rnd": 24
+      },
+      {
+       "team": "Lone Pine",
+       "name": "jootdaee",
+       "k": 15,
+       "a": 2,
+       "d": 16,
+       "mvp": 3,
+       "score": 32,
+       "dmg": 1580,
+       "ud": 0,
+       "hs": 14,
+       "fk": 0,
+       "fd": 5,
+       "tk": 2,
+       "k2": 4,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 13,
+       "rnd": 24
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       2,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       3,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       4,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       5,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       6,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       7,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       8,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       9,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       11,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       12,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       13,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       14,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       15,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       16,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       17,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       18,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       19,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       20,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       21,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       22,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       23,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       24,
+       "b",
+       "T",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo1",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Ancient",
+      "reason": "removes Lone Pine's best map (55.6%)",
+      "wrA": 0.5,
+      "wrB": 0.556
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Cache",
+      "reason": "removes From The Ashes's best map (85.7%)",
+      "wrA": 0.857,
+      "wrB": 0.417
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Dust2",
+      "reason": "removes Lone Pine's best map (53.3%)",
+      "wrA": 0.333,
+      "wrB": 0.533
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Vertigo",
+      "reason": "removes From The Ashes's best map (66.7%)",
+      "wrA": 0.667,
+      "wrB": 0.219
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Mirage",
+      "reason": "From The Ashes are weakest here (50.0%)",
+      "wrA": 0.5,
+      "wrB": 0.475
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Anubis",
+      "reason": "Lone Pine are weakest here (45.8%)",
+      "wrA": 0.5,
+      "wrB": 0.458
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Inferno",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.2,
+      "wrB": 0.317,
+      "sideAB": "b",
+      "startSide": "CT",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }
