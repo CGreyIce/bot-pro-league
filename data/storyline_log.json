@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:bajiru-en:maps:50",
-  "type": "milestone",
-  "ts": 1796766279,
-  "date": "2026-12-09",
-  "title": "Bajiru_EN: 50 maps played",
-  "text": "Bajiru_EN reached 50 maps played",
-  "link": "#/player/bajiru-en"
- },
- {
-  "id": "milestone:itswinter:maps:50",
-  "type": "milestone",
-  "ts": 1796770214,
-  "date": "2026-12-09",
-  "title": "itswinter__: 50 maps played",
-  "text": "itswinter__ reached 50 maps played",
-  "link": "#/player/itswinter"
- },
- {
   "id": "milestone:hanyachi:kills:500",
   "type": "milestone",
   "ts": 1796772052,
@@ -1798,5 +1780,23 @@
   "title": "Miki Nakai: 100 MVP rounds",
   "text": "Miki Nakai reached 100 MVP rounds",
   "link": "#/player/miki-nakai"
+ },
+ {
+  "id": "milestone:yukihimeowo:maps:50",
+  "type": "milestone",
+  "ts": 1797612677,
+  "date": "2026-12-19",
+  "title": "yukihimeowo: 50 maps played",
+  "text": "yukihimeowo reached 50 maps played",
+  "link": "#/player/yukihimeowo"
+ },
+ {
+  "id": "milestone:morisottovt:kills:500",
+  "type": "milestone",
+  "ts": 1797612677,
+  "date": "2026-12-19",
+  "title": "MoriSottoVT: 500 career kills",
+  "text": "MoriSottoVT reached 500 career kills",
+  "link": "#/player/morisottovt"
  }
 ]
