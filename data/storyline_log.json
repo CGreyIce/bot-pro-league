@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:nyxcatto:kills:1500",
-  "type": "milestone",
-  "ts": 1796753528,
-  "date": "2026-12-09",
-  "title": "nyxcatto: 1500 career kills",
-  "text": "nyxcatto reached 1500 career kills",
-  "link": "#/player/nyxcatto"
- },
- {
   "id": "milestone:nyxcatto:mvp:200",
   "type": "milestone",
   "ts": 1796753528,
@@ -1798,5 +1789,14 @@
   "title": "xJavyz: 1500 career kills",
   "text": "xJavyz reached 1500 career kills",
   "link": "#/player/xjavyz"
+ },
+ {
+  "id": "milestone:shizuyaumiko:mvp:200",
+  "type": "milestone",
+  "ts": 1797597261,
+  "date": "2026-12-18",
+  "title": "ShizuyaUmiko: 200 MVP rounds",
+  "text": "ShizuyaUmiko reached 200 MVP rounds",
+  "link": "#/player/shizuyaumiko"
  }
 ]
