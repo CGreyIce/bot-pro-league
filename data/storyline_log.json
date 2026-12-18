@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:boopydoopy:mvp:100",
-  "type": "milestone",
-  "ts": 1796796617,
-  "date": "2026-12-09",
-  "title": "boopydoopy: 100 MVP rounds",
-  "text": "boopydoopy reached 100 MVP rounds",
-  "link": "#/player/boopydoopy"
- },
- {
   "id": "milestone:aoi-chibi:kills:500",
   "type": "milestone",
   "ts": 1796801679,
@@ -1798,5 +1789,14 @@
   "title": "kanarivt: 200 MVP rounds",
   "text": "kanarivt reached 200 MVP rounds",
   "link": "#/player/kanarivt"
+ },
+ {
+  "id": "milestone:djsalty:mvp:100",
+  "type": "milestone",
+  "ts": 1797630384,
+  "date": "2026-12-19",
+  "title": "djsalty_: 100 MVP rounds",
+  "text": "djsalty_ reached 100 MVP rounds",
+  "link": "#/player/djsalty"
  }
 ]

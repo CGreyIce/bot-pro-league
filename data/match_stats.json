@@ -414302,6 +414302,475 @@
      }
     ]
    }
+  },
+  "1-35": {
+   "maps": [
+    {
+     "map": "Ancient",
+     "scoreA": 13,
+     "scoreB": 9,
+     "players": [
+      {
+       "team": "Sumination",
+       "name": "KinEto46",
+       "k": 20,
+       "a": 0,
+       "d": 11,
+       "mvp": 3,
+       "score": 65,
+       "dmg": 1781,
+       "ud": 0,
+       "hs": 18,
+       "fk": 2,
+       "fd": 4,
+       "tk": 9,
+       "k2": 5,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 22
+      },
+      {
+       "team": "Sumination",
+       "name": "Kaga Sumire",
+       "k": 18,
+       "a": 1,
+       "d": 15,
+       "mvp": 2,
+       "score": 47,
+       "dmg": 1897,
+       "ud": 0,
+       "hs": 13,
+       "fk": 3,
+       "fd": 1,
+       "tk": 7,
+       "k2": 3,
+       "k3": 0,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 22
+      },
+      {
+       "team": "Sumination",
+       "name": "SachiMizora",
+       "k": 18,
+       "a": 2,
+       "d": 17,
+       "mvp": 4,
+       "score": 45,
+       "dmg": 1812,
+       "ud": 0,
+       "hs": 17,
+       "fk": 1,
+       "fd": 4,
+       "tk": 6,
+       "k2": 3,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 20,
+       "rnd": 22
+      },
+      {
+       "team": "Sumination",
+       "name": "Stylus",
+       "k": 13,
+       "a": 3,
+       "d": 14,
+       "mvp": 1,
+       "score": 37,
+       "dmg": 1539,
+       "ud": 0,
+       "hs": 5,
+       "fk": 2,
+       "fd": 1,
+       "tk": 2,
+       "k2": 2,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 1,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 22
+      },
+      {
+       "team": "Sumination",
+       "name": "ReigyuuVT",
+       "k": 11,
+       "a": 1,
+       "d": 13,
+       "mvp": 3,
+       "score": 30,
+       "dmg": 1395,
+       "ud": 50,
+       "hs": 11,
+       "fk": 3,
+       "fd": 1,
+       "tk": 4,
+       "k2": 2,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 22
+      },
+      {
+       "team": "Twin Theory",
+       "name": "DarkLite",
+       "k": 21,
+       "a": 0,
+       "d": 14,
+       "mvp": 3,
+       "score": 47,
+       "dmg": 2238,
+       "ud": 100,
+       "hs": 18,
+       "fk": 7,
+       "fd": 3,
+       "tk": 3,
+       "k2": 5,
+       "k3": 0,
+       "k4": 1,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 22
+      },
+      {
+       "team": "Twin Theory",
+       "name": "itswendy_",
+       "k": 16,
+       "a": 1,
+       "d": 17,
+       "mvp": 1,
+       "score": 41,
+       "dmg": 1840,
+       "ud": 0,
+       "hs": 14,
+       "fk": 1,
+       "fd": 2,
+       "tk": 5,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 22
+      },
+      {
+       "team": "Twin Theory",
+       "name": "Aweberry",
+       "k": 13,
+       "a": 0,
+       "d": 15,
+       "mvp": 3,
+       "score": 37,
+       "dmg": 1209,
+       "ud": 0,
+       "hs": 12,
+       "fk": 0,
+       "fd": 2,
+       "tk": 3,
+       "k2": 1,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 12,
+       "rnd": 22
+      },
+      {
+       "team": "Twin Theory",
+       "name": "djsalty_",
+       "k": 10,
+       "a": 0,
+       "d": 16,
+       "mvp": 1,
+       "score": 24,
+       "dmg": 978,
+       "ud": 0,
+       "hs": 9,
+       "fk": 1,
+       "fd": 3,
+       "tk": 2,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 22
+      },
+      {
+       "team": "Twin Theory",
+       "name": "wushii",
+       "k": 10,
+       "a": 0,
+       "d": 18,
+       "mvp": 1,
+       "score": 24,
+       "dmg": 1102,
+       "ud": 0,
+       "hs": 10,
+       "fk": 2,
+       "fd": 1,
+       "tk": 2,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 13,
+       "rnd": 22
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       2,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       3,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       4,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       5,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       6,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       7,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       8,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       9,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       11,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       12,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       13,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       14,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       15,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       16,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       17,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       18,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       19,
+       "a",
+       "CT",
+       "t"
+      ],
+      [
+       20,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       21,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       22,
+       "a",
+       "CT",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo1",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Dust2",
+      "reason": "removes Twin Theory's best map (59.1%)",
+      "wrA": 0.48,
+      "wrB": 0.591
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Cache",
+      "reason": "removes Sumination's best map (51.3%)",
+      "wrA": 0.513,
+      "wrB": 0.302
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Mirage",
+      "reason": "Sumination are weakest here (10.7%)",
+      "wrA": 0.107,
+      "wrB": 0.357
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Anubis",
+      "reason": "Twin Theory are weakest here (22.4%)",
+      "wrA": 0.343,
+      "wrB": 0.224
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Vertigo",
+      "reason": "Sumination are weakest here (32.6%)",
+      "wrA": 0.326,
+      "wrB": 0.32
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Inferno",
+      "reason": "Twin Theory are weakest here (27.9%)",
+      "wrA": 0.307,
+      "wrB": 0.279
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Ancient",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.867,
+      "wrB": 0.367,
+      "sideAB": "b",
+      "startSide": "CT",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }
