@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:kimonra:maps:50",
-  "type": "milestone",
-  "ts": 1796738061,
-  "date": "2026-12-08",
-  "title": "kimonra: 50 maps played",
-  "text": "kimonra reached 50 maps played",
-  "link": "#/player/kimonra"
- },
- {
   "id": "milestone:colour:kills:500",
   "type": "milestone",
   "ts": 1796742451,
@@ -1798,5 +1789,14 @@
   "title": "Syrrith: 200 MVP rounds",
   "text": "Syrrith reached 200 MVP rounds",
   "link": "#/player/syrrith"
+ },
+ {
+  "id": "milestone:xjavyz:mvp:200",
+  "type": "milestone",
+  "ts": 1797592870,
+  "date": "2026-12-18",
+  "title": "xJavyz: 200 MVP rounds",
+  "text": "xJavyz reached 200 MVP rounds",
+  "link": "#/player/xjavyz"
  }
 ]

@@ -236928,6 +236928,481 @@
      }
     ]
    }
+  },
+  "5-7": {
+   "maps": [
+    {
+     "map": "Vertigo",
+     "scoreA": 13,
+     "scoreB": 9,
+     "players": [
+      {
+       "team": "Sacred Raven",
+       "name": "matcha",
+       "k": 18,
+       "a": 0,
+       "d": 14,
+       "mvp": 3,
+       "score": 45,
+       "dmg": 1673,
+       "ud": 0,
+       "hs": 17,
+       "fk": 4,
+       "fd": 2,
+       "tk": 6,
+       "k2": 2,
+       "k3": 2,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 22
+      },
+      {
+       "team": "Sacred Raven",
+       "name": "Wellson111",
+       "k": 14,
+       "a": 5,
+       "d": 15,
+       "mvp": 2,
+       "score": 43,
+       "dmg": 1748,
+       "ud": 0,
+       "hs": 14,
+       "fk": 2,
+       "fd": 5,
+       "tk": 2,
+       "k2": 3,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 22
+      },
+      {
+       "team": "Sacred Raven",
+       "name": "skysbeautylai",
+       "k": 17,
+       "a": 3,
+       "d": 14,
+       "mvp": 3,
+       "score": 39,
+       "dmg": 1900,
+       "ud": 0,
+       "hs": 16,
+       "fk": 1,
+       "fd": 1,
+       "tk": 5,
+       "k2": 3,
+       "k3": 0,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 22
+      },
+      {
+       "team": "Sacred Raven",
+       "name": "capplecrow",
+       "k": 13,
+       "a": 1,
+       "d": 15,
+       "mvp": 3,
+       "score": 38,
+       "dmg": 1581,
+       "ud": 133,
+       "hs": 12,
+       "fk": 1,
+       "fd": 3,
+       "tk": 6,
+       "k2": 4,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 22
+      },
+      {
+       "team": "Sacred Raven",
+       "name": "Asterisks",
+       "k": 16,
+       "a": 0,
+       "d": 19,
+       "mvp": 2,
+       "score": 35,
+       "dmg": 1209,
+       "ud": 0,
+       "hs": 14,
+       "fk": 3,
+       "fd": 0,
+       "tk": 3,
+       "k2": 2,
+       "k3": 0,
+       "k4": 1,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 12,
+       "rnd": 22
+      },
+      {
+       "team": "entity",
+       "name": "Ryker_Sterling",
+       "k": 27,
+       "a": 1,
+       "d": 18,
+       "mvp": 5,
+       "score": 60,
+       "dmg": 2684,
+       "ud": 0,
+       "hs": 26,
+       "fk": 4,
+       "fd": 1,
+       "tk": 8,
+       "k2": 5,
+       "k3": 1,
+       "k4": 2,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 22
+      },
+      {
+       "team": "entity",
+       "name": "yerm",
+       "k": 17,
+       "a": 1,
+       "d": 15,
+       "mvp": 2,
+       "score": 39,
+       "dmg": 1636,
+       "ud": 0,
+       "hs": 9,
+       "fk": 1,
+       "fd": 4,
+       "tk": 5,
+       "k2": 3,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 22
+      },
+      {
+       "team": "entity",
+       "name": "xJavyz",
+       "k": 14,
+       "a": 2,
+       "d": 17,
+       "mvp": 2,
+       "score": 30,
+       "dmg": 1571,
+       "ud": 0,
+       "hs": 13,
+       "fk": 2,
+       "fd": 2,
+       "tk": 1,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 22
+      },
+      {
+       "team": "entity",
+       "name": "Mike",
+       "k": 7,
+       "a": 4,
+       "d": 15,
+       "mvp": 0,
+       "score": 23,
+       "dmg": 902,
+       "ud": 0,
+       "hs": 6,
+       "fk": 1,
+       "fd": 2,
+       "tk": 0,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 22
+      },
+      {
+       "team": "entity",
+       "name": "Xrela",
+       "k": 10,
+       "a": 0,
+       "d": 15,
+       "mvp": 0,
+       "score": 22,
+       "dmg": 1025,
+       "ud": 25,
+       "hs": 9,
+       "fk": 3,
+       "fd": 2,
+       "tk": 2,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 22
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       2,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       3,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       4,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       5,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       6,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       7,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       8,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       9,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       11,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       12,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       13,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       14,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       15,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       16,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       17,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       18,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       19,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       20,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       21,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       22,
+       "a",
+       "CT",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo3",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Mirage",
+      "reason": "removes entity's best map (63.2%)",
+      "wrA": 0.417,
+      "wrB": 0.632
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Cache",
+      "reason": "removes Sacred Raven's best map (72.7%)",
+      "wrA": 0.727,
+      "wrB": 0.571
+     },
+     {
+      "side": "a",
+      "action": "pick",
+      "map": "Vertigo",
+      "reason": "Sacred Raven's best map (73.3%)",
+      "wrA": 0.733,
+      "wrB": 0.667,
+      "sideAB": "b",
+      "startSide": "CT",
+      "coin": false
+     },
+     {
+      "side": "b",
+      "action": "pick",
+      "map": "Anubis",
+      "reason": "entity's strongest left (58.3%)",
+      "wrA": 0.667,
+      "wrB": 0.583,
+      "sideAB": "a",
+      "startSide": "T",
+      "coin": false
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Inferno",
+      "reason": "Sacred Raven are weakest here (62.5%)",
+      "wrA": 0.625,
+      "wrB": 0.538
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Ancient",
+      "reason": "Sacred Raven are strong here (71.4%)",
+      "wrA": 0.714,
+      "wrB": 0
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Dust2",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.357,
+      "wrB": 0.375,
+      "sideAB": "b",
+      "startSide": "CT",
+      "coin": true
+     }
+    ]
+   }
   }
  },
  "phase-shift-invitational-i": {
