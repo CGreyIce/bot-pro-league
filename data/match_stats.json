@@ -412510,6 +412510,445 @@
      }
     ]
    }
+  },
+  "1-31": {
+   "maps": [
+    {
+     "map": "Cache",
+     "scoreA": 13,
+     "scoreB": 4,
+     "players": [
+      {
+       "team": "Ravenmoor",
+       "name": "somebodynewish",
+       "k": 23,
+       "a": 1,
+       "d": 8,
+       "mvp": 6,
+       "score": 58,
+       "dmg": 2388,
+       "ud": 0,
+       "hs": 23,
+       "fk": 2,
+       "fd": 4,
+       "tk": 5,
+       "k2": 2,
+       "k3": 4,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 17
+      },
+      {
+       "team": "Ravenmoor",
+       "name": "wizstara",
+       "k": 16,
+       "a": 0,
+       "d": 8,
+       "mvp": 2,
+       "score": 40,
+       "dmg": 1485,
+       "ud": 0,
+       "hs": 14,
+       "fk": 2,
+       "fd": 1,
+       "tk": 3,
+       "k2": 4,
+       "k3": 0,
+       "k4": 0,
+       "k5": 1,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 17
+      },
+      {
+       "team": "Ravenmoor",
+       "name": "PSYSTRA",
+       "k": 14,
+       "a": 0,
+       "d": 11,
+       "mvp": 2,
+       "score": 31,
+       "dmg": 1189,
+       "ud": 0,
+       "hs": 9,
+       "fk": 1,
+       "fd": 2,
+       "tk": 3,
+       "k2": 2,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 17
+      },
+      {
+       "team": "Ravenmoor",
+       "name": "diabet0_",
+       "k": 11,
+       "a": 2,
+       "d": 7,
+       "mvp": 1,
+       "score": 31,
+       "dmg": 1320,
+       "ud": 0,
+       "hs": 10,
+       "fk": 2,
+       "fd": 2,
+       "tk": 1,
+       "k2": 2,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 13,
+       "rnd": 17
+      },
+      {
+       "team": "Ravenmoor",
+       "name": "Aleaka",
+       "k": 10,
+       "a": 0,
+       "d": 5,
+       "mvp": 2,
+       "score": 26,
+       "dmg": 1082,
+       "ud": 5,
+       "hs": 10,
+       "fk": 1,
+       "fd": 0,
+       "tk": 2,
+       "k2": 0,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 17
+      },
+      {
+       "team": "Silver Magpies",
+       "name": "Choya Hanabi",
+       "k": 11,
+       "a": 1,
+       "d": 16,
+       "mvp": 1,
+       "score": 24,
+       "dmg": 1320,
+       "ud": 0,
+       "hs": 10,
+       "fk": 3,
+       "fd": 1,
+       "tk": 0,
+       "k2": 2,
+       "k3": 0,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 7,
+       "rnd": 17
+      },
+      {
+       "team": "Silver Magpies",
+       "name": "Shuvimo",
+       "k": 7,
+       "a": 0,
+       "d": 14,
+       "mvp": 2,
+       "score": 23,
+       "dmg": 640,
+       "ud": 0,
+       "hs": 6,
+       "fk": 1,
+       "fd": 1,
+       "tk": 2,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 6,
+       "rnd": 17
+      },
+      {
+       "team": "Silver Magpies",
+       "name": "Kaminari Qpi",
+       "k": 10,
+       "a": 0,
+       "d": 15,
+       "mvp": 1,
+       "score": 22,
+       "dmg": 1166,
+       "ud": 0,
+       "hs": 9,
+       "fk": 1,
+       "fd": 2,
+       "tk": 3,
+       "k2": 2,
+       "k3": 0,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 6,
+       "rnd": 17
+      },
+      {
+       "team": "Silver Magpies",
+       "name": "AkiraTsukiyono",
+       "k": 8,
+       "a": 0,
+       "d": 15,
+       "mvp": 0,
+       "score": 19,
+       "dmg": 800,
+       "ud": 0,
+       "hs": 8,
+       "fk": 2,
+       "fd": 1,
+       "tk": 1,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 8,
+       "rnd": 17
+      },
+      {
+       "team": "Silver Magpies",
+       "name": "Sendo Yuuhi",
+       "k": 3,
+       "a": 0,
+       "d": 14,
+       "mvp": 0,
+       "score": 6,
+       "dmg": 434,
+       "ud": 0,
+       "hs": 3,
+       "fk": 2,
+       "fd": 3,
+       "tk": 1,
+       "k2": 0,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 7,
+       "rnd": 17
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       2,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       3,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       4,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       5,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       6,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       7,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       8,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       9,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       10,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       11,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       12,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       13,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       14,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       15,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       16,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       17,
+       "a",
+       "CT",
+       "d"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo1",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Vertigo",
+      "reason": "Ravenmoor are weakest here (50.0%)",
+      "wrA": 0.5,
+      "wrB": 0.444
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Inferno",
+      "reason": "Silver Magpies are weakest here (32.5%)",
+      "wrA": 0.441,
+      "wrB": 0.325
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Anubis",
+      "reason": "Ravenmoor are weakest here (21.7%)",
+      "wrA": 0.217,
+      "wrB": 0.331
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Mirage",
+      "reason": "Silver Magpies are weakest here (29.4%)",
+      "wrA": 0.221,
+      "wrB": 0.294
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Ancient",
+      "reason": "Ravenmoor are weakest here (0.0%)",
+      "wrA": 0,
+      "wrB": 0.167
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Dust2",
+      "reason": "removes Ravenmoor's best map (100.0%)",
+      "wrA": 1,
+      "wrB": 0.461
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Cache",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.667,
+      "wrB": 0.587,
+      "sideAB": "b",
+      "startSide": "CT",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }
