@@ -413863,6 +413863,445 @@
      }
     ]
    }
+  },
+  "1-34": {
+   "maps": [
+    {
+     "map": "Inferno",
+     "scoreA": 4,
+     "scoreB": 13,
+     "players": [
+      {
+       "team": "Oscillate",
+       "name": "sURF",
+       "k": 19,
+       "a": 0,
+       "d": 14,
+       "mvp": 2,
+       "score": 46,
+       "dmg": 1954,
+       "ud": 0,
+       "hs": 19,
+       "fk": 2,
+       "fd": 1,
+       "tk": 6,
+       "k2": 3,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 1,
+       "c5": 0,
+       "kast": 12,
+       "rnd": 17
+      },
+      {
+       "team": "Oscillate",
+       "name": "NOTORIOUS47",
+       "k": 8,
+       "a": 0,
+       "d": 15,
+       "mvp": 0,
+       "score": 17,
+       "dmg": 800,
+       "ud": 0,
+       "hs": 2,
+       "fk": 0,
+       "fd": 2,
+       "tk": 1,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 8,
+       "rnd": 17
+      },
+      {
+       "team": "Oscillate",
+       "name": "KrinoJ",
+       "k": 7,
+       "a": 0,
+       "d": 15,
+       "mvp": 1,
+       "score": 17,
+       "dmg": 753,
+       "ud": 15,
+       "hs": 7,
+       "fk": 1,
+       "fd": 5,
+       "tk": 2,
+       "k2": 1,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 7,
+       "rnd": 17
+      },
+      {
+       "team": "Oscillate",
+       "name": "Redandb1ue",
+       "k": 7,
+       "a": 0,
+       "d": 15,
+       "mvp": 1,
+       "score": 16,
+       "dmg": 831,
+       "ud": 3,
+       "hs": 7,
+       "fk": 2,
+       "fd": 2,
+       "tk": 0,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 8,
+       "rnd": 17
+      },
+      {
+       "team": "Oscillate",
+       "name": "Kamito",
+       "k": 6,
+       "a": 1,
+       "d": 15,
+       "mvp": 0,
+       "score": 14,
+       "dmg": 735,
+       "ud": 0,
+       "hs": 2,
+       "fk": 0,
+       "fd": 2,
+       "tk": 3,
+       "k2": 0,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 9,
+       "rnd": 17
+      },
+      {
+       "team": "Lux Brumalis",
+       "name": "estellyy.",
+       "k": 18,
+       "a": 2,
+       "d": 10,
+       "mvp": 3,
+       "score": 47,
+       "dmg": 1742,
+       "ud": 0,
+       "hs": 11,
+       "fk": 2,
+       "fd": 0,
+       "tk": 2,
+       "k2": 1,
+       "k3": 3,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 17
+      },
+      {
+       "team": "Lux Brumalis",
+       "name": "qebo",
+       "k": 10,
+       "a": 3,
+       "d": 9,
+       "mvp": 2,
+       "score": 46,
+       "dmg": 1177,
+       "ud": 0,
+       "hs": 9,
+       "fk": 2,
+       "fd": 1,
+       "tk": 3,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 13,
+       "rnd": 17
+      },
+      {
+       "team": "Lux Brumalis",
+       "name": "nevesten",
+       "k": 20,
+       "a": 1,
+       "d": 11,
+       "mvp": 3,
+       "score": 43,
+       "dmg": 1998,
+       "ud": 0,
+       "hs": 19,
+       "fk": 4,
+       "fd": 0,
+       "tk": 3,
+       "k2": 0,
+       "k3": 1,
+       "k4": 2,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 13,
+       "rnd": 17
+      },
+      {
+       "team": "Lux Brumalis",
+       "name": "frozonemonke",
+       "k": 16,
+       "a": 0,
+       "d": 8,
+       "mvp": 3,
+       "score": 40,
+       "dmg": 1553,
+       "ud": 0,
+       "hs": 16,
+       "fk": 0,
+       "fd": 0,
+       "tk": 10,
+       "k2": 1,
+       "k3": 0,
+       "k4": 2,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 1,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 17
+      },
+      {
+       "team": "Lux Brumalis",
+       "name": "bodexx",
+       "k": 10,
+       "a": 0,
+       "d": 9,
+       "mvp": 2,
+       "score": 28,
+       "dmg": 1099,
+       "ud": 22,
+       "hs": 10,
+       "fk": 4,
+       "fd": 4,
+       "tk": 1,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 2,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 17
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       2,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       3,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       4,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       5,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       6,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       7,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       8,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       9,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       10,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       11,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       12,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       13,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       14,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       15,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       16,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       17,
+       "b",
+       "CT",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo1",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Dust2",
+      "reason": "removes Lux Brumalis's best map (46.7%)",
+      "wrA": 0.218,
+      "wrB": 0.467
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Mirage",
+      "reason": "removes Oscillate's best map (41.0%)",
+      "wrA": 0.41,
+      "wrB": 0.327
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Ancient",
+      "reason": "Oscillate are weakest here (17.5%)",
+      "wrA": 0.175,
+      "wrB": 0.429
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Vertigo",
+      "reason": "Lux Brumalis are weakest here (30.9%)",
+      "wrA": 0.369,
+      "wrB": 0.309
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Anubis",
+      "reason": "Oscillate are weakest here (22.8%)",
+      "wrA": 0.228,
+      "wrB": 0.243
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Cache",
+      "reason": "Lux Brumalis are weakest here (0.0%)",
+      "wrA": 0.354,
+      "wrB": 0
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Inferno",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.416,
+      "wrB": 1,
+      "sideAB": "a",
+      "startSide": "CT",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }
