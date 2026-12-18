@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:nyxcatto:mvp:200",
-  "type": "milestone",
-  "ts": 1796753528,
-  "date": "2026-12-09",
-  "title": "nyxcatto: 200 MVP rounds",
-  "text": "nyxcatto reached 200 MVP rounds",
-  "link": "#/player/nyxcatto"
- },
- {
   "id": "milestone:shirou-kitakami:kills:1000",
   "type": "milestone",
   "ts": 1796753528,
@@ -1798,5 +1789,14 @@
   "title": "ShizuyaUmiko: 200 MVP rounds",
   "text": "ShizuyaUmiko reached 200 MVP rounds",
   "link": "#/player/shizuyaumiko"
+ },
+ {
+  "id": "milestone:jenapoppins:kills:3000",
+  "type": "milestone",
+  "ts": 1797602159,
+  "date": "2026-12-18",
+  "title": "jenapoppins: 3000 career kills",
+  "text": "jenapoppins reached 3000 career kills",
+  "link": "#/player/jenapoppins"
  }
 ]
