@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:dazeido:mvp:100",
-  "type": "milestone",
-  "ts": 1796794367,
-  "date": "2026-12-09",
-  "title": "Dazeido: 100 MVP rounds",
-  "text": "Dazeido reached 100 MVP rounds",
-  "link": "#/player/dazeido"
- },
- {
   "id": "milestone:boopydoopy:mvp:100",
   "type": "milestone",
   "ts": 1796796617,
@@ -1798,5 +1789,14 @@
   "title": "Nightveil Lycoris: 200 MVP rounds",
   "text": "Nightveil Lycoris reached 200 MVP rounds",
   "link": "#/player/nightveil-lycoris"
+ },
+ {
+  "id": "milestone:kanarivt:mvp:200",
+  "type": "milestone",
+  "ts": 1797624708,
+  "date": "2026-12-19",
+  "title": "kanarivt: 200 MVP rounds",
+  "text": "kanarivt reached 200 MVP rounds",
+  "link": "#/player/kanarivt"
  }
 ]
