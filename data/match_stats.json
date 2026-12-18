@@ -413424,6 +413424,445 @@
      }
     ]
    }
+  },
+  "1-33": {
+   "maps": [
+    {
+     "map": "Anubis",
+     "scoreA": 13,
+     "scoreB": 4,
+     "players": [
+      {
+       "team": "Royal Union",
+       "name": "Kaga Nazuna",
+       "k": 25,
+       "a": 0,
+       "d": 8,
+       "mvp": 5,
+       "score": 57,
+       "dmg": 2639,
+       "ud": 0,
+       "hs": 23,
+       "fk": 3,
+       "fd": 0,
+       "tk": 5,
+       "k2": 6,
+       "k3": 3,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 17
+      },
+      {
+       "team": "Royal Union",
+       "name": "Aizawa Ema",
+       "k": 14,
+       "a": 2,
+       "d": 10,
+       "mvp": 3,
+       "score": 36,
+       "dmg": 1562,
+       "ud": 0,
+       "hs": 10,
+       "fk": 2,
+       "fd": 1,
+       "tk": 3,
+       "k2": 1,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 17
+      },
+      {
+       "team": "Royal Union",
+       "name": "HakoP",
+       "k": 10,
+       "a": 1,
+       "d": 11,
+       "mvp": 3,
+       "score": 33,
+       "dmg": 879,
+       "ud": 0,
+       "hs": 8,
+       "fk": 3,
+       "fd": 2,
+       "tk": 2,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 17
+      },
+      {
+       "team": "Royal Union",
+       "name": "Yano Kuromu",
+       "k": 11,
+       "a": 1,
+       "d": 12,
+       "mvp": 1,
+       "score": 31,
+       "dmg": 1095,
+       "ud": 0,
+       "hs": 9,
+       "fk": 2,
+       "fd": 0,
+       "tk": 4,
+       "k2": 1,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 12,
+       "rnd": 17
+      },
+      {
+       "team": "Royal Union",
+       "name": "Narin Mikure",
+       "k": 12,
+       "a": 0,
+       "d": 11,
+       "mvp": 1,
+       "score": 30,
+       "dmg": 1152,
+       "ud": 0,
+       "hs": 12,
+       "fk": 3,
+       "fd": 1,
+       "tk": 4,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 13,
+       "rnd": 17
+      },
+      {
+       "team": "Harbourlight",
+       "name": "mominichi",
+       "k": 14,
+       "a": 0,
+       "d": 13,
+       "mvp": 1,
+       "score": 35,
+       "dmg": 1256,
+       "ud": 0,
+       "hs": 12,
+       "fk": 0,
+       "fd": 1,
+       "tk": 4,
+       "k2": 2,
+       "k3": 0,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 11,
+       "rnd": 17
+      },
+      {
+       "team": "Harbourlight",
+       "name": "kimhuaying",
+       "k": 12,
+       "a": 2,
+       "d": 15,
+       "mvp": 1,
+       "score": 28,
+       "dmg": 1292,
+       "ud": 2,
+       "hs": 12,
+       "fk": 0,
+       "fd": 2,
+       "tk": 2,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 11,
+       "rnd": 17
+      },
+      {
+       "team": "Harbourlight",
+       "name": "AmaneZenVT",
+       "k": 11,
+       "a": 0,
+       "d": 16,
+       "mvp": 1,
+       "score": 25,
+       "dmg": 1146,
+       "ud": 0,
+       "hs": 11,
+       "fk": 2,
+       "fd": 5,
+       "tk": 2,
+       "k2": 0,
+       "k3": 0,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 11,
+       "rnd": 17
+      },
+      {
+       "team": "Harbourlight",
+       "name": "AuraSinVT",
+       "k": 10,
+       "a": 2,
+       "d": 14,
+       "mvp": 0,
+       "score": 24,
+       "dmg": 1187,
+       "ud": 72,
+       "hs": 9,
+       "fk": 0,
+       "fd": 1,
+       "tk": 5,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 12,
+       "rnd": 17
+      },
+      {
+       "team": "Harbourlight",
+       "name": "Zarlard",
+       "k": 5,
+       "a": 0,
+       "d": 14,
+       "mvp": 1,
+       "score": 10,
+       "dmg": 577,
+       "ud": 0,
+       "hs": 5,
+       "fk": 2,
+       "fd": 4,
+       "tk": 1,
+       "k2": 0,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 7,
+       "rnd": 17
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       2,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       3,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       4,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       5,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       6,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       7,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       8,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       9,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       11,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       12,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       13,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       14,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       15,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       16,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       17,
+       "a",
+       "CT",
+       "d"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo1",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Inferno",
+      "reason": "removes Harbourlight's best map (50.0%)",
+      "wrA": 0.232,
+      "wrB": 0.5
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Vertigo",
+      "reason": "removes Royal Union's best map (48.8%)",
+      "wrA": 0.488,
+      "wrB": 0.182
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Ancient",
+      "reason": "removes Harbourlight's best map (43.3%)",
+      "wrA": 0.267,
+      "wrB": 0.433
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Mirage",
+      "reason": "removes Royal Union's best map (42.6%)",
+      "wrA": 0.426,
+      "wrB": 0.352
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Cache",
+      "reason": "Royal Union are weakest here (36.3%)",
+      "wrA": 0.363,
+      "wrB": 0.362
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Dust2",
+      "reason": "Harbourlight are weakest here (24.8%)",
+      "wrA": 0.325,
+      "wrB": 0.248
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Anubis",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.257,
+      "wrB": 0.342,
+      "sideAB": "a",
+      "startSide": "T",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }
