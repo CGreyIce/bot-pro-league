@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:hanyachi:kills:500",
-  "type": "milestone",
-  "ts": 1796772052,
-  "date": "2026-12-09",
-  "title": "Hanyachi: 500 career kills",
-  "text": "Hanyachi reached 500 career kills",
-  "link": "#/player/hanyachi"
- },
- {
   "id": "milestone:bloodbane:kills:1000",
   "type": "milestone",
   "ts": 1796788996,
@@ -1798,5 +1789,14 @@
   "title": "MoriSottoVT: 500 career kills",
   "text": "MoriSottoVT reached 500 career kills",
   "link": "#/player/morisottovt"
+ },
+ {
+  "id": "milestone:ichinose-uruha:kills:500",
+  "type": "milestone",
+  "ts": 1797614875,
+  "date": "2026-12-19",
+  "title": "Ichinose Uruha: 500 career kills",
+  "text": "Ichinose Uruha reached 500 career kills",
+  "link": "#/player/ichinose-uruha"
  }
 ]
