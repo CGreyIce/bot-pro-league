@@ -416148,6 +416148,487 @@
      }
     ]
    }
+  },
+  "1-39": {
+   "maps": [
+    {
+     "map": "Cache",
+     "scoreA": 11,
+     "scoreB": 13,
+     "players": [
+      {
+       "team": "Ravenmoor",
+       "name": "somebodynewish",
+       "k": 19,
+       "a": 3,
+       "d": 16,
+       "mvp": 2,
+       "score": 63,
+       "dmg": 2050,
+       "ud": 0,
+       "hs": 17,
+       "fk": 1,
+       "fd": 2,
+       "tk": 7,
+       "k2": 3,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 24
+      },
+      {
+       "team": "Ravenmoor",
+       "name": "diabet0_",
+       "k": 25,
+       "a": 1,
+       "d": 17,
+       "mvp": 4,
+       "score": 59,
+       "dmg": 2273,
+       "ud": 0,
+       "hs": 23,
+       "fk": 5,
+       "fd": 3,
+       "tk": 7,
+       "k2": 3,
+       "k3": 2,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 1,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 24
+      },
+      {
+       "team": "Ravenmoor",
+       "name": "wizstara",
+       "k": 17,
+       "a": 0,
+       "d": 20,
+       "mvp": 2,
+       "score": 37,
+       "dmg": 1806,
+       "ud": 11,
+       "hs": 16,
+       "fk": 3,
+       "fd": 2,
+       "tk": 2,
+       "k2": 4,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 24
+      },
+      {
+       "team": "Ravenmoor",
+       "name": "PSYSTRA",
+       "k": 14,
+       "a": 3,
+       "d": 18,
+       "mvp": 2,
+       "score": 34,
+       "dmg": 1442,
+       "ud": 0,
+       "hs": 4,
+       "fk": 2,
+       "fd": 3,
+       "tk": 3,
+       "k2": 2,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 24
+      },
+      {
+       "team": "Ravenmoor",
+       "name": "Aleaka",
+       "k": 11,
+       "a": 2,
+       "d": 18,
+       "mvp": 1,
+       "score": 26,
+       "dmg": 1254,
+       "ud": 0,
+       "hs": 8,
+       "fk": 0,
+       "fd": 3,
+       "tk": 3,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 24
+      },
+      {
+       "team": "From The Ashes",
+       "name": "obvMX",
+       "k": 18,
+       "a": 3,
+       "d": 12,
+       "mvp": 3,
+       "score": 62,
+       "dmg": 1986,
+       "ud": 0,
+       "hs": 18,
+       "fk": 2,
+       "fd": 1,
+       "tk": 7,
+       "k2": 3,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 20,
+       "rnd": 24
+      },
+      {
+       "team": "From The Ashes",
+       "name": "kimonra",
+       "k": 24,
+       "a": 2,
+       "d": 18,
+       "mvp": 5,
+       "score": 60,
+       "dmg": 2484,
+       "ud": 0,
+       "hs": 22,
+       "fk": 1,
+       "fd": 3,
+       "tk": 8,
+       "k2": 3,
+       "k3": 2,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 24
+      },
+      {
+       "team": "From The Ashes",
+       "name": "JustYoong",
+       "k": 18,
+       "a": 2,
+       "d": 22,
+       "mvp": 2,
+       "score": 40,
+       "dmg": 1790,
+       "ud": 0,
+       "hs": 15,
+       "fk": 1,
+       "fd": 1,
+       "tk": 3,
+       "k2": 3,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 24
+      },
+      {
+       "team": "From The Ashes",
+       "name": "thehidz",
+       "k": 18,
+       "a": 1,
+       "d": 18,
+       "mvp": 2,
+       "score": 38,
+       "dmg": 1894,
+       "ud": 0,
+       "hs": 18,
+       "fk": 7,
+       "fd": 4,
+       "tk": 5,
+       "k2": 1,
+       "k3": 0,
+       "k4": 1,
+       "k5": 1,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 24
+      },
+      {
+       "team": "From The Ashes",
+       "name": "mond33__",
+       "k": 11,
+       "a": 0,
+       "d": 16,
+       "mvp": 1,
+       "score": 22,
+       "dmg": 901,
+       "ud": 0,
+       "hs": 8,
+       "fk": 2,
+       "fd": 2,
+       "tk": 4,
+       "k2": 1,
+       "k3": 0,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 24
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       2,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       3,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       4,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       5,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       6,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       7,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       8,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       9,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       11,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       12,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       13,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       14,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       15,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       16,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       17,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       18,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       19,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       20,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       21,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       22,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       23,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       24,
+       "b",
+       "CT",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo1",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Vertigo",
+      "reason": "removes From The Ashes's best map (66.7%)",
+      "wrA": 0.5,
+      "wrB": 0.667
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Dust2",
+      "reason": "removes Ravenmoor's best map (100.0%)",
+      "wrA": 1,
+      "wrB": 0.333
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Ancient",
+      "reason": "Ravenmoor are weakest here (0.0%)",
+      "wrA": 0,
+      "wrB": 0.5
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Inferno",
+      "reason": "From The Ashes are weakest here (16.7%)",
+      "wrA": 0.441,
+      "wrB": 0.167
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Anubis",
+      "reason": "Ravenmoor are weakest here (21.7%)",
+      "wrA": 0.217,
+      "wrB": 0.5
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Mirage",
+      "reason": "From The Ashes are weakest here (50.0%)",
+      "wrA": 0.221,
+      "wrB": 0.5
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Cache",
+      "reason": "the map left after all vetoes",
+      "wrA": 1,
+      "wrB": 0.857,
+      "sideAB": "b",
+      "startSide": "T",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }

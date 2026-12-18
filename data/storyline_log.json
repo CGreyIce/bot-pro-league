@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:zero-macabre:mvp:100",
-  "type": "milestone",
-  "ts": 1796803810,
-  "date": "2026-12-09",
-  "title": "zero_macabre: 100 MVP rounds",
-  "text": "zero_macabre reached 100 MVP rounds",
-  "link": "#/player/zero-macabre"
- },
- {
   "id": "milestone:penguchi:maps:50",
   "type": "milestone",
   "ts": 1796809117,
@@ -1798,5 +1789,14 @@
   "title": "kyomikoo: 50 maps played",
   "text": "kyomikoo reached 50 maps played",
   "link": "#/player/kyomikoo"
+ },
+ {
+  "id": "milestone:diabet0:kills:500",
+  "type": "milestone",
+  "ts": 1797637887,
+  "date": "2026-12-19",
+  "title": "diabet0_: 500 career kills",
+  "text": "diabet0_ reached 500 career kills",
+  "link": "#/player/diabet0"
  }
 ]
