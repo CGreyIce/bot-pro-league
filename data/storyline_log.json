@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:colour:kills:500",
-  "type": "milestone",
-  "ts": 1796742451,
-  "date": "2026-12-08",
-  "title": "colour: 500 career kills",
-  "text": "colour reached 500 career kills",
-  "link": "#/player/colour"
- },
- {
-  "id": "milestone:soapiisereia:mvp:100",
-  "type": "milestone",
-  "ts": 1796749385,
-  "date": "2026-12-09",
-  "title": "SoapiiSereia: 100 MVP rounds",
-  "text": "SoapiiSereia reached 100 MVP rounds",
-  "link": "#/player/soapiisereia"
- },
- {
   "id": "milestone:nyxcatto:kills:1500",
   "type": "milestone",
   "ts": 1796753528,
@@ -1797,6 +1779,24 @@
   "date": "2026-12-18",
   "title": "xJavyz: 200 MVP rounds",
   "text": "xJavyz reached 200 MVP rounds",
+  "link": "#/player/xjavyz"
+ },
+ {
+  "id": "milestone:xrela:kills:1000",
+  "type": "milestone",
+  "ts": 1797595483,
+  "date": "2026-12-18",
+  "title": "Xrela: 1000 career kills",
+  "text": "Xrela reached 1000 career kills",
+  "link": "#/player/xrela"
+ },
+ {
+  "id": "milestone:xjavyz:kills:1500",
+  "type": "milestone",
+  "ts": 1797595483,
+  "date": "2026-12-18",
+  "title": "xJavyz: 1500 career kills",
+  "text": "xJavyz reached 1500 career kills",
   "link": "#/player/xjavyz"
  }
 ]
