@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:shirou-kitakami:kills:1000",
-  "type": "milestone",
-  "ts": 1796753528,
-  "date": "2026-12-09",
-  "title": "shirou_kitakami: 1000 career kills",
-  "text": "shirou_kitakami reached 1000 career kills",
-  "link": "#/player/shirou-kitakami"
- },
- {
-  "id": "milestone:justyoong:maps:50",
-  "type": "milestone",
-  "ts": 1796759194,
-  "date": "2026-12-09",
-  "title": "JustYoong: 50 maps played",
-  "text": "JustYoong reached 50 maps played",
-  "link": "#/player/justyoong"
- },
- {
   "id": "milestone:nico:kills:500",
   "type": "milestone",
   "ts": 1796764004,
@@ -1798,5 +1780,23 @@
   "title": "jenapoppins: 3000 career kills",
   "text": "jenapoppins reached 3000 career kills",
   "link": "#/player/jenapoppins"
+ },
+ {
+  "id": "milestone:afayctionate:kills:2000",
+  "type": "milestone",
+  "ts": 1797607117,
+  "date": "2026-12-18",
+  "title": "afayctionate: 2000 career kills",
+  "text": "afayctionate reached 2000 career kills",
+  "link": "#/player/afayctionate"
+ },
+ {
+  "id": "milestone:afayctionate:mvp:300",
+  "type": "milestone",
+  "ts": 1797607117,
+  "date": "2026-12-18",
+  "title": "afayctionate: 300 MVP rounds",
+  "text": "afayctionate reached 300 MVP rounds",
+  "link": "#/player/afayctionate"
  }
 ]

@@ -409215,6 +409215,487 @@
      }
     ]
    }
+  },
+  "1-17": {
+   "maps": [
+    {
+     "map": "Dust2",
+     "scoreA": 13,
+     "scoreB": 11,
+     "players": [
+      {
+       "team": "Ashen Styx",
+       "name": "PenguChi",
+       "k": 26,
+       "a": 1,
+       "d": 17,
+       "mvp": 5,
+       "score": 62,
+       "dmg": 2691,
+       "ud": 0,
+       "hs": 25,
+       "fk": 2,
+       "fd": 4,
+       "tk": 6,
+       "k2": 4,
+       "k3": 2,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 24
+      },
+      {
+       "team": "Ashen Styx",
+       "name": "tedstyx",
+       "k": 17,
+       "a": 1,
+       "d": 15,
+       "mvp": 5,
+       "score": 59,
+       "dmg": 1788,
+       "ud": 0,
+       "hs": 17,
+       "fk": 2,
+       "fd": 0,
+       "tk": 4,
+       "k2": 3,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 24
+      },
+      {
+       "team": "Ashen Styx",
+       "name": "Mokaiyu_",
+       "k": 18,
+       "a": 2,
+       "d": 18,
+       "mvp": 1,
+       "score": 44,
+       "dmg": 1978,
+       "ud": 0,
+       "hs": 17,
+       "fk": 4,
+       "fd": 4,
+       "tk": 2,
+       "k2": 5,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 1,
+       "kast": 17,
+       "rnd": 24
+      },
+      {
+       "team": "Ashen Styx",
+       "name": "renren.",
+       "k": 13,
+       "a": 0,
+       "d": 17,
+       "mvp": 1,
+       "score": 29,
+       "dmg": 1337,
+       "ud": 0,
+       "hs": 12,
+       "fk": 1,
+       "fd": 3,
+       "tk": 3,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 19,
+       "rnd": 24
+      },
+      {
+       "team": "Ashen Styx",
+       "name": "boopydoopy",
+       "k": 11,
+       "a": 1,
+       "d": 16,
+       "mvp": 1,
+       "score": 28,
+       "dmg": 1114,
+       "ud": 0,
+       "hs": 3,
+       "fk": 1,
+       "fd": 3,
+       "tk": 2,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 24
+      },
+      {
+       "team": "Starling Coven",
+       "name": "afayctionate",
+       "k": 21,
+       "a": 3,
+       "d": 17,
+       "mvp": 3,
+       "score": 53,
+       "dmg": 2505,
+       "ud": 0,
+       "hs": 18,
+       "fk": 5,
+       "fd": 3,
+       "tk": 0,
+       "k2": 1,
+       "k3": 4,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 24
+      },
+      {
+       "team": "Starling Coven",
+       "name": "scorn",
+       "k": 19,
+       "a": 1,
+       "d": 15,
+       "mvp": 4,
+       "score": 53,
+       "dmg": 1746,
+       "ud": 0,
+       "hs": 15,
+       "fk": 3,
+       "fd": 1,
+       "tk": 4,
+       "k2": 3,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 1,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 24
+      },
+      {
+       "team": "Starling Coven",
+       "name": "RumiRumi",
+       "k": 16,
+       "a": 1,
+       "d": 17,
+       "mvp": 2,
+       "score": 42,
+       "dmg": 1606,
+       "ud": 0,
+       "hs": 13,
+       "fk": 1,
+       "fd": 1,
+       "tk": 4,
+       "k2": 1,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 24
+      },
+      {
+       "team": "Starling Coven",
+       "name": "nyxcatto",
+       "k": 15,
+       "a": 1,
+       "d": 18,
+       "mvp": 1,
+       "score": 32,
+       "dmg": 1536,
+       "ud": 0,
+       "hs": 14,
+       "fk": 3,
+       "fd": 3,
+       "tk": 0,
+       "k2": 2,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 24
+      },
+      {
+       "team": "Starling Coven",
+       "name": "sakistars",
+       "k": 12,
+       "a": 2,
+       "d": 18,
+       "mvp": 1,
+       "score": 28,
+       "dmg": 1298,
+       "ud": 0,
+       "hs": 6,
+       "fk": 2,
+       "fd": 2,
+       "tk": 4,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 24
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       2,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       3,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       4,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       5,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       6,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       7,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       8,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       9,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       11,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       12,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       13,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       14,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       15,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       16,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       17,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       18,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       19,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       20,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       21,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       22,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       23,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       24,
+       "a",
+       "CT",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo1",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Vertigo",
+      "reason": "removes Starling Coven's best map (71.4%)",
+      "wrA": 0.5,
+      "wrB": 0.714
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Inferno",
+      "reason": "removes Ashen Styx's best map (100.0%)",
+      "wrA": 1,
+      "wrB": 0.333
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Anubis",
+      "reason": "removes Starling Coven's best map (71.4%)",
+      "wrA": 0.583,
+      "wrB": 0.714
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Mirage",
+      "reason": "removes Ashen Styx's best map (77.8%)",
+      "wrA": 0.778,
+      "wrB": 0.25
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Cache",
+      "reason": "Ashen Styx are weakest here (25.0%)",
+      "wrA": 0.25,
+      "wrB": 0.5
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Ancient",
+      "reason": "Starling Coven are weakest here (13.3%)",
+      "wrA": 0.5,
+      "wrB": 0.133
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Dust2",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.25,
+      "wrB": 0,
+      "sideAB": "b",
+      "startSide": "CT",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }
