@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:leilamayadah:maps:50",
-  "type": "milestone",
-  "ts": 1796727290,
-  "date": "2026-12-08",
-  "title": "LeilaMayadah: 50 maps played",
-  "text": "LeilaMayadah reached 50 maps played",
-  "link": "#/player/leilamayadah"
- },
- {
   "id": "milestone:xmeijixx:mvp:400",
   "type": "milestone",
   "ts": 1796729953,
@@ -1798,5 +1789,14 @@
   "title": "deedeepup_vt: 500 career kills",
   "text": "deedeepup_vt reached 500 career kills",
   "link": "#/player/deedeepup-vt"
+ },
+ {
+  "id": "milestone:zhizyii:maps:150",
+  "type": "milestone",
+  "ts": 1797585449,
+  "date": "2026-12-18",
+  "title": "zhizyii: 150 maps played",
+  "text": "zhizyii reached 150 maps played",
+  "link": "#/player/zhizyii"
  }
 ]
