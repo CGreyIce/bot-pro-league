@@ -1,32 +1,5 @@
 [
  {
-  "id": "milestone:xmeijixx:mvp:400",
-  "type": "milestone",
-  "ts": 1796729953,
-  "date": "2026-12-08",
-  "title": "xmeijixx: 400 MVP rounds",
-  "text": "xmeijixx reached 400 MVP rounds",
-  "link": "#/player/xmeijixx"
- },
- {
-  "id": "milestone:miruuxdvt:kills:500",
-  "type": "milestone",
-  "ts": 1796729953,
-  "date": "2026-12-08",
-  "title": "MiruuxdVT: 500 career kills",
-  "text": "MiruuxdVT reached 500 career kills",
-  "link": "#/player/miruuxdvt"
- },
- {
-  "id": "milestone:vixi:mvp:150",
-  "type": "milestone",
-  "ts": 1796732004,
-  "date": "2026-12-08",
-  "title": "vixi: 150 MVP rounds",
-  "text": "vixi reached 150 MVP rounds",
-  "link": "#/player/vixi"
- },
- {
   "id": "milestone:kurumi-noah:mvp:100",
   "type": "milestone",
   "ts": 1796735831,
@@ -1797,6 +1770,33 @@
   "date": "2026-12-18",
   "title": "zhizyii: 150 maps played",
   "text": "zhizyii reached 150 maps played",
+  "link": "#/player/zhizyii"
+ },
+ {
+  "id": "record:longestWinStreak:20",
+  "type": "record",
+  "ts": 1797587391,
+  "date": "2026-12-18",
+  "title": "New record: longest win streak",
+  "text": "Nullpoint: 20 wins in a row (Pistol Palace)",
+  "link": "#/team/nullpoint"
+ },
+ {
+  "id": "top:player:candybar-isblue:2026-12-18",
+  "type": "top",
+  "ts": 1797587391,
+  "date": "2026-12-18",
+  "title": "candybar_isblue is the new #1",
+  "text": "Top of the player rankings at 1819 points, passing zuann_",
+  "link": "#/player/candybar-isblue"
+ },
+ {
+  "id": "milestone:zhizyii:mvp:400",
+  "type": "milestone",
+  "ts": 1797587391,
+  "date": "2026-12-18",
+  "title": "zhizyii: 400 MVP rounds",
+  "text": "zhizyii reached 400 MVP rounds",
   "link": "#/player/zhizyii"
  }
 ]

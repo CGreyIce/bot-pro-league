@@ -648,5 +648,25 @@
   "title": "Aimpunch take over #1 in the BPL ranking",
   "body": "[[Aimpunch]] now lead the BPL ranking with 942 points, ahead of [[Cosmos]] (854 points).",
   "note": ""
+ },
+ {
+  "id": "ebb047ab7e",
+  "key": "record:longestWinStreak:20",
+  "kind": "record",
+  "ts": 1797587391,
+  "date": "2026-12-18",
+  "title": "Nullpoint set a new win-streak record",
+  "body": "[[Nullpoint]] have now won 20 matches in a row, the longest win streak in BPL history. That extends their own previous record of 19 wins in a row.",
+  "note": ""
+ },
+ {
+  "id": "d1263a684b",
+  "key": "top:player:candybar-isblue:2026-12-18",
+  "kind": "top",
+  "ts": 1797587391,
+  "date": "2026-12-18",
+  "title": "candybar_isblue is the new #1",
+  "body": "[[candybar_isblue]] has taken over the #1 spot in the BPL player rankings with 1819 rating points, moving past [[zuann_]].\n\n[[candybar_isblue]] is a Singaporean rifler, now the top-ranked player in the league (1819 points), with a 1.19 K/D across 64 maps.",
+  "note": ""
  }
 ]

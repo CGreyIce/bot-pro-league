@@ -16,9 +16,9 @@
    "valueText": "7 overtimes"
   },
   "longestWinStreak": {
-   "value": 19,
+   "value": 20,
    "holder": "Nullpoint",
-   "valueText": "19 wins in a row"
+   "valueText": "20 wins in a row"
   },
   "mostTitlesTeam": {
    "value": 6,
@@ -156,7 +156,7 @@
  ],
  "movesSeen": 434,
  "top": {
-  "player": "zuann",
+  "player": "candybar-isblue",
   "team": "aimpunch"
  },
  "milestones": {
@@ -1291,9 +1291,9 @@
    "mvp": 196
   },
   "keikatamori": {
-   "maps": 86,
-   "kills": 1229,
-   "mvp": 185
+   "maps": 87,
+   "kills": 1246,
+   "mvp": 188
   },
   "nataleste": {
    "maps": 140,
@@ -1331,29 +1331,29 @@
    "mvp": 468
   },
   "zhizyii": {
-   "maps": 150,
-   "kills": 2976,
-   "mvp": 398
+   "maps": 151,
+   "kills": 2999,
+   "mvp": 402
   },
   "candybar-isblue": {
-   "maps": 63,
-   "kills": 1080,
-   "mvp": 189
+   "maps": 64,
+   "kills": 1098,
+   "mvp": 192
   },
   "utsuhonull": {
-   "maps": 92,
-   "kills": 1659,
-   "mvp": 237
+   "maps": 93,
+   "kills": 1669,
+   "mvp": 239
   },
   "ssseiso": {
-   "maps": 90,
-   "kills": 1447,
-   "mvp": 205
+   "maps": 91,
+   "kills": 1461,
+   "mvp": 206
   },
   "kaito-oshino": {
-   "maps": 72,
-   "kills": 1165,
-   "mvp": 179
+   "maps": 73,
+   "kills": 1178,
+   "mvp": 182
   },
   "niamocha": {
    "maps": 76,
@@ -1381,23 +1381,23 @@
    "mvp": 69
   },
   "tigeraxd": {
-   "maps": 61,
-   "kills": 920,
-   "mvp": 140
+   "maps": 62,
+   "kills": 929,
+   "mvp": 141
   },
   "froggiee": {
-   "maps": 79,
-   "kills": 932,
+   "maps": 80,
+   "kills": 933,
    "mvp": 114
   },
   "tiniibee": {
-   "maps": 55,
-   "kills": 610,
-   "mvp": 84
+   "maps": 56,
+   "kills": 632,
+   "mvp": 86
   },
   "hyvred": {
-   "maps": 56,
-   "kills": 790,
+   "maps": 57,
+   "kills": 801,
    "mvp": 111
   },
   "laurel": {
@@ -2685,8 +2685,10 @@
   "record:longestWinStreak:17",
   "record:longestWinStreak:18",
   "record:longestWinStreak:19",
+  "record:longestWinStreak:20",
   "top:player:candybar-isblue:2026-10-27",
   "top:player:candybar-isblue:2026-10-29",
+  "top:player:candybar-isblue:2026-12-18",
   "top:player:laburi:2026-10-29",
   "top:player:rebebx:2026-10-14",
   "top:player:sanctuary:2026-10-16",
