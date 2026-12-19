@@ -239123,6 +239123,481 @@
      }
     ]
    }
+  },
+  "5-9": {
+   "maps": [
+    {
+     "map": "Dust2",
+     "scoreA": 9,
+     "scoreB": 13,
+     "players": [
+      {
+       "team": "Astral Bloom",
+       "name": "Remia Aotsuki",
+       "k": 16,
+       "a": 4,
+       "d": 17,
+       "mvp": 2,
+       "score": 53,
+       "dmg": 2018,
+       "ud": 0,
+       "hs": 14,
+       "fk": 3,
+       "fd": 3,
+       "tk": 4,
+       "k2": 2,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 22
+      },
+      {
+       "team": "Astral Bloom",
+       "name": "Kogara Toto",
+       "k": 19,
+       "a": 1,
+       "d": 18,
+       "mvp": 2,
+       "score": 44,
+       "dmg": 1626,
+       "ud": 0,
+       "hs": 18,
+       "fk": 2,
+       "fd": 0,
+       "tk": 2,
+       "k2": 4,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 22
+      },
+      {
+       "team": "Astral Bloom",
+       "name": "Tachibana Hinano",
+       "k": 18,
+       "a": 2,
+       "d": 16,
+       "mvp": 3,
+       "score": 42,
+       "dmg": 1624,
+       "ud": 0,
+       "hs": 17,
+       "fk": 3,
+       "fd": 1,
+       "tk": 5,
+       "k2": 2,
+       "k3": 2,
+       "k4": 1,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 22
+      },
+      {
+       "team": "Astral Bloom",
+       "name": "Yumeno Akari",
+       "k": 17,
+       "a": 4,
+       "d": 16,
+       "mvp": 1,
+       "score": 40,
+       "dmg": 1752,
+       "ud": 0,
+       "hs": 16,
+       "fk": 2,
+       "fd": 3,
+       "tk": 4,
+       "k2": 6,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 19,
+       "rnd": 22
+      },
+      {
+       "team": "Astral Bloom",
+       "name": "Ginjo Saine",
+       "k": 12,
+       "a": 1,
+       "d": 21,
+       "mvp": 1,
+       "score": 28,
+       "dmg": 1326,
+       "ud": 0,
+       "hs": 11,
+       "fk": 2,
+       "fd": 3,
+       "tk": 5,
+       "k2": 1,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 22
+      },
+      {
+       "team": "xPlosiv",
+       "name": "StrigidaeVT",
+       "k": 24,
+       "a": 3,
+       "d": 15,
+       "mvp": 4,
+       "score": 60,
+       "dmg": 2455,
+       "ud": 0,
+       "hs": 24,
+       "fk": 1,
+       "fd": 1,
+       "tk": 9,
+       "k2": 7,
+       "k3": 0,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 22
+      },
+      {
+       "team": "xPlosiv",
+       "name": "tapiyokaaa",
+       "k": 22,
+       "a": 1,
+       "d": 13,
+       "mvp": 3,
+       "score": 58,
+       "dmg": 1870,
+       "ud": 0,
+       "hs": 20,
+       "fk": 1,
+       "fd": 2,
+       "tk": 9,
+       "k2": 2,
+       "k3": 2,
+       "k4": 1,
+       "k5": 0,
+       "c1": 1,
+       "c2": 2,
+       "c3": 0,
+       "c4": 1,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 22
+      },
+      {
+       "team": "xPlosiv",
+       "name": "88EXP",
+       "k": 16,
+       "a": 1,
+       "d": 17,
+       "mvp": 2,
+       "score": 47,
+       "dmg": 1688,
+       "ud": 0,
+       "hs": 16,
+       "fk": 1,
+       "fd": 1,
+       "tk": 3,
+       "k2": 2,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 1,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 22
+      },
+      {
+       "team": "xPlosiv",
+       "name": "TokieShepherdVT",
+       "k": 14,
+       "a": 0,
+       "d": 17,
+       "mvp": 1,
+       "score": 28,
+       "dmg": 1515,
+       "ud": 52,
+       "hs": 14,
+       "fk": 2,
+       "fd": 1,
+       "tk": 7,
+       "k2": 1,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 22
+      },
+      {
+       "team": "xPlosiv",
+       "name": "Cursiffe",
+       "k": 12,
+       "a": 1,
+       "d": 20,
+       "mvp": 3,
+       "score": 27,
+       "dmg": 1457,
+       "ud": 0,
+       "hs": 11,
+       "fk": 5,
+       "fd": 7,
+       "tk": 1,
+       "k2": 0,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 22
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       2,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       3,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       4,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       5,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       6,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       7,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       8,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       9,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       11,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       12,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       13,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       14,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       15,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       16,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       17,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       18,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       19,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       20,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       21,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       22,
+       "b",
+       "T",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo3",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Vertigo",
+      "reason": "removes xPlosiv's best map (83.3%)",
+      "wrA": 0.4,
+      "wrB": 0.833
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Anubis",
+      "reason": "removes Astral Bloom's best map (80.0%)",
+      "wrA": 0.8,
+      "wrB": 0.692
+     },
+     {
+      "side": "a",
+      "action": "pick",
+      "map": "Dust2",
+      "reason": "Astral Bloom's best map (75.0%)",
+      "wrA": 0.75,
+      "wrB": 0.429,
+      "sideAB": "b",
+      "startSide": "CT",
+      "coin": false
+     },
+     {
+      "side": "b",
+      "action": "pick",
+      "map": "Cache",
+      "reason": "xPlosiv's best map (81.8%)",
+      "wrA": 0.429,
+      "wrB": 0.818,
+      "sideAB": "a",
+      "startSide": "CT",
+      "coin": false
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Mirage",
+      "reason": "xPlosiv are strong here (62.5%)",
+      "wrA": 0.5,
+      "wrB": 0.625
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Inferno",
+      "reason": "Astral Bloom are strong here (71.4%)",
+      "wrA": 0.714,
+      "wrB": 0.444
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Ancient",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.5,
+      "wrB": 0.529,
+      "sideAB": "b",
+      "startSide": "CT",
+      "coin": true
+     }
+    ]
+   }
   }
  },
  "phase-shift-invitational-i": {
