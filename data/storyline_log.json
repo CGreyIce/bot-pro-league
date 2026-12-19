@@ -1,14 +1,5 @@
 [
  {
-  "id": "upset:pistol-palace:3-10",
-  "type": "upset",
-  "ts": 1796898613,
-  "date": "2026-12-10",
-  "title": "Nightfang Covenant stun Kiedz",
-  "text": "3-1 at Pistol Palace",
-  "link": "#/match/pistol-palace/3-10"
- },
- {
   "id": "record:longestWinStreak:18",
   "type": "record",
   "ts": 1796903455,
@@ -1798,5 +1789,14 @@
   "title": "StrigidaeVT: 100 maps played",
   "text": "StrigidaeVT reached 100 maps played",
   "link": "#/player/strigidaevt"
+ },
+ {
+  "id": "milestone:tapiyokaaa:maps:100",
+  "type": "milestone",
+  "ts": 1797676688,
+  "date": "2026-12-19",
+  "title": "tapiyokaaa: 100 maps played",
+  "text": "tapiyokaaa reached 100 maps played",
+  "link": "#/player/tapiyokaaa"
  }
 ]
