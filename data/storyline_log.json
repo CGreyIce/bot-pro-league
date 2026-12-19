@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:just-ansel:kills:1000",
-  "type": "milestone",
-  "ts": 1796812509,
-  "date": "2026-12-09",
-  "title": "Just_Ansel: 1000 career kills",
-  "text": "Just_Ansel reached 1000 career kills",
-  "link": "#/player/just-ansel"
- },
- {
   "id": "milestone:mokaiyu:kills:500",
   "type": "milestone",
   "ts": 1796812509,
@@ -1798,5 +1789,14 @@
   "title": "VSSMB: 500 career kills",
   "text": "VSSMB reached 500 career kills",
   "link": "#/player/vssmb"
+ },
+ {
+  "id": "milestone:kurumi-noah:maps:50",
+  "type": "milestone",
+  "ts": 1797641712,
+  "date": "2026-12-19",
+  "title": "Kurumi Noah: 50 maps played",
+  "text": "Kurumi Noah reached 50 maps played",
+  "link": "#/player/kurumi-noah"
  }
 ]
