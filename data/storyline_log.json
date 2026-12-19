@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:penguchi:maps:50",
-  "type": "milestone",
-  "ts": 1796809117,
-  "date": "2026-12-09",
-  "title": "PenguChi: 50 maps played",
-  "text": "PenguChi reached 50 maps played",
-  "link": "#/player/penguchi"
- },
- {
   "id": "milestone:just-ansel:kills:1000",
   "type": "milestone",
   "ts": 1796812509,
@@ -1798,5 +1789,14 @@
   "title": "diabet0_: 500 career kills",
   "text": "diabet0_ reached 500 career kills",
   "link": "#/player/diabet0"
+ },
+ {
+  "id": "milestone:vssmb:kills:500",
+  "type": "milestone",
+  "ts": 1797639382,
+  "date": "2026-12-19",
+  "title": "VSSMB: 500 career kills",
+  "text": "VSSMB reached 500 career kills",
+  "link": "#/player/vssmb"
  }
 ]
