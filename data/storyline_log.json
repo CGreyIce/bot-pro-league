@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:kisaragi-ren:maps:50",
-  "type": "milestone",
-  "ts": 1796930009,
-  "date": "2026-12-11",
-  "title": "Kisaragi Ren: 50 maps played",
-  "text": "Kisaragi Ren reached 50 maps played",
-  "link": "#/player/kisaragi-ren"
- },
- {
   "id": "milestone:kisaragi-ren:mvp:100",
   "type": "milestone",
   "ts": 1796930009,
@@ -1798,5 +1789,14 @@
   "title": "ShizuyaUmiko: 1500 career kills",
   "text": "ShizuyaUmiko reached 1500 career kills",
   "link": "#/player/shizuyaumiko"
+ },
+ {
+  "id": "milestone:komori-met:mvp:150",
+  "type": "milestone",
+  "ts": 1797696765,
+  "date": "2026-12-20",
+  "title": "Komori Met: 150 MVP rounds",
+  "text": "Komori Met reached 150 MVP rounds",
+  "link": "#/player/komori-met"
  }
 ]
