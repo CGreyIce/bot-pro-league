@@ -1,23 +1,5 @@
 [
  {
-  "id": "upset:pistol-palace:1-11",
-  "type": "upset",
-  "ts": 1796905219,
-  "date": "2026-12-10",
-  "title": "Round Loss Bonus stun Cosmos",
-  "text": "2-0 at Pistol Palace",
-  "link": "#/match/pistol-palace/1-11"
- },
- {
-  "id": "upset:pistol-palace:2-11",
-  "type": "upset",
-  "ts": 1796907862,
-  "date": "2026-12-10",
-  "title": "Raven Song stun Aimpunch",
-  "text": "4-2 at Pistol Palace",
-  "link": "#/match/pistol-palace/2-11"
- },
- {
   "id": "upset:pistol-palace:3-12",
   "type": "upset",
   "ts": 1796911168,
@@ -1797,6 +1779,24 @@
   "date": "2026-12-19",
   "title": "xaeela: 100 MVP rounds",
   "text": "xaeela reached 100 MVP rounds",
+  "link": "#/player/xaeela"
+ },
+ {
+  "id": "milestone:goddessakane:kills:1000",
+  "type": "milestone",
+  "ts": 1797685448,
+  "date": "2026-12-19",
+  "title": "GoddessAkane: 1000 career kills",
+  "text": "GoddessAkane reached 1000 career kills",
+  "link": "#/player/goddessakane"
+ },
+ {
+  "id": "milestone:xaeela:maps:50",
+  "type": "milestone",
+  "ts": 1797685448,
+  "date": "2026-12-19",
+  "title": "xaeela: 50 maps played",
+  "text": "xaeela reached 50 maps played",
   "link": "#/player/xaeela"
  }
 ]
