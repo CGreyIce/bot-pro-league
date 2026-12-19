@@ -1,23 +1,5 @@
 [
  {
-  "id": "upset:pistol-palace:3-5",
-  "type": "upset",
-  "ts": 1796856071,
-  "date": "2026-12-10",
-  "title": "Fruit Basket stun Nightfang Covenant",
-  "text": "2-0 at Pistol Palace",
-  "link": "#/match/pistol-palace/3-5"
- },
- {
-  "id": "record:longestWinStreak:17",
-  "type": "record",
-  "ts": 1796890112,
-  "date": "2026-12-10",
-  "title": "New record: longest win streak",
-  "text": "Nullpoint: 17 wins in a row (Pistol Palace)",
-  "link": "#/team/nullpoint"
- },
- {
   "id": "upset:pistol-palace:6-3",
   "type": "upset",
   "ts": 1796890730,
@@ -1798,5 +1780,23 @@
   "title": "shirou_kitakami: 150 MVP rounds",
   "text": "shirou_kitakami reached 150 MVP rounds",
   "link": "#/player/shirou-kitakami"
+ },
+ {
+  "id": "milestone:trpaki:maps:100",
+  "type": "milestone",
+  "ts": 1797670041,
+  "date": "2026-12-19",
+  "title": "TRPaki: 100 maps played",
+  "text": "TRPaki reached 100 maps played",
+  "link": "#/player/trpaki"
+ },
+ {
+  "id": "milestone:kritial:kills:500",
+  "type": "milestone",
+  "ts": 1797670041,
+  "date": "2026-12-19",
+  "title": "Kritial: 500 career kills",
+  "text": "Kritial reached 500 career kills",
+  "link": "#/player/kritial"
  }
 ]
