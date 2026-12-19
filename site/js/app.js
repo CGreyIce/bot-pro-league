@@ -6316,7 +6316,7 @@ function renderDle(){
 
 // ---------- Skins Locker core (17 Dec 2026): every bot's knife and skins, worked out here exactly the way BPL Bots' ----------
 // bpl_skins plugin rolls them in game: each item is rolled from the player's slug, aimed at a price tier set by
-// their earnings rank among all BPL players (1 + 5 x rank, give or take one), with cleaner floats and more
+// what their own prize money buys (1 + 5 x that, give or take one; it only goes up), with cleaner floats and more
 // StatTrak for the rich. Skins picked by hand (data/bot_skins.json -> DATA.botSkins) replace the roll for that
 // item, matched by name the way BPL Bots' lib/skins.js does. The roll tables and pictures are site/skin_catalog.json
 // (build/make_skin_catalog.py), fetched only on the pages that show skins.
@@ -6354,7 +6354,16 @@ function skinPickTier(tiers, want, seed, item, what){  // one of the entries nea
   }
   return n ? skinPick(seed, item, what, n) : -1;
 }
-// a player's earnings as a rank among every BPL player (0-100), as BPL Bots works it out (lib/match.js)
+// What a player's prize money buys, 0-100: a fixed scale (the earnings ranks of 19 Dec 2026), so other players' wins never
+// take a skin away. The same numbers as BPL Bots' lib/skins.js (MONEY_STEPS): change both or neither.
+const SKIN_MONEY_STEPS = [
+  0, 0, 0, 100, 300, 500, 876, 1100, 1171, 1400, 1576, 2076, 2271, 2800, 3000, 3000, 3243, 3971, 4200, 4708, 4951, 5830, 6411, 6800, 8000, 8078, 8551,
+  8952, 9800, 10200, 10752, 11151, 11770, 12168, 12400, 12800, 13000, 14600, 15737, 16900, 17803, 18937, 20100, 23462, 28000, 30200, 33000, 33000,
+  36700, 37915, 39051, 41600, 44000, 47486, 50748, 54000, 56304, 58800, 59800, 62104, 64314, 65200, 65915, 66600, 68114, 69651, 70200, 72640, 73935,
+  76200, 78935, 84384, 85950, 88700, 89327, 93476, 94284, 97355, 100487, 103522, 112020, 120083, 121804, 127233, 128800, 130200, 134307, 138000,
+  157416, 173508, 211783, 219315, 223100, 228100, 235038, 257000, 274100, 277000, 306844, 467730];
+function skinMoneyOf(earnings){ let w = 0; while(w<SKIN_MONEY_STEPS.length && (earnings||0)>SKIN_MONEY_STEPS[w]) w++; return w; }
+// a player's earnings as a rank among every BPL player (0-100): only for "Richer than" on the locker
 let _skinWealth = null;
 function skinWealthOf(earnings){
   if(!_skinWealth){ const seen = new Set();
@@ -6419,7 +6428,7 @@ function skinChosen(cat, entry){
 function skinWearName(f){ return f<0.07?'Factory New':f<0.15?'Minimal Wear':f<0.38?'Field-Tested':f<0.45?'Well-Worn':'Battle-Scarred'; }
 // one player's whole set: {wealth, knife: item, guns: {def: item}}; an item = {def, weapon, paint, finish, rarity, wear, stattrak, pattern, chosen, img}
 function skinLoadout(cat, p){
-  const wealth = skinWealthOf(p.earnings||0), w = F32(wealth/100), seed = skinHash(p.slug);
+  const wealth = skinWealthOf(p.earnings||0), w = F32(skinMoneyOf(p.earnings)/100), seed = skinHash(p.slug);
   const own = skinChosen(cat, (DATA.botSkins||{})[p.slug]);
   const itemOf = def=>{
     const wp = cat.w[def]; if(!wp) return null;
@@ -7002,7 +7011,7 @@ function drawSkinPlayer(cat, slug){
     <div class="profile-head">${bigAvatar(p)}<div class="ph-main"><h1>${flag(p.iso)}${esc(p.name)}</h1>
       <div class="ph-sub">${t?`<a href="#/team/${t.slug}" style="color:var(--link)">${esc(t.name)}</a> · `:''}<a href="#/player/${p.slug}" style="color:var(--link)">Player profile</a></div></div>
       <div class="ph-rank"><div class="big">${fmtUSD(p.earnings||0)}</div><div class="lbl">Earnings</div></div>
-      <div class="ph-rank" title="Their prize money against every BPL player's: it sets how pricey their skins are"><div class="big">${L.wealth}%</div><div class="lbl">Richer than</div></div></div>
+      <div class="ph-rank" title="Their prize money against every BPL player's. Their skins follow their own prize money, so they only ever get better."><div class="big">${L.wealth}%</div><div class="lbl">Richer than</div></div></div>
     <div class="sk-knife">${skinItemHtml(L.knife, true)}</div>
     <h3 class="rec-group" style="margin-top:20px">Main guns</h3>
     <div class="sk-items">${main.map(it=>skinItemHtml(it)).join("")}</div>
