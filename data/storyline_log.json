@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:milkenut:maps:150",
-  "type": "milestone",
-  "ts": 1796930009,
-  "date": "2026-12-11",
-  "title": "milkenut: 150 maps played",
-  "text": "milkenut reached 150 maps played",
-  "link": "#/player/milkenut"
- },
- {
   "id": "milestone:kisaragi-ren:maps:50",
   "type": "milestone",
   "ts": 1796930009,
@@ -1798,5 +1789,14 @@
   "title": "zuann_ is the new #1",
   "text": "Top of the player rankings at 1807 points, passing candybar_isblue",
   "link": "#/player/zuann"
+ },
+ {
+  "id": "milestone:shizuyaumiko:kills:1500",
+  "type": "milestone",
+  "ts": 1797694043,
+  "date": "2026-12-19",
+  "title": "ShizuyaUmiko: 1500 career kills",
+  "text": "ShizuyaUmiko reached 1500 career kills",
+  "link": "#/player/shizuyaumiko"
  }
 ]
