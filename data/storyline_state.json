@@ -381,9 +381,9 @@
    "mvp": 385
   },
   "stylus": {
-   "maps": 68,
-   "kills": 929,
-   "mvp": 113
+   "maps": 69,
+   "kills": 942,
+   "mvp": 116
   },
   "tachibana-hinano": {
    "maps": 86,
@@ -1231,9 +1231,9 @@
    "mvp": 306
   },
   "higuvt": {
-   "maps": 90,
-   "kills": 1583,
-   "mvp": 242
+   "maps": 91,
+   "kills": 1593,
+   "mvp": 243
   },
   "aurasinvt": {
    "maps": 84,
@@ -1901,9 +1901,9 @@
    "mvp": 379
   },
   "sachimizora": {
-   "maps": 42,
-   "kills": 669,
-   "mvp": 74
+   "maps": 43,
+   "kills": 686,
+   "mvp": 76
   },
   "hanabusa-lisa": {
    "maps": 57,
@@ -1956,8 +1956,8 @@
    "mvp": 93
   },
   "kaga-sumire": {
-   "maps": 36,
-   "kills": 469,
+   "maps": 37,
+   "kills": 476,
    "mvp": 66
   },
   "ginjo-saine": {
@@ -2191,13 +2191,13 @@
    "mvp": 71
   },
   "reigyuuvt": {
-   "maps": 21,
-   "kills": 321,
-   "mvp": 45
+   "maps": 22,
+   "kills": 336,
+   "mvp": 47
   },
   "soapbox-danny": {
-   "maps": 29,
-   "kills": 449,
+   "maps": 30,
+   "kills": 457,
    "mvp": 64
   },
   "sportsocke": {
@@ -2211,9 +2211,9 @@
    "mvp": 74
   },
   "tomomosalt": {
-   "maps": 24,
-   "kills": 326,
-   "mvp": 38
+   "maps": 25,
+   "kills": 340,
+   "mvp": 40
   },
   "rinamizuu": {
    "maps": 20,
@@ -2251,9 +2251,9 @@
    "mvp": 73
   },
   "kineto46": {
-   "maps": 23,
-   "kills": 373,
-   "mvp": 60
+   "maps": 24,
+   "kills": 398,
+   "mvp": 66
   },
   "mikuryne": {
    "maps": 52,
@@ -2416,13 +2416,13 @@
    "mvp": 79
   },
   "nattunknown": {
-   "maps": 4,
-   "kills": 56,
-   "mvp": 6
+   "maps": 5,
+   "kills": 66,
+   "mvp": 7
   },
   "zoastro": {
-   "maps": 4,
-   "kills": 49,
+   "maps": 5,
+   "kills": 54,
    "mvp": 2
   },
   "firethesummoner": {
@@ -2445,6 +2445,7 @@
   "upset:bot-pro-league-minor-17:1-22",
   "upset:bot-pro-league-minor-17:1-32",
   "upset:bot-pro-league-minor-17:1-36",
+  "upset:bot-pro-league-minor-17:1-43",
   "upset:bot-pro-minor-league-16:1-1",
   "upset:bot-pro-minor-league-16:1-18",
   "upset:bot-pro-minor-league-16:1-22",
