@@ -1,14 +1,5 @@
 [
  {
-  "id": "promotion:apex-space-station",
-  "type": "promotion",
-  "ts": 1796824046,
-  "date": "2026-12-09",
-  "title": "Apex Space Station join the pro ranks",
-  "text": "New pro team [ASS], 5 players",
-  "link": "#/team/apex-space-station"
- },
- {
   "id": "upset:pistol-palace:1-2",
   "type": "upset",
   "ts": 1796848508,
@@ -1798,5 +1789,14 @@
   "title": "arctrooperfives2755555: 100 MVP rounds",
   "text": "arctrooperfives2755555 reached 100 MVP rounds",
   "link": "#/player/arctrooperfives2755555"
+ },
+ {
+  "id": "milestone:reruzensky:kills:500",
+  "type": "milestone",
+  "ts": 1797653660,
+  "date": "2026-12-19",
+  "title": "Reruzensky: 500 career kills",
+  "text": "Reruzensky reached 500 career kills",
+  "link": "#/player/reruzensky"
  }
 ]
