@@ -418451,6 +418451,517 @@
      }
     ]
    }
+  },
+  "1-44": {
+   "maps": [
+    {
+     "map": "Dust2",
+     "scoreA": 16,
+     "scoreB": 13,
+     "players": [
+      {
+       "team": "Orchid Circuit",
+       "name": "Hamzyy",
+       "k": 30,
+       "a": 6,
+       "d": 20,
+       "mvp": 6,
+       "score": 81,
+       "dmg": 3191,
+       "ud": 0,
+       "hs": 25,
+       "fk": 6,
+       "fd": 1,
+       "tk": 3,
+       "k2": 2,
+       "k3": 0,
+       "k4": 4,
+       "k5": 1,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 29
+      },
+      {
+       "team": "Orchid Circuit",
+       "name": "kkayyteeee",
+       "k": 23,
+       "a": 3,
+       "d": 18,
+       "mvp": 3,
+       "score": 57,
+       "dmg": 2538,
+       "ud": 0,
+       "hs": 20,
+       "fk": 1,
+       "fd": 2,
+       "tk": 5,
+       "k2": 5,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 2,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 20,
+       "rnd": 29
+      },
+      {
+       "team": "Orchid Circuit",
+       "name": "okjustsmd",
+       "k": 20,
+       "a": 0,
+       "d": 24,
+       "mvp": 4,
+       "score": 52,
+       "dmg": 1810,
+       "ud": 0,
+       "hs": 17,
+       "fk": 5,
+       "fd": 4,
+       "tk": 4,
+       "k2": 4,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 19,
+       "rnd": 29
+      },
+      {
+       "team": "Orchid Circuit",
+       "name": "crazywhoopies",
+       "k": 18,
+       "a": 0,
+       "d": 19,
+       "mvp": 2,
+       "score": 41,
+       "dmg": 1672,
+       "ud": 0,
+       "hs": 8,
+       "fk": 1,
+       "fd": 1,
+       "tk": 1,
+       "k2": 5,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 2,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 29
+      },
+      {
+       "team": "Orchid Circuit",
+       "name": "rach.elx_",
+       "k": 16,
+       "a": 2,
+       "d": 23,
+       "mvp": 1,
+       "score": 38,
+       "dmg": 1926,
+       "ud": 0,
+       "hs": 14,
+       "fk": 3,
+       "fd": 5,
+       "tk": 2,
+       "k2": 2,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 19,
+       "rnd": 29
+      },
+      {
+       "team": "Starling Coven",
+       "name": "scorn",
+       "k": 16,
+       "a": 2,
+       "d": 23,
+       "mvp": 4,
+       "score": 58,
+       "dmg": 1878,
+       "ud": 0,
+       "hs": 15,
+       "fk": 0,
+       "fd": 0,
+       "tk": 2,
+       "k2": 3,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 21,
+       "rnd": 29
+      },
+      {
+       "team": "Starling Coven",
+       "name": "afayctionate",
+       "k": 25,
+       "a": 1,
+       "d": 19,
+       "mvp": 5,
+       "score": 56,
+       "dmg": 2653,
+       "ud": 51,
+       "hs": 20,
+       "fk": 3,
+       "fd": 3,
+       "tk": 5,
+       "k2": 1,
+       "k3": 2,
+       "k4": 2,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 29
+      },
+      {
+       "team": "Starling Coven",
+       "name": "nyxcatto",
+       "k": 24,
+       "a": 0,
+       "d": 22,
+       "mvp": 2,
+       "score": 52,
+       "dmg": 2211,
+       "ud": 0,
+       "hs": 22,
+       "fk": 4,
+       "fd": 5,
+       "tk": 4,
+       "k2": 4,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 21,
+       "rnd": 29
+      },
+      {
+       "team": "Starling Coven",
+       "name": "RumiRumi",
+       "k": 21,
+       "a": 0,
+       "d": 20,
+       "mvp": 1,
+       "score": 50,
+       "dmg": 2040,
+       "ud": 0,
+       "hs": 19,
+       "fk": 2,
+       "fd": 4,
+       "tk": 10,
+       "k2": 4,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 29
+      },
+      {
+       "team": "Starling Coven",
+       "name": "sakistars",
+       "k": 18,
+       "a": 2,
+       "d": 23,
+       "mvp": 1,
+       "score": 43,
+       "dmg": 1868,
+       "ud": 0,
+       "hs": 5,
+       "fk": 4,
+       "fd": 4,
+       "tk": 1,
+       "k2": 4,
+       "k3": 0,
+       "k4": 1,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 21,
+       "rnd": 29
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       2,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       3,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       4,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       5,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       6,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       7,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       8,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       9,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       10,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       11,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       12,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       13,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       14,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       15,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       16,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       17,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       18,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       19,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       20,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       21,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       22,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       23,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       24,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       25,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       26,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       27,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       28,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       29,
+       "a",
+       "T",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo1",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Anubis",
+      "reason": "removes Starling Coven's best map (71.4%)",
+      "wrA": 0.407,
+      "wrB": 0.714
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Ancient",
+      "reason": "removes Orchid Circuit's best map (68.0%)",
+      "wrA": 0.68,
+      "wrB": 0.133
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Vertigo",
+      "reason": "removes Starling Coven's best map (71.4%)",
+      "wrA": 0.408,
+      "wrB": 0.714
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Cache",
+      "reason": "removes Orchid Circuit's best map (46.1%)",
+      "wrA": 0.461,
+      "wrB": 0.5
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Inferno",
+      "reason": "Orchid Circuit are weakest here (36.2%)",
+      "wrA": 0.362,
+      "wrB": 0.333
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Mirage",
+      "reason": "Starling Coven are weakest here (25.0%)",
+      "wrA": 0.397,
+      "wrB": 0.25
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Dust2",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.318,
+      "wrB": 0,
+      "sideAB": "a",
+      "startSide": "T",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }

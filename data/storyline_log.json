@@ -1,32 +1,5 @@
 [
  {
-  "id": "milestone:mokaiyu:kills:500",
-  "type": "milestone",
-  "ts": 1796812509,
-  "date": "2026-12-09",
-  "title": "Mokaiyu_: 500 career kills",
-  "text": "Mokaiyu_ reached 500 career kills",
-  "link": "#/player/mokaiyu"
- },
- {
-  "id": "milestone:shita1m:kills:500",
-  "type": "milestone",
-  "ts": 1796815288,
-  "date": "2026-12-09",
-  "title": "shita1m: 500 career kills",
-  "text": "shita1m reached 500 career kills",
-  "link": "#/player/shita1m"
- },
- {
-  "id": "milestone:yarimell:mvp:100",
-  "type": "milestone",
-  "ts": 1796816988,
-  "date": "2026-12-09",
-  "title": "Yarimell: 100 MVP rounds",
-  "text": "Yarimell reached 100 MVP rounds",
-  "link": "#/player/yarimell"
- },
- {
   "id": "milestone:renren:kills:500",
   "type": "milestone",
   "ts": 1796816988,
@@ -1798,5 +1771,32 @@
   "title": "Kurumi Noah: 50 maps played",
   "text": "Kurumi Noah reached 50 maps played",
   "link": "#/player/kurumi-noah"
+ },
+ {
+  "id": "milestone:kkayyteeee:mvp:300",
+  "type": "milestone",
+  "ts": 1797648744,
+  "date": "2026-12-19",
+  "title": "kkayyteeee: 300 MVP rounds",
+  "text": "kkayyteeee reached 300 MVP rounds",
+  "link": "#/player/kkayyteeee"
+ },
+ {
+  "id": "milestone:okjustsmd:kills:2500",
+  "type": "milestone",
+  "ts": 1797648744,
+  "date": "2026-12-19",
+  "title": "okjustsmd: 2500 career kills",
+  "text": "okjustsmd reached 2500 career kills",
+  "link": "#/player/okjustsmd"
+ },
+ {
+  "id": "milestone:hamzyy:kills:500",
+  "type": "milestone",
+  "ts": 1797648744,
+  "date": "2026-12-19",
+  "title": "Hamzyy: 500 career kills",
+  "text": "Hamzyy reached 500 career kills",
+  "link": "#/player/hamzyy"
  }
 ]
