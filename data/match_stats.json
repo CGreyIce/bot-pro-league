@@ -420411,6 +420411,445 @@
      }
     ]
    }
+  },
+  "1-48": {
+   "maps": [
+    {
+     "map": "Cache",
+     "scoreA": 13,
+     "scoreB": 4,
+     "players": [
+      {
+       "team": "Neon Frontier",
+       "name": "rinamizuu",
+       "k": 26,
+       "a": 1,
+       "d": 10,
+       "mvp": 6,
+       "score": 62,
+       "dmg": 2537,
+       "ud": 0,
+       "hs": 25,
+       "fk": 5,
+       "fd": 2,
+       "tk": 7,
+       "k2": 6,
+       "k3": 2,
+       "k4": 1,
+       "k5": 0,
+       "c1": 1,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 17
+      },
+      {
+       "team": "Neon Frontier",
+       "name": "yukihimeowo",
+       "k": 13,
+       "a": 4,
+       "d": 10,
+       "mvp": 2,
+       "score": 35,
+       "dmg": 1601,
+       "ud": 0,
+       "hs": 12,
+       "fk": 4,
+       "fd": 2,
+       "tk": 2,
+       "k2": 2,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 12,
+       "rnd": 17
+      },
+      {
+       "team": "Neon Frontier",
+       "name": "stitchkyui",
+       "k": 10,
+       "a": 2,
+       "d": 10,
+       "mvp": 0,
+       "score": 33,
+       "dmg": 1119,
+       "ud": 0,
+       "hs": 9,
+       "fk": 1,
+       "fd": 1,
+       "tk": 2,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 17
+      },
+      {
+       "team": "Neon Frontier",
+       "name": "Dianya",
+       "k": 14,
+       "a": 0,
+       "d": 8,
+       "mvp": 2,
+       "score": 32,
+       "dmg": 1435,
+       "ud": 0,
+       "hs": 13,
+       "fk": 1,
+       "fd": 0,
+       "tk": 4,
+       "k2": 4,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 17
+      },
+      {
+       "team": "Neon Frontier",
+       "name": "MoriSottoVT",
+       "k": 11,
+       "a": 1,
+       "d": 9,
+       "mvp": 3,
+       "score": 29,
+       "dmg": 864,
+       "ud": 0,
+       "hs": 8,
+       "fk": 0,
+       "fd": 1,
+       "tk": 2,
+       "k2": 1,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 17
+      },
+      {
+       "team": "Sumination",
+       "name": "KinEto46",
+       "k": 12,
+       "a": 1,
+       "d": 17,
+       "mvp": 0,
+       "score": 33,
+       "dmg": 1274,
+       "ud": 0,
+       "hs": 10,
+       "fk": 2,
+       "fd": 2,
+       "tk": 3,
+       "k2": 1,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 10,
+       "rnd": 17
+      },
+      {
+       "team": "Sumination",
+       "name": "SachiMizora",
+       "k": 11,
+       "a": 0,
+       "d": 14,
+       "mvp": 1,
+       "score": 27,
+       "dmg": 1128,
+       "ud": 0,
+       "hs": 10,
+       "fk": 2,
+       "fd": 2,
+       "tk": 2,
+       "k2": 0,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 10,
+       "rnd": 17
+      },
+      {
+       "team": "Sumination",
+       "name": "ReigyuuVT",
+       "k": 9,
+       "a": 1,
+       "d": 15,
+       "mvp": 2,
+       "score": 25,
+       "dmg": 972,
+       "ud": 34,
+       "hs": 7,
+       "fk": 1,
+       "fd": 5,
+       "tk": 1,
+       "k2": 2,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 9,
+       "rnd": 17
+      },
+      {
+       "team": "Sumination",
+       "name": "Stylus",
+       "k": 9,
+       "a": 1,
+       "d": 13,
+       "mvp": 1,
+       "score": 23,
+       "dmg": 928,
+       "ud": 0,
+       "hs": 5,
+       "fk": 0,
+       "fd": 0,
+       "tk": 3,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 10,
+       "rnd": 17
+      },
+      {
+       "team": "Sumination",
+       "name": "Kaga Sumire",
+       "k": 6,
+       "a": 1,
+       "d": 15,
+       "mvp": 0,
+       "score": 13,
+       "dmg": 873,
+       "ud": 0,
+       "hs": 3,
+       "fk": 1,
+       "fd": 2,
+       "tk": 1,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 8,
+       "rnd": 17
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       2,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       3,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       4,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       5,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       6,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       7,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       8,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       9,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       10,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       11,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       12,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       13,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       14,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       15,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       16,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       17,
+       "a",
+       "CT",
+       "d"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo1",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Ancient",
+      "reason": "removes Sumination's best map (90.0%)",
+      "wrA": 0.5,
+      "wrB": 0.9
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Vertigo",
+      "reason": "removes Neon Frontier's best map (55.5%)",
+      "wrA": 0.555,
+      "wrB": 0.326
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Dust2",
+      "reason": "Neon Frontier are weakest here (47.3%)",
+      "wrA": 0.473,
+      "wrB": 0.48
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Anubis",
+      "reason": "Sumination are weakest here (34.3%)",
+      "wrA": 0.5,
+      "wrB": 0.343
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Mirage",
+      "reason": "Neon Frontier are weakest here (37.1%)",
+      "wrA": 0.371,
+      "wrB": 0.335
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Inferno",
+      "reason": "Sumination are weakest here (30.7%)",
+      "wrA": 0.221,
+      "wrB": 0.307
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Cache",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.656,
+      "wrB": 0.513,
+      "sideAB": "b",
+      "startSide": "CT",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }
