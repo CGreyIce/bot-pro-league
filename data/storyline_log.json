@@ -1,23 +1,5 @@
 [
  {
-  "id": "upset:pistol-palace:3-1",
-  "type": "upset",
-  "ts": 1796852059,
-  "date": "2026-12-10",
-  "title": "Masmark stun Kiedz",
-  "text": "4-2 at Pistol Palace",
-  "link": "#/match/pistol-palace/3-1"
- },
- {
-  "id": "upset:pistol-palace:3-4",
-  "type": "upset",
-  "ts": 1796855839,
-  "date": "2026-12-10",
-  "title": "Solstice stun Divide&Conquer",
-  "text": "8-6 at Pistol Palace",
-  "link": "#/match/pistol-palace/3-4"
- },
- {
   "id": "upset:pistol-palace:3-5",
   "type": "upset",
   "ts": 1796856071,
@@ -1798,5 +1780,23 @@
   "title": "AKShiokla: 500 career kills",
   "text": "AKShiokla reached 500 career kills",
   "link": "#/player/akshiokla"
+ },
+ {
+  "id": "milestone:emmabutnormal:kills:1000",
+  "type": "milestone",
+  "ts": 1797668331,
+  "date": "2026-12-19",
+  "title": "emmabutnormal: 1000 career kills",
+  "text": "emmabutnormal reached 1000 career kills",
+  "link": "#/player/emmabutnormal"
+ },
+ {
+  "id": "milestone:shirou-kitakami:mvp:150",
+  "type": "milestone",
+  "ts": 1797668331,
+  "date": "2026-12-19",
+  "title": "shirou_kitakami: 150 MVP rounds",
+  "text": "shirou_kitakami reached 150 MVP rounds",
+  "link": "#/player/shirou-kitakami"
  }
 ]

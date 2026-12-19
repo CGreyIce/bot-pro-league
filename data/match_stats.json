@@ -422578,6 +422578,475 @@
      }
     ]
    }
+  },
+  "1-25": {
+   "maps": [
+    {
+     "map": "Anubis",
+     "scoreA": 13,
+     "scoreB": 8,
+     "players": [
+      {
+       "team": "Hanabusa Estate",
+       "name": "GreatMoonAroma",
+       "k": 26,
+       "a": 1,
+       "d": 10,
+       "mvp": 5,
+       "score": 62,
+       "dmg": 2572,
+       "ud": 40,
+       "hs": 24,
+       "fk": 2,
+       "fd": 2,
+       "tk": 8,
+       "k2": 2,
+       "k3": 1,
+       "k4": 2,
+       "k5": 1,
+       "c1": 1,
+       "c2": 0,
+       "c3": 1,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 21
+      },
+      {
+       "team": "Hanabusa Estate",
+       "name": "TRPaki",
+       "k": 18,
+       "a": 2,
+       "d": 15,
+       "mvp": 3,
+       "score": 46,
+       "dmg": 2130,
+       "ud": 30,
+       "hs": 18,
+       "fk": 2,
+       "fd": 2,
+       "tk": 5,
+       "k2": 2,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 1,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 21
+      },
+      {
+       "team": "Hanabusa Estate",
+       "name": "Hanabusa Lisa",
+       "k": 11,
+       "a": 3,
+       "d": 16,
+       "mvp": 2,
+       "score": 36,
+       "dmg": 1076,
+       "ud": 0,
+       "hs": 9,
+       "fk": 3,
+       "fd": 4,
+       "tk": 3,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 21
+      },
+      {
+       "team": "Hanabusa Estate",
+       "name": "Asumi Sena",
+       "k": 14,
+       "a": 0,
+       "d": 14,
+       "mvp": 0,
+       "score": 32,
+       "dmg": 1311,
+       "ud": 0,
+       "hs": 13,
+       "fk": 1,
+       "fd": 1,
+       "tk": 3,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 21
+      },
+      {
+       "team": "Hanabusa Estate",
+       "name": "Miki Nakai",
+       "k": 15,
+       "a": 1,
+       "d": 13,
+       "mvp": 3,
+       "score": 32,
+       "dmg": 1524,
+       "ud": 0,
+       "hs": 15,
+       "fk": 3,
+       "fd": 1,
+       "tk": 3,
+       "k2": 5,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 21
+      },
+      {
+       "team": "Frostbyte",
+       "name": "shirou_kitakami",
+       "k": 19,
+       "a": 4,
+       "d": 15,
+       "mvp": 4,
+       "score": 46,
+       "dmg": 2229,
+       "ud": 0,
+       "hs": 19,
+       "fk": 2,
+       "fd": 2,
+       "tk": 10,
+       "k2": 2,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 21
+      },
+      {
+       "team": "Frostbyte",
+       "name": "itswinter__",
+       "k": 12,
+       "a": 1,
+       "d": 18,
+       "mvp": 1,
+       "score": 39,
+       "dmg": 1158,
+       "ud": 0,
+       "hs": 12,
+       "fk": 2,
+       "fd": 0,
+       "tk": 4,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 21
+      },
+      {
+       "team": "Frostbyte",
+       "name": "SoSlim_",
+       "k": 13,
+       "a": 2,
+       "d": 16,
+       "mvp": 2,
+       "score": 33,
+       "dmg": 1545,
+       "ud": 0,
+       "hs": 11,
+       "fk": 3,
+       "fd": 2,
+       "tk": 5,
+       "k2": 1,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 21
+      },
+      {
+       "team": "Frostbyte",
+       "name": "Kritial",
+       "k": 13,
+       "a": 0,
+       "d": 19,
+       "mvp": 0,
+       "score": 27,
+       "dmg": 1232,
+       "ud": 0,
+       "hs": 10,
+       "fk": 3,
+       "fd": 4,
+       "tk": 4,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 21
+      },
+      {
+       "team": "Frostbyte",
+       "name": "emmabutnormal",
+       "k": 11,
+       "a": 1,
+       "d": 16,
+       "mvp": 1,
+       "score": 23,
+       "dmg": 953,
+       "ud": 0,
+       "hs": 5,
+       "fk": 0,
+       "fd": 3,
+       "tk": 5,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 21
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       2,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       3,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       4,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       5,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       6,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       7,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       8,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       9,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       11,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       12,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       13,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       14,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       15,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       16,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       17,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       18,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       19,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       20,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       21,
+       "a",
+       "T",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo3",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Dust2",
+      "reason": "removes Frostbyte's best map (75.0%)",
+      "wrA": 0.562,
+      "wrB": 0.75
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Cache",
+      "reason": "removes Hanabusa Estate's best map (66.7%)",
+      "wrA": 0.667,
+      "wrB": 0.5
+     },
+     {
+      "side": "a",
+      "action": "pick",
+      "map": "Anubis",
+      "reason": "Hanabusa Estate's best map (100.0%)",
+      "wrA": 1,
+      "wrB": 0.714,
+      "sideAB": "b",
+      "startSide": "T",
+      "coin": false
+     },
+     {
+      "side": "b",
+      "action": "pick",
+      "map": "Mirage",
+      "reason": "Frostbyte's strongest left (62.5%)",
+      "wrA": 0.6,
+      "wrB": 0.625,
+      "sideAB": "a",
+      "startSide": "CT",
+      "coin": false
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Ancient",
+      "reason": "Hanabusa Estate are weakest here (40.0%)",
+      "wrA": 0.4,
+      "wrB": 0.5
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Inferno",
+      "reason": "Frostbyte are weakest here (28.6%)",
+      "wrA": 0.536,
+      "wrB": 0.286
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Vertigo",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.506,
+      "wrB": 0.236,
+      "sideAB": "a",
+      "startSide": "CT",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }
