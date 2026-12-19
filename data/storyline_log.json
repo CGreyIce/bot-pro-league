@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:renren:kills:500",
-  "type": "milestone",
-  "ts": 1796816988,
-  "date": "2026-12-09",
-  "title": "renren.: 500 career kills",
-  "text": "renren. reached 500 career kills",
-  "link": "#/player/renren"
- },
- {
-  "id": "champion:bot-pro-minor-league-16",
-  "type": "champion",
-  "ts": 1796818560,
-  "date": "2026-12-09",
-  "title": "Crimson Meridian win Bot Pro League Minor 16",
-  "text": "Champions of Bot Pro League Minor 16, beating Ashen Styx in the final",
-  "link": "#/tournament/bot-pro-minor-league-16"
- },
- {
   "id": "promotion:apex-space-station",
   "type": "promotion",
   "ts": 1796824046,
@@ -1798,5 +1780,23 @@
   "title": "Hamzyy: 500 career kills",
   "text": "Hamzyy reached 500 career kills",
   "link": "#/player/hamzyy"
+ },
+ {
+  "id": "milestone:arctrooperfives2755555:kills:500",
+  "type": "milestone",
+  "ts": 1797651764,
+  "date": "2026-12-19",
+  "title": "arctrooperfives2755555: 500 career kills",
+  "text": "arctrooperfives2755555 reached 500 career kills",
+  "link": "#/player/arctrooperfives2755555"
+ },
+ {
+  "id": "milestone:arctrooperfives2755555:mvp:100",
+  "type": "milestone",
+  "ts": 1797651764,
+  "date": "2026-12-19",
+  "title": "arctrooperfives2755555: 100 MVP rounds",
+  "text": "arctrooperfives2755555 reached 100 MVP rounds",
+  "link": "#/player/arctrooperfives2755555"
  }
 ]
