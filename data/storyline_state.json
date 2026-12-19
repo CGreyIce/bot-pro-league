@@ -16,9 +16,9 @@
    "valueText": "7 overtimes"
   },
   "longestWinStreak": {
-   "value": 20,
+   "value": 17,
    "holder": "Nullpoint",
-   "valueText": "20 wins in a row"
+   "valueText": "17 wins in a row"
   },
   "mostTitlesTeam": {
    "value": 6,
@@ -156,7 +156,7 @@
  ],
  "movesSeen": 434,
  "top": {
-  "player": "candybar-isblue",
+  "player": "zuann",
   "team": "aimpunch"
  },
  "milestones": {
@@ -1331,28 +1331,28 @@
    "mvp": 468
   },
   "zhizyii": {
-   "maps": 153,
-   "kills": 3028,
-   "mvp": 405
+   "maps": 154,
+   "kills": 3040,
+   "mvp": 408
   },
   "candybar-isblue": {
-   "maps": 66,
-   "kills": 1140,
-   "mvp": 201
+   "maps": 67,
+   "kills": 1150,
+   "mvp": 203
   },
   "utsuhonull": {
-   "maps": 95,
-   "kills": 1701,
-   "mvp": 242
+   "maps": 96,
+   "kills": 1713,
+   "mvp": 243
   },
   "ssseiso": {
-   "maps": 93,
-   "kills": 1479,
-   "mvp": 207
+   "maps": 94,
+   "kills": 1495,
+   "mvp": 208
   },
   "kaito-oshino": {
-   "maps": 75,
-   "kills": 1207,
+   "maps": 76,
+   "kills": 1220,
    "mvp": 188
   },
   "niamocha": {
@@ -1586,9 +1586,9 @@
    "mvp": 193
   },
   "codiant": {
-   "maps": 92,
-   "kills": 1288,
-   "mvp": 204
+   "maps": 93,
+   "kills": 1306,
+   "mvp": 208
   },
   "sadgeboi": {
    "maps": 97,
@@ -1616,9 +1616,9 @@
    "mvp": 123
   },
   "akanersvt": {
-   "maps": 94,
-   "kills": 1390,
-   "mvp": 206
+   "maps": 95,
+   "kills": 1403,
+   "mvp": 210
   },
   "kogara-toto": {
    "maps": 81,
@@ -1701,9 +1701,9 @@
    "mvp": 85
   },
   "xueqiii": {
-   "maps": 186,
-   "kills": 3303,
-   "mvp": 439
+   "maps": 187,
+   "kills": 3323,
+   "mvp": 442
   },
   "dla-wo": {
    "maps": 147,
@@ -1821,9 +1821,9 @@
    "mvp": 151
   },
   "syrrith": {
-   "maps": 98,
-   "kills": 1605,
-   "mvp": 205
+   "maps": 99,
+   "kills": 1619,
+   "mvp": 206
   },
   "sendo-yuuhi": {
    "maps": 45,
@@ -2101,9 +2101,9 @@
    "mvp": 43
   },
   "sayupurin": {
-   "maps": 57,
-   "kills": 795,
-   "mvp": 116
+   "maps": 58,
+   "kills": 809,
+   "mvp": 117
   },
   "haze-vt": {
    "maps": 26,
@@ -2515,6 +2515,7 @@
   "upset:bpl-conquerors-stage-2026:4-6",
   "upset:bpl-conquerors-stage-2026:4-8",
   "upset:bpl-conquerors-stage-2026:4-9",
+  "upset:bpl-conquerors-stage-2026:5-11",
   "upset:bpl-conquerors-stage-2026:5-9",
   "upset:bpl-legends-stage-2026:1-10",
   "upset:bpl-legends-stage-2026:1-12",
@@ -2700,6 +2701,7 @@
   "top:player:rebebx:2026-10-14",
   "top:player:sanctuary:2026-10-16",
   "top:player:zuann:2026-12-07",
+  "top:player:zuann:2026-12-19",
   "top:team:aimpunch:2026-12-12",
   "top:team:aimpunch:2026-12-14",
   "top:team:cosmos:2026-10-14",
