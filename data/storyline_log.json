@@ -1,14 +1,5 @@
 [
  {
-  "id": "upset:pistol-palace:3-13",
-  "type": "upset",
-  "ts": 1796911653,
-  "date": "2026-12-10",
-  "title": "DiamondOnes stun Crystal Laurels",
-  "text": "3-1 at Pistol Palace",
-  "link": "#/match/pistol-palace/3-13"
- },
- {
   "id": "upset:pistol-palace:3-15",
   "type": "upset",
   "ts": 1796912572,
@@ -1798,5 +1789,14 @@
   "title": "zhizyii: 3000 career kills",
   "text": "zhizyii reached 3000 career kills",
   "link": "#/player/zhizyii"
+ },
+ {
+  "id": "milestone:candybar-isblue:mvp:200",
+  "type": "milestone",
+  "ts": 1797689563,
+  "date": "2026-12-19",
+  "title": "candybar_isblue: 200 MVP rounds",
+  "text": "candybar_isblue reached 200 MVP rounds",
+  "link": "#/player/candybar-isblue"
  }
 ]
