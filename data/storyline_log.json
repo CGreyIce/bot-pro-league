@@ -1,23 +1,5 @@
 [
  {
-  "id": "upset:pistol-palace:6-3",
-  "type": "upset",
-  "ts": 1796890730,
-  "date": "2026-12-10",
-  "title": "Team Neverseen stun entity",
-  "text": "4-2 at Pistol Palace",
-  "link": "#/match/pistol-palace/6-3"
- },
- {
-  "id": "upset:pistol-palace:1-7",
-  "type": "upset",
-  "ts": 1796892580,
-  "date": "2026-12-10",
-  "title": "Ember Wolves stun Flood Flashers",
-  "text": "3-1 at Pistol Palace",
-  "link": "#/match/pistol-palace/1-7"
- },
- {
   "id": "upset:pistol-palace:1-10",
   "type": "upset",
   "ts": 1796895130,
@@ -1798,5 +1780,23 @@
   "title": "Kritial: 500 career kills",
   "text": "Kritial reached 500 career kills",
   "link": "#/player/kritial"
+ },
+ {
+  "id": "milestone:asumi-sena:maps:50",
+  "type": "milestone",
+  "ts": 1797671915,
+  "date": "2026-12-19",
+  "title": "Asumi Sena: 50 maps played",
+  "text": "Asumi Sena reached 50 maps played",
+  "link": "#/player/asumi-sena"
+ },
+ {
+  "id": "milestone:soslim:kills:500",
+  "type": "milestone",
+  "ts": 1797671915,
+  "date": "2026-12-19",
+  "title": "SoSlim_: 500 career kills",
+  "text": "SoSlim_ reached 500 career kills",
+  "link": "#/player/soslim"
  }
 ]
