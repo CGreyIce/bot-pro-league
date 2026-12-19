@@ -1797,14 +1797,25 @@ td.down .trk-spark polyline{stroke:var(--accent2)}
 .profile-head.hero .follow-btn{background:rgba(6,10,20,.34);border-color:rgba(255,255,255,.24);color:#fff}
 .profile-head.hero .follow-btn:hover{background:rgba(255,255,255,.14)}
 .profile-head.hero .follow-btn.on{background:rgba(255,210,61,.18);border-color:#ffd23d;color:#ffe9a6}
-.ph-spark{position:relative;z-index:1;padding:10px 14px 4px;border-radius:14px;background:rgba(6,10,20,.34);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(4px)}
-.ph-spark-h{font-family:var(--font-display);font-size:11px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,.74);margin-bottom:4px}
-.hs-svg{display:block;overflow:visible}
-.hs-line{fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round}
-.hs-now{fill:#fff;stroke:var(--th);stroke-width:2}
-.hs-now.hi,.hs-peak{fill:#ffd23d;stroke:var(--th);stroke-width:2}
-.hs-lbl{font:600 11px Inter,sans-serif;fill:#fff}
-.hs-ax{font:500 10.5px Inter,sans-serif;fill:rgba(255,255,255,.68)}
+/* the graph takes 350px when there's room and gives way to a long name, down to 210px */
+.ph-spark{position:relative;z-index:1;flex:1000 1 210px;min-width:0;max-width:350px;box-sizing:border-box;padding:10px 14px 6px;border-radius:14px;background:rgba(6,10,20,.34);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(4px)}
+.ph-spark-h{font-family:var(--font-display);font-size:11px;font-weight:600;letter-spacing:1.4px;text-transform:uppercase;color:rgba(255,255,255,.74);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hs-plot{position:relative;height:92px}
+.hs-plot svg{display:block;width:100%;height:92px;overflow:visible}
+.hs-line{fill:none;stroke:#fff;stroke-width:2;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.hs-dot{position:absolute;box-sizing:border-box;width:9px;height:9px;border-radius:50%;border:1px solid var(--th);transform:translate(-50%,-50%)}
+.hs-now{width:11px;height:11px;background:#fff}
+.hs-now.hi,.hs-peak{background:#ffd23d}
+.hs-lbl{position:absolute;font:600 11px/14px Inter,sans-serif;color:#fff;white-space:nowrap;transform:translate(-50%,-20px)}
+.hs-lbl.l{transform:translate(-4px,-20px)}
+.hs-lbl.r{transform:translate(calc(-100% + 4px),-20px)}
+.hs-ax{display:flex;justify-content:space-between;font:500 10.5px/16px Inter,sans-serif;color:rgba(255,255,255,.68)}
+/* the name sets how narrow its column can get (never under the boxes beside it); a player's stays on one line,
+   and long ones are set smaller */
+.profile-head.hero:not(.ev-hero) .ph-main{min-width:min-content}
+.profile-head.ph-player h1{flex-wrap:nowrap;white-space:nowrap}
+.profile-head.ph-player.nm-l h1{font-size:36px}
+.profile-head.ph-player.nm-xl h1{font-size:30px}
 .ph-jumps{position:relative;z-index:1;flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
 .ph-jumps button{font-family:var(--font-display);font-weight:600;font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:rgba(255,255,255,.86);
   background:rgba(6,10,20,.3);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:5px 12px;cursor:pointer;transition:background .15s,color .15s,transform .15s}
@@ -1904,7 +1915,9 @@ a.ev-champ:hover{transform:translateY(-2px);background:rgba(6,10,20,.5)}
 @keyframes sklShine{from{background-position:100% 0}to{background-position:-50% 0}}
 @media (prefers-reduced-motion: reduce){.skl-b{animation:none}}
 
-@media(max-width:1100px){ .ph-spark{display:none} }
+@media(max-width:1180px){ .ph-spark{display:none} }
+/* a long name on a tablet: both boxes go under it together */
+@media(min-width:641px) and (max-width:900px){ .profile-head.ph-player:is(.nm-l,.nm-xl) .ph-main{flex-basis:calc(100% - 150px)} }
 @media(max-width:760px){
   .mpv-grid{grid-template-columns:1fr}
   .mpv-maphead,.mpv-map{grid-template-columns:1fr 74px 1fr;gap:8px}
@@ -1914,6 +1927,9 @@ a.ev-champ:hover{transform:translateY(-2px);background:rgba(6,10,20,.5)}
 @media(max-width:640px){
   .profile-head.hero{padding:18px;gap:12px 14px}
   .profile-head.hero h1,.ev-hero h1{font-size:26px}
+  .profile-head.hero:not(.ev-hero) .ph-main{min-width:0}
+  .profile-head.ph-player h1{flex-wrap:wrap;white-space:normal;overflow-wrap:anywhere;gap:6px 12px}
+  .profile-head.ph-player.nm-l h1,.profile-head.ph-player.nm-xl h1{font-size:22px}
   .profile-head.hero .ph-crest{width:76px;height:76px;border-radius:16px}
   .profile-head.hero .ph-crest img.crest{width:58px;height:58px}
   .profile-head.hero .avatar.ph-photo,.profile-head.hero .avatar.ph-ini{width:78px;height:78px;border-radius:16px}

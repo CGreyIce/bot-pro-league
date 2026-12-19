@@ -1127,7 +1127,7 @@ function renderPlayer(slug){
   const poolName = p.pool==="pro"?"Pro Circuit":p.pool==="amateur"?"Amateur":"Solo Queue";
   app.innerHTML = `
     <div class="crumb"><a href="#/players">Players</a><span class="sep">/</span>${esc(p.name)}</div>
-    <div class="profile-head hero" style="${heroVars(t&&t.color, t&&t.colorText)}">
+    <div class="profile-head hero ph-player${p.name.length>16?' nm-xl':p.name.length>11?' nm-l':''}" style="${heroVars(t&&t.color, t&&t.colorText)}">
       ${bigAvatar(p)}
       <div class="ph-main">
         <h1>${flag(p.iso)}${esc(p.name)}</h1>
@@ -1135,7 +1135,7 @@ function renderPlayer(slug){
         <div style="margin-top:10px">${p.level?`${levelChip(p.level)}<span class="levelchip" style="margin-left:8px">Level ${p.level}</span>`:'<span class="muted">Unranked</span>'}${genBadge(p)}</div>
         <div class="ph-follow">${followBtn('p', p.slug, p.name)}</div>
       </div>
-      ${spark?`<div class="ph-spark"><div class="ph-spark-h">Rating points, whole career</div>${spark}</div>`:''}
+      ${spark?`<div class="ph-spark"><div class="ph-spark-h">Career rating points</div>${spark}</div>`:''}
       ${pr?`<div class="ph-rank"${peakAttr(p.peak)}><div class="big">#${pr.rank}</div><div class="lbl">Pro Rank</div></div>`:''}
       <div class="ph-rank"><div class="big">${p.ratingPoints!=null?p.ratingPoints:'—'}</div><div class="lbl">Rating Points</div></div>
       <div class="ph-jumps"></div>
@@ -7047,23 +7047,25 @@ function pageTheme(color, colorText){
 function heroSpark(p){
   const ser = playerHistorySeries(p).filter(x=>x.pts!=null);
   if(ser.length < 4) return '';
-  const pts = ser.map(x=>x.pts), n = pts.length, W = 320, H = 92, pad = 6;
+  // The graph gives way to a long name, so it is drawn in % of its box (the line stretches, the text and dots don't).
+  const pts = ser.map(x=>x.pts), n = pts.length, H = 92, pad = 6;
   const top = Math.max(...pts); let lo = Math.min(...pts), hi = top; const span = (hi-lo)||1; lo -= span*.08; hi += span*.16;
-  const X = i => pad + i*(W-2*pad)/(n-1), Y = v => H - pad - (v-lo)/(hi-lo)*(H-2*pad);
-  const d = pts.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join("");
-  const area = `${d}L${X(n-1).toFixed(1)},${H}L${X(0).toFixed(1)},${H}Z`;
-  const atHigh = pts[n-1] === top, pk = pts.indexOf(top);
+  const X = i => 2 + i*96/(n-1), Y = v => H - pad - (v-lo)/(hi-lo)*(H-2*pad);
+  const d = pts.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(2)},${Y(v).toFixed(1)}`).join("");
+  const area = `${d}L${X(n-1).toFixed(2)},${H}L${X(0).toFixed(2)},${H}Z`;
+  const atHigh = pts[n-1] === top, pk = pts.indexOf(top), pkX = X(pk);
   const gid = "hs-" + String(p.slug).replace(/[^a-z0-9]/gi,"");
-  const anchor = x => x > W-70 ? "end" : x < 70 ? "start" : "middle";
+  const at = (x,y) => `left:${x.toFixed(2)}%;top:${y.toFixed(1)}px`;
   const peak = atHigh
-    ? `<text x="${(X(n-1)-9).toFixed(1)}" y="${(Y(pts[n-1])+4).toFixed(1)}" text-anchor="end" class="hs-lbl">All-time high</text>`
-    : `<circle cx="${X(pk).toFixed(1)}" cy="${Y(top).toFixed(1)}" r="3.5" class="hs-peak"/><text x="${X(pk).toFixed(1)}" y="${(Y(top)-8).toFixed(1)}" text-anchor="${anchor(X(pk))}" class="hs-lbl">Peak ${top}</text>`;
+    ? `<span class="hs-lbl r" style="${at(X(n-1),Y(top))}">All-time high</span>`
+    : `<i class="hs-dot hs-peak" style="${at(pkX,Y(top))}"></i><span class="hs-lbl${pkX<22?' l':pkX>78?' r':''}" style="${at(pkX,Y(top))}">Peak ${top}</span>`;
   const from = String(ser[0].date||'').slice(0,4);
-  return `<svg class="hs-svg" viewBox="0 0 ${W} ${H+16}" width="${W}" height="${H+16}" role="img" aria-label="Rating points over their career, now ${pts[n-1]}, highest ${top}">
-    <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
-    <path d="${area}" fill="url(#${gid})"/><path d="${d}" class="hs-line"/>
-    ${peak}<circle cx="${X(n-1).toFixed(1)}" cy="${Y(pts[n-1]).toFixed(1)}" r="4.5" class="hs-now${atHigh?' hi':''}"/>
-    ${from?`<text x="0" y="${H+14}" class="hs-ax">${from}</text>`:''}<text x="${W}" y="${H+14}" text-anchor="end" class="hs-ax">Now · ${pts[n-1]}</text></svg>`;
+  return `<div class="hs" role="img" aria-label="Rating points over their career, now ${pts[n-1]}, highest ${top}">
+    <div class="hs-plot"><svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+      <path d="${area}" fill="url(#${gid})"/><path d="${d}" class="hs-line"/></svg>
+      ${peak}<i class="hs-dot hs-now${atHigh?' hi':''}" style="${at(X(n-1),Y(pts[n-1]))}"></i></div>
+    <div class="hs-ax"><span>${from}</span><span>Now · ${pts[n-1]}</span></div></div>`;
 }
 
 // "jump to" links in a banner: one per section on the page (filled in after the page is drawn)
