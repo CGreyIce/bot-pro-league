@@ -5508,7 +5508,7 @@ function renderTournament(slug){
         ${tr.mvp ? `<div class="tourn-mvp">⭐ <span class="muted">${tr.champion?'Tournament MVP':'MVP so far'}:</span>
           <a href="#/player/${tr.mvp.slug}" class="tm-mvp-name">${flag(tr.mvp.iso)}${esc(tr.mvp.name)}</a>
           <span class="muted" style="font-size:12px">${tr.mvp.rating!=null?`${tr.mvp.rating.toFixed(2)} rating over ${tr.mvp.maps} maps`:`${tr.mvp.mvpRounds} MVP round${tr.mvp.mvpRounds===1?'':'s'}`}${tr.mvp.team&&tr.mvp.team!=='—'?' · '+esc(tr.mvp.team):''}</span></div>` : ''}
-        ${predSupported(tr) ? `<a class="predict-btn" href="#/predict/${tr.slug}">🔮 ${tr.champion?'Predictions & leaderboard'
+        ${predSupported(tr) ? `<a class="predict-btn" href="#/predict/${tr.slug}">🔮 ${predLocked(tr)?'Predictions & leaderboard'
           :predPlayoffsOnly(tr)&&!predSeeds(tr,{}).length?'Playoff predictions open after the groups':'Make your predictions'}</a>` : ''}
         ${fantasySupported(tr) ? `<a class="predict-btn fy-btn" href="#/fantasy/${tr.slug}">⚡ ${fantasyLock(tr).locked?'Fantasy leaderboard':'Pick your fantasy team'}</a>` : ''}
       </div>
@@ -5767,6 +5767,7 @@ function liveKeepModel(old, tr){
 }
 function liveRerender(){
   const {route, arg} = parseHash();
+  if(route==='predict') return predLiveUpdate(arg);
   if(!LIVE_ROUTES.includes(route)) return;
   const a = document.activeElement;
   if(a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)){ LIVE.pending = true; return; }   // don't wipe what they're typing
@@ -7720,14 +7721,78 @@ function predPlacements(rounds){                   // predicted champ / runner-u
   const qf=R>=3?rounds[R-3].map(loser).filter(Boolean):[];
   return {champ, ru, sf, qf};
 }
+function predLocked(tr){ return !!(tr.champion || tr.predictionsLocked || (predPlayoffsOnly(tr) && predPlayoffStarted(tr))); }
+// the results a prediction is scored on: the final ones, or while the event is on, how things stand now
+function predResults(tr){ return actualResults(tr) || liveResults(tr); }
+// a running event, in the same shape as actualResults. A team counts for the furthest it has already got
+// (won its quarterfinal = top 4, whatever happens next), so bracket points never go down. Group picks and
+// leaderboard events score on the current tables until the groups finish. null before the first result.
+function liveResults(tr){
+  if(tr.champion) return null;
+  const per=predPerGroup(tr), lb=tr.leaderboard, gs=predGroups(tr), real=t=>t && t!==PBYE, won=m=>m.w===1||m.w===2;
+  const groups={}, groupsDone={}, out=new Set(); let played=false;
+  gs.forEach(g=>{
+    const ms=(g.rounds||[]).flatMap(rd=>(rd.matches||[]).map(m=>({m, r:rd.round}))).filter(x=>real(x.m.a) && real(x.m.b));
+    const started=ms.some(x=>won(x.m)); played=played||started;
+    groups[g.name]=started ? (g.standings||[]).slice(0,per).map(s=>s.name) : [];
+    // a Swiss group draws its rounds one at a time, so every match so far being over isn't the end of it
+    groupsDone[g.name]=started && ms.every(x=>won(x.m)) && (g.format!=='swiss' || Math.max(...ms.map(x=>x.r||0))>=(g.swissRounds||5));
+  });
+  const allDone=gs.every(g=>groupsDone[g.name]);
+  if(lb){
+    const rows=(lb.rows||[]).map(r=>r.name);
+    return played && rows.length ? {live:true, groups, groupsDone, out, champ:rows[0], f2:rows.slice(0,2), f4:rows.slice(0,4), f8:rows.slice(0,8), board:rows} : null;
+  }
+  const st=predPlayoffStage(tr), reach={};
+  const R=((st&&st.rounds)||[]).map(rd=>(rd.matches||[]).filter(m=>!m.tp && !m.pl)).filter(ms=>ms.length);
+  const got=(t,n)=>{ if(real(t)) reach[t]=Math.min(reach[t]||Infinity, n); };
+  R.forEach(ms=>ms.forEach(m=>{
+    got(m.a, 2*ms.length); got(m.b, 2*ms.length);
+    if(!won(m)) return;
+    got(m.w===1?m.a:m.b, ms.length);
+    if(real(m.a) && real(m.b)){ out.add(m.w===1?m.b:m.a); played=true; }
+  }));
+  if(!played) return null;
+  const ready=allDone && R.length && R[0].every(m=>m.a && m.b);   // the bracket is drawn: the rest of the field is out
+  if(ready) (tr.attending||[]).forEach(r=>{ if(r.team && reach[r.team]==null) out.add(r.team); });
+  const upTo=n=>Object.keys(reach).filter(t=>reach[t]<=n);
+  return {live:true, groups, groupsDone, out, reach, rounds:ready?R:null,
+          champ:upTo(1)[0]||null, f2:upTo(2), f4:upTo(4), f8:upTo(8), board:null};
+}
+// the most a prediction can still finish on: the best way the rest of the bracket can go for it.
+// null while groups are still being played (their points can move either way) and on leaderboard events.
+function predMax(pred, tr, live){
+  const R=live && live.live && live.rounds; if(!R) return null;
+  const pl=predPicks(tr,pred), noQf=predPlayoffsOnly(tr) && predSeeds(tr,pred).length<=8;
+  const gain=(t,n)=> n===1 ? (pl.champ===t?10:0) : n===2 ? (pl.ru===t?6:0) : n===4 ? (pl.sf.includes(t)?4:0) : n===8 ? (!noQf && pl.qf.includes(t)?2:0) : 0;
+  let base=scorePrediction({...pred, bracket:{}, board:null}, tr, {...live, champ:null, f2:[], f4:[], f8:[]});   // group points
+  R[0].forEach(m=>[m.a,m.b].forEach(t=>{ if(t!==PBYE) for(let n=2*R[0].length;n<=8;n*=2) base+=gain(t,n); }));
+  // per match: each team that can still win it -> the most points its side of the bracket can give
+  let prev=null;
+  for(const ms of R){
+    const cur=ms.map((m,j)=>{
+      const A=prev?prev[2*j]:new Map([[m.a,0]]), B=prev?prev[2*j+1]:new Map([[m.b,0]]), res=new Map();
+      if(!A || !B) return res;
+      const w=m.w===1?m.a:m.w===2?m.b:null;
+      [[A,B],[B,A]].forEach(([X,Y])=>X.forEach((v,t)=>{
+        if(t===PBYE || (w && t!==w)) return;
+        res.set(t, v+Math.max(0,...Y.values())+gain(t,ms.length));
+      }));
+      return res;
+    });
+    prev=cur;
+  }
+  return prev.length===1 && prev[0].size ? base+Math.max(...prev[0].values()) : null;
+}
 function actualResults(tr){
   if(!tr.champion) return null;
   const per=predPerGroup(tr), lb=tr.leaderboard;
   const groups={}; predGroups(tr).forEach(g=>{ groups[g.name]=(g.standings||[]).slice(0,per).map(s=>s.name); });
   const fs=tr.finalStandings||[];
-  return { groups, champ:(fs.find(s=>s.result==='Champion')||{}).name,
+  const champ=(fs.find(s=>s.result==='Champion')||{}).name, ru=(fs.find(s=>s.result==='Runner-up')||{}).name;
+  return { groups, champ,
            board: lb&&lb.complete ? (lb.rows||[]).map(r=>r.name) : null,
-           ru:(fs.find(s=>s.result==='Runner-up')||{}).name,
+           f2:[champ,ru].filter(Boolean),
            // by final rank, so bracket events and leaderboard events (no playoff games) score the same way
            f4:fs.filter(s=>s.result!=='Group Stage' && s.rank<=4).map(s=>s.name),
            f8:fs.filter(s=>s.result!=='Group Stage' && s.rank<=8).map(s=>s.name) };
@@ -7741,7 +7806,7 @@ function scorePrediction(pred, tr, actual){
   });
   const pl=predPicks(tr,pred);
   if(pl.champ && pl.champ===actual.champ) pts+=10;
-  if(pl.ru && (pl.ru===actual.champ||pl.ru===actual.ru)) pts+=6;
+  if(pl.ru && actual.f2.includes(pl.ru)) pts+=6;
   pl.sf.forEach(t=>{ if(actual.f4.includes(t)) pts+=4; });
   // a playoff-only bracket of 8: every team in it finishes top 8, so quarterfinalist picks earn nothing
   if(!(predPlayoffsOnly(tr) && predSeeds(tr,pred).length<=8)) pl.qf.forEach(t=>{ if(actual.f8.includes(t)) pts+=2; });
@@ -7813,10 +7878,8 @@ function drawPredict(){
         });
     pl=predPlacements(rounds);
   }
-  const actual=actualResults(tr);
-  const myScore = actual ? scorePrediction(pred, tr, actual) : null;
   const poStarted = predPlayoffsOnly(tr) && predPlayoffStarted(tr);
-  const locked = !!(tr.champion || tr.predictionsLocked || poStarted);
+  const locked = predLocked(tr);
   const statusMsg = tr.champion ? 'Results are in — predictions locked.'
     : poStarted ? 'The playoffs have started — predictions are locked.'
     : tr.predictionsLocked ? 'The tournament has started — predictions are locked.'
@@ -7848,7 +7911,7 @@ function drawPredict(){
       <span class="muted" style="font-size:12px">Your champion: <strong>${pl.champ?esc(pl.champ):'—'}</strong></span>
       <span id="pred-savemsg" class="muted" style="font-size:12px"></span>
     </div>`}
-    ${myScore!=null?`<div class="notice" style="margin-top:14px"><strong>Your score: ${myScore} pts</strong></div>`:''}
+    <div id="pred-mine">${predMine(pred,tr)}</div>
     <h2 class="section-title" style="margin-top:24px"><span class="accent-bar"></span>Leaderboard</h2>
     <div id="pred-board"><p class="muted">Loading…</p></div>`;
   // group selects
@@ -7895,6 +7958,21 @@ function drawPredict(){
   drawAllConnectors(app);
   loadPredBoard();
 }
+function predMine(pred, tr){
+  const res=predResults(tr); if(!res || (res.live && !pred.ts)) return '';
+  const max=predMax(pred,tr,res);
+  return `<div class="notice" style="margin-top:14px"><strong>${res.live?'Your points so far':'Your score'}: ${scorePrediction(pred,tr,res)} pts</strong>${max!=null?` <span class="muted">· you can still reach ${max}</span>`:''}</div>`;
+}
+// a result came in live while this page is open: re-score it, keeping picks that are still being made
+function predLiveUpdate(slug){
+  const tr=(DATA.tournaments||[]).find(t=>t.slug===slug);
+  if(!tr || !_predTr || _predTr.slug!==slug || !$("#pred-board")) return;
+  const lockNow=predLocked(tr)!==predLocked(_predTr) || !!tr.champion!==!!_predTr.champion;
+  _predTr=tr;
+  if(lockNow) return drawPredict();
+  const mine=$("#pred-mine"); if(mine) mine.innerHTML=predMine(_pred,tr);
+  loadPredBoard();
+}
 function crestMini(name){ const t=teamByName(name); return `${t?`<img class="pbk-logo" src="${esc(t.logo||'')}" alt="">`:''}<span class="pbk-nm">${esc(name)}</span>`; }
 // every saved prediction for the open event, fetched once per visit (and again after a save), so
 // redrawing the page while you pick doesn't re-query the backend on every click
@@ -7907,38 +7985,48 @@ async function loadPredBoard(refresh){
   }
   const all=_predAll.list;
   if(!all.length){ box.innerHTML='<p class="muted">No predictions yet — be the first!</p>'; return; }
-  const actual=actualResults(tr);
+  const actual=predResults(tr), live=!!(actual&&actual.live);
   const rows=all.map(p=>({p, name:p.name||'anon', champ:predPicks(tr,p).champ,
-                          score: actual?scorePrediction(p,tr,actual):null}))
-    .sort((a,b)=> (b.score||0)-(a.score||0) || (a.name||'').localeCompare(b.name||''));
-  box.innerHTML=`<div class="tablewrap" style="max-width:520px"><table class="data">
-    <thead><tr><th class="no-sort rankcol">#</th><th class="no-sort">Predictor</th><th class="no-sort">Champion pick</th>${actual?'<th class="no-sort">Score</th>':''}</tr></thead>
-    <tbody>${rows.map((r,i)=>`<tr class="pred-row" data-pi="${i}"><td class="rankcol">${i+1}</td><td>${esc(r.name)}</td>
-      <td>${r.champ?teamCell(r.champ):'<span class="muted">—</span>'}</td>
-      ${actual?`<td class="mono">${r.score!=null?r.score:'—'}</td>`:''}</tr>`).join("")}</tbody></table></div>
+                          score: actual?scorePrediction(p,tr,actual):null, max: predMax(p,tr,actual)}))
+    .sort((a,b)=> (b.score||0)-(a.score||0) || (b.max||0)-(a.max||0) || (a.name||'').localeCompare(b.name||''));
+  // level on everything = the same place
+  rows.forEach((r,i)=>{ const q=rows[i-1]; r.rank = actual && q && q.score===r.score && q.max===r.max ? q.rank : i+1; });
+  const hasMax=rows.some(r=>r.max!=null), gs=predGroups(tr), groupsOn=live && gs.some(g=>!actual.groupsDone[g.name]);
+  const open=box.dataset.open;                       // the prediction someone has open stays open on a live update
+  box.innerHTML=`<div class="tablewrap" style="max-width:560px"><table class="data pred-table">
+    <thead><tr><th class="no-sort rankcol">#</th><th class="no-sort">Predictor</th>${actual?`<th class="no-sort">${live?'Points':'Score'}</th>`:''}${hasMax?'<th class="no-sort" title="The most points they can still finish on">Max</th>':''}<th class="no-sort">Champion pick</th></tr></thead>
+    <tbody>${rows.map((r,i)=>`<tr class="pred-row" data-pi="${i}"><td class="rankcol">${r.rank}</td><td class="pred-nm" title="${esc(r.name)}">${esc(r.name)}</td>
+      ${actual?`<td class="mono"><strong>${r.score!=null?r.score:'—'}</strong></td>`:''}${hasMax?`<td class="mono muted">${r.max!=null?r.max:'—'}</td>`:''}
+      <td${live&&r.champ&&actual.out.has(r.champ)?' class="pred-out" title="Knocked out"':''}>${r.champ?teamCell(r.champ):'<span class="muted">—</span>'}</td></tr>`).join("")}</tbody></table></div>
     <div class="muted" style="font-size:11px;margin-top:4px">Click a name to see their full prediction.</div>
-    ${actual?'':'<p class="muted" style="font-size:12px;margin-top:4px">Scores appear once the event finishes.</p>'}
+    ${!actual?'<p class="muted" style="font-size:12px;margin-top:4px">Points appear after the first result.</p>'
+      :live?`<p class="muted" style="font-size:12px;margin:4px 0 0;max-width:520px">Points so far, updated after every match. ${hasMax?'Max is the most they can still finish on, and it splits ties. ':''}${
+        predIsBoard(tr)?'They follow the current standings, so they can still go down.':groupsOn?'Group picks follow the current tables, so they can still go down.':''}</p>
+      ${predIsBoard(tr)?'':`<p class="muted" style="font-size:12px;margin:4px 0 0;max-width:520px">${gs.length?'Group qualifier +3, exact place +1. ':''}Champion +10, beaten finalist +6, beaten semifinalist +4${predPlayoffsOnly(tr)&&predSeeds(tr,{}).length<=8?'':', beaten quarterfinalist +2'}. A team scores once it gets as far as you picked.</p>`}`:''}
     <div id="pred-detail" style="margin-top:14px"></div>`;
   box.querySelectorAll('.pred-row').forEach(row=>row.onclick=()=>{
     box.querySelectorAll('.pred-row').forEach(x=>x.classList.remove('sel')); row.classList.add('sel');
-    renderPredDetail(rows[+row.dataset.pi].p);
+    const p=rows[+row.dataset.pi].p; box.dataset.open=p.uid||p.name||'';
+    renderPredDetail(p);
   });
+  const oi=open?rows.findIndex(r=>(r.p.uid||r.p.name||'')===open):-1;
+  if(oi>=0){ box.querySelector(`.pred-row[data-pi="${oi}"]`).classList.add('sel'); renderPredDetail(rows[oi].p, true); }
 }
-// after an event finishes, grade a prediction against the real results.
+// grade a prediction against the real results: as they come in, then the final ones.
 const _STAGE_REMAIN = {'Champion':1,'Runner-up':2,'Semifinals':4,'3rd Place':4,'4th Place':4,
   'Quarterfinals':8,'Round of 8':8,'Round of 16':16,'Round of 32':32,'Round of 64':64,'Round of 128':128};
 function actualReach(tr){   // team -> smallest "teams remaining" stage it reached (1 = champion)
   const m={}; (tr.finalStandings||[]).forEach(s=>{ const r=_STAGE_REMAIN[s.result]; if(r!=null) m[normKey(s.name)]=r; });
   return m;
 }
-function renderPredDetail(pred){
+function renderPredDetail(pred, still){
   const box=$("#pred-detail"); if(!box) return; const tr=_predTr;
   const gs=predGroups(tr), per=predPerGroup(tr);
-  const actual=actualResults(tr);                 // null until the event finishes
-  const reach=actual?actualReach(tr):null;
+  const actual=predResults(tr), live=!!(actual&&actual.live);      // null until the first result
+  const reach=!actual?null:live?Object.fromEntries(Object.entries(actual.reach||{}).map(([t,n])=>[normKey(t),n])):actualReach(tr);
   const groupHtml=`<div class="pd-groups">${gs.map(g=>{ const pk=(pred.groups||{})[g.name]||[];
     const cls=(team,pos)=>{ if(!actual||!team) return ''; const act=actual.groups[g.name]||[];
-      return act.includes(team)?(act[pos]===team?' correct exact':' correct'):' wrong'; };
+      return act.includes(team)?(act[pos]===team?' correct exact':' correct'):live&&!actual.groupsDone[g.name]?'':' wrong'; };
     const q=(team,pos)=>`<span class="pd-q${pos?' pd-q2':''}${cls(team,pos)}">${pos+1} ${team?esc(team):'—'}</span>`;
     return `<div class="pd-g"><span class="pd-gh">${esc(g.name.replace('Group ',''))}</span>${Array.from({length:per},(_,i)=>q(pk[i],i)).join("")}</div>`; }).join("")}</div>`;
   const pl=predPicks(tr,pred);
@@ -7950,17 +8038,17 @@ function renderPredDetail(pred){
     const need=i=>i===0?1:i===1?2:i<4?4:i<8?8:null;   // the finish each scored spot has to reach
     const grade=(t,i)=>{ if(!actual||!actual.board) return ''; const r=actRank[normKey(t)];
       if(r===i+1) return ' correct exact'; const n=need(i);
-      return (n && r && r<=n) ? ' correct' : (n || !r) ? ' wrong' : ''; };
+      return (n && r && r<=n) ? ' correct' : live ? '' : (n || !r) ? ' wrong' : ''; };
     finalHtml=`<div class="plb plb-ro" style="--plb-rows:${Math.ceil(pl.board.length/2)}">${pl.board.map((t,i)=>{ const r=actRank[normKey(t)];
       return `<div class="plb-row${i===0?' plb-champ':''}${[0,1,3,7].includes(i)?' plb-cut':''}${grade(t,i)}"${predRAttr(t)}>
-        <span class="plb-rk">${i+1}</span>${crestMini(t)}${actual&&actual.board?`<span class="plb-act" title="Their real finish">${r?'#'+r:'out'}</span>`:''}</div>`; }).join("")}</div>`;
+        <span class="plb-rk">${i+1}</span>${crestMini(t)}${actual&&actual.board?`<span class="plb-act" title="${live?'Where they stand now':'Their real finish'}">${r?'#'+r:live?'—':'out'}</span>`:''}</div>`; }).join("")}</div>`;
   } else {
     finalLabel='Playoff bracket';
     const rounds=bracketRounds(predSeeds(tr,pred), pred.bracket||{});
     const RL=roundLabels(rounds?rounds.length:0);
     const R=rounds?rounds.length:0;
     const grade=(team,ri)=>{ if(!reach||!team) return ''; const need=Math.pow(2, R-ri-1);
-      return (reach[normKey(team)]!=null && reach[normKey(team)]<=need)?' correct':' wrong'; };
+      return (reach[normKey(team)]!=null && reach[normKey(team)]<=need)?' correct':live&&!actual.out.has(team)?'':' wrong'; };
     finalHtml = rounds ? predBracketTree(rounds, RL, (m,ri)=>{
         const cell=x=>`<div class="pbk-team ${m.pick===x?'pk':''} ${x?'':'tbd'}${(x&&m.pick===x)?grade(x,ri):''}"${x?predRAttr(x):''}>${x?crestMini(x):'<span class=muted>TBD</span>'}</div>`;
         return `${cell(m.a)}${cell(m.b)}`; }, 'pbk-ro')
@@ -7971,7 +8059,7 @@ function renderPredDetail(pred){
     ${actual?`<span class="pd-legend"><span class="pd-key correct">correct</span><span class="pd-key wrong">wrong</span></span>`:''}</h3>
     ${gs.length?`<div class="pd-sub muted">Group qualifiers</div>${groupHtml}<div class="pd-sub muted" style="margin-top:10px">${finalLabel}</div>`:''}${finalHtml}`;
   drawAllConnectors(box);
-  box.scrollIntoView({behavior:'smooth', block:'nearest'});
+  if(!still) box.scrollIntoView({behavior:'smooth', block:'nearest'});
 }
 
 // ---- Prophets: all-time cross-event predictions leaderboard ----

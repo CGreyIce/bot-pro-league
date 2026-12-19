@@ -935,6 +935,10 @@ textarea.adm-in{resize:vertical;font-family:inherit}
 .pred-row{cursor:pointer}
 .pred-row:hover{background:rgba(123,92,255,.07)}
 .pred-row.sel{background:rgba(123,92,255,.14)}
+.pred-out{opacity:.5;text-decoration:line-through}      /* their champion pick is knocked out */
+.pred-table .pred-nm{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:640px){table.data.pred-table th,table.data.pred-table td{padding-left:7px;padding-right:7px;font-size:12.5px} table.data.pred-table th{font-size:10px;letter-spacing:.2px}
+  .pred-table .pred-nm{max-width:92px} .pred-table .team-inline{gap:6px}}
 .pbk-ro .pbk-team{cursor:default}
 .pd-sub{font-size:11px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
 .pd-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-bottom:6px}
@@ -942,7 +946,7 @@ textarea.adm-in{resize:vertical;font-family:inherit}
 .pd-gh{font-family:'Chakra Petch';font-weight:700;margin-right:6px}
 .pd-q{display:block;color:var(--muted)}
 .pd-q2{opacity:.75}
-/* prediction grading (after an event finishes) */
+/* prediction grading */
 .pbk-team.pk.correct{background:rgba(46,230,166,.20);color:var(--text)}
 .pbk-team.pk.correct .pbk-nm{color:var(--good)}
 .pbk-team.pk.wrong{background:rgba(255,61,100,.16);color:var(--text)}
