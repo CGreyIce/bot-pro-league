@@ -1,14 +1,5 @@
 [
  {
-  "id": "record:longestWinStreak:18",
-  "type": "record",
-  "ts": 1796903455,
-  "date": "2026-12-10",
-  "title": "New record: longest win streak",
-  "text": "Nullpoint: 18 wins in a row (Pistol Palace)",
-  "link": "#/team/nullpoint"
- },
- {
   "id": "upset:pistol-palace:1-11",
   "type": "upset",
   "ts": 1796905219,
@@ -1798,5 +1789,14 @@
   "title": "tapiyokaaa: 100 maps played",
   "text": "tapiyokaaa reached 100 maps played",
   "link": "#/player/tapiyokaaa"
+ },
+ {
+  "id": "milestone:xaeela:mvp:100",
+  "type": "milestone",
+  "ts": 1797683304,
+  "date": "2026-12-19",
+  "title": "xaeela: 100 MVP rounds",
+  "text": "xaeela reached 100 MVP rounds",
+  "link": "#/player/xaeela"
  }
 ]
