@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:kisaragi-ren:mvp:100",
-  "type": "milestone",
-  "ts": 1796930009,
-  "date": "2026-12-11",
-  "title": "Kisaragi Ren: 100 MVP rounds",
-  "text": "Kisaragi Ren reached 100 MVP rounds",
-  "link": "#/player/kisaragi-ren"
- },
- {
-  "id": "milestone:y1jingg:maps:150",
-  "type": "milestone",
-  "ts": 1796930009,
-  "date": "2026-12-11",
-  "title": "y1jingg: 150 maps played",
-  "text": "y1jingg reached 150 maps played",
-  "link": "#/player/y1jingg"
- },
- {
   "id": "milestone:balililmao:maps:200",
   "type": "milestone",
   "ts": 1796930009,
@@ -1798,5 +1780,23 @@
   "title": "Komori Met: 150 MVP rounds",
   "text": "Komori Met reached 150 MVP rounds",
   "link": "#/player/komori-met"
+ },
+ {
+  "id": "milestone:celtsm:mvp:400",
+  "type": "milestone",
+  "ts": 1797765633,
+  "date": "2026-12-20",
+  "title": "Celtsm: 400 MVP rounds",
+  "text": "Celtsm reached 400 MVP rounds",
+  "link": "#/player/celtsm"
+ },
+ {
+  "id": "milestone:ginjo-saine:kills:1000",
+  "type": "milestone",
+  "ts": 1797765633,
+  "date": "2026-12-20",
+  "title": "Ginjo Saine: 1000 career kills",
+  "text": "Ginjo Saine reached 1000 career kills",
+  "link": "#/player/ginjo-saine"
  }
 ]

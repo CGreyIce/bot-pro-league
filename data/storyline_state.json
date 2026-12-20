@@ -386,9 +386,9 @@
    "mvp": 117
   },
   "tachibana-hinano": {
-   "maps": 90,
-   "kills": 1207,
-   "mvp": 182
+   "maps": 91,
+   "kills": 1227,
+   "mvp": 183
   },
   "shiranami-ramune": {
    "maps": 71,
@@ -396,9 +396,9 @@
    "mvp": 111
   },
   "remia-aotsuki": {
-   "maps": 80,
-   "kills": 983,
-   "mvp": 133
+   "maps": 81,
+   "kills": 999,
+   "mvp": 137
   },
   "tsumugi-kokage": {
    "maps": 71,
@@ -811,29 +811,29 @@
    "mvp": 184
   },
   "celtsm": {
-   "maps": 143,
-   "kills": 2648,
-   "mvp": 394
+   "maps": 144,
+   "kills": 2670,
+   "mvp": 400
   },
   "sashimigoesbloop": {
-   "maps": 143,
-   "kills": 2580,
-   "mvp": 356
+   "maps": 144,
+   "kills": 2593,
+   "mvp": 359
   },
   "kyan": {
-   "maps": 144,
-   "kills": 2458,
-   "mvp": 355
+   "maps": 145,
+   "kills": 2475,
+   "mvp": 356
   },
   "goddessakane": {
-   "maps": 75,
-   "kills": 1018,
-   "mvp": 142
+   "maps": 76,
+   "kills": 1030,
+   "mvp": 144
   },
   "featbri": {
-   "maps": 120,
-   "kills": 1880,
-   "mvp": 210
+   "maps": 121,
+   "kills": 1896,
+   "mvp": 211
   },
   "simply-perezoso": {
    "maps": 174,
@@ -1621,8 +1621,8 @@
    "mvp": 210
   },
   "kogara-toto": {
-   "maps": 82,
-   "kills": 1105,
+   "maps": 83,
+   "kills": 1118,
    "mvp": 174
   },
   "aranionja": {
@@ -1876,9 +1876,9 @@
    "mvp": 92
   },
   "yumeno-akari": {
-   "maps": 70,
-   "kills": 831,
-   "mvp": 108
+   "maps": 71,
+   "kills": 845,
+   "mvp": 110
   },
   "voxslefthorn": {
    "maps": 32,
@@ -1961,9 +1961,9 @@
    "mvp": 66
   },
   "ginjo-saine": {
-   "maps": 76,
-   "kills": 985,
-   "mvp": 167
+   "maps": 77,
+   "kills": 1006,
+   "mvp": 171
   },
   "hamzyy": {
    "maps": 36,
@@ -2517,6 +2517,7 @@
   "upset:bpl-conquerors-stage-2026:4-9",
   "upset:bpl-conquerors-stage-2026:5-11",
   "upset:bpl-conquerors-stage-2026:5-12",
+  "upset:bpl-conquerors-stage-2026:5-13",
   "upset:bpl-conquerors-stage-2026:5-9",
   "upset:bpl-legends-stage-2026:1-10",
   "upset:bpl-legends-stage-2026:1-12",
