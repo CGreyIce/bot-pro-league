@@ -105,8 +105,8 @@
   "the-nomads",
   "bloom-e-sports",
   "divide-conquer",
-  "infernum-e-sports",
   "setting-sun",
+  "infernum-e-sports",
   "honeybark",
   "prism-divide",
   "sacred-raven",
@@ -1296,14 +1296,14 @@
    "mvp": 188
   },
   "nataleste": {
-   "maps": 145,
-   "kills": 2694,
-   "mvp": 361
+   "maps": 146,
+   "kills": 2716,
+   "mvp": 365
   },
   "yumezukiyomi": {
-   "maps": 185,
-   "kills": 3373,
-   "mvp": 456
+   "maps": 186,
+   "kills": 3382,
+   "mvp": 458
   },
   "hybrid": {
    "maps": 175,
@@ -1646,14 +1646,14 @@
    "mvp": 86
   },
   "soapiisereia": {
-   "maps": 53,
-   "kills": 887,
-   "mvp": 127
+   "maps": 54,
+   "kills": 902,
+   "mvp": 128
   },
   "bloodbane": {
-   "maps": 64,
-   "kills": 1124,
-   "mvp": 164
+   "maps": 65,
+   "kills": 1147,
+   "mvp": 168
   },
   "zarlard": {
    "maps": 55,
@@ -1666,9 +1666,9 @@
    "mvp": 148
   },
   "lukedefabio": {
-   "maps": 173,
-   "kills": 3474,
-   "mvp": 458
+   "maps": 174,
+   "kills": 3490,
+   "mvp": 462
   },
   "kurumi-noah": {
    "maps": 51,
@@ -1686,9 +1686,9 @@
    "mvp": 120
   },
   "vixi": {
-   "maps": 67,
-   "kills": 1153,
-   "mvp": 180
+   "maps": 68,
+   "kills": 1167,
+   "mvp": 181
   },
   "psystra": {
    "maps": 67,
@@ -1706,8 +1706,8 @@
    "mvp": 446
   },
   "dla-wo": {
-   "maps": 151,
-   "kills": 3031,
+   "maps": 152,
+   "kills": 3045,
    "mvp": 435
   },
   "kimonra": {
@@ -1841,9 +1841,9 @@
    "mvp": 45
   },
   "bajiru-en": {
-   "maps": 60,
-   "kills": 1000,
-   "mvp": 156
+   "maps": 61,
+   "kills": 1014,
+   "mvp": 158
   },
   "exact": {
    "maps": 154,
@@ -2186,9 +2186,9 @@
    "mvp": 441
   },
   "koohaaruuu": {
-   "maps": 38,
-   "kills": 608,
-   "mvp": 83
+   "maps": 39,
+   "kills": 629,
+   "mvp": 86
   },
   "reigyuuvt": {
    "maps": 23,
@@ -2226,9 +2226,9 @@
    "mvp": 50
   },
   "snowybluebell": {
-   "maps": 43,
-   "kills": 560,
-   "mvp": 74
+   "maps": 44,
+   "kills": 570,
+   "mvp": 76
   },
   "vale-kuroshio": {
    "maps": 21,
@@ -2443,6 +2443,7 @@
   "upset:bot-pro-league-major-1:1-2",
   "upset:bot-pro-league-minor-17:1-15",
   "upset:bot-pro-league-minor-17:1-22",
+  "upset:bot-pro-league-minor-17:1-29",
   "upset:bot-pro-league-minor-17:1-32",
   "upset:bot-pro-league-minor-17:1-36",
   "upset:bot-pro-league-minor-17:1-43",
