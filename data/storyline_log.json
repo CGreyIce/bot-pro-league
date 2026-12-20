@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:balililmao:maps:200",
-  "type": "milestone",
-  "ts": 1796930009,
-  "date": "2026-12-11",
-  "title": "balililmao: 200 maps played",
-  "text": "balililmao reached 200 maps played",
-  "link": "#/player/balililmao"
- },
- {
   "id": "milestone:tanykeat:maps:150",
   "type": "milestone",
   "ts": 1796930009,
@@ -1798,5 +1789,14 @@
   "title": "Ginjo Saine: 1000 career kills",
   "text": "Ginjo Saine reached 1000 career kills",
   "link": "#/player/ginjo-saine"
+ },
+ {
+  "id": "milestone:syrrith:maps:100",
+  "type": "milestone",
+  "ts": 1797767485,
+  "date": "2026-12-20",
+  "title": "Syrrith: 100 maps played",
+  "text": "Syrrith reached 100 maps played",
+  "link": "#/player/syrrith"
  }
 ]
