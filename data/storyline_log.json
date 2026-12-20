@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:tanykeat:maps:150",
-  "type": "milestone",
-  "ts": 1796930009,
-  "date": "2026-12-11",
-  "title": "tanykeat: 150 maps played",
-  "text": "tanykeat reached 150 maps played",
-  "link": "#/player/tanykeat"
- },
- {
   "id": "milestone:laburi:kills:2500",
   "type": "milestone",
   "ts": 1796930009,
@@ -1798,5 +1789,14 @@
   "title": "Syrrith: 100 maps played",
   "text": "Syrrith reached 100 maps played",
   "link": "#/player/syrrith"
+ },
+ {
+  "id": "milestone:shinomiya-runa:kills:1500",
+  "type": "milestone",
+  "ts": 1797769226,
+  "date": "2026-12-20",
+  "title": "Shinomiya Runa: 1500 career kills",
+  "text": "Shinomiya Runa reached 1500 career kills",
+  "link": "#/player/shinomiya-runa"
  }
 ]
