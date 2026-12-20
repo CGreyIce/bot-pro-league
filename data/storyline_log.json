@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:asterisks:mvp:250",
-  "type": "milestone",
-  "ts": 1796930009,
-  "date": "2026-12-11",
-  "title": "Asterisks: 250 MVP rounds",
-  "text": "Asterisks reached 250 MVP rounds",
-  "link": "#/player/asterisks"
- },
- {
   "id": "milestone:yunaeyo:mvp:250",
   "type": "milestone",
   "ts": 1796930009,
@@ -1798,5 +1789,14 @@
   "title": "byeolyuna: 100 MVP rounds",
   "text": "byeolyuna reached 100 MVP rounds",
   "link": "#/player/byeolyuna"
+ },
+ {
+  "id": "milestone:itswinter:mvp:150",
+  "type": "milestone",
+  "ts": 1797800383,
+  "date": "2026-12-21",
+  "title": "itswinter__: 150 MVP rounds",
+  "text": "itswinter__ reached 150 MVP rounds",
+  "link": "#/player/itswinter"
  }
 ]
