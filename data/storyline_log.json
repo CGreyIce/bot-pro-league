@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:yojareddo:maps:100",
-  "type": "milestone",
-  "ts": 1796930009,
-  "date": "2026-12-11",
-  "title": "YoJareddo: 100 maps played",
-  "text": "YoJareddo reached 100 maps played",
-  "link": "#/player/yojareddo"
- },
- {
   "id": "milestone:kellyxleox:maps:150",
   "type": "milestone",
   "ts": 1796930009,
@@ -1798,5 +1789,14 @@
   "title": "dla.wo: 150 maps played",
   "text": "dla.wo reached 150 maps played",
   "link": "#/player/dla-wo"
+ },
+ {
+  "id": "milestone:bajiru-en:kills:1000",
+  "type": "milestone",
+  "ts": 1797804165,
+  "date": "2026-12-21",
+  "title": "Bajiru_EN: 1000 career kills",
+  "text": "Bajiru_EN reached 1000 career kills",
+  "link": "#/player/bajiru-en"
  }
 ]
