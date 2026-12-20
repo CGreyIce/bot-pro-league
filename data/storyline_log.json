@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:treblest:maps:150",
-  "type": "milestone",
-  "ts": 1796930009,
-  "date": "2026-12-11",
-  "title": "treblest: 150 maps played",
-  "text": "treblest reached 150 maps played",
-  "link": "#/player/treblest"
- },
- {
   "id": "milestone:asterisks:mvp:250",
   "type": "milestone",
   "ts": 1796930009,
@@ -1798,5 +1789,14 @@
   "title": "dla.wo: 3000 career kills",
   "text": "dla.wo reached 3000 career kills",
   "link": "#/player/dla-wo"
+ },
+ {
+  "id": "milestone:byeolyuna:mvp:100",
+  "type": "milestone",
+  "ts": 1797796557,
+  "date": "2026-12-21",
+  "title": "byeolyuna: 100 MVP rounds",
+  "text": "byeolyuna reached 100 MVP rounds",
+  "link": "#/player/byeolyuna"
  }
 ]
