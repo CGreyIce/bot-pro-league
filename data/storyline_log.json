@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:kellyxleox:maps:150",
-  "type": "milestone",
-  "ts": 1796930009,
-  "date": "2026-12-11",
-  "title": "_kellyxleox_: 150 maps played",
-  "text": "_kellyxleox_ reached 150 maps played",
-  "link": "#/player/kellyxleox"
- },
- {
-  "id": "milestone:kellyxleox:mvp:400",
-  "type": "milestone",
-  "ts": 1796930009,
-  "date": "2026-12-11",
-  "title": "_kellyxleox_: 400 MVP rounds",
-  "text": "_kellyxleox_ reached 400 MVP rounds",
-  "link": "#/player/kellyxleox"
- },
- {
   "id": "milestone:ssseiso:mvp:200",
   "type": "milestone",
   "ts": 1796930009,
@@ -1798,5 +1780,23 @@
   "title": "Bajiru_EN: 1000 career kills",
   "text": "Bajiru_EN reached 1000 career kills",
   "link": "#/player/bajiru-en"
+ },
+ {
+  "id": "milestone:stitchkyui:maps:50",
+  "type": "milestone",
+  "ts": 1797808007,
+  "date": "2026-12-21",
+  "title": "stitchkyui: 50 maps played",
+  "text": "stitchkyui reached 50 maps played",
+  "link": "#/player/stitchkyui"
+ },
+ {
+  "id": "milestone:penguchi:mvp:150",
+  "type": "milestone",
+  "ts": 1797808007,
+  "date": "2026-12-21",
+  "title": "PenguChi: 150 MVP rounds",
+  "text": "PenguChi reached 150 MVP rounds",
+  "link": "#/player/penguchi"
  }
 ]
