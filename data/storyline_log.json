@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:laburi:kills:2500",
-  "type": "milestone",
-  "ts": 1796930009,
-  "date": "2026-12-11",
-  "title": "Laburi: 2500 career kills",
-  "text": "Laburi reached 2500 career kills",
-  "link": "#/player/laburi"
- },
- {
-  "id": "milestone:xuehuavt:maps:100",
-  "type": "milestone",
-  "ts": 1796930009,
-  "date": "2026-12-11",
-  "title": "XueHuaVT: 100 maps played",
-  "text": "XueHuaVT reached 100 maps played",
-  "link": "#/player/xuehuavt"
- },
- {
   "id": "milestone:ehsten:kills:3000",
   "type": "milestone",
   "ts": 1796930009,
@@ -1798,5 +1780,23 @@
   "title": "Shinomiya Runa: 1500 career kills",
   "text": "Shinomiya Runa reached 1500 career kills",
   "link": "#/player/shinomiya-runa"
+ },
+ {
+  "id": "milestone:soapiisereia:maps:50",
+  "type": "milestone",
+  "ts": 1797788952,
+  "date": "2026-12-21",
+  "title": "SoapiiSereia: 50 maps played",
+  "text": "SoapiiSereia reached 50 maps played",
+  "link": "#/player/soapiisereia"
+ },
+ {
+  "id": "milestone:sportsocke:kills:500",
+  "type": "milestone",
+  "ts": 1797788952,
+  "date": "2026-12-21",
+  "title": "Sportsocke: 500 career kills",
+  "text": "Sportsocke reached 500 career kills",
+  "link": "#/player/sportsocke"
  }
 ]
