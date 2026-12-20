@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:crex:mvp:200",
-  "type": "milestone",
-  "ts": 1796930009,
-  "date": "2026-12-11",
-  "title": "CRex: 200 MVP rounds",
-  "text": "CRex reached 200 MVP rounds",
-  "link": "#/player/crex"
- },
- {
   "id": "milestone:treblest:maps:150",
   "type": "milestone",
   "ts": 1796930009,
@@ -1798,5 +1789,14 @@
   "title": "Bajiru_EN: 150 MVP rounds",
   "text": "Bajiru_EN reached 150 MVP rounds",
   "link": "#/player/bajiru-en"
+ },
+ {
+  "id": "milestone:dla-wo:kills:3000",
+  "type": "milestone",
+  "ts": 1797794268,
+  "date": "2026-12-21",
+  "title": "dla.wo: 3000 career kills",
+  "text": "dla.wo reached 3000 career kills",
+  "link": "#/player/dla-wo"
  }
 ]
