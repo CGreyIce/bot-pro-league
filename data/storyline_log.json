@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:yunaeyo:mvp:250",
-  "type": "milestone",
-  "ts": 1796930009,
-  "date": "2026-12-11",
-  "title": "yunaeyo: 250 MVP rounds",
-  "text": "yunaeyo reached 250 MVP rounds",
-  "link": "#/player/yunaeyo"
- },
- {
   "id": "milestone:yojareddo:maps:100",
   "type": "milestone",
   "ts": 1796930009,
@@ -1798,5 +1789,14 @@
   "title": "itswinter__: 150 MVP rounds",
   "text": "itswinter__ reached 150 MVP rounds",
   "link": "#/player/itswinter"
+ },
+ {
+  "id": "milestone:dla-wo:maps:150",
+  "type": "milestone",
+  "ts": 1797801899,
+  "date": "2026-12-21",
+  "title": "dla.wo: 150 maps played",
+  "text": "dla.wo reached 150 maps played",
+  "link": "#/player/dla-wo"
  }
 ]
