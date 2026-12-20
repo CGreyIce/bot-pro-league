@@ -243836,6 +243836,481 @@
      }
     ]
    }
+  },
+  "5-13": {
+   "maps": [
+    {
+     "map": "Inferno",
+     "scoreA": 9,
+     "scoreB": 13,
+     "players": [
+      {
+       "team": "Astral Bloom",
+       "name": "Kogara Toto",
+       "k": 18,
+       "a": 2,
+       "d": 16,
+       "mvp": 4,
+       "score": 41,
+       "dmg": 2149,
+       "ud": 0,
+       "hs": 18,
+       "fk": 2,
+       "fd": 1,
+       "tk": 3,
+       "k2": 2,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 13,
+       "rnd": 22
+      },
+      {
+       "team": "Astral Bloom",
+       "name": "Remia Aotsuki",
+       "k": 17,
+       "a": 0,
+       "d": 16,
+       "mvp": 2,
+       "score": 41,
+       "dmg": 1571,
+       "ud": 0,
+       "hs": 14,
+       "fk": 1,
+       "fd": 2,
+       "tk": 3,
+       "k2": 5,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 22
+      },
+      {
+       "team": "Astral Bloom",
+       "name": "Tachibana Hinano",
+       "k": 16,
+       "a": 0,
+       "d": 15,
+       "mvp": 1,
+       "score": 37,
+       "dmg": 1607,
+       "ud": 12,
+       "hs": 14,
+       "fk": 2,
+       "fd": 3,
+       "tk": 5,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 22
+      },
+      {
+       "team": "Astral Bloom",
+       "name": "Ginjo Saine",
+       "k": 15,
+       "a": 1,
+       "d": 17,
+       "mvp": 2,
+       "score": 31,
+       "dmg": 1536,
+       "ud": 0,
+       "hs": 14,
+       "fk": 2,
+       "fd": 4,
+       "tk": 2,
+       "k2": 2,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 12,
+       "rnd": 22
+      },
+      {
+       "team": "Astral Bloom",
+       "name": "Yumeno Akari",
+       "k": 11,
+       "a": 1,
+       "d": 15,
+       "mvp": 0,
+       "score": 26,
+       "dmg": 1133,
+       "ud": 0,
+       "hs": 10,
+       "fk": 4,
+       "fd": 1,
+       "tk": 2,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 13,
+       "rnd": 22
+      },
+      {
+       "team": "Moonlit Tempo",
+       "name": "SashimiGoesBloop",
+       "k": 24,
+       "a": 4,
+       "d": 17,
+       "mvp": 3,
+       "score": 56,
+       "dmg": 2647,
+       "ud": 0,
+       "hs": 21,
+       "fk": 4,
+       "fd": 3,
+       "tk": 7,
+       "k2": 4,
+       "k3": 2,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 22
+      },
+      {
+       "team": "Moonlit Tempo",
+       "name": "FeatBri",
+       "k": 20,
+       "a": 2,
+       "d": 16,
+       "mvp": 3,
+       "score": 47,
+       "dmg": 1967,
+       "ud": 0,
+       "hs": 19,
+       "fk": 1,
+       "fd": 2,
+       "tk": 5,
+       "k2": 2,
+       "k3": 3,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 22
+      },
+      {
+       "team": "Moonlit Tempo",
+       "name": "Kyan",
+       "k": 17,
+       "a": 1,
+       "d": 12,
+       "mvp": 3,
+       "score": 43,
+       "dmg": 1683,
+       "ud": 0,
+       "hs": 14,
+       "fk": 3,
+       "fd": 1,
+       "tk": 4,
+       "k2": 3,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 22
+      },
+      {
+       "team": "Moonlit Tempo",
+       "name": "Celtsm",
+       "k": 11,
+       "a": 1,
+       "d": 15,
+       "mvp": 4,
+       "score": 35,
+       "dmg": 1119,
+       "ud": 2,
+       "hs": 11,
+       "fk": 1,
+       "fd": 0,
+       "tk": 2,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 22
+      },
+      {
+       "team": "Moonlit Tempo",
+       "name": "GoddessAkane",
+       "k": 7,
+       "a": 2,
+       "d": 17,
+       "mvp": 0,
+       "score": 17,
+       "dmg": 678,
+       "ud": 0,
+       "hs": 5,
+       "fk": 2,
+       "fd": 5,
+       "tk": 1,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 22
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       2,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       3,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       4,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       5,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       6,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       7,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       8,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       9,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       11,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       12,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       13,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       14,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       15,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       16,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       17,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       18,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       19,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       20,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       21,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       22,
+       "b",
+       "CT",
+       "d"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo3",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Cache",
+      "reason": "removes Moonlit Tempo's best map (90.0%)",
+      "wrA": 0.5,
+      "wrB": 0.9
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Anubis",
+      "reason": "removes Astral Bloom's best map (80.0%)",
+      "wrA": 0.8,
+      "wrB": 0.455
+     },
+     {
+      "side": "a",
+      "action": "pick",
+      "map": "Inferno",
+      "reason": "Astral Bloom's best map (71.4%)",
+      "wrA": 0.714,
+      "wrB": 0.625,
+      "sideAB": "b",
+      "startSide": "T",
+      "coin": false
+     },
+     {
+      "side": "b",
+      "action": "pick",
+      "map": "Dust2",
+      "reason": "Moonlit Tempo's best map (80.0%)",
+      "wrA": 0.667,
+      "wrB": 0.8,
+      "sideAB": "a",
+      "startSide": "T",
+      "coin": false
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Mirage",
+      "reason": "Moonlit Tempo are strong here (60.0%)",
+      "wrA": 0.5,
+      "wrB": 0.6
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Ancient",
+      "reason": "Astral Bloom are strong here (66.7%)",
+      "wrA": 0.667,
+      "wrB": 0.5
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Vertigo",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.4,
+      "wrB": 0.429,
+      "sideAB": "a",
+      "startSide": "T",
+      "coin": true
+     }
+    ]
+   }
   }
  },
  "phase-shift-invitational-i": {
