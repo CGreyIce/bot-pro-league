@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:vanixevans:maps:100",
-  "type": "milestone",
-  "ts": 1796943254,
-  "date": "2026-12-11",
-  "title": "VanixEvans: 100 maps played",
-  "text": "VanixEvans reached 100 maps played",
-  "link": "#/player/vanixevans"
- },
- {
   "id": "milestone:miyaleile:maps:50",
   "type": "milestone",
   "ts": 1796944613,
@@ -1798,5 +1789,14 @@
   "title": "GreatMoonAroma: 50 maps played",
   "text": "GreatMoonAroma reached 50 maps played",
   "link": "#/player/greatmoonaroma"
+ },
+ {
+  "id": "milestone:trpaki:mvp:300",
+  "type": "milestone",
+  "ts": 1797874694,
+  "date": "2026-12-22",
+  "title": "TRPaki: 300 MVP rounds",
+  "text": "TRPaki reached 300 MVP rounds",
+  "link": "#/player/trpaki"
  }
 ]
