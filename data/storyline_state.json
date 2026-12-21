@@ -37,6 +37,7 @@
   }
  },
  "champions": [
+  "bot-pro-league-minor-17",
   "bpl-conquerors-stage-2026",
   "bot-pro-league-major-1",
   "pistol-palace",
@@ -1602,14 +1603,14 @@
    "mvp": 430
   },
   "emmabutnormal": {
-   "maps": 85,
-   "kills": 1148,
-   "mvp": 145
+   "maps": 86,
+   "kills": 1156,
+   "mvp": 146
   },
   "asumi-sena": {
-   "maps": 65,
-   "kills": 931,
-   "mvp": 151
+   "maps": 66,
+   "kills": 944,
+   "mvp": 152
   },
   "tosaki-mimi": {
    "maps": 69,
@@ -1717,9 +1718,9 @@
    "mvp": 131
   },
   "trpaki": {
-   "maps": 116,
-   "kills": 2060,
-   "mvp": 320
+   "maps": 117,
+   "kills": 2077,
+   "mvp": 325
   },
   "wushii": {
    "maps": 74,
@@ -1772,8 +1773,8 @@
    "mvp": 118
   },
   "shirou-kitakami": {
-   "maps": 75,
-   "kills": 1311,
+   "maps": 76,
+   "kills": 1312,
    "mvp": 184
   },
   "yukihimeowo": {
@@ -1907,9 +1908,9 @@
    "mvp": 77
   },
   "hanabusa-lisa": {
-   "maps": 75,
-   "kills": 1209,
-   "mvp": 184
+   "maps": 76,
+   "kills": 1217,
+   "mvp": 186
   },
   "jira-jisaki": {
    "maps": 55,
@@ -1992,8 +1993,8 @@
    "mvp": 65
   },
   "itswinter": {
-   "maps": 64,
-   "kills": 1025,
+   "maps": 65,
+   "kills": 1029,
    "mvp": 164
   },
   "jigglypingu": {
@@ -2127,9 +2128,9 @@
    "mvp": 51
   },
   "miki-nakai": {
-   "maps": 64,
-   "kills": 1024,
-   "mvp": 134
+   "maps": 65,
+   "kills": 1046,
+   "mvp": 139
   },
   "yxie": {
    "maps": 51,
@@ -2282,8 +2283,8 @@
    "mvp": 93
   },
   "soslim": {
-   "maps": 38,
-   "kills": 640,
+   "maps": 39,
+   "kills": 648,
    "mvp": 94
   },
   "nevesten": {
@@ -2327,8 +2328,8 @@
    "mvp": 96
   },
   "kritial": {
-   "maps": 42,
-   "kills": 689,
+   "maps": 43,
+   "kills": 691,
    "mvp": 97
   },
   "flava": {
@@ -2352,8 +2353,8 @@
    "mvp": 52
   },
   "greatmoonaroma": {
-   "maps": 58,
-   "kills": 922,
+   "maps": 59,
+   "kills": 928,
    "mvp": 129
   },
   "raivyrain": {
@@ -2673,6 +2674,7 @@
  "v": 1,
  "drafted": [
   "champion:bot-pro-league-major-1",
+  "champion:bot-pro-league-minor-17",
   "champion:bot-pro-minor-league-16",
   "champion:bpl-challengers-stage-2026",
   "champion:bpl-conquerors-stage-2026",

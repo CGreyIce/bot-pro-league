@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:cherri-vt:mvp:150",
-  "type": "milestone",
-  "ts": 1796946435,
-  "date": "2026-12-11",
-  "title": "cherri_vt: 150 MVP rounds",
-  "text": "cherri_vt reached 150 MVP rounds",
-  "link": "#/player/cherri-vt"
- },
- {
   "id": "milestone:rebellioniite:maps:150",
   "type": "milestone",
   "ts": 1796946693,
@@ -1798,5 +1789,14 @@
   "title": "Asumi Sena: 150 MVP rounds",
   "text": "Asumi Sena reached 150 MVP rounds",
   "link": "#/player/asumi-sena"
+ },
+ {
+  "id": "champion:bot-pro-league-minor-17",
+  "type": "champion",
+  "ts": 1797889184,
+  "date": "2026-12-22",
+  "title": "Hanabusa Estate win Bot Pro League Minor 17",
+  "text": "Champions of Bot Pro League Minor 17, beating Frostbyte in the final",
+  "link": "#/tournament/bot-pro-league-minor-17"
  }
 ]
