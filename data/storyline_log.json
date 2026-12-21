@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:spectrum-gabriel:maps:50",
-  "type": "milestone",
-  "ts": 1796930009,
-  "date": "2026-12-11",
-  "title": "Spectrum Gabriel: 50 maps played",
-  "text": "Spectrum Gabriel reached 50 maps played",
-  "link": "#/player/spectrum-gabriel"
- },
- {
   "id": "milestone:goonuyun:mvp:100",
   "type": "milestone",
   "ts": 1796930009,
@@ -1798,5 +1789,14 @@
   "title": "Miki Nakai: 50 maps played",
   "text": "Miki Nakai reached 50 maps played",
   "link": "#/player/miki-nakai"
+ },
+ {
+  "id": "milestone:rach-elx:maps:150",
+  "type": "milestone",
+  "ts": 1797817906,
+  "date": "2026-12-21",
+  "title": "rach.elx_: 150 maps played",
+  "text": "rach.elx_ reached 150 maps played",
+  "link": "#/player/rach-elx"
  }
 ]
