@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:miyaleile:maps:50",
-  "type": "milestone",
-  "ts": 1796944613,
-  "date": "2026-12-11",
-  "title": "MiyaLeile: 50 maps played",
-  "text": "MiyaLeile reached 50 maps played",
-  "link": "#/player/miyaleile"
- },
- {
   "id": "milestone:jigglypingu:maps:50",
   "type": "milestone",
   "ts": 1796945356,
@@ -1798,5 +1789,14 @@
   "title": "TRPaki: 300 MVP rounds",
   "text": "TRPaki reached 300 MVP rounds",
   "link": "#/player/trpaki"
+ },
+ {
+  "id": "milestone:nataleste:maps:150",
+  "type": "milestone",
+  "ts": 1797878541,
+  "date": "2026-12-22",
+  "title": "Nataleste: 150 maps played",
+  "text": "Nataleste reached 150 maps played",
+  "link": "#/player/nataleste"
  }
 ]
