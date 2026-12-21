@@ -111,7 +111,9 @@ def process_manual(raw, team_map, alias):
                        "bo": m.get("bo", st.get("bestOf", 1)), "tp": m.get("tp", False),
                        "pl": m.get("pl"), "plt": m.get("plt"), "ts": m.get("ts"),
                        **({"rs": True} if m.get("rs") else {}),     # the score is rounds (an MR1 Bo1), not maps
-                       **({"nx": m["nx"]} if m.get("nx") else {})}
+                       **({"nx": m["nx"]} if m.get("nx") else {}),
+                       **({"setMap": m["setMap"]} if m.get("setMap") else {}),   # one match's own map and rules (BPL Bots)
+                       **({"rules": m["rules"]} if m.get("rules") else {})}
                 rows.append(row)
                 combined.append({**row, "stageId": st["id"]})
             title = st.get("roundTitles", {}).get(str(r), f"Round {r}")

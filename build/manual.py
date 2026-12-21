@@ -485,7 +485,11 @@ def stage_to_standard(stage):
                             "plt": m.get("placeLabel") or ("Third Place Match" if m.get("thirdPlace") else None),
                             "bo": m.get("bestOf") or stage.get("bestOf", 1), "ts": m.get("ts"),
                             **({"rs": True} if _bo1_rounds(stage, m) else {}),   # the score is rounds (MR1), not maps
-                            **({"nx": nxt[m["id"]]} if m["id"] in nxt else {})})
+                            **({"nx": nxt[m["id"]]} if m["id"] in nxt else {}),
+                            # one match's own set map and rules for BPL Bots (the Conquerors 2026 third-place match:
+                            # Split, VALORANT economy; the user, 21 Dec 2026). The rules go over the event's.
+                            **({"setMap": m["setMap"]} if m.get("setMap") else {}),
+                            **({"rules": m["rules"]} if m.get("rules") else {})})
     return {
         "id": stage["id"], "name": stage["name"], "format": stage["format"],
         "bestOf": stage.get("bestOf", 1), "roundTitles": stage.get("roundTitles", {}),

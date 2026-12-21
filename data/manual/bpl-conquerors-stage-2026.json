@@ -1056,8 +1056,24 @@
      "fb": {
       "loserOf": 14
      },
-     "bestOf": null,
-     "thirdPlace": true
+     "bestOf": 1,
+     "thirdPlace": true,
+     "setMap": "Split",
+     "rules": {
+      "otMaxRounds": 2,
+      "otMoney": 5000,
+      "cvars": {
+       "mp_roundtime": "2.0834",
+       "mp_roundtime_defuse": "2.0834",
+       "mp_maxmoney": "9000",
+       "mp_teamcashawards": "0",
+       "mp_playercashawards": "0",
+       "cash_team_loser_bonus": "1900",
+       "cash_team_loser_bonus_consecutive_rounds": "500",
+       "bpl_valorant_economy": "1"
+      },
+      "label": "Split, 2:05 rounds, VALORANT economy, MR1 overtime on 5,000 a round"
+     }
     }
    ],
    "roundTitles": {
@@ -1071,7 +1087,7 @@
   }
  ],
  "formatLabel": "4 Groups (Swiss) + Playoffs",
- "formatNote": "32 teams: the top 16 of the BPL rankings and the 16 Legends Stage qualifiers. 4 Swiss groups of 8 (4 direct invites and 4 Legends qualifiers in each, seeded by BPL rank and Legends finish), 5 rounds, every match a Bo3. Teams level on wins and losses are split by map difference, then round difference. The top 4 of each group go to a 16-team playoff (Bo3, with a Bo5 grand final). Once every group is finished, the 16 are ranked together on their group results (wins, losses, map difference, round difference) and seeded 1-16 in that order: seed 1 plays seed 16, seed 2 plays seed 15, and so on.",
+ "formatNote": "32 teams: the top 16 of the BPL rankings and the 16 Legends Stage qualifiers. 4 Swiss groups of 8 (4 direct invites and 4 Legends qualifiers in each, seeded by BPL rank and Legends finish), 5 rounds, every match a Bo3. Teams level on wins and losses are split by map difference, then round difference. The top 4 of each group go to a 16-team playoff (Bo3, with a Bo5 grand final). Once every group is finished, the 16 are ranked together on their group results (wins, losses, map difference, round difference) and seeded 1-16 in that order: seed 1 plays seed 16, seed 2 plays seed 15, and so on. The third-place match is a single map on Split played with VALORANT's rules: 2:05 rounds and VALORANT's economy (3,000 for a round win, a 1,900 to 2,900 loss bonus, 200 a kill, 300 to every attacker for the plant, 9,000 at most), with overtime of one round per side and everyone on 5,000 each overtime round.",
  "field": [
   {
    "team": "Cosmos",
