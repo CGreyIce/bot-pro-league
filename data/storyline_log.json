@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:spinafex:maps:50",
-  "type": "milestone",
-  "ts": 1796935287,
-  "date": "2026-12-11",
-  "title": "Spinafex: 50 maps played",
-  "text": "Spinafex reached 50 maps played",
-  "link": "#/player/spinafex"
- },
- {
   "id": "milestone:altheavt:maps:100",
   "type": "milestone",
   "ts": 1796935751,
@@ -1798,5 +1789,14 @@
   "title": "boopydoopy: 1000 career kills",
   "text": "boopydoopy reached 1000 career kills",
   "link": "#/player/boopydoopy"
+ },
+ {
+  "id": "milestone:remia-aotsuki:kills:1000",
+  "type": "milestone",
+  "ts": 1797846538,
+  "date": "2026-12-21",
+  "title": "Remia Aotsuki: 1000 career kills",
+  "text": "Remia Aotsuki reached 1000 career kills",
+  "link": "#/player/remia-aotsuki"
  }
 ]
