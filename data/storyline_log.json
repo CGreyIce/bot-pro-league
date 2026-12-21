@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:mango:maps:150",
-  "type": "milestone",
-  "ts": 1796935287,
-  "date": "2026-12-11",
-  "title": "Mango: 150 maps played",
-  "text": "Mango reached 150 maps played",
-  "link": "#/player/mango"
- },
- {
   "id": "milestone:spinafex:maps:50",
   "type": "milestone",
   "ts": 1796935287,
@@ -1798,5 +1789,14 @@
   "title": "GreatMoonAroma: 100 MVP rounds",
   "text": "GreatMoonAroma reached 100 MVP rounds",
   "link": "#/player/greatmoonaroma"
+ },
+ {
+  "id": "milestone:boopydoopy:kills:1000",
+  "type": "milestone",
+  "ts": 1797837296,
+  "date": "2026-12-21",
+  "title": "boopydoopy: 1000 career kills",
+  "text": "boopydoopy reached 1000 career kills",
+  "link": "#/player/boopydoopy"
  }
 ]
