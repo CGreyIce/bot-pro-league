@@ -1,32 +1,5 @@
 [
  {
-  "id": "milestone:hyvred:maps:50",
-  "type": "milestone",
-  "ts": 1796930009,
-  "date": "2026-12-11",
-  "title": "Hyvred: 50 maps played",
-  "text": "Hyvred reached 50 maps played",
-  "link": "#/player/hyvred"
- },
- {
-  "id": "milestone:luxivre:maps:100",
-  "type": "milestone",
-  "ts": 1796930009,
-  "date": "2026-12-11",
-  "title": "Luxivre: 100 maps played",
-  "text": "Luxivre reached 100 maps played",
-  "link": "#/player/luxivre"
- },
- {
-  "id": "milestone:djassaulty:maps:50",
-  "type": "milestone",
-  "ts": 1796930009,
-  "date": "2026-12-11",
-  "title": "djassaulty: 50 maps played",
-  "text": "djassaulty reached 50 maps played",
-  "link": "#/player/djassaulty"
- },
- {
   "id": "milestone:spectrum-gabriel:maps:50",
   "type": "milestone",
   "ts": 1796930009,
@@ -1798,5 +1771,32 @@
   "title": "tedstyx: 150 MVP rounds",
   "text": "tedstyx reached 150 MVP rounds",
   "link": "#/player/tedstyx"
+ },
+ {
+  "id": "milestone:hanabusa-lisa:kills:1000",
+  "type": "milestone",
+  "ts": 1797815480,
+  "date": "2026-12-21",
+  "title": "Hanabusa Lisa: 1000 career kills",
+  "text": "Hanabusa Lisa reached 1000 career kills",
+  "link": "#/player/hanabusa-lisa"
+ },
+ {
+  "id": "milestone:hanabusa-lisa:mvp:150",
+  "type": "milestone",
+  "ts": 1797815480,
+  "date": "2026-12-21",
+  "title": "Hanabusa Lisa: 150 MVP rounds",
+  "text": "Hanabusa Lisa reached 150 MVP rounds",
+  "link": "#/player/hanabusa-lisa"
+ },
+ {
+  "id": "milestone:miki-nakai:maps:50",
+  "type": "milestone",
+  "ts": 1797815480,
+  "date": "2026-12-21",
+  "title": "Miki Nakai: 50 maps played",
+  "text": "Miki Nakai reached 50 maps played",
+  "link": "#/player/miki-nakai"
  }
 ]

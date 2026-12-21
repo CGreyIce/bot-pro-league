@@ -435813,6 +435813,475 @@
      }
     ]
    }
+  },
+  "1-53": {
+   "maps": [
+    {
+     "map": "Inferno",
+     "scoreA": 8,
+     "scoreB": 13,
+     "players": [
+      {
+       "team": "Orchid Circuit",
+       "name": "rach.elx_",
+       "k": 18,
+       "a": 0,
+       "d": 17,
+       "mvp": 1,
+       "score": 38,
+       "dmg": 1595,
+       "ud": 0,
+       "hs": 15,
+       "fk": 0,
+       "fd": 2,
+       "tk": 5,
+       "k2": 2,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 13,
+       "rnd": 21
+      },
+      {
+       "team": "Orchid Circuit",
+       "name": "kkayyteeee",
+       "k": 16,
+       "a": 2,
+       "d": 16,
+       "mvp": 2,
+       "score": 36,
+       "dmg": 1909,
+       "ud": 1,
+       "hs": 15,
+       "fk": 3,
+       "fd": 0,
+       "tk": 4,
+       "k2": 3,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 21
+      },
+      {
+       "team": "Orchid Circuit",
+       "name": "crazywhoopies",
+       "k": 10,
+       "a": 0,
+       "d": 15,
+       "mvp": 2,
+       "score": 26,
+       "dmg": 1105,
+       "ud": 0,
+       "hs": 6,
+       "fk": 1,
+       "fd": 2,
+       "tk": 3,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 11,
+       "rnd": 21
+      },
+      {
+       "team": "Orchid Circuit",
+       "name": "okjustsmd",
+       "k": 8,
+       "a": 0,
+       "d": 17,
+       "mvp": 2,
+       "score": 26,
+       "dmg": 895,
+       "ud": 100,
+       "hs": 7,
+       "fk": 2,
+       "fd": 1,
+       "tk": 2,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 10,
+       "rnd": 21
+      },
+      {
+       "team": "Orchid Circuit",
+       "name": "Hamzyy",
+       "k": 6,
+       "a": 1,
+       "d": 19,
+       "mvp": 1,
+       "score": 14,
+       "dmg": 826,
+       "ud": 57,
+       "hs": 5,
+       "fk": 2,
+       "fd": 8,
+       "tk": 2,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 8,
+       "rnd": 21
+      },
+      {
+       "team": "Hanabusa Estate",
+       "name": "Hanabusa Lisa",
+       "k": 23,
+       "a": 2,
+       "d": 12,
+       "mvp": 5,
+       "score": 58,
+       "dmg": 2418,
+       "ud": 0,
+       "hs": 22,
+       "fk": 4,
+       "fd": 2,
+       "tk": 3,
+       "k2": 3,
+       "k3": 1,
+       "k4": 1,
+       "k5": 1,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 19,
+       "rnd": 21
+      },
+      {
+       "team": "Hanabusa Estate",
+       "name": "GreatMoonAroma",
+       "k": 21,
+       "a": 1,
+       "d": 14,
+       "mvp": 2,
+       "score": 45,
+       "dmg": 2201,
+       "ud": 17,
+       "hs": 19,
+       "fk": 1,
+       "fd": 1,
+       "tk": 4,
+       "k2": 4,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 21
+      },
+      {
+       "team": "Hanabusa Estate",
+       "name": "TRPaki",
+       "k": 15,
+       "a": 0,
+       "d": 10,
+       "mvp": 4,
+       "score": 39,
+       "dmg": 1414,
+       "ud": 0,
+       "hs": 12,
+       "fk": 3,
+       "fd": 1,
+       "tk": 3,
+       "k2": 4,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 19,
+       "rnd": 21
+      },
+      {
+       "team": "Hanabusa Estate",
+       "name": "Asumi Sena",
+       "k": 13,
+       "a": 0,
+       "d": 10,
+       "mvp": 2,
+       "score": 31,
+       "dmg": 1316,
+       "ud": 0,
+       "hs": 12,
+       "fk": 0,
+       "fd": 1,
+       "tk": 4,
+       "k2": 2,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 21
+      },
+      {
+       "team": "Hanabusa Estate",
+       "name": "Miki Nakai",
+       "k": 12,
+       "a": 1,
+       "d": 12,
+       "mvp": 0,
+       "score": 31,
+       "dmg": 1189,
+       "ud": 0,
+       "hs": 12,
+       "fk": 5,
+       "fd": 3,
+       "tk": 3,
+       "k2": 1,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 21
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       2,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       3,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       4,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       5,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       6,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       7,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       8,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       9,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       11,
+       "a",
+       "CT",
+       "t"
+      ],
+      [
+       12,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       13,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       14,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       15,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       16,
+       "b",
+       "CT",
+       "t"
+      ],
+      [
+       17,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       18,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       19,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       20,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       21,
+       "b",
+       "CT",
+       "d"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo3",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Anubis",
+      "reason": "removes Hanabusa Estate's best map (100.0%)",
+      "wrA": 0.407,
+      "wrB": 1
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Ancient",
+      "reason": "removes Orchid Circuit's best map (68.0%)",
+      "wrA": 0.68,
+      "wrB": 0.4
+     },
+     {
+      "side": "a",
+      "action": "pick",
+      "map": "Inferno",
+      "reason": "Orchid Circuit's best map (50.0%)",
+      "wrA": 0.5,
+      "wrB": 0.536,
+      "sideAB": "b",
+      "startSide": "T",
+      "coin": false
+     },
+     {
+      "side": "b",
+      "action": "pick",
+      "map": "Cache",
+      "reason": "Hanabusa Estate's best map (66.7%)",
+      "wrA": 0.461,
+      "wrB": 0.667,
+      "sideAB": "a",
+      "startSide": "CT",
+      "coin": false
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Dust2",
+      "reason": "Hanabusa Estate are strong here (56.2%)",
+      "wrA": 0.37,
+      "wrB": 0.562
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Vertigo",
+      "reason": "Hanabusa Estate are weakest here (50.0%)",
+      "wrA": 0.408,
+      "wrB": 0.5
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Mirage",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.397,
+      "wrB": 0.5,
+      "sideAB": "b",
+      "startSide": "T",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }
