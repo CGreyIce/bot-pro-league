@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:teckiyo:maps:100",
-  "type": "milestone",
-  "ts": 1796946079,
-  "date": "2026-12-11",
-  "title": "teckiyo: 100 maps played",
-  "text": "teckiyo reached 100 maps played",
-  "link": "#/player/teckiyo"
- },
- {
   "id": "milestone:cherri-vt:mvp:150",
   "type": "milestone",
   "ts": 1796946435,
@@ -1798,5 +1789,14 @@
   "title": "Miki Nakai: 1000 career kills",
   "text": "Miki Nakai reached 1000 career kills",
   "link": "#/player/miki-nakai"
+ },
+ {
+  "id": "milestone:asumi-sena:mvp:150",
+  "type": "milestone",
+  "ts": 1797886413,
+  "date": "2026-12-22",
+  "title": "Asumi Sena: 150 MVP rounds",
+  "text": "Asumi Sena reached 150 MVP rounds",
+  "link": "#/player/asumi-sena"
  }
 ]
