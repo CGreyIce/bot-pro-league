@@ -439754,6 +439754,493 @@
      }
     ]
    }
+  },
+  "1-55": {
+   "maps": [
+    {
+     "map": "Inferno",
+     "scoreA": 11,
+     "scoreB": 13,
+     "players": [
+      {
+       "team": "Ashen Styx",
+       "name": "renren.",
+       "k": 21,
+       "a": 1,
+       "d": 18,
+       "mvp": 3,
+       "score": 46,
+       "dmg": 2300,
+       "ud": 98,
+       "hs": 19,
+       "fk": 3,
+       "fd": 2,
+       "tk": 5,
+       "k2": 3,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 24
+      },
+      {
+       "team": "Ashen Styx",
+       "name": "PenguChi",
+       "k": 18,
+       "a": 0,
+       "d": 15,
+       "mvp": 2,
+       "score": 45,
+       "dmg": 1918,
+       "ud": 49,
+       "hs": 18,
+       "fk": 2,
+       "fd": 1,
+       "tk": 6,
+       "k2": 0,
+       "k3": 0,
+       "k4": 2,
+       "k5": 0,
+       "c1": 1,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 24
+      },
+      {
+       "team": "Ashen Styx",
+       "name": "Mokaiyu_",
+       "k": 19,
+       "a": 0,
+       "d": 18,
+       "mvp": 3,
+       "score": 41,
+       "dmg": 1929,
+       "ud": 0,
+       "hs": 17,
+       "fk": 6,
+       "fd": 2,
+       "tk": 2,
+       "k2": 2,
+       "k3": 3,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 24
+      },
+      {
+       "team": "Ashen Styx",
+       "name": "tedstyx",
+       "k": 9,
+       "a": 1,
+       "d": 16,
+       "mvp": 2,
+       "score": 32,
+       "dmg": 1061,
+       "ud": 0,
+       "hs": 9,
+       "fk": 2,
+       "fd": 4,
+       "tk": 4,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 24
+      },
+      {
+       "team": "Ashen Styx",
+       "name": "boopydoopy",
+       "k": 11,
+       "a": 0,
+       "d": 15,
+       "mvp": 1,
+       "score": 26,
+       "dmg": 936,
+       "ud": 0,
+       "hs": 2,
+       "fk": 1,
+       "fd": 1,
+       "tk": 1,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 24
+      },
+      {
+       "team": "Hanabusa Estate",
+       "name": "TRPaki",
+       "k": 21,
+       "a": 2,
+       "d": 13,
+       "mvp": 2,
+       "score": 50,
+       "dmg": 1847,
+       "ud": 0,
+       "hs": 16,
+       "fk": 0,
+       "fd": 0,
+       "tk": 9,
+       "k2": 5,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 2,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 24
+      },
+      {
+       "team": "Hanabusa Estate",
+       "name": "Miki Nakai",
+       "k": 20,
+       "a": 1,
+       "d": 17,
+       "mvp": 3,
+       "score": 45,
+       "dmg": 1970,
+       "ud": 0,
+       "hs": 20,
+       "fk": 3,
+       "fd": 3,
+       "tk": 4,
+       "k2": 3,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 24
+      },
+      {
+       "team": "Hanabusa Estate",
+       "name": "Asumi Sena",
+       "k": 17,
+       "a": 1,
+       "d": 16,
+       "mvp": 2,
+       "score": 44,
+       "dmg": 1868,
+       "ud": 31,
+       "hs": 17,
+       "fk": 2,
+       "fd": 4,
+       "tk": 5,
+       "k2": 2,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 24
+      },
+      {
+       "team": "Hanabusa Estate",
+       "name": "GreatMoonAroma",
+       "k": 15,
+       "a": 1,
+       "d": 16,
+       "mvp": 5,
+       "score": 38,
+       "dmg": 1635,
+       "ud": 0,
+       "hs": 14,
+       "fk": 2,
+       "fd": 6,
+       "tk": 3,
+       "k2": 4,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 24
+      },
+      {
+       "team": "Hanabusa Estate",
+       "name": "Hanabusa Lisa",
+       "k": 9,
+       "a": 2,
+       "d": 16,
+       "mvp": 1,
+       "score": 25,
+       "dmg": 1145,
+       "ud": 34,
+       "hs": 9,
+       "fk": 3,
+       "fd": 1,
+       "tk": 2,
+       "k2": 0,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 24
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       2,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       3,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       4,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       5,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       6,
+       "a",
+       "CT",
+       "t"
+      ],
+      [
+       7,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       8,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       9,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       10,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       11,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       12,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       13,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       14,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       15,
+       "b",
+       "CT",
+       "t"
+      ],
+      [
+       16,
+       "b",
+       "CT",
+       "t"
+      ],
+      [
+       17,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       18,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       19,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       20,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       21,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       22,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       23,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       24,
+       "b",
+       "CT",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo3",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Anubis",
+      "reason": "removes Hanabusa Estate's best map (100.0%)",
+      "wrA": 0.583,
+      "wrB": 1
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Mirage",
+      "reason": "removes Ashen Styx's best map (80.0%)",
+      "wrA": 0.8,
+      "wrB": 0.5
+     },
+     {
+      "side": "a",
+      "action": "pick",
+      "map": "Inferno",
+      "reason": "Ashen Styx's best map (100.0%)",
+      "wrA": 1,
+      "wrB": 1,
+      "sideAB": "b",
+      "startSide": "T",
+      "coin": false
+     },
+     {
+      "side": "b",
+      "action": "pick",
+      "map": "Cache",
+      "reason": "Hanabusa Estate's strongest left (75.0%)",
+      "wrA": 0.25,
+      "wrB": 0.75,
+      "sideAB": "a",
+      "startSide": "CT",
+      "coin": false
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Dust2",
+      "reason": "Hanabusa Estate are strong here (56.2%)",
+      "wrA": 0.429,
+      "wrB": 0.562
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Vertigo",
+      "reason": "Hanabusa Estate are weakest here (50.0%)",
+      "wrA": 0.4,
+      "wrB": 0.5
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Ancient",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.333,
+      "wrB": 0.4,
+      "sideAB": "b",
+      "startSide": "CT",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }
