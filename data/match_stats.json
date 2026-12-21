@@ -443691,6 +443691,517 @@
      }
     ]
    }
+  },
+  "1-57": {
+   "maps": [
+    {
+     "map": "Inferno",
+     "scoreA": 12,
+     "scoreB": 16,
+     "players": [
+      {
+       "team": "Hanabusa Estate",
+       "name": "TRPaki",
+       "k": 24,
+       "a": 1,
+       "d": 19,
+       "mvp": 3,
+       "score": 54,
+       "dmg": 2433,
+       "ud": 143,
+       "hs": 22,
+       "fk": 6,
+       "fd": 1,
+       "tk": 4,
+       "k2": 6,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 19,
+       "rnd": 28
+      },
+      {
+       "team": "Hanabusa Estate",
+       "name": "Miki Nakai",
+       "k": 21,
+       "a": 0,
+       "d": 19,
+       "mvp": 3,
+       "score": 52,
+       "dmg": 2283,
+       "ud": 0,
+       "hs": 19,
+       "fk": 4,
+       "fd": 3,
+       "tk": 2,
+       "k2": 2,
+       "k3": 4,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 28
+      },
+      {
+       "team": "Hanabusa Estate",
+       "name": "Asumi Sena",
+       "k": 16,
+       "a": 1,
+       "d": 20,
+       "mvp": 3,
+       "score": 45,
+       "dmg": 1702,
+       "ud": 0,
+       "hs": 14,
+       "fk": 3,
+       "fd": 1,
+       "tk": 2,
+       "k2": 4,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 28
+      },
+      {
+       "team": "Hanabusa Estate",
+       "name": "Hanabusa Lisa",
+       "k": 15,
+       "a": 1,
+       "d": 18,
+       "mvp": 1,
+       "score": 43,
+       "dmg": 1652,
+       "ud": 0,
+       "hs": 14,
+       "fk": 1,
+       "fd": 3,
+       "tk": 5,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 19,
+       "rnd": 28
+      },
+      {
+       "team": "Hanabusa Estate",
+       "name": "GreatMoonAroma",
+       "k": 15,
+       "a": 3,
+       "d": 21,
+       "mvp": 2,
+       "score": 35,
+       "dmg": 1669,
+       "ud": 0,
+       "hs": 14,
+       "fk": 2,
+       "fd": 4,
+       "tk": 1,
+       "k2": 3,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 28
+      },
+      {
+       "team": "Meiji Restoration",
+       "name": "xmeijixx",
+       "k": 22,
+       "a": 1,
+       "d": 19,
+       "mvp": 4,
+       "score": 61,
+       "dmg": 2273,
+       "ud": 0,
+       "hs": 21,
+       "fk": 1,
+       "fd": 3,
+       "tk": 2,
+       "k2": 3,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 19,
+       "rnd": 28
+      },
+      {
+       "team": "Meiji Restoration",
+       "name": "MiruuxdVT",
+       "k": 25,
+       "a": 1,
+       "d": 16,
+       "mvp": 7,
+       "score": 55,
+       "dmg": 2764,
+       "ud": 65,
+       "hs": 24,
+       "fk": 4,
+       "fd": 4,
+       "tk": 2,
+       "k2": 5,
+       "k3": 3,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 28
+      },
+      {
+       "team": "Meiji Restoration",
+       "name": "byeolyuna",
+       "k": 23,
+       "a": 0,
+       "d": 16,
+       "mvp": 3,
+       "score": 53,
+       "dmg": 2530,
+       "ud": 0,
+       "hs": 20,
+       "fk": 4,
+       "fd": 4,
+       "tk": 1,
+       "k2": 4,
+       "k3": 2,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 28
+      },
+      {
+       "team": "Meiji Restoration",
+       "name": "AKShiokla",
+       "k": 15,
+       "a": 0,
+       "d": 21,
+       "mvp": 1,
+       "score": 35,
+       "dmg": 1519,
+       "ud": 29,
+       "hs": 7,
+       "fk": 3,
+       "fd": 2,
+       "tk": 2,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 28
+      },
+      {
+       "team": "Meiji Restoration",
+       "name": "ostc.x",
+       "k": 12,
+       "a": 1,
+       "d": 19,
+       "mvp": 1,
+       "score": 28,
+       "dmg": 1313,
+       "ud": 3,
+       "hs": 12,
+       "fk": 0,
+       "fd": 3,
+       "tk": 3,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 28
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       2,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       3,
+       "b",
+       "CT",
+       "t"
+      ],
+      [
+       4,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       5,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       6,
+       "b",
+       "CT",
+       "t"
+      ],
+      [
+       7,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       8,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       9,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       11,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       12,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       13,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       14,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       15,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       16,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       17,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       18,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       19,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       20,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       21,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       22,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       23,
+       "a",
+       "CT",
+       "t"
+      ],
+      [
+       24,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       25,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       26,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       27,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       28,
+       "b",
+       "CT",
+       "d"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo3",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Ancient",
+      "reason": "removes Meiji Restoration's best map (66.7%)",
+      "wrA": 0.4,
+      "wrB": 0.667
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Anubis",
+      "reason": "removes Hanabusa Estate's best map (100.0%)",
+      "wrA": 1,
+      "wrB": 0.571
+     },
+     {
+      "side": "a",
+      "action": "pick",
+      "map": "Inferno",
+      "reason": "Hanabusa Estate's best map (100.0%)",
+      "wrA": 1,
+      "wrB": 0.6,
+      "sideAB": "b",
+      "startSide": "CT",
+      "coin": false
+     },
+     {
+      "side": "b",
+      "action": "pick",
+      "map": "Mirage",
+      "reason": "Meiji Restoration's strongest left (50.0%)",
+      "wrA": 0.5,
+      "wrB": 0.5,
+      "sideAB": "a",
+      "startSide": "T",
+      "coin": false
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Dust2",
+      "reason": "Hanabusa Estate are weakest here (56.2%)",
+      "wrA": 0.562,
+      "wrB": 0.5
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Cache",
+      "reason": "Hanabusa Estate are strong here (80.0%)",
+      "wrA": 0.8,
+      "wrB": 0.5
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Vertigo",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.5,
+      "wrB": 0.25,
+      "sideAB": "a",
+      "startSide": "CT",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }
