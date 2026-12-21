@@ -1,41 +1,5 @@
 [
  {
-  "id": "milestone:altheavt:maps:100",
-  "type": "milestone",
-  "ts": 1796935751,
-  "date": "2026-12-11",
-  "title": "AltheaVT: 100 maps played",
-  "text": "AltheaVT reached 100 maps played",
-  "link": "#/player/altheavt"
- },
- {
-  "id": "milestone:jaelyo:maps:150",
-  "type": "milestone",
-  "ts": 1796936126,
-  "date": "2026-12-11",
-  "title": "jaelyo: 150 maps played",
-  "text": "jaelyo reached 150 maps played",
-  "link": "#/player/jaelyo"
- },
- {
-  "id": "milestone:jaelyo:mvp:400",
-  "type": "milestone",
-  "ts": 1796936126,
-  "date": "2026-12-11",
-  "title": "jaelyo: 400 MVP rounds",
-  "text": "jaelyo reached 400 MVP rounds",
-  "link": "#/player/jaelyo"
- },
- {
-  "id": "milestone:tiniibee:maps:50",
-  "type": "milestone",
-  "ts": 1796937491,
-  "date": "2026-12-11",
-  "title": "TiniiBee: 50 maps played",
-  "text": "TiniiBee reached 50 maps played",
-  "link": "#/player/tiniibee"
- },
- {
   "id": "milestone:frinjpeg:kills:2500",
   "type": "milestone",
   "ts": 1796940580,
@@ -1798,5 +1762,41 @@
   "title": "Remia Aotsuki: 1000 career kills",
   "text": "Remia Aotsuki reached 1000 career kills",
   "link": "#/player/remia-aotsuki"
+ },
+ {
+  "id": "milestone:emily-melody:mvp:200",
+  "type": "milestone",
+  "ts": 1797850066,
+  "date": "2026-12-21",
+  "title": "Emily_melody: 200 MVP rounds",
+  "text": "Emily_melody reached 200 MVP rounds",
+  "link": "#/player/emily-melody"
+ },
+ {
+  "id": "milestone:shinomiya-runa:maps:100",
+  "type": "milestone",
+  "ts": 1797850066,
+  "date": "2026-12-21",
+  "title": "Shinomiya Runa: 100 maps played",
+  "text": "Shinomiya Runa reached 100 maps played",
+  "link": "#/player/shinomiya-runa"
+ },
+ {
+  "id": "milestone:kyan:kills:2500",
+  "type": "milestone",
+  "ts": 1797850066,
+  "date": "2026-12-21",
+  "title": "Kyan: 2500 career kills",
+  "text": "Kyan reached 2500 career kills",
+  "link": "#/player/kyan"
+ },
+ {
+  "id": "milestone:shizuyaumiko:maps:100",
+  "type": "milestone",
+  "ts": 1797852340,
+  "date": "2026-12-21",
+  "title": "ShizuyaUmiko: 100 maps played",
+  "text": "ShizuyaUmiko reached 100 maps played",
+  "link": "#/player/shizuyaumiko"
  }
 ]

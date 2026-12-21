@@ -245981,6 +245981,978 @@
      ]
     }
    ]
+  },
+  "5-15": {
+   "maps": [
+    {
+     "map": "Dust2",
+     "scoreA": 16,
+     "scoreB": 19,
+     "players": [
+      {
+       "team": "Moonlit Tempo",
+       "name": "Kyan",
+       "k": 34,
+       "a": 4,
+       "d": 23,
+       "mvp": 6,
+       "score": 84,
+       "dmg": 3664,
+       "ud": 49,
+       "hs": 28,
+       "fk": 3,
+       "fd": 4,
+       "tk": 7,
+       "k2": 6,
+       "k3": 3,
+       "k4": 1,
+       "k5": 0,
+       "c1": 2,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 27,
+       "rnd": 35
+      },
+      {
+       "team": "Moonlit Tempo",
+       "name": "Celtsm",
+       "k": 23,
+       "a": 2,
+       "d": 25,
+       "mvp": 5,
+       "score": 69,
+       "dmg": 2398,
+       "ud": 3,
+       "hs": 19,
+       "fk": 3,
+       "fd": 6,
+       "tk": 6,
+       "k2": 4,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 1,
+       "c4": 0,
+       "c5": 0,
+       "kast": 26,
+       "rnd": 35
+      },
+      {
+       "team": "Moonlit Tempo",
+       "name": "FeatBri",
+       "k": 28,
+       "a": 2,
+       "d": 27,
+       "mvp": 1,
+       "score": 62,
+       "dmg": 2948,
+       "ud": 0,
+       "hs": 25,
+       "fk": 2,
+       "fd": 4,
+       "tk": 3,
+       "k2": 1,
+       "k3": 3,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 24,
+       "rnd": 35
+      },
+      {
+       "team": "Moonlit Tempo",
+       "name": "SashimiGoesBloop",
+       "k": 20,
+       "a": 1,
+       "d": 24,
+       "mvp": 4,
+       "score": 50,
+       "dmg": 2107,
+       "ud": 0,
+       "hs": 16,
+       "fk": 3,
+       "fd": 5,
+       "tk": 3,
+       "k2": 1,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 20,
+       "rnd": 35
+      },
+      {
+       "team": "Moonlit Tempo",
+       "name": "GoddessAkane",
+       "k": 15,
+       "a": 3,
+       "d": 27,
+       "mvp": 0,
+       "score": 35,
+       "dmg": 1648,
+       "ud": 0,
+       "hs": 8,
+       "fk": 2,
+       "fd": 3,
+       "tk": 5,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 21,
+       "rnd": 35
+      },
+      {
+       "team": "Flood Flashers",
+       "name": "cassiopeiarawr",
+       "k": 36,
+       "a": 2,
+       "d": 23,
+       "mvp": 6,
+       "score": 87,
+       "dmg": 3965,
+       "ud": 0,
+       "hs": 30,
+       "fk": 6,
+       "fd": 5,
+       "tk": 8,
+       "k2": 2,
+       "k3": 3,
+       "k4": 3,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 1,
+       "c4": 0,
+       "c5": 0,
+       "kast": 29,
+       "rnd": 35
+      },
+      {
+       "team": "Flood Flashers",
+       "name": "ShizuyaUmiko",
+       "k": 22,
+       "a": 2,
+       "d": 23,
+       "mvp": 5,
+       "score": 67,
+       "dmg": 2312,
+       "ud": 0,
+       "hs": 19,
+       "fk": 5,
+       "fd": 3,
+       "tk": 5,
+       "k2": 5,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 2,
+       "c2": 0,
+       "c3": 1,
+       "c4": 0,
+       "c5": 0,
+       "kast": 21,
+       "rnd": 35
+      },
+      {
+       "team": "Flood Flashers",
+       "name": "Komori Met",
+       "k": 24,
+       "a": 0,
+       "d": 25,
+       "mvp": 3,
+       "score": 64,
+       "dmg": 2233,
+       "ud": 0,
+       "hs": 22,
+       "fk": 3,
+       "fd": 2,
+       "tk": 6,
+       "k2": 4,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 1,
+       "c4": 0,
+       "c5": 0,
+       "kast": 24,
+       "rnd": 35
+      },
+      {
+       "team": "Flood Flashers",
+       "name": "Shinomiya Runa",
+       "k": 23,
+       "a": 1,
+       "d": 24,
+       "mvp": 3,
+       "score": 51,
+       "dmg": 2095,
+       "ud": 0,
+       "hs": 21,
+       "fk": 3,
+       "fd": 1,
+       "tk": 7,
+       "k2": 4,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 27,
+       "rnd": 35
+      },
+      {
+       "team": "Flood Flashers",
+       "name": "Emily_melody",
+       "k": 21,
+       "a": 3,
+       "d": 25,
+       "mvp": 2,
+       "score": 47,
+       "dmg": 2455,
+       "ud": 0,
+       "hs": 19,
+       "fk": 5,
+       "fd": 2,
+       "tk": 5,
+       "k2": 5,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 27,
+       "rnd": 35
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       2,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       3,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       4,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       5,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       6,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       7,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       8,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       9,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       11,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       12,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       13,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       14,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       15,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       16,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       17,
+       "b",
+       "CT",
+       "t"
+      ],
+      [
+       18,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       19,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       20,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       21,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       22,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       23,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       24,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       25,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       26,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       27,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       28,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       29,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       30,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       31,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       32,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       33,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       34,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       35,
+       "b",
+       "CT",
+       "t"
+      ]
+     ]
+    },
+    {
+     "map": "Mirage",
+     "scoreA": 13,
+     "scoreB": 11,
+     "players": [
+      {
+       "team": "Moonlit Tempo",
+       "name": "FeatBri",
+       "k": 26,
+       "a": 1,
+       "d": 16,
+       "mvp": 4,
+       "score": 61,
+       "dmg": 2633,
+       "ud": 0,
+       "hs": 25,
+       "fk": 3,
+       "fd": 3,
+       "tk": 2,
+       "k2": 6,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 24
+      },
+      {
+       "team": "Moonlit Tempo",
+       "name": "Kyan",
+       "k": 21,
+       "a": 2,
+       "d": 16,
+       "mvp": 2,
+       "score": 50,
+       "dmg": 2288,
+       "ud": 0,
+       "hs": 18,
+       "fk": 6,
+       "fd": 2,
+       "tk": 3,
+       "k2": 4,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 24
+      },
+      {
+       "team": "Moonlit Tempo",
+       "name": "Celtsm",
+       "k": 17,
+       "a": 1,
+       "d": 17,
+       "mvp": 3,
+       "score": 44,
+       "dmg": 1658,
+       "ud": 0,
+       "hs": 17,
+       "fk": 3,
+       "fd": 2,
+       "tk": 2,
+       "k2": 2,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 24
+      },
+      {
+       "team": "Moonlit Tempo",
+       "name": "SashimiGoesBloop",
+       "k": 13,
+       "a": 2,
+       "d": 17,
+       "mvp": 3,
+       "score": 32,
+       "dmg": 1421,
+       "ud": 0,
+       "hs": 9,
+       "fk": 1,
+       "fd": 1,
+       "tk": 1,
+       "k2": 3,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 2,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 13,
+       "rnd": 24
+      },
+      {
+       "team": "Moonlit Tempo",
+       "name": "GoddessAkane",
+       "k": 9,
+       "a": 1,
+       "d": 19,
+       "mvp": 1,
+       "score": 24,
+       "dmg": 939,
+       "ud": 0,
+       "hs": 6,
+       "fk": 1,
+       "fd": 2,
+       "tk": 2,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 24
+      },
+      {
+       "team": "Flood Flashers",
+       "name": "ShizuyaUmiko",
+       "k": 14,
+       "a": 2,
+       "d": 15,
+       "mvp": 2,
+       "score": 47,
+       "dmg": 1410,
+       "ud": 0,
+       "hs": 13,
+       "fk": 2,
+       "fd": 1,
+       "tk": 2,
+       "k2": 5,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 24
+      },
+      {
+       "team": "Flood Flashers",
+       "name": "Shinomiya Runa",
+       "k": 22,
+       "a": 1,
+       "d": 17,
+       "mvp": 2,
+       "score": 46,
+       "dmg": 2258,
+       "ud": 0,
+       "hs": 20,
+       "fk": 5,
+       "fd": 5,
+       "tk": 0,
+       "k2": 3,
+       "k3": 2,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 24
+      },
+      {
+       "team": "Flood Flashers",
+       "name": "Komori Met",
+       "k": 19,
+       "a": 3,
+       "d": 16,
+       "mvp": 2,
+       "score": 46,
+       "dmg": 1936,
+       "ud": 0,
+       "hs": 18,
+       "fk": 0,
+       "fd": 1,
+       "tk": 4,
+       "k2": 5,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 24
+      },
+      {
+       "team": "Flood Flashers",
+       "name": "Emily_melody",
+       "k": 15,
+       "a": 2,
+       "d": 19,
+       "mvp": 2,
+       "score": 33,
+       "dmg": 1688,
+       "ud": 0,
+       "hs": 14,
+       "fk": 1,
+       "fd": 5,
+       "tk": 2,
+       "k2": 5,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 24
+      },
+      {
+       "team": "Flood Flashers",
+       "name": "cassiopeiarawr",
+       "k": 15,
+       "a": 1,
+       "d": 19,
+       "mvp": 3,
+       "score": 31,
+       "dmg": 1420,
+       "ud": 0,
+       "hs": 13,
+       "fk": 2,
+       "fd": 2,
+       "tk": 3,
+       "k2": 4,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 12,
+       "rnd": 24
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       2,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       3,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       4,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       5,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       6,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       7,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       8,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       9,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       11,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       12,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       13,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       14,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       15,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       16,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       17,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       18,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       19,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       20,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       21,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       22,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       23,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       24,
+       "a",
+       "T",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo5",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Inferno",
+      "reason": "removes Flood Flashers's best map (85.7%)",
+      "wrA": 0.667,
+      "wrB": 0.857
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Cache",
+      "reason": "removes Moonlit Tempo's best map (90.0%)",
+      "wrA": 0.9,
+      "wrB": 0.667
+     },
+     {
+      "side": "a",
+      "action": "pick",
+      "map": "Dust2",
+      "reason": "Moonlit Tempo's best map (83.3%)",
+      "wrA": 0.833,
+      "wrB": 0.5,
+      "sideAB": "b",
+      "startSide": "T",
+      "coin": false
+     },
+     {
+      "side": "b",
+      "action": "pick",
+      "map": "Mirage",
+      "reason": "Flood Flashers's best map (81.2%)",
+      "wrA": 0.6,
+      "wrB": 0.812,
+      "sideAB": "a",
+      "startSide": "CT",
+      "coin": false
+     },
+     {
+      "side": "a",
+      "action": "pick",
+      "map": "Ancient",
+      "reason": "Moonlit Tempo's strongest left (50.0%)",
+      "wrA": 0.5,
+      "wrB": 0.5,
+      "sideAB": "b",
+      "startSide": "T",
+      "coin": false
+     },
+     {
+      "side": "b",
+      "action": "pick",
+      "map": "Vertigo",
+      "reason": "Flood Flashers's strongest left (70.0%)",
+      "wrA": 0.429,
+      "wrB": 0.7,
+      "sideAB": "a",
+      "startSide": "CT",
+      "coin": false
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Anubis",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.455,
+      "wrB": 0.5,
+      "sideAB": "a",
+      "startSide": "T",
+      "coin": true
+     }
+    ]
+   }
   }
  },
  "phase-shift-invitational-i": {
