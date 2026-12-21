@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:niito:maps:150",
-  "type": "milestone",
-  "ts": 1796942082,
-  "date": "2026-12-11",
-  "title": "Niito: 150 maps played",
-  "text": "Niito reached 150 maps played",
-  "link": "#/player/niito"
- },
- {
   "id": "upset:pistol-palace:6-15",
   "type": "upset",
   "ts": 1796942270,
@@ -1798,5 +1789,14 @@
   "title": "Shinomiya Runa: 200 MVP rounds",
   "text": "Shinomiya Runa reached 200 MVP rounds",
   "link": "#/player/shinomiya-runa"
+ },
+ {
+  "id": "milestone:hanyachi:maps:50",
+  "type": "milestone",
+  "ts": 1797857539,
+  "date": "2026-12-21",
+  "title": "Hanyachi: 50 maps played",
+  "text": "Hanyachi reached 50 maps played",
+  "link": "#/player/hanyachi"
  }
 ]
