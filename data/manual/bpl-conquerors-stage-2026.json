@@ -1293,5 +1293,6 @@
   "Bluebird": 31,
   "Technomancy": 32
  },
- "predictionsLocked": true
+ "predictionsLocked": true,
+ "completed": true
 }
