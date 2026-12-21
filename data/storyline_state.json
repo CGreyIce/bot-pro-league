@@ -44,6 +44,7 @@
   "maigo-s-rookie-roulette",
   "second-wind-invitational-i",
   "phase-shift-invitational-i",
+  "bpl-conquerors-stage-2026",
   "bpl-legends-stage-2026",
   "bpl-challengers-stage-2026",
   "nova-initia-invitational-i",
@@ -93,71 +94,71 @@
   "BotProLeague1"
  ],
  "proTeams": [
+  "flood-flashers",
+  "xplosiv",
   "aimpunch",
   "kiedz",
   "cosmos",
-  "xplosiv",
-  "the-gigarage",
+  "moonlit-tempo",
   "opal",
+  "nullpoint",
+  "the-gigarage",
+  "prism-divide",
   "neverland",
   "artisian",
-  "nullpoint",
-  "the-nomads",
-  "bloom-e-sports",
-  "divide-conquer",
-  "infernum-e-sports",
-  "setting-sun",
-  "honeybark",
-  "prism-divide",
   "sacred-raven",
-  "aspire",
-  "alcheministry",
-  "new-jade",
-  "aetherline",
+  "the-nomads",
   "technomancy",
+  "bloom-e-sports",
+  "new-jade",
+  "setting-sun",
+  "astral-bloom",
   "lemon-tree",
-  "degree",
-  "fruit-basket",
-  "entity",
+  "divide-conquer",
+  "aetherline",
+  "honeybark",
   "bluebird",
-  "flood-flashers",
-  "raven-song",
+  "infernum-e-sports",
+  "entity",
+  "aspire",
+  "fruit-basket",
+  "alcheministry",
+  "degree",
   "division20",
   "pepegax",
+  "raven-song",
   "masmark",
-  "moonlit-tempo",
+  "crystal-laurels",
   "caelum-scala",
   "99lives",
   "round-loss-bonus",
+  "northwind",
   "unforgettable",
   "diamondones",
   "eiromancers",
-  "northwind",
+  "beehyve",
   "apex-space-station",
   "ukiyo",
   "team-neverseen",
   "mourningstar",
   "aeternum",
-  "beehyve",
   "wraithborne",
   "5percent",
-  "crystal-laurels",
   "g-i-jokes",
   "0v3",
   "solstice",
   "ember-wolves",
-  "astral-bloom",
+  "nightfang-covenant",
+  "special-forces",
   "syzygy",
   "nightshade",
-  "special-forces",
   "cyanide",
-  "lunar-cadence",
-  "nightfang-covenant"
+  "lunar-cadence"
  ],
  "movesSeen": 434,
  "top": {
   "player": "zuann",
-  "team": "aimpunch"
+  "team": "flood-flashers"
  },
  "milestones": {
   "navikuun": {
@@ -661,29 +662,29 @@
    "mvp": 204
   },
   "cassiopeiarawr": {
-   "maps": 87,
-   "kills": 1398,
-   "mvp": 194
+   "maps": 88,
+   "kills": 1405,
+   "mvp": 195
   },
   "emily-melody": {
-   "maps": 89,
-   "kills": 1425,
-   "mvp": 203
+   "maps": 90,
+   "kills": 1436,
+   "mvp": 204
   },
   "komori-met": {
-   "maps": 77,
-   "kills": 1209,
-   "mvp": 162
+   "maps": 78,
+   "kills": 1224,
+   "mvp": 164
   },
   "shizuyaumiko": {
-   "maps": 101,
-   "kills": 1605,
-   "mvp": 236
+   "maps": 102,
+   "kills": 1630,
+   "mvp": 244
   },
   "shinomiya-runa": {
-   "maps": 102,
-   "kills": 1570,
-   "mvp": 199
+   "maps": 103,
+   "kills": 1580,
+   "mvp": 200
   },
   "hakase": {
    "maps": 148,
@@ -811,28 +812,28 @@
    "mvp": 184
   },
   "celtsm": {
-   "maps": 147,
-   "kills": 2721,
+   "maps": 148,
+   "kills": 2726,
    "mvp": 408
   },
   "sashimigoesbloop": {
-   "maps": 147,
-   "kills": 2636,
+   "maps": 148,
+   "kills": 2640,
    "mvp": 367
   },
   "kyan": {
-   "maps": 148,
-   "kills": 2541,
+   "maps": 149,
+   "kills": 2545,
    "mvp": 364
   },
   "goddessakane": {
-   "maps": 79,
-   "kills": 1065,
-   "mvp": 146
+   "maps": 80,
+   "kills": 1071,
+   "mvp": 147
   },
   "featbri": {
-   "maps": 124,
-   "kills": 1968,
+   "maps": 125,
+   "kills": 1970,
    "mvp": 220
   },
   "simply-perezoso": {
@@ -2674,6 +2675,7 @@
   "champion:bot-pro-league-major-1",
   "champion:bot-pro-minor-league-16",
   "champion:bpl-challengers-stage-2026",
+  "champion:bpl-conquerors-stage-2026",
   "champion:bpl-legends-stage-2026",
   "champion:maigo-s-rookie-roulette",
   "champion:phase-shift-invitational-i",
@@ -2710,6 +2712,7 @@
   "top:team:aimpunch:2026-12-12",
   "top:team:aimpunch:2026-12-14",
   "top:team:cosmos:2026-10-14",
+  "top:team:flood-flashers:2026-12-21",
   "transfer:aimpunch:2026-10-04:aranionja+mond33",
   "transfer:aspire:2026-09-30:chisascarlett+mikuryne+moira+stylus",
   "transfer:astralbloom:2026-09-29:ginjosaine+kogaratoto+yumenoakari",

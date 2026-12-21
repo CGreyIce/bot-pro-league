@@ -1,32 +1,5 @@
 [
  {
-  "id": "milestone:frinjpeg:kills:2500",
-  "type": "milestone",
-  "ts": 1796940580,
-  "date": "2026-12-11",
-  "title": "FrinJPEG: 2500 career kills",
-  "text": "FrinJPEG reached 2500 career kills",
-  "link": "#/player/frinjpeg"
- },
- {
-  "id": "record:longestWinStreak:19",
-  "type": "record",
-  "ts": 1796940998,
-  "date": "2026-12-11",
-  "title": "New record: longest win streak",
-  "text": "Nullpoint: 19 wins in a row (Pistol Palace)",
-  "link": "#/team/nullpoint"
- },
- {
-  "id": "milestone:exact:maps:150",
-  "type": "milestone",
-  "ts": 1796941886,
-  "date": "2026-12-11",
-  "title": "EXaCT: 150 maps played",
-  "text": "EXaCT reached 150 maps played",
-  "link": "#/player/exact"
- },
- {
   "id": "milestone:niito:maps:150",
   "type": "milestone",
   "ts": 1796942082,
@@ -1798,5 +1771,32 @@
   "title": "ShizuyaUmiko: 100 maps played",
   "text": "ShizuyaUmiko reached 100 maps played",
   "link": "#/player/shizuyaumiko"
+ },
+ {
+  "id": "champion:bpl-conquerors-stage-2026",
+  "type": "champion",
+  "ts": 1797855315,
+  "date": "2026-12-21",
+  "title": "Flood Flashers win BPL Conquerors Stage 2026",
+  "text": "Champions of BPL Conquerors Stage 2026, beating Moonlit Tempo in the final",
+  "link": "#/tournament/bpl-conquerors-stage-2026"
+ },
+ {
+  "id": "top:team:flood-flashers:2026-12-21",
+  "type": "top",
+  "ts": 1797855331,
+  "date": "2026-12-21",
+  "title": "Flood Flashers take over #1",
+  "text": "Top of the BPL ranking with 1018 points",
+  "link": "#/team/flood-flashers"
+ },
+ {
+  "id": "milestone:shinomiya-runa:mvp:200",
+  "type": "milestone",
+  "ts": 1797855331,
+  "date": "2026-12-21",
+  "title": "Shinomiya Runa: 200 MVP rounds",
+  "text": "Shinomiya Runa reached 200 MVP rounds",
+  "link": "#/player/shinomiya-runa"
  }
 ]

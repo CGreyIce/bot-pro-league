@@ -678,5 +678,25 @@
   "title": "zuann_ is the new #1",
   "body": "[[zuann_]] has taken over the #1 spot in the BPL player rankings with 1807 rating points, moving past [[candybar_isblue]].\n\n[[zuann_]] is a Singaporean rifler, now the top-ranked player in the league (1807 points), with a 1.13 K/D across 200 maps.",
   "note": ""
+ },
+ {
+  "id": "619b6872bb",
+  "key": "champion:bpl-conquerors-stage-2026",
+  "kind": "champion",
+  "ts": 1797855331,
+  "date": "2026-12-21",
+  "title": "Flood Flashers are the BPL Conquerors Stage 2026 champions",
+  "body": "[[Flood Flashers]] are the [[BPL Conquerors Stage 2026]] champions. They beat [[Moonlit Tempo]] 3-1 in the final to lift the trophy.\n\n**The run.** On the way to the final they got past [[New Jade]] 2-1 (round of 16), [[Sacred Raven]] 2-0 (quarterfinals) and [[Prism Divide]] 2-0 (semifinals).\n\n**The MVP.** [[candybar_isblue]] was the standout player of the event, with a 1.34 rating over 17 maps, 282 kills and 52 MVP rounds.\n\n**The roster.** The title-winning line-up: [[Shinomiya Runa]], [[ShizuyaUmiko]], [[cassiopeiarawr]], [[Komori Met]] and [[Emily_melody]].\n\nThe title is worth 500 BPL points and Flood Flashers now sit #1 in the BPL ranking.",
+  "note": ""
+ },
+ {
+  "id": "5570efefea",
+  "key": "top:team:flood-flashers:2026-12-21",
+  "kind": "top",
+  "ts": 1797855331,
+  "date": "2026-12-21",
+  "title": "Flood Flashers take over #1 in the BPL ranking",
+  "body": "[[Flood Flashers]] now lead the BPL ranking with 1018 points, ahead of [[Aimpunch]] (887 points).",
+  "note": ""
  }
 ]
