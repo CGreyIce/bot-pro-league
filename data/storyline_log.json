@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:venicec:maps:100",
-  "type": "milestone",
-  "ts": 1796943007,
-  "date": "2026-12-11",
-  "title": "VeniceC: 100 maps played",
-  "text": "VeniceC reached 100 maps played",
-  "link": "#/player/venicec"
- },
- {
   "id": "milestone:vanixevans:maps:100",
   "type": "milestone",
   "ts": 1796943254,
@@ -1798,5 +1789,14 @@
   "title": "xmeijixx: 150 maps played",
   "text": "xmeijixx reached 150 maps played",
   "link": "#/player/xmeijixx"
+ },
+ {
+  "id": "milestone:greatmoonaroma:maps:50",
+  "type": "milestone",
+  "ts": 1797866635,
+  "date": "2026-12-21",
+  "title": "GreatMoonAroma: 50 maps played",
+  "text": "GreatMoonAroma reached 50 maps played",
+  "link": "#/player/greatmoonaroma"
  }
 ]
