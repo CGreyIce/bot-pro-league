@@ -2394,7 +2394,7 @@ function yearAwardsHtml(){
       : k==='rookie' ? `${pl(x)}<span class="ya-sub">first BPL season · #${x.rank} that year</span>`
       : `${pl(x)}<span class="ya-sub">#1 in the <a href="#/news">Top 20 Players of the Year</a></span>`;
     return `<div class="ya-card"><div class="ya-h">${d[2]} ${d[1]}</div><div class="ya-b">${body}</div></div>`; };
-  const pending = !ya['2026'] ? `<div class="ya-year"><div class="ya-y">2026</div><p class="muted" style="margin:4px 0 0;font-size:13px">The 2026 awards are handed out after the BPL Conquerors Stage 2026.</p></div>` : '';
+  const pending = !ya['2026'] ? `<div class="ya-year"><div class="ya-y">2026</div><p class="muted" style="margin:4px 0 0;font-size:13px">The 2026 awards are announced together with #1 of the Top 20 Players of 2026.</p></div>` : '';
   return `<h3 class="rec-group">Yearly Awards</h3>${pending}
     ${years.map(y=>`<div class="ya-year"><div class="ya-y">${y}</div><div class="ya-grid">${AWARD_DEFS.filter(a=>ya[y][a[0]]).map(a=>card(a[0], ya[y][a[0]])).join("")}</div></div>`).join("")}`;
 }

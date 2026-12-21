@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Yearly awards and Player of the Month (from 2026-10-05).
 
-Yearly awards, for every finished year (2020-2025 now; 2026 only once "BPL Conquerors Stage 2026" has a champion,
-the same rule as the Top 20 countdown):
-  Player of the Year   up to 2025 the formula #1 (the Top 20 lists follow it, 13 Dec 2026); from 2026 the #1 of that
-                       year's Top 20 countdown (the published articles), else the formula #1
+Yearly awards, for every finished year. From 2026 a year's awards stay hidden until the #1 article of its Top 20
+countdown is out, and the player awards follow that countdown (22 Dec 2026, user: the page had named the old
+formula's #1 as Player of the Year before the countdown had started):
+  Player of the Year   up to 2025 the formula #1 (the Top 20 lists follow it, 13 Dec 2026); from 2026 the
+                       countdown's #1
   Rookie of the Year   the best player whose first BPL event was that year
   Most Improved        the biggest climb on the year's player list versus the year before (top 20 this year)
   Team of the Year     the most placement points won that year (Major 5x, S-Tier 2.5x / sub-tier, A-Tier 1x)
@@ -25,7 +26,6 @@ from collections import Counter, defaultdict
 from datetime import datetime
 
 TIER = {"major": 5.0, "s": 2.5, "a": 1.0}
-MAJOR_2026 = "bplconquerorsstage2026"
 _EV_DATES = []          # historyEvents' dates (build/history.py), for each player's rating at the end of a year
 POTM_MIN_MAPS = 8
 
@@ -97,12 +97,20 @@ def year_list(tournaments, by_slug, year):
     return ranked, team_pts
 
 
-def _top20_no1(articles, year):
-    a = next((x for x in articles if x.get("slug", "").startswith(f"top-20-players-{year}-01-")), None)
-    if not a:
-        return None
-    m = re.search(r"#1 (.+)$", a.get("title", ""))
-    return m.group(1).strip() if m else None
+def _countdown(articles, year, by_slug):
+    """{rank: slug} from the year's published Top 20 countdown articles. An article may use a former name."""
+    by_name = {}
+    for s, p in by_slug.items():
+        for nm in [p["name"]] + list(p.get("aka") or []):
+            by_name.setdefault(_norm(nm), s)
+    out = {}
+    for a in articles:
+        m = re.match(rf"top-20-players-{year}-(\d{{2}})-", a.get("slug", ""))
+        nm = re.search(r"#\d+ (.+)$", a.get("title", ""))
+        s = by_name.get(_norm(nm.group(1))) if m and nm else None
+        if s:
+            out[int(m.group(1))] = s
+    return out
 
 
 def best_upset(tournaments, year):
@@ -179,21 +187,20 @@ def run(tournaments, players, teams, articles, history_events=None):
                 if pl.get("slug") and y and (pl["slug"] not in debut or y < debut[pl["slug"]]):
                     debut[pl["slug"]] = y
     years = sorted({int(t["date"][:4]) for t in tournaments if t.get("date") and t.get("champion")})
-    major26 = any(_norm(t["name"]) == MAJOR_2026 and t.get("champion") for t in tournaments)
     out, prev_rank, lists = {}, {}, {}
     for y in years:
-        if y >= 2026 and not (y == 2026 and major26):
+        top20 = _countdown(articles, y, by_slug) if y >= 2026 else {}
+        if y >= 2026 and 1 not in top20:             # announced with the countdown's #1, not before
             continue
         ranked, team_pts = year_list(tournaments, by_slug, y)
         if not ranked:
             continue
+        if top20:                                    # the countdown is the year's list; the formula only orders the rest
+            ranked = [top20[r] for r in sorted(top20)] + [s for s in ranked if s not in top20.values()]
         rank = {s: i + 1 for i, s in enumerate(ranked)}
         lists[y] = ranked[:20]
         aw = {}
-        name1 = _top20_no1(articles, y) if y >= 2026 else None    # up to 2025 the formula's #1 (the lists follow it)
-        # the article may use a later tag ("#1 chreyll" is 4twnty), so match former names too
-        poy = next((s for s in ranked if name1 and _norm(name1) in
-                    {_norm(by_slug[s]["name"]), *(_norm(a) for a in by_slug[s].get("aka") or [])}), ranked[0])
+        poy = ranked[0]
         aw["poy"] = {"slug": poy, "name": by_slug[poy]["name"]}
         rook = next((s for s in ranked if debut.get(s) == str(y)), None) if y != years[0] else None   # year one: everyone debuted
         if rook:
