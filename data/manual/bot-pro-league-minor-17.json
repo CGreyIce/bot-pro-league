@@ -745,9 +745,10 @@
      "fb": {
       "loserOf": 27
      },
-     "sa": null,
-     "sb": null,
-     "bestOf": 3
+     "sa": 2,
+     "sb": 0,
+     "bestOf": 3,
+     "ts": 1797826914
     },
     {
      "id": 52,

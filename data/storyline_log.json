@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:itzmaigay:maps:50",
-  "type": "milestone",
-  "ts": 1796930009,
-  "date": "2026-12-11",
-  "title": "ItzMaigay: 50 maps played",
-  "text": "ItzMaigay reached 50 maps played",
-  "link": "#/player/itzmaigay"
- },
- {
   "id": "milestone:karasu:mvp:250",
   "type": "milestone",
   "ts": 1796930009,
@@ -1798,5 +1789,14 @@
   "title": "ChiyoAqua: 500 career kills",
   "text": "ChiyoAqua reached 500 career kills",
   "link": "#/player/chiyoaqua"
+ },
+ {
+  "id": "milestone:codedecho:maps:50",
+  "type": "milestone",
+  "ts": 1797826924,
+  "date": "2026-12-21",
+  "title": "CodedEcho: 50 maps played",
+  "text": "CodedEcho reached 50 maps played",
+  "link": "#/player/codedecho"
  }
 ]
