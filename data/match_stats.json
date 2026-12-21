@@ -436731,6 +436731,493 @@
      }
     ]
    }
+  },
+  "1-50": {
+   "maps": [
+    {
+     "map": "Vertigo",
+     "scoreA": 11,
+     "scoreB": 13,
+     "players": [
+      {
+       "team": "From The Ashes",
+       "name": "kimonra",
+       "k": 22,
+       "a": 1,
+       "d": 15,
+       "mvp": 4,
+       "score": 56,
+       "dmg": 2309,
+       "ud": 10,
+       "hs": 18,
+       "fk": 5,
+       "fd": 0,
+       "tk": 3,
+       "k2": 3,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 1,
+       "c4": 0,
+       "c5": 0,
+       "kast": 19,
+       "rnd": 24
+      },
+      {
+       "team": "From The Ashes",
+       "name": "JustYoong",
+       "k": 22,
+       "a": 2,
+       "d": 15,
+       "mvp": 4,
+       "score": 50,
+       "dmg": 2479,
+       "ud": 70,
+       "hs": 21,
+       "fk": 6,
+       "fd": 3,
+       "tk": 2,
+       "k2": 3,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 19,
+       "rnd": 24
+      },
+      {
+       "team": "From The Ashes",
+       "name": "thehidz",
+       "k": 13,
+       "a": 0,
+       "d": 16,
+       "mvp": 1,
+       "score": 30,
+       "dmg": 1350,
+       "ud": 3,
+       "hs": 12,
+       "fk": 1,
+       "fd": 2,
+       "tk": 4,
+       "k2": 4,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 24
+      },
+      {
+       "team": "From The Ashes",
+       "name": "mond33__",
+       "k": 11,
+       "a": 0,
+       "d": 18,
+       "mvp": 1,
+       "score": 24,
+       "dmg": 1196,
+       "ud": 0,
+       "hs": 11,
+       "fk": 2,
+       "fd": 3,
+       "tk": 3,
+       "k2": 1,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 13,
+       "rnd": 24
+      },
+      {
+       "team": "From The Ashes",
+       "name": "obvMX",
+       "k": 8,
+       "a": 1,
+       "d": 16,
+       "mvp": 1,
+       "score": 22,
+       "dmg": 690,
+       "ud": 0,
+       "hs": 7,
+       "fk": 0,
+       "fd": 2,
+       "tk": 2,
+       "k2": 0,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 24
+      },
+      {
+       "team": "Audax Esse",
+       "name": "Hanyachi",
+       "k": 21,
+       "a": 0,
+       "d": 16,
+       "mvp": 5,
+       "score": 49,
+       "dmg": 2178,
+       "ud": 0,
+       "hs": 18,
+       "fk": 3,
+       "fd": 0,
+       "tk": 6,
+       "k2": 4,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 24
+      },
+      {
+       "team": "Audax Esse",
+       "name": "ChiyoAqua",
+       "k": 16,
+       "a": 2,
+       "d": 12,
+       "mvp": 4,
+       "score": 48,
+       "dmg": 1878,
+       "ud": 0,
+       "hs": 15,
+       "fk": 1,
+       "fd": 3,
+       "tk": 3,
+       "k2": 3,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 1,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 24
+      },
+      {
+       "team": "Audax Esse",
+       "name": "Sportsocke",
+       "k": 18,
+       "a": 1,
+       "d": 17,
+       "mvp": 2,
+       "score": 40,
+       "dmg": 1949,
+       "ud": 5,
+       "hs": 17,
+       "fk": 1,
+       "fd": 5,
+       "tk": 6,
+       "k2": 4,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 24
+      },
+      {
+       "team": "Audax Esse",
+       "name": "RaivyRain",
+       "k": 15,
+       "a": 0,
+       "d": 16,
+       "mvp": 1,
+       "score": 32,
+       "dmg": 1382,
+       "ud": 16,
+       "hs": 4,
+       "fk": 1,
+       "fd": 2,
+       "tk": 2,
+       "k2": 4,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 24
+      },
+      {
+       "team": "Audax Esse",
+       "name": "zero_macabre",
+       "k": 9,
+       "a": 2,
+       "d": 16,
+       "mvp": 1,
+       "score": 27,
+       "dmg": 1015,
+       "ud": 16,
+       "hs": 8,
+       "fk": 4,
+       "fd": 4,
+       "tk": 1,
+       "k2": 0,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 24
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       2,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       3,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       4,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       5,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       6,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       7,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       8,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       9,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       10,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       11,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       12,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       13,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       14,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       15,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       16,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       17,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       18,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       19,
+       "b",
+       "CT",
+       "t"
+      ],
+      [
+       20,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       21,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       22,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       23,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       24,
+       "b",
+       "CT",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo3",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Anubis",
+      "reason": "removes Audax Esse's best map (80.0%)",
+      "wrA": 0.5,
+      "wrB": 0.8
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Cache",
+      "reason": "removes From The Ashes's best map (87.5%)",
+      "wrA": 0.875,
+      "wrB": 0.6
+     },
+     {
+      "side": "a",
+      "action": "pick",
+      "map": "Vertigo",
+      "reason": "From The Ashes's best map (66.7%)",
+      "wrA": 0.667,
+      "wrB": 0.667,
+      "sideAB": "b",
+      "startSide": "T",
+      "coin": false
+     },
+     {
+      "side": "b",
+      "action": "pick",
+      "map": "Dust2",
+      "reason": "Audax Esse's best map (72.4%)",
+      "wrA": 0.5,
+      "wrB": 0.724,
+      "sideAB": "a",
+      "startSide": "T",
+      "coin": false
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Ancient",
+      "reason": "Audax Esse are strong here (71.4%)",
+      "wrA": 0.5,
+      "wrB": 0.714
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Mirage",
+      "reason": "Audax Esse are weakest here (25.0%)",
+      "wrA": 0.5,
+      "wrB": 0.25
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Inferno",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.167,
+      "wrB": 0.5,
+      "sideAB": "b",
+      "startSide": "CT",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }

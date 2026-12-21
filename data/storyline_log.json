@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:goonuyun:mvp:100",
-  "type": "milestone",
-  "ts": 1796930009,
-  "date": "2026-12-11",
-  "title": "Goonuyun: 100 MVP rounds",
-  "text": "Goonuyun reached 100 MVP rounds",
-  "link": "#/player/goonuyun"
- },
- {
-  "id": "milestone:icington-the-third:maps:50",
-  "type": "milestone",
-  "ts": 1796930009,
-  "date": "2026-12-11",
-  "title": "Icington the third: 50 maps played",
-  "text": "Icington the third reached 50 maps played",
-  "link": "#/player/icington-the-third"
- },
- {
   "id": "milestone:itzmaigay:maps:50",
   "type": "milestone",
   "ts": 1796930009,
@@ -1798,5 +1780,23 @@
   "title": "rach.elx_: 150 maps played",
   "text": "rach.elx_ reached 150 maps played",
   "link": "#/player/rach-elx"
+ },
+ {
+  "id": "milestone:thehidz:maps:150",
+  "type": "milestone",
+  "ts": 1797820261,
+  "date": "2026-12-21",
+  "title": "thehidz: 150 maps played",
+  "text": "thehidz reached 150 maps played",
+  "link": "#/player/thehidz"
+ },
+ {
+  "id": "milestone:chiyoaqua:kills:500",
+  "type": "milestone",
+  "ts": 1797820261,
+  "date": "2026-12-21",
+  "title": "ChiyoAqua: 500 career kills",
+  "text": "ChiyoAqua reached 500 career kills",
+  "link": "#/player/chiyoaqua"
  }
 ]
