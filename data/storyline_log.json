@@ -1,50 +1,5 @@
 [
  {
-  "id": "milestone:karasu:mvp:250",
-  "type": "milestone",
-  "ts": 1796930009,
-  "date": "2026-12-11",
-  "title": "Karasu: 250 MVP rounds",
-  "text": "Karasu reached 250 MVP rounds",
-  "link": "#/player/karasu"
- },
- {
-  "id": "milestone:aranionja:maps:100",
-  "type": "milestone",
-  "ts": 1796930009,
-  "date": "2026-12-11",
-  "title": "Aranionja: 100 maps played",
-  "text": "Aranionja reached 100 maps played",
-  "link": "#/player/aranionja"
- },
- {
-  "id": "milestone:jira-jisaki:maps:50",
-  "type": "milestone",
-  "ts": 1796930009,
-  "date": "2026-12-11",
-  "title": "Jira Jisaki: 50 maps played",
-  "text": "Jira Jisaki reached 50 maps played",
-  "link": "#/player/jira-jisaki"
- },
- {
-  "id": "milestone:sayupurin:mvp:100",
-  "type": "milestone",
-  "ts": 1796930009,
-  "date": "2026-12-11",
-  "title": "sayupurin: 100 MVP rounds",
-  "text": "sayupurin reached 100 MVP rounds",
-  "link": "#/player/sayupurin"
- },
- {
-  "id": "upset:pistol-palace:1-19",
-  "type": "upset",
-  "ts": 1796932145,
-  "date": "2026-12-11",
-  "title": "Aeternum stun Flood Flashers",
-  "text": "4-2 at Pistol Palace",
-  "link": "#/match/pistol-palace/1-19"
- },
- {
   "id": "milestone:suzuyunn:mvp:150",
   "type": "milestone",
   "ts": 1796932154,
@@ -1798,5 +1753,50 @@
   "title": "CodedEcho: 50 maps played",
   "text": "CodedEcho reached 50 maps played",
   "link": "#/player/codedecho"
+ },
+ {
+  "id": "milestone:arya-kuroha:kills:1000",
+  "type": "milestone",
+  "ts": 1797830582,
+  "date": "2026-12-21",
+  "title": "Arya Kuroha: 1000 career kills",
+  "text": "Arya Kuroha reached 1000 career kills",
+  "link": "#/player/arya-kuroha"
+ },
+ {
+  "id": "milestone:hanyachi:mvp:100",
+  "type": "milestone",
+  "ts": 1797830582,
+  "date": "2026-12-21",
+  "title": "Hanyachi: 100 MVP rounds",
+  "text": "Hanyachi reached 100 MVP rounds",
+  "link": "#/player/hanyachi"
+ },
+ {
+  "id": "milestone:yxie:maps:50",
+  "type": "milestone",
+  "ts": 1797830582,
+  "date": "2026-12-21",
+  "title": "yxie: 50 maps played",
+  "text": "yxie reached 50 maps played",
+  "link": "#/player/yxie"
+ },
+ {
+  "id": "milestone:chiyoaqua:mvp:100",
+  "type": "milestone",
+  "ts": 1797830582,
+  "date": "2026-12-21",
+  "title": "ChiyoAqua: 100 MVP rounds",
+  "text": "ChiyoAqua reached 100 MVP rounds",
+  "link": "#/player/chiyoaqua"
+ },
+ {
+  "id": "milestone:zero-macabre:maps:50",
+  "type": "milestone",
+  "ts": 1797830582,
+  "date": "2026-12-21",
+  "title": "zero_macabre: 50 maps played",
+  "text": "zero_macabre reached 50 maps played",
+  "link": "#/player/zero-macabre"
  }
 ]
