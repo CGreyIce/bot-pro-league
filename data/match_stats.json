@@ -446750,6 +446750,487 @@
      }
     ]
    }
+  },
+  "1-59": {
+   "maps": [
+    {
+     "map": "Anubis",
+     "scoreA": 13,
+     "scoreB": 10,
+     "players": [
+      {
+       "team": "Hanabusa Estate",
+       "name": "TRPaki",
+       "k": 19,
+       "a": 0,
+       "d": 14,
+       "mvp": 1,
+       "score": 50,
+       "dmg": 1796,
+       "ud": 0,
+       "hs": 16,
+       "fk": 4,
+       "fd": 0,
+       "tk": 1,
+       "k2": 4,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 23
+      },
+      {
+       "team": "Hanabusa Estate",
+       "name": "Hanabusa Lisa",
+       "k": 15,
+       "a": 2,
+       "d": 13,
+       "mvp": 5,
+       "score": 48,
+       "dmg": 1469,
+       "ud": 0,
+       "hs": 12,
+       "fk": 2,
+       "fd": 2,
+       "tk": 2,
+       "k2": 2,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 23
+      },
+      {
+       "team": "Hanabusa Estate",
+       "name": "Asumi Sena",
+       "k": 14,
+       "a": 3,
+       "d": 17,
+       "mvp": 3,
+       "score": 45,
+       "dmg": 1683,
+       "ud": 0,
+       "hs": 12,
+       "fk": 2,
+       "fd": 1,
+       "tk": 3,
+       "k2": 1,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 23
+      },
+      {
+       "team": "Hanabusa Estate",
+       "name": "GreatMoonAroma",
+       "k": 15,
+       "a": 2,
+       "d": 14,
+       "mvp": 3,
+       "score": 35,
+       "dmg": 1561,
+       "ud": 0,
+       "hs": 14,
+       "fk": 3,
+       "fd": 3,
+       "tk": 2,
+       "k2": 2,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 1,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 23
+      },
+      {
+       "team": "Hanabusa Estate",
+       "name": "Miki Nakai",
+       "k": 14,
+       "a": 0,
+       "d": 15,
+       "mvp": 1,
+       "score": 33,
+       "dmg": 1373,
+       "ud": 0,
+       "hs": 12,
+       "fk": 2,
+       "fd": 4,
+       "tk": 1,
+       "k2": 3,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 12,
+       "rnd": 23
+      },
+      {
+       "team": "Defiant Order",
+       "name": "dla.wo",
+       "k": 25,
+       "a": 0,
+       "d": 16,
+       "mvp": 5,
+       "score": 56,
+       "dmg": 2411,
+       "ud": 0,
+       "hs": 24,
+       "fk": 3,
+       "fd": 3,
+       "tk": 4,
+       "k2": 3,
+       "k3": 1,
+       "k4": 3,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 23
+      },
+      {
+       "team": "Defiant Order",
+       "name": "koohaaruuu",
+       "k": 21,
+       "a": 1,
+       "d": 14,
+       "mvp": 2,
+       "score": 54,
+       "dmg": 2160,
+       "ud": 0,
+       "hs": 21,
+       "fk": 2,
+       "fd": 0,
+       "tk": 6,
+       "k2": 4,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 23
+      },
+      {
+       "team": "Defiant Order",
+       "name": "lukedefabio",
+       "k": 11,
+       "a": 3,
+       "d": 15,
+       "mvp": 3,
+       "score": 42,
+       "dmg": 1562,
+       "ud": 0,
+       "hs": 11,
+       "fk": 3,
+       "fd": 5,
+       "tk": 0,
+       "k2": 1,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 23
+      },
+      {
+       "team": "Defiant Order",
+       "name": "snowybluebell",
+       "k": 9,
+       "a": 3,
+       "d": 15,
+       "mvp": 0,
+       "score": 24,
+       "dmg": 1036,
+       "ud": 0,
+       "hs": 6,
+       "fk": 1,
+       "fd": 1,
+       "tk": 3,
+       "k2": 1,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 23
+      },
+      {
+       "team": "Defiant Order",
+       "name": "Nataleste",
+       "k": 7,
+       "a": 0,
+       "d": 17,
+       "mvp": 0,
+       "score": 18,
+       "dmg": 762,
+       "ud": 0,
+       "hs": 6,
+       "fk": 1,
+       "fd": 4,
+       "tk": 1,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 11,
+       "rnd": 23
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       2,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       3,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       4,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       5,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       6,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       7,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       8,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       9,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       11,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       12,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       13,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       14,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       15,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       16,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       17,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       18,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       19,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       20,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       21,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       22,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       23,
+       "a",
+       "T",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo3",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Inferno",
+      "reason": "removes Defiant Order's best map (100.0%)",
+      "wrA": 0.75,
+      "wrB": 1
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Cache",
+      "reason": "removes Hanabusa Estate's best map (83.3%)",
+      "wrA": 0.833,
+      "wrB": 0.5
+     },
+     {
+      "side": "a",
+      "action": "pick",
+      "map": "Anubis",
+      "reason": "Hanabusa Estate's best map (100.0%)",
+      "wrA": 1,
+      "wrB": 0.667,
+      "sideAB": "b",
+      "startSide": "T",
+      "coin": false
+     },
+     {
+      "side": "b",
+      "action": "pick",
+      "map": "Dust2",
+      "reason": "Defiant Order's strongest left (60.0%)",
+      "wrA": 0.562,
+      "wrB": 0.6,
+      "sideAB": "a",
+      "startSide": "T",
+      "coin": false
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Mirage",
+      "reason": "Hanabusa Estate are weakest here (57.1%)",
+      "wrA": 0.571,
+      "wrB": 0.5
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Vertigo",
+      "reason": "Hanabusa Estate are strong here (75.0%)",
+      "wrA": 0.75,
+      "wrB": 0.5
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Ancient",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.4,
+      "wrB": 0.333,
+      "sideAB": "b",
+      "startSide": "CT",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }
