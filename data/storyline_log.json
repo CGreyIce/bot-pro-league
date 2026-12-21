@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:ssseiso:mvp:200",
-  "type": "milestone",
-  "ts": 1796930009,
-  "date": "2026-12-11",
-  "title": "ssseiso: 200 MVP rounds",
-  "text": "ssseiso reached 200 MVP rounds",
-  "link": "#/player/ssseiso"
- },
- {
   "id": "milestone:hyvred:maps:50",
   "type": "milestone",
   "ts": 1796930009,
@@ -1798,5 +1789,14 @@
   "title": "PenguChi: 150 MVP rounds",
   "text": "PenguChi reached 150 MVP rounds",
   "link": "#/player/penguchi"
+ },
+ {
+  "id": "milestone:tedstyx:mvp:150",
+  "type": "milestone",
+  "ts": 1797811263,
+  "date": "2026-12-21",
+  "title": "tedstyx: 150 MVP rounds",
+  "text": "tedstyx reached 150 MVP rounds",
+  "link": "#/player/tedstyx"
  }
 ]
