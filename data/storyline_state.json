@@ -16,9 +16,9 @@
    "valueText": "7 overtimes"
   },
   "longestWinStreak": {
-   "value": 17,
+   "value": 14,
    "holder": "Nullpoint",
-   "valueText": "17 wins in a row"
+   "valueText": "14 wins in a row"
   },
   "mostTitlesTeam": {
    "value": 6,
@@ -37,6 +37,7 @@
   }
  },
  "champions": [
+  "bpl-conquerors-stage-2026",
   "bot-pro-league-major-1",
   "pistol-palace",
   "bot-pro-minor-league-16",
@@ -44,7 +45,6 @@
   "maigo-s-rookie-roulette",
   "second-wind-invitational-i",
   "phase-shift-invitational-i",
-  "bpl-conquerors-stage-2026",
   "bpl-legends-stage-2026",
   "bpl-challengers-stage-2026",
   "nova-initia-invitational-i",
@@ -100,40 +100,40 @@
   "kiedz",
   "cosmos",
   "moonlit-tempo",
-  "opal",
   "nullpoint",
+  "opal",
   "the-gigarage",
   "prism-divide",
   "neverland",
-  "artisian",
   "sacred-raven",
+  "artisian",
   "the-nomads",
   "technomancy",
+  "astral-bloom",
   "bloom-e-sports",
   "new-jade",
   "setting-sun",
-  "astral-bloom",
   "lemon-tree",
   "divide-conquer",
+  "bluebird",
   "aetherline",
   "honeybark",
-  "bluebird",
-  "infernum-e-sports",
   "entity",
   "aspire",
   "fruit-basket",
   "alcheministry",
+  "infernum-e-sports",
   "degree",
   "division20",
   "pepegax",
   "raven-song",
-  "masmark",
   "crystal-laurels",
+  "masmark",
   "caelum-scala",
   "99lives",
   "round-loss-bonus",
-  "northwind",
   "unforgettable",
+  "northwind",
   "diamondones",
   "eiromancers",
   "beehyve",
@@ -1222,9 +1222,9 @@
    "mvp": 271
   },
   "ostc-x": {
-   "maps": 184,
-   "kills": 3263,
-   "mvp": 465
+   "maps": 185,
+   "kills": 3273,
+   "mvp": 466
   },
   "tiger-lark": {
    "maps": 158,
@@ -1597,9 +1597,9 @@
    "mvp": 231
   },
   "xmeijixx": {
-   "maps": 150,
-   "kills": 2901,
-   "mvp": 426
+   "maps": 151,
+   "kills": 2915,
+   "mvp": 427
   },
   "emmabutnormal": {
    "maps": 79,
@@ -1607,9 +1607,9 @@
    "mvp": 131
   },
   "asumi-sena": {
-   "maps": 55,
-   "kills": 788,
-   "mvp": 120
+   "maps": 56,
+   "kills": 803,
+   "mvp": 126
   },
   "tosaki-mimi": {
    "maps": 69,
@@ -1717,9 +1717,9 @@
    "mvp": 131
   },
   "trpaki": {
-   "maps": 106,
-   "kills": 1875,
-   "mvp": 287
+   "maps": 107,
+   "kills": 1896,
+   "mvp": 290
   },
   "wushii": {
    "maps": 74,
@@ -1907,9 +1907,9 @@
    "mvp": 77
   },
   "hanabusa-lisa": {
-   "maps": 65,
-   "kills": 1075,
-   "mvp": 161
+   "maps": 66,
+   "kills": 1090,
+   "mvp": 162
   },
   "jira-jisaki": {
    "maps": 55,
@@ -2127,9 +2127,9 @@
    "mvp": 51
   },
   "miki-nakai": {
-   "maps": 54,
-   "kills": 904,
-   "mvp": 121
+   "maps": 55,
+   "kills": 920,
+   "mvp": 123
   },
   "yxie": {
    "maps": 51,
@@ -2302,9 +2302,9 @@
    "mvp": 39
   },
   "akshiokla": {
-   "maps": 40,
-   "kills": 553,
-   "mvp": 78
+   "maps": 41,
+   "kills": 565,
+   "mvp": 79
   },
   "jootdaee": {
    "maps": 37,
@@ -2352,9 +2352,9 @@
    "mvp": 52
   },
   "greatmoonaroma": {
-   "maps": 48,
-   "kills": 750,
-   "mvp": 107
+   "maps": 49,
+   "kills": 763,
+   "mvp": 108
   },
   "raivyrain": {
    "maps": 46,
@@ -2397,8 +2397,8 @@
    "mvp": 23
   },
   "byeolyuna": {
-   "maps": 45,
-   "kills": 784,
+   "maps": 46,
+   "kills": 789,
    "mvp": 110
   },
   "summer": {
@@ -2412,9 +2412,9 @@
    "mvp": 25
   },
   "miruuxdvt": {
-   "maps": 38,
-   "kills": 651,
-   "mvp": 93
+   "maps": 39,
+   "kills": 666,
+   "mvp": 96
   },
   "nattunknown": {
    "maps": 5,
