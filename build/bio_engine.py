@@ -94,6 +94,8 @@ def result_phrase(res, rank):
 
 
 class BioEngine:
+    private = frozenset()   # former names never to show; build_bios fills it from data/private_old_names.json
+
     def __init__(self, players, tournaments, teams, hall_of_fame, genders, notes, rank_climb=None):
         self.rank_climb = rank_climb or {}
         self.players = players
@@ -162,7 +164,7 @@ class BioEngine:
     # ------------------------------------------------------------------ sentences
     def s_identity(self, p, P, seed):
         name = p["name"]
-        aka = [a for a in (p.get("aka") or []) if a and norm(a) != norm(name)]
+        aka = [a for a in (p.get("aka") or []) if a and norm(a) != norm(name) and norm(a) not in self.private]
         who = f"{name} (formerly known as {join_list(aka[-2:])})" if aka else name
         nat = NAT_ADJ.get((p.get("nat") or "").lower(), "")
         role = ROLE.get((p.get("role") or "").strip().lower(), "")
@@ -371,6 +373,9 @@ def build_bios(pro, amateur, solo, tournaments, teams, hall_of_fame, data_dir, r
     notes = json.load(open(np_, encoding="utf-8")) if os.path.exists(np_) else {}
     players = pro + amateur + solo
     eng = BioEngine(players, tournaments, teams, hall_of_fame, genders, notes, rank_climb)
+    # former names a player asked us never to show (data/private_old_names.json, 21 Dec 2026)
+    pp = os.path.join(data_dir, "private_old_names.json")
+    eng.private = {norm(n) for n in (json.load(open(pp, encoding="utf-8")).get("names") or [])} if os.path.exists(pp) else set()
     out = {}
     for p in players:
         p["bio"] = eng.bio(p)

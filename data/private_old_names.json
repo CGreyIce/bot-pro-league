@@ -1,0 +1,6 @@
+{
+ "_about": "Former names a player asked us never to show. The build still uses them (with data/name_changes.json) to join old results to the player, but they are left out of bios, 'Also known as', event line-ups and Solo Queue game keys (parse.py, just before data.json is written). Added 21 Dec 2026.",
+ "names": [
+  "VoicetheMirai"
+ ]
+}

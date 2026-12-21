@@ -2308,6 +2308,32 @@ def main():
     from health import run as run_health
     data["health"] = run_health(data, DATA)
 
+    # ---- former names a player asked us never to show (data/private_old_names.json, 21 Dec 2026) ----
+    # Everything above still used them to join old results to the player. Here they leave the output:
+    # "aka" lists ("Also known as"), the old name shown on event line-ups ("hist") and Solo Queue game
+    # keys under the old name (the page looks games up by the current name, so those were never read).
+    _pn = os.path.join(DATA, "private_old_names.json")
+    _private = {norm_key(n) for n in (json.load(open(_pn, encoding="utf-8")).get("names") or [])} if os.path.exists(_pn) else set()
+    if _private:
+        _now = {norm_key(o): c for o, c in nc_raw.items()}
+        def _scrub(o):
+            if isinstance(o, dict):
+                if isinstance(o.get("aka"), list):
+                    o["aka"] = [a for a in o["aka"] if norm_key(a) not in _private]
+                    if not o["aka"]:
+                        del o["aka"]
+                if isinstance(o.get("hist"), str) and norm_key(o["hist"]) in _private:
+                    o["hist"] = o.get("name") or _now.get(norm_key(o["hist"]), "")
+                for v in o.values():
+                    _scrub(v)
+            elif isinstance(o, list):
+                for v in o:
+                    _scrub(v)
+        _scrub(data)
+        for _g in (data.get("soloGameStats") or {}).values():
+            for _k in [k for k in _g if k in _private]:
+                del _g[_k]
+
     os.makedirs(SITE, exist_ok=True)
     with open(os.path.join(SITE, "data.json"), "w", encoding="utf-8") as f:
         # compact: no indentation (it was ~40% of the file), the site parses it the same
