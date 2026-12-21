@@ -1281,6 +1281,11 @@ def main():
             tm["s_tier_wins"] += 1
         elif tier == "a":
             tm["a_tier_wins"] += 1
+    # A Major title earns the team its star even before data/rosters.txt gets its hand-set ☆
+    # (Flood Flashers won the Conquerors Stage 2026 and showed no star, 21 Dec 2026).
+    for t in teams:
+        if t["major_wins"]:
+            t["star"] = True
 
     # ---- Playoff & S-Tier history: auto-update from completed site-run (manual) S-tier/Major
     # events. Historical scraped events stay in the sheet; a manual event is authoritative for

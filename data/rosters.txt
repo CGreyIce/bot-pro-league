@@ -85,7 +85,7 @@ entity (BPL Legends 2024 Stage) [Rebrand from n/tt]
 bot_add "n/tt yerm"; bot_add "n/tt Xrela"; bot_add "n/tt Mike"; bot_add "n/tt xJavyz"; bot_add "n/tt Ryker_Sterling";
 bot_add_ct "n/tt yerm"; bot_add_ct "n/tt Xrela"; bot_add_ct "n/tt Mike"; bot_add_ct "n/tt xJavyz"; bot_add_ct "n/tt Ryker_Sterling";
 
-Flood Flashers (BPL15 Winners)
+Flood Flashers ☆ (BPL15 Winners)
 bot_add "FF cassiopeiarawr"; bot_add "FF Emily_melody"; bot_add "FF Shinomiya Runa"; bot_add "FF Komori Met"; bot_add "FF ShizuyaUmiko";
 bot_add_ct "FF cassiopeiarawr"; bot_add_ct "FF Emily_melody"; bot_add_ct "FF Shinomiya Runa"; bot_add_ct "FF Komori Met"; bot_add_ct "FF ShizuyaUmiko";
 
