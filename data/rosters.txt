@@ -245,3 +245,7 @@ bot_add_ct "ASS Just_Ansel"; bot_add_ct "ASS Yarimell"; bot_add_ct "ASS Karasu";
 Ember Wolves (Pistol Palace)
 bot_add "EW MKakili"; bot_add "EW SpicyWolfie"; bot_add "EW Nerfox"; bot_add "EW miyomille"; bot_add "EW aoi_chibi";
 bot_add_ct "EW MKakili"; bot_add_ct "EW SpicyWolfie"; bot_add_ct "EW Nerfox"; bot_add_ct "EW miyomille"; bot_add_ct "EW aoi_chibi";
+
+Hanabusa Estate (Bot Pro League Minor 17)
+bot_add "H.E Hanabusa Lisa"; bot_add "H.E TRPaki"; bot_add "H.E Asumi Sena"; bot_add "H.E Miki Nakai"; bot_add "H.E GreatMoonAroma";
+bot_add_ct "H.E Hanabusa Lisa"; bot_add_ct "H.E TRPaki"; bot_add_ct "H.E Asumi Sena"; bot_add_ct "H.E Miki Nakai"; bot_add_ct "H.E GreatMoonAroma";
