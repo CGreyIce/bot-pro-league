@@ -438501,6 +438501,475 @@
      }
     ]
    }
+  },
+  "1-54": {
+   "maps": [
+    {
+     "map": "Dust2",
+     "scoreA": 8,
+     "scoreB": 13,
+     "players": [
+      {
+       "team": "Audax Esse",
+       "name": "ChiyoAqua",
+       "k": 15,
+       "a": 0,
+       "d": 13,
+       "mvp": 3,
+       "score": 42,
+       "dmg": 1411,
+       "ud": 0,
+       "hs": 12,
+       "fk": 3,
+       "fd": 1,
+       "tk": 3,
+       "k2": 5,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 21
+      },
+      {
+       "team": "Audax Esse",
+       "name": "zero_macabre",
+       "k": 17,
+       "a": 2,
+       "d": 18,
+       "mvp": 3,
+       "score": 41,
+       "dmg": 1914,
+       "ud": 0,
+       "hs": 16,
+       "fk": 2,
+       "fd": 1,
+       "tk": 1,
+       "k2": 2,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 21
+      },
+      {
+       "team": "Audax Esse",
+       "name": "Sportsocke",
+       "k": 17,
+       "a": 1,
+       "d": 16,
+       "mvp": 1,
+       "score": 37,
+       "dmg": 1647,
+       "ud": 0,
+       "hs": 15,
+       "fk": 3,
+       "fd": 2,
+       "tk": 5,
+       "k2": 4,
+       "k3": 0,
+       "k4": 0,
+       "k5": 1,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 10,
+       "rnd": 21
+      },
+      {
+       "team": "Audax Esse",
+       "name": "Hanyachi",
+       "k": 11,
+       "a": 0,
+       "d": 19,
+       "mvp": 1,
+       "score": 22,
+       "dmg": 1173,
+       "ud": 0,
+       "hs": 11,
+       "fk": 3,
+       "fd": 3,
+       "tk": 2,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 11,
+       "rnd": 21
+      },
+      {
+       "team": "Audax Esse",
+       "name": "RaivyRain",
+       "k": 8,
+       "a": 2,
+       "d": 16,
+       "mvp": 0,
+       "score": 19,
+       "dmg": 1078,
+       "ud": 0,
+       "hs": 5,
+       "fk": 1,
+       "fd": 2,
+       "tk": 1,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 21
+      },
+      {
+       "team": "Snowlit Temple",
+       "name": "FumishiroYummy",
+       "k": 22,
+       "a": 2,
+       "d": 14,
+       "mvp": 5,
+       "score": 49,
+       "dmg": 2306,
+       "ud": 0,
+       "hs": 18,
+       "fk": 4,
+       "fd": 2,
+       "tk": 3,
+       "k2": 5,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 19,
+       "rnd": 21
+      },
+      {
+       "team": "Snowlit Temple",
+       "name": "yxie",
+       "k": 14,
+       "a": 1,
+       "d": 12,
+       "mvp": 2,
+       "score": 40,
+       "dmg": 1364,
+       "ud": 1,
+       "hs": 12,
+       "fk": 0,
+       "fd": 2,
+       "tk": 3,
+       "k2": 1,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 21
+      },
+      {
+       "team": "Snowlit Temple",
+       "name": "itzfrenzy",
+       "k": 16,
+       "a": 1,
+       "d": 15,
+       "mvp": 3,
+       "score": 38,
+       "dmg": 1833,
+       "ud": 0,
+       "hs": 13,
+       "fk": 3,
+       "fd": 3,
+       "tk": 2,
+       "k2": 1,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 21
+      },
+      {
+       "team": "Snowlit Temple",
+       "name": "Arya Kuroha",
+       "k": 15,
+       "a": 0,
+       "d": 14,
+       "mvp": 2,
+       "score": 35,
+       "dmg": 1537,
+       "ud": 0,
+       "hs": 12,
+       "fk": 1,
+       "fd": 3,
+       "tk": 3,
+       "k2": 1,
+       "k3": 0,
+       "k4": 2,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 21
+      },
+      {
+       "team": "Snowlit Temple",
+       "name": "iceenblue",
+       "k": 15,
+       "a": 1,
+       "d": 13,
+       "mvp": 1,
+       "score": 34,
+       "dmg": 1432,
+       "ud": 0,
+       "hs": 4,
+       "fk": 1,
+       "fd": 2,
+       "tk": 3,
+       "k2": 4,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 21
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       2,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       3,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       4,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       5,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       6,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       7,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       8,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       9,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       11,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       12,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       13,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       14,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       15,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       16,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       17,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       18,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       19,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       20,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       21,
+       "b",
+       "CT",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo3",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Inferno",
+      "reason": "removes Snowlit Temple's best map (100.0%)",
+      "wrA": 0.5,
+      "wrB": 1
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Anubis",
+      "reason": "removes Audax Esse's best map (80.0%)",
+      "wrA": 0.8,
+      "wrB": 0.5
+     },
+     {
+      "side": "a",
+      "action": "pick",
+      "map": "Dust2",
+      "reason": "Audax Esse's best map (75.0%)",
+      "wrA": 0.75,
+      "wrB": 0.5,
+      "sideAB": "b",
+      "startSide": "T",
+      "coin": false
+     },
+     {
+      "side": "b",
+      "action": "pick",
+      "map": "Mirage",
+      "reason": "Snowlit Temple's best map (66.7%)",
+      "wrA": 0.25,
+      "wrB": 0.667,
+      "sideAB": "a",
+      "startSide": "T",
+      "coin": false
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Ancient",
+      "reason": "Audax Esse are weakest here (71.4%)",
+      "wrA": 0.714,
+      "wrB": 0.5
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Vertigo",
+      "reason": "Audax Esse are strong here (75.0%)",
+      "wrA": 0.75,
+      "wrB": 0.5
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Cache",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.6,
+      "wrB": 0.333,
+      "sideAB": "a",
+      "startSide": "CT",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }
