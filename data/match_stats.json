@@ -444992,6 +444992,493 @@
      }
     ]
    }
+  },
+  "1-30": {
+   "maps": [
+    {
+     "map": "Anubis",
+     "scoreA": 13,
+     "scoreB": 11,
+     "players": [
+      {
+       "team": "Frostbyte",
+       "name": "shirou_kitakami",
+       "k": 27,
+       "a": 2,
+       "d": 14,
+       "mvp": 6,
+       "score": 69,
+       "dmg": 2796,
+       "ud": 15,
+       "hs": 26,
+       "fk": 5,
+       "fd": 0,
+       "tk": 6,
+       "k2": 8,
+       "k3": 1,
+       "k4": 0,
+       "k5": 1,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 24
+      },
+      {
+       "team": "Frostbyte",
+       "name": "itswinter__",
+       "k": 18,
+       "a": 0,
+       "d": 14,
+       "mvp": 2,
+       "score": 57,
+       "dmg": 1882,
+       "ud": 0,
+       "hs": 18,
+       "fk": 3,
+       "fd": 2,
+       "tk": 6,
+       "k2": 5,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 24
+      },
+      {
+       "team": "Frostbyte",
+       "name": "SoSlim_",
+       "k": 16,
+       "a": 0,
+       "d": 16,
+       "mvp": 2,
+       "score": 36,
+       "dmg": 1767,
+       "ud": 0,
+       "hs": 16,
+       "fk": 2,
+       "fd": 4,
+       "tk": 1,
+       "k2": 1,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 24
+      },
+      {
+       "team": "Frostbyte",
+       "name": "Kritial",
+       "k": 13,
+       "a": 0,
+       "d": 15,
+       "mvp": 2,
+       "score": 28,
+       "dmg": 1577,
+       "ud": 0,
+       "hs": 13,
+       "fk": 1,
+       "fd": 2,
+       "tk": 5,
+       "k2": 1,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 24
+      },
+      {
+       "team": "Frostbyte",
+       "name": "emmabutnormal",
+       "k": 11,
+       "a": 0,
+       "d": 16,
+       "mvp": 1,
+       "score": 25,
+       "dmg": 1207,
+       "ud": 21,
+       "hs": 5,
+       "fk": 3,
+       "fd": 2,
+       "tk": 1,
+       "k2": 2,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 24
+      },
+      {
+       "team": "Defiant Order",
+       "name": "dla.wo",
+       "k": 20,
+       "a": 2,
+       "d": 18,
+       "mvp": 2,
+       "score": 49,
+       "dmg": 1951,
+       "ud": 0,
+       "hs": 19,
+       "fk": 2,
+       "fd": 2,
+       "tk": 3,
+       "k2": 5,
+       "k3": 0,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 24
+      },
+      {
+       "team": "Defiant Order",
+       "name": "Nataleste",
+       "k": 18,
+       "a": 0,
+       "d": 15,
+       "mvp": 3,
+       "score": 43,
+       "dmg": 1717,
+       "ud": 2,
+       "hs": 17,
+       "fk": 1,
+       "fd": 2,
+       "tk": 6,
+       "k2": 4,
+       "k3": 0,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 24
+      },
+      {
+       "team": "Defiant Order",
+       "name": "lukedefabio",
+       "k": 15,
+       "a": 1,
+       "d": 17,
+       "mvp": 3,
+       "score": 42,
+       "dmg": 1790,
+       "ud": 24,
+       "hs": 14,
+       "fk": 2,
+       "fd": 4,
+       "tk": 3,
+       "k2": 4,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 24
+      },
+      {
+       "team": "Defiant Order",
+       "name": "koohaaruuu",
+       "k": 17,
+       "a": 2,
+       "d": 18,
+       "mvp": 3,
+       "score": 42,
+       "dmg": 2035,
+       "ud": 0,
+       "hs": 15,
+       "fk": 4,
+       "fd": 2,
+       "tk": 4,
+       "k2": 2,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 24
+      },
+      {
+       "team": "Defiant Order",
+       "name": "snowybluebell",
+       "k": 5,
+       "a": 1,
+       "d": 17,
+       "mvp": 0,
+       "score": 14,
+       "dmg": 587,
+       "ud": 0,
+       "hs": 3,
+       "fk": 1,
+       "fd": 4,
+       "tk": 2,
+       "k2": 0,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 24
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       2,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       3,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       4,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       5,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       6,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       7,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       8,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       9,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       11,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       12,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       13,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       14,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       15,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       16,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       17,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       18,
+       "b",
+       "CT",
+       "t"
+      ],
+      [
+       19,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       20,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       21,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       22,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       23,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       24,
+       "a",
+       "T",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo3",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Inferno",
+      "reason": "removes Defiant Order's best map (100.0%)",
+      "wrA": 0.286,
+      "wrB": 1
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Dust2",
+      "reason": "removes Frostbyte's best map (75.0%)",
+      "wrA": 0.75,
+      "wrB": 0.6
+     },
+     {
+      "side": "a",
+      "action": "pick",
+      "map": "Anubis",
+      "reason": "Frostbyte's best map (66.7%)",
+      "wrA": 0.667,
+      "wrB": 0.714,
+      "sideAB": "b",
+      "startSide": "T",
+      "coin": false
+     },
+     {
+      "side": "b",
+      "action": "pick",
+      "map": "Mirage",
+      "reason": "Defiant Order's strongest left (66.7%)",
+      "wrA": 0.6,
+      "wrB": 0.667,
+      "sideAB": "a",
+      "startSide": "T",
+      "coin": false
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Vertigo",
+      "reason": "Frostbyte are weakest here (50.0%)",
+      "wrA": 0.5,
+      "wrB": 0.5
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Cache",
+      "reason": "Frostbyte are strong here (60.0%)",
+      "wrA": 0.6,
+      "wrB": 0.5
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Ancient",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.5,
+      "wrB": 0.333,
+      "sideAB": "a",
+      "startSide": "CT",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }
