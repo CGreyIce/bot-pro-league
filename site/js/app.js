@@ -824,6 +824,8 @@ function renderTeam(slug){
       <div>
         ${(()=>{ const tt = teamTrophies(t); return tt.length ? `<h2 class="section-title" style="margin-top:0"><span class="accent-bar"></span>Trophy Cabinet
           <span class="muted" style="font-size:11px">${trophyTally(tt)}</span></h2>${trophyShelfHtml(tt)}` : ''; })()}
+        ${(t.awards&&t.awards.length)?`<h2 class="section-title" style="margin-top:0"><span class="accent-bar"></span>Awards</h2>
+          <div class="aw-shelf team-aw">${t.awards.slice().sort((a,b)=>b.year-a.year).map(a=>`<a class="aw-chip" href="${esc(a.link||'#/awards')}" title="${esc(a.award+' '+a.year)}">${AWARD_ICON[a.award]||'⭐'} ${esc(a.award)} <span class="muted">${a.year}</span></a>`).join("")}</div>`:''}
         <div class="statgrid">
           ${stat(t.total_maps,"Maps Played")}
           ${stat(pct(t.wlr),"Win Rate",true)}
@@ -1167,7 +1169,7 @@ function renderPlayer(slug){
         <div class="aw-shelf">${[...(p.awards||[]), ...(p.mvpAwards||[]).map(m=>({...m, mvpOf:true}))].sort((a,b)=>String(b.year).slice(0,4).localeCompare(String(a.year).slice(0,4)) || (a.rank?2:a.mvpOf?1:0)-(b.rank?2:b.mvpOf?1:0) || (a.rank||0)-(b.rank||0)).map(a=>{
           if(a.mvpOf) return `<a class="aw-chip" href="#/tournament/${esc(a.slug)}" title="${esc(`Event MVP of ${a.event} · open the event`)}">⭐ <span>MVP <span class="muted">· ${esc(a.event)}</span></span></a>`;
           if(a.rank) return `<a class="aw-chip t20" href="${esc(a.link||'#/news')}" title="${esc(`${placeOrd(a.rank)} best player of ${a.year} in the BPL Top 20 Players of the Year · read the article`)}">🏅 <b>#${a.rank}</b> Top 20 Players of ${esc(String(a.year))}</a>`;
-          const ic=a.award==='Player of the Year'?'🏆':a.award==='Rookie of the Year'?'🌱':a.award==='Most Improved Player'?'📈':'⭐';
+          const ic=AWARD_ICON[a.award]||'⭐';
           const yr=String(a.year).includes('-')?(()=>{const [y,m]=String(a.year).split('-'); return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m-1]+' '+y;})():a.year;
           return `<a class="aw-chip" href="#/awards">${ic} ${esc(a.award)} <span class="muted">${esc(String(yr))}</span></a>`; }).join("")}</div></div>`:''}
       ${(p.prizeHistory&&p.prizeHistory.length)?`<div class="infobox prize-box"><div class="ib-title">Prize Money <span class="muted" style="font-size:11px;font-weight:400">${fmtUSD(p.earnings)} · ${p.prizeHistory.length} event${p.prizeHistory.length===1?'':'s'}</span></div>
@@ -2382,21 +2384,43 @@ function renderAwards(){
 }
 
 // ---------- yearly awards (build/awards.py) ----------
-const AWARD_DEFS = [["poy","Player of the Year","🏆"],["rookie","Rookie of the Year","🌱"],["improved","Most Improved","📈"],["team","Team of the Year","🛡"],["upset","Best Upset","⚡"]];
+const AWARD_DEFS = [["poy","Player of the Year","🏆"],["rookie","Rookie of the Year","🌱"],["improved","Most Improved","📈"],
+  ["awp","AWPer of the Year","🎯"],["igl","IGL of the Year","🧠"],["rating","Highest-Rated Player","📊"],["clutch","Clutch Player of the Year","🧊"],
+  ["earner","Top Earner","💰"],["team","Team of the Year","🛡"],["breakout","Breakout Team","🚀"],["cinderella","Cinderella Run","👠"],
+  ["upset","Best Upset","⚡"],["match","Match of the Year","🔥"]];
+// chips on player and team pages, by the award's full name (build/awards.py)
+const AWARD_ICON = {"Player of the Year":"🏆","Rookie of the Year":"🌱","Most Improved Player":"📈","AWPer of the Year":"🎯",
+  "IGL of the Year":"🧠","Highest-Rated Player":"📊","Clutch Player of the Year":"🧊","Top Earner of the Year":"💰",
+  "Team of the Year":"🛡","Breakout Team of the Year":"🚀","Cinderella Run":"👠","Best Upset":"⚡","Match of the Year":"🔥"};
 function yearAwardsHtml(){
   const ya = DATA.yearAwards||{}; const years = Object.keys(ya).sort((a,b)=>b-a);
   if(!years.length) return '';
   const pl = x=>{ const p=playerBySlug(x.slug); return `${p?flag(p.iso):''}<a href="#/player/${esc(x.slug)}">${esc(x.name)}</a>`; };
-  const card = (k, x)=>{ const d=AWARD_DEFS.find(a=>a[0]===k);
-    const body = k==='team' ? `${nameOrTeamCrest(x.name, x.slug)}<span class="ya-sub">${x.pts} placement pts that year</span>`
+  const tm = (name, slug)=> slug && teamBySlug(slug) ? nameOrTeamCrest(name, slug) : esc(name);
+  const tsub = x=> x.team ? ` · ${esc(x.team)}` : '';
+  const mline = c=>`${esc(c.a)} ${c.sa??''}-${c.sb??''} ${esc(c.b)}`;
+  const mhref = c=>`#/match/${esc(c.slug)}/${esc(c.ref)}`;
+  const minfo = c=>`${c.round?esc(c.round)+' · ':''}${esc(c.event)}${c.maps&&c.maps.length?' · '+c.maps.map(esc).join(', '):''}`;
+  const nominees = (x, short)=>{ const rest=(short||[]).filter(c=>!(c.slug===x.slug && String(c.ref)===String(x.ref)));
+    return rest.length ? `<div class="ya-noms"><div class="ya-h">Also nominated</div>
+      ${rest.map(c=>`<div class="ya-nom"><a href="${mhref(c)}">${mline(c)}</a> <span class="muted">${minfo(c)}</span></div>`).join("")}</div>` : ''; };
+  const card = (k, x, aw)=>{ const d=AWARD_DEFS.find(a=>a[0]===k);
+    const body = k==='breakout' ? `${tm(x.name, x.slug)}<span class="ya-sub">${x.pts} placement pts in their first pro year</span>`
+      : k==='cinderella' ? `${tm(x.name, x.slug)}<span class="ya-sub">${placeOrd(x.seed)} seed of ${x.field} · ${esc(x.finish)} at <a href="#/tournament/${esc(x.eventSlug)}">${esc(x.event)}</a></span>`
+      : k==='match' ? `<a href="${mhref(x)}">${mline(x)}</a><span class="ya-sub">${minfo(x)}</span>${nominees(x, aw.matchShortlist)}`
+      : k==='igl' ? `${pl(x)}<span class="ya-sub">${Math.round(x.winRate*100)}% of maps won · teammates ${x.mates.toFixed(2)} rating · ${x.pts} placement pts${tsub(x)}</span>`
+      : (k==='awp'||k==='rating') ? `${pl(x)}<span class="ya-sub">${x.rating.toFixed(2)} rating over ${x.maps} maps${tsub(x)}</span>`
+      : k==='clutch' ? `${pl(x)}<span class="ya-sub">${x.total} clutches won · ${(x.bySize||[]).map((n,i)=>n?`${n}× 1v${i+1}`:'').filter(Boolean).join(', ')}</span>`
+      : k==='earner' ? `${pl(x)}<span class="ya-sub">${fmtUSD(x.amount)} in prize money · ${x.events} event${x.events===1?'':'s'}${tsub(x)}</span>`
+      : k==='team' ? `${nameOrTeamCrest(x.name, x.slug)}<span class="ya-sub">${x.pts} placement pts that year</span>`
       : k==='upset' ? `<a href="${x.ref?`#/match/${esc(x.slug)}/${esc(x.ref)}`:`#/tournament/${esc(x.slug)}`}">${esc(x.winner)} beat ${esc(x.loser)}${x.score?' '+esc(x.score):''}</a><span class="ya-sub">${Math.round(x.chance*100)}% chance before the match · ${esc(x.event)}</span>`
       : k==='improved' ? `${pl(x)}<span class="ya-sub">#${x.from} → #${x.to} on the year's player list</span>`
       : k==='rookie' ? `${pl(x)}<span class="ya-sub">first BPL season · #${x.rank} that year</span>`
       : `${pl(x)}<span class="ya-sub">#1 in the <a href="#/news">Top 20 Players of the Year</a></span>`;
-    return `<div class="ya-card"><div class="ya-h">${d[2]} ${d[1]}</div><div class="ya-b">${body}</div></div>`; };
+    return `<div class="ya-card${k==='match'?' wide':''}"><div class="ya-h">${d[2]} ${d[1]}</div><div class="ya-b">${body}</div></div>`; };
   const pending = !ya['2026'] ? `<div class="ya-year"><div class="ya-y">2026</div><p class="muted" style="margin:4px 0 0;font-size:13px">The 2026 awards are announced together with #1 of the Top 20 Players of 2026.</p></div>` : '';
   return `<h3 class="rec-group">Yearly Awards</h3>${pending}
-    ${years.map(y=>`<div class="ya-year"><div class="ya-y">${y}</div><div class="ya-grid">${AWARD_DEFS.filter(a=>ya[y][a[0]]).map(a=>card(a[0], ya[y][a[0]])).join("")}</div></div>`).join("")}`;
+    ${years.map(y=>`<div class="ya-year"><div class="ya-y">${y}</div><div class="ya-grid">${AWARD_DEFS.filter(a=>ya[y][a[0]]).map(a=>card(a[0], ya[y][a[0]], ya[y])).join("")}</div></div>`).join("")}`;
 }
 function potmHtml(){
   const ms = (DATA.playerOfMonth||[]).slice().reverse(); if(!ms.length) return '';

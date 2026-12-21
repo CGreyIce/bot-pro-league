@@ -2164,23 +2164,13 @@ def main():
     # ---- news / articles (admin-authored) ----
     ap = os.path.join(DATA, "articles.json")
     articles = json.load(open(ap, encoding="utf-8")) if os.path.exists(ap) else []
-    # [[wiki links]] -> real links (the editor keeps the original in "src"); unknown names are reported
-    import wikilinks
+    # [[wiki links]] -> real links and a snippet for each; articles written ahead join on their day (build/release_queue.py)
+    import release_queue, wikilinks
+    articles += release_queue.due(a.get("slug") for a in articles)
     _wix = wikilinks.Index(pro + amateur + solo, teams, tournaments, DATA)
     for a in articles:
-        if "[[" in (a.get("body") or ""):
-            a["src"] = a["body"]
-            a["body"], _unres, _amb = wikilinks.resolve(a["src"], _wix)
-            if _unres:
-                a["unresolved"] = _unres
-            if _amb:
-                a["ambiguous"] = _amb
-        raw = a.get("body", "")
-        raw = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", raw)   # [text](url) -> text
-        raw = re.sub(r"\*\*([^*]+)\*\*", r"\1", raw).replace("*", "")   # drop bold/italic markers
-        snip = re.sub(r"\s+", " ", raw).strip()
-        a["snippet"] = (snip[:180].rstrip() + "…") if len(snip) > 180 else snip
-    articles.sort(key=lambda a: (a.get("date", ""), a.get("slug", "")), reverse=True)
+        release_queue.finish(a, _wix)
+    release_queue.order(articles)
 
     # ---- Hall of Fame (curated inductees; app resolves slugs to profiles) ----
     hof_path = os.path.join(DATA, "hall_of_fame.json")
@@ -2298,7 +2288,8 @@ def main():
 
     # ---- yearly awards + Player of the Month (build/awards.py) ----
     import awards
-    data.update(awards.run(tournaments, pro + amateur + solo, teams, articles, data.get("historyEvents")))
+    data.update(awards.run(tournaments, pro + amateur + solo, teams, articles, data.get("historyEvents"),
+                           release_queue.fixed_awards()))
 
     # ---- storylines + auto news drafts (build/storylines.py): what just happened since the last build ----
     import storylines

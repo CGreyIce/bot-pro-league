@@ -11,6 +11,20 @@ formula's #1 as Player of the Year before the countdown had started):
   Team of the Year     the most placement points won that year (Major 5x, S-Tier 2.5x / sub-tier, A-Tier 1x)
   Best Upset           the winner with the lowest pre-match chance (player-Elo odds where recorded, else the
                        team results Elo from build/team_rank.py)
+From 2026 (NEW_FROM) also, all from that year's events; events played in shorter maps than MR12 don't count for the
+ones that use scoreboards (two-round pistol maps would swamp them):
+  AWPer of the Year, Highest-Rated Player
+                       best average map rating (the HLTV-style one) among AWPers / everyone, min 25 maps
+  IGL of the Year      not their own rating: half how far their teams went (placement points, as on the year list),
+                       a quarter the share of maps their team won, a quarter their teammates' average rating on those
+                       maps. Each part is scaled against the best IGL with 25+ maps
+  Clutch Player        most clutches won (1v1..1v5) on recorded scoreboards
+  Top Earner           most prize money
+  Breakout Team        most placement points by a team in its first pro year (its "origin" event is that year)
+  Cinderella Run       the lowest seed to reach the top 4 of an event (seed / finish, 8+ teams)
+  Match of the Year    the top of a shortlist of 5 (stage x tier x went the distance x close decider x overtime x upset)
+A year's winners can be fixed before they are announced ("awards" in the release queue, build/release_queue.py), so
+events played after the list was made can't change them.
 The player list uses the Top 20 "Balanced" formula: team success x (rating / 1150)^1.5, with plain tier weights up
 to 2025; from 2026 the prize-pool sub-tier weights and the current Rating Points. Up to 2025 the rating is the
 player's Rating Points at the end of that year, from the Elo replay's history (13 Dec 2026, user: after the replay
@@ -21,6 +35,7 @@ from 2026 the published countdown articles (the 2026 list is its own "blend").
 Player of the Month: the best average map rating in a calendar month of recorded scoreboards (match record
 time), minimum 8 maps.
 """
+import copy
 import re
 from collections import Counter, defaultdict
 from datetime import datetime
@@ -28,6 +43,13 @@ from datetime import datetime
 TIER = {"major": 5.0, "s": 2.5, "a": 1.0}
 _EV_DATES = []          # historyEvents' dates (build/history.py), for each player's rating at the end of a year
 POTM_MIN_MAPS = 8
+NEW_FROM = 2026            # the extra awards start this year
+AWARD_MIN_MAPS = 25        # rating awards
+SHORTLIST = 5              # Match of the Year nominees
+
+PLAYER_AWARDS = (("poy", "Player of the Year"), ("rookie", "Rookie of the Year"), ("improved", "Most Improved Player"),
+                 ("awp", "AWPer of the Year"), ("igl", "IGL of the Year"), ("rating", "Highest-Rated Player"),
+                 ("clutch", "Clutch Player of the Year"), ("earner", "Top Earner of the Year"))
 
 
 def _norm(s):
@@ -43,6 +65,19 @@ def _matches(tr):
     if tr.get("stages"):
         return [(f"{st['id']}-{m['i']}", m) for st in tr["stages"] for rd in st["rounds"] for m in rd["matches"]]
     return [(str(m.get("i")), m) for rd in tr.get("bracket", []) for m in rd["matches"]]
+
+
+def _matches_r(tr):
+    """Like _matches, with each match's round title."""
+    if tr.get("stages"):
+        return [(f"{st['id']}-{m['i']}", rd.get("title") or rd.get("name") or "", m)
+                for st in tr["stages"] for rd in st["rounds"] for m in rd["matches"]]
+    return [(str(m.get("i")), rd.get("title") or rd.get("name") or "", m) for rd in tr.get("bracket", []) for m in rd["matches"]]
+
+
+def _short(tr):
+    """Played in shorter maps than MR12 (Pistol Palace)."""
+    return (tr.get("rules") or {}).get("maxRounds", 24) < 24
 
 
 def _rating(pl, R):
@@ -65,13 +100,28 @@ def _seed(p, year):
     return p.get("ratingPoints") or 1150
 
 
+def _mult(tr, year):
+    return tr.get("pointsMult") if year >= 2026 and tr.get("pointsMult") else TIER.get(tr["tier"], 1.0)
+
+
+def _year_events(tournaments, year):
+    return [t for t in tournaments if (t.get("date") or "").startswith(str(year)) and t.get("champion")]
+
+
 def year_list(tournaments, by_slug, year):
-    """[(slug, score)] best first, plus {teamSlug: points} for the year."""
-    evs = [t for t in tournaments if (t.get("date") or "").startswith(str(year)) and t.get("champion")]
+    """[slug] best first, plus {teamSlug: points} for the year."""
+    score, team_pts = year_scores(tournaments, by_slug, year)
+    ranked = sorted(score, key=lambda s: -(score[s] * (_seed(by_slug[s], year) / 1150) ** 1.5))
+    return ranked, team_pts
+
+
+def year_scores(tournaments, by_slug, year):
+    """{slug: placement points earned with their teams}, {teamSlug: points} for the year."""
+    evs = _year_events(tournaments, year)
     count = Counter((pl["slug"], _norm(r["team"])) for t in evs for r in t.get("attending", []) for pl in r["players"] if pl.get("slug"))
     score, team_pts = defaultdict(float), defaultdict(float)
     for tr in evs:
-        mult = tr.get("pointsMult") if year >= 2026 and tr.get("pointsMult") else TIER.get(tr["tier"], 1.0)
+        mult = _mult(tr, year)
         chosen = {}
         for r in tr.get("attending", []):
             for pl in r["players"]:
@@ -93,8 +143,7 @@ def year_list(tournaments, by_slug, year):
             for pl in r["players"]:
                 if pl.get("slug") in by_slug and chosen.get(pl["slug"]) is r:
                     score[pl["slug"]] += placement_points(rk) * mult
-    ranked = sorted(score, key=lambda s: -(score[s] * (_seed(by_slug[s], year) / 1150) ** 1.5))
-    return ranked, team_pts
+    return score, team_pts
 
 
 def _countdown(articles, year, by_slug):
@@ -116,7 +165,7 @@ def _countdown(articles, year, by_slug):
 def best_upset(tournaments, year):
     best = None
     for tr in tournaments:
-        if not (tr.get("date") or "").startswith(str(year)) or not tr.get("champion") or (tr.get("rules") or {}).get("maxRounds", 24) < 24:   # MR1: coin flips
+        if not (tr.get("date") or "").startswith(str(year)) or not tr.get("champion") or _short(tr):   # MR1: coin flips
             continue
         for ref, m in _matches(tr):
             if m.get("w") not in (1, 2) or "(bye)" in (m.get("a"), m.get("b")):
@@ -135,10 +184,189 @@ def best_upset(tournaments, year):
     return best
 
 
+# ---------------- the 2026+ awards ----------------
+def stat_awards(tournaments, by_slug, year, pts):
+    """AWPer / IGL of the Year, Highest-Rated Player and Clutch Player from the year's recorded scoreboards.
+    pts: {slug: placement points earned that year} (year_scores), for IGL of the Year."""
+    agg = defaultdict(lambda: {"maps": 0, "rt": 0.0, "cl": [0, 0, 0, 0, 0], "team": "", "won": 0, "dec": 0, "mate": 0.0, "mn": 0})
+    for tr in tournaments:
+        if not (tr.get("date") or "").startswith(str(year)) or _short(tr):
+            continue
+        for _, m in _matches(tr):
+            for mp in (m.get("stats") or {}).get("maps") or []:
+                sa, sb = mp.get("scoreA") or 0, mp.get("scoreB") or 0
+                R = sa + sb
+                if not R:
+                    continue
+                lines = mp.get("players", [])
+                for pl in lines:
+                    s = pl.get("slug")
+                    if s not in by_slug:
+                        continue
+                    a = agg[s]
+                    a["maps"] += 1
+                    a["rt"] += _rating(pl, R)
+                    a["team"] = pl.get("team") or a["team"]
+                    for i in range(5):
+                        a["cl"][i] += int(pl.get(f"c{i + 1}") or 0)
+                    tk = _norm(pl.get("team"))
+                    if sa != sb:
+                        a["dec"] += 1
+                        a["won"] += (sa > sb) == (tk == _norm(m.get("a")))
+                    for q in lines:
+                        if q is not pl and _norm(q.get("team")) == tk:
+                            a["mate"] += _rating(q, R)
+                            a["mn"] += 1
+    out = {}
+
+    def best(key, ok):
+        pool = [(a["rt"] / a["maps"], a["maps"], s) for s, a in agg.items() if a["maps"] >= AWARD_MIN_MAPS and ok(by_slug[s])]
+        if pool:
+            r, n, s = max(pool)
+            out[key] = {"slug": s, "name": by_slug[s]["name"], "team": by_slug[s].get("team") or agg[s]["team"], "rating": round(r, 2), "maps": n}
+    best("rating", lambda p: True)
+    best("awp", lambda p: "awp" in (p.get("role") or "").lower())
+    # IGL of the Year: results, maps won and how the team plays around them; the caller's own rating doesn't count
+    igls = {s: (pts.get(s, 0.0), a["won"] / a["dec"] if a["dec"] else 0.0, a["mate"] / a["mn"] if a["mn"] else 0.0)
+            for s, a in agg.items() if a["maps"] >= AWARD_MIN_MAPS and "igl" in (by_slug[s].get("role") or "").lower()}
+    if igls:
+        top = [max(v[i] for v in igls.values()) or 1.0 for i in range(3)]
+        sc = {s: 0.5 * v[0] / top[0] + 0.25 * v[1] / top[1] + 0.25 * v[2] / top[2] for s, v in igls.items()}
+        s = max(sc, key=lambda k: (sc[k], k))
+        p_, w_, m_ = igls[s]
+        out["igl"] = {"slug": s, "name": by_slug[s]["name"], "team": by_slug[s].get("team") or agg[s]["team"],
+                      "pts": round(p_), "winRate": round(w_, 3), "mates": round(m_, 2), "maps": agg[s]["maps"],
+                      "rating": round(agg[s]["rt"] / agg[s]["maps"], 2)}
+    cl = [(sum(a["cl"]), sum((i + 1) * c for i, c in enumerate(a["cl"])), s) for s, a in agg.items() if sum(a["cl"])]
+    if cl:
+        tot, _, s = max(cl)
+        out["clutch"] = {"slug": s, "name": by_slug[s]["name"], "team": by_slug[s].get("team") or agg[s]["team"], "total": tot,
+                         "bySize": agg[s]["cl"], "maps": agg[s]["maps"]}
+    return out
+
+
+def top_earner(by_slug, year):
+    best = None
+    for s, p in by_slug.items():
+        hs = [h for h in p.get("prizeHistory") or [] if (h.get("date") or "").startswith(str(year))]
+        amt = sum(h.get("amount") or 0 for h in hs)
+        if amt and (best is None or amt > best[0]):
+            best = (amt, len(hs), s)
+    if not best:
+        return None
+    amt, n, s = best
+    return {"slug": s, "name": by_slug[s]["name"], "team": by_slug[s].get("team") or "", "amount": amt, "events": n}
+
+
+def origin_year(origin, tournaments):
+    """The year a team turned pro, from its origin note ("BPL Challengers Stage 2026 champion", "Maigo's Rookie Roulette")."""
+    m = re.search(r"\b(20\d\d)\b", origin or "")
+    if m:
+        return int(m.group(1))
+    k = _norm(origin)
+    if not k:
+        return None
+    names = sorted(((_norm(t["name"]), int(t["date"][:4])) for t in tournaments if t.get("date")), key=lambda x: -len(x[0]))
+    return next((y for n, y in names if n and n in k), None)
+
+
+def breakout_team(tournaments, teams, team_pts, year):
+    cands = [(team_pts.get(t["slug"], 0), t["slug"], t["name"]) for t in teams
+             if not t.get("provisional") and origin_year(t.get("origin"), tournaments) == year]
+    cands = [c for c in cands if c[0] > 0]
+    if not cands:
+        return None
+    pts, slug, name = max(cands)
+    return {"slug": slug, "name": name, "pts": round(pts)}
+
+
+def cinderella(tournaments, year):
+    """The lowest seed to finish in the top 4 of an event with 8+ teams: biggest seed / finish, then tier, then field."""
+    best = None
+    for tr in _year_events(tournaments, year):
+        seeds = tr.get("seeds") or {}
+        if tr.get("noHonors") or not seeds:
+            continue
+        field = len(set(seeds.values()))
+        if field < 8:
+            continue
+        for x in tr.get("finalStandings") or tr.get("standings") or []:
+            rk = x.get("rank")
+            sd = seeds.get(x.get("teamSlug") or "") or seeds.get(x.get("name") or "")
+            if not rk or not sd or rk > 4 or sd < rk + 4:
+                continue
+            key = (sd / rk, _mult(tr, year), field)
+            if best is None or key > best[0]:
+                best = (key, {"name": x.get("name"), "slug": x.get("teamSlug"), "seed": sd, "field": field, "rank": rk,
+                              "finish": x.get("result") or f"#{rk}", "event": tr["name"], "eventSlug": tr["slug"]})
+    return best[1] if best else None
+
+
+def _round_weight(title):
+    t = (title or "").strip().lower()
+    if "third" in t or "3rd" in t:
+        return 1.0
+    if "grand final" in t or t in ("final", "finals"):
+        return 3.0
+    if "semi" in t:
+        return 2.0
+    if "quarter" in t:
+        return 1.5
+    return 1.0
+
+
+def _ot_periods(hi, lo):
+    return 0 if lo < 12 or hi == lo else max(1, round((hi - 13) / 3.0))
+
+
+def match_candidates(tournaments, year):
+    """Every recorded series of the year, scored for Match of the Year (best first)."""
+    out = []
+    for tr in _year_events(tournaments, year):
+        if _short(tr):
+            continue
+        mult = _mult(tr, year)
+        for ref, title, m in _matches_r(tr):
+            title = m.get("plt") or title                 # a third-place match sits in the final's round
+            maps = [mp for mp in (m.get("stats") or {}).get("maps") or [] if (mp.get("scoreA") or 0) + (mp.get("scoreB") or 0)]
+            if m.get("w") not in (1, 2) or not maps or "(bye)" in (m.get("a"), m.get("b")):
+                continue
+            bo = m.get("bo") or len(maps)
+            lost_maps = sum(1 for mp in maps if mp.get("scoreA") != mp.get("scoreB") and (mp["scoreA"] > mp["scoreB"]) != (m["w"] == 1))
+            full = bo > 1 and lost_maps == bo // 2
+            last = maps[-1]
+            hi, lo = max(last["scoreA"], last["scoreB"]), min(last["scoreA"], last["scoreB"])
+            ot = _ot_periods(hi, lo)
+            pa = m.get("odds") if m.get("odds") is not None else m.get("tE")
+            chance = None if pa is None else (pa if m["w"] == 1 else 1 - pa)
+            score = (mult * _round_weight(title) * (1.6 if full else 1.0) * (1 + 0.5 * ot) * 6.0 / (4 + hi - lo)
+                     * (1 + max(0.0, 0.5 - chance) if chance is not None else 1.0))
+            out.append({"slug": tr["slug"], "ref": ref, "event": tr["name"], "round": title,
+                        "a": m.get("a"), "b": m.get("b"), "sa": m.get("sa"), "sb": m.get("sb"), "w": m["w"],
+                        "aSlug": m.get("aTeam"), "bSlug": m.get("bTeam"), "ot": sum(_ot_periods(max(mp["scoreA"], mp["scoreB"]), min(mp["scoreA"], mp["scoreB"])) for mp in maps),
+                        "maps": [f"{mp.get('map') or 'Map'} {mp['scoreA']}-{mp['scoreB']}" for mp in maps],
+                        "score": round(score, 2)})
+    out.sort(key=lambda x: -x["score"])
+    return out
+
+
+def new_awards(tournaments, by_slug, teams, team_pts, year):
+    aw = stat_awards(tournaments, by_slug, year, year_scores(tournaments, by_slug, year)[0])
+    for key, val in (("earner", top_earner(by_slug, year)), ("breakout", breakout_team(tournaments, teams, team_pts, year)),
+                     ("cinderella", cinderella(tournaments, year))):
+        if val:
+            aw[key] = val
+    cands = match_candidates(tournaments, year)
+    if cands:
+        aw["matchShortlist"] = cands[:SHORTLIST]
+        aw["match"] = dict(cands[0])
+    return aw
+
+
 def player_of_month(tournaments, by_slug):
     agg = defaultdict(lambda: defaultdict(lambda: {"maps": 0, "rt": 0.0, "team": ""}))
     for tr in tournaments:
-        if tr.get("playerStats") is False or (tr.get("rules") or {}).get("maxRounds", 24) < 24:   # MR1 (Pistol Palace): 2-round ratings would swamp a month
+        if tr.get("playerStats") is False or _short(tr):   # MR1 (Pistol Palace): 2-round ratings would swamp a month
             continue
         for _, m in _matches(tr):
             maps = (m.get("stats") or {}).get("maps") or []
@@ -168,16 +396,22 @@ def player_of_month(tournaments, by_slug):
     return out
 
 
-def run(tournaments, players, teams, articles, history_events=None):
+def run(tournaments, players, teams, articles, history_events=None, fixed=None):
+    """fixed: {"2026": {...}} = a year's winners decided earlier (the release queue), shown once its #1 article is out."""
     global _EV_DATES
     _EV_DATES = [e[2] if len(e) > 2 else "" for e in history_events or []]
     by_slug = {p["slug"]: p for p in players}
     team_by = {t["slug"]: t for t in teams}
     for p in players:
         p.pop("awards", None)
+    for t in teams:
+        t.pop("awards", None)
     def give(slug, award, year):
         if slug in by_slug:
             by_slug[slug].setdefault("awards", []).append({"award": award, "year": year})
+    def give_team(slug, award, year, link=None):
+        if slug in team_by:
+            team_by[slug].setdefault("awards", []).append({"award": award, "year": year, **({"link": link} if link else {})})
 
     debut = {}
     for tr in tournaments:
@@ -217,10 +451,26 @@ def run(tournaments, players, teams, articles, history_events=None):
         up = best_upset(tournaments, y)
         if up:
             aw["upset"] = up
+        if y >= NEW_FROM:
+            aw.update(new_awards(tournaments, by_slug, teams, team_pts, y))
+            if (fixed or {}).get(str(y)):
+                aw = {**copy.deepcopy(fixed[str(y)]), "poy": aw["poy"]}
         out[str(y)] = aw
-        for key, label in (("poy", "Player of the Year"), ("rookie", "Rookie of the Year"), ("improved", "Most Improved Player")):
+        for key, label in PLAYER_AWARDS:
             if key in aw:
                 give(aw[key]["slug"], label, y)
+        if y >= NEW_FROM:                            # team pages show their awards from 2026
+            if aw.get("team"):
+                give_team(aw["team"]["slug"], "Team of the Year", y)
+            if aw.get("breakout"):
+                give_team(aw["breakout"]["slug"], "Breakout Team of the Year", y)
+            if aw.get("cinderella"):
+                give_team(aw["cinderella"].get("slug"), "Cinderella Run", y, f"#/tournament/{aw['cinderella']['eventSlug']}")
+            if aw.get("upset"):
+                give_team(aw["upset"].get("winnerSlug"), "Best Upset", y, f"#/match/{aw['upset']['slug']}/{aw['upset']['ref']}")
+            if aw.get("match"):
+                for s in sorted({aw["match"].get("aSlug"), aw["match"].get("bSlug")} - {None}):
+                    give_team(s, "Match of the Year", y, f"#/match/{aw['match']['slug']}/{aw['match']['ref']}")
         prev_rank = rank
     potm = player_of_month(tournaments, by_slug)
     for x in potm:
