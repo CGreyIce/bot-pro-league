@@ -1,14 +1,15 @@
 name: Deploy site to GitHub Pages
 
-# Publishes the static site/ folder to GitHub Pages on every push to main, and just after midnight Malaysian
-# time (UTC+8) from 23 December to 11 January for the queued news articles (build/release_queue.py). GitHub can
-# start a timed run late or drop one, hence several a night; a run with nothing new just publishes the same site.
+# Publishes the static site/ folder to GitHub Pages on every push to main, and every hour from 22 December to
+# 10 January (UTC) for the queued news articles (build/release_queue.py), which are due at midnight Malaysian time
+# (16:00 UTC). GitHub can start a timed run late or drop one, hence so many; a run with nothing new just publishes
+# the same site again.
 on:
   push:
     branches: [main]
   schedule:
-    - cron: "7,37 16,18 22-31 12 *"
-    - cron: "7,37 16,18 1-10 1 *"
+    - cron: "7 * 22-31 12 *"
+    - cron: "7 * 1-10 1 *"
   workflow_dispatch:
     inputs:
       force:
