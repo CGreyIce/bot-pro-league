@@ -215,6 +215,9 @@ def run(data, data_dir):
         for old, new in json.load(open(ncp, encoding="utf-8")).items():
             if norm(new) not in names:
                 h.add("warning", "Players", f"Name change '{old}' -> '{new}': no player called '{new}' exists.")
+    for g in data.get("groups") or []:
+        for n in g.get("missing") or []:
+            h.add("warning", "Groups", f"{g['name']} lists '{n}', but no player has that name (data/groups.json).", f"#/groups/{g['slug']}")
 
     # ---- 9. prize pools: every event needs one (the admin's quick fix lists them with an input each)
     tier_name = {"major": "Major", "s": "S-Tier", "a": "A-Tier"}

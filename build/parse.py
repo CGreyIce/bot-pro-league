@@ -2264,6 +2264,9 @@ def main():
     # ---- player pictures (build/player_pictures.py): site/assets/players/<number>.webp ----
     import player_pictures
     player_pictures.attach(pro + amateur + solo, solo_humans, SITE, DATA)
+    # ---- groups of players who belong together outside the BPL (build/groups.py): the Groups page ----
+    import groups
+    data["groups"] = groups.run(pro + amateur + solo, DATA)
     data["dle"] = extras.dle(pro, DATA)
     # ---- skins picked by hand for a player's bot (data/bot_skins.json, by player name; 13 Dec 2026) ----
     # BPL Bots (lib/skins.js) reads them from here by slug, so a change needs no BPL Bots update.

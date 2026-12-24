@@ -313,7 +313,7 @@ const routes = {
   "compareteams": renderTeamCompare, "stats": renderStats,
   "admin": renderAdmin, "match": renderMatch, "predict": renderPredict, "prophets": renderProphets, "fantasy": renderFantasy, "rivalries": renderRivalries, "dle": renderDle, "solo": renderSoloGames,
   "news": renderNews, "article": renderArticle,
-  "trackers": renderTrackers, "skins": renderSkins,
+  "trackers": renderTrackers, "skins": renderSkins, "groups": renderGroups,
 };
 function parseHash(){
   const h = location.hash.replace(/^#\/?/, "");
@@ -1134,7 +1134,7 @@ function renderPlayer(slug){
       <div class="ph-main">
         <h1>${flag(p.iso)}${esc(p.name)}</h1>
         <div class="ph-sub">${p.nat?esc(p.nat)+' · ':''}${p.role?esc(roleText(p))+' · ':''}${t?`<a href="#/team/${t.slug}" style="color:var(--link)">${esc(t.name)}</a>`:esc(p.team||'Teamless')} · ${poolName}</div>
-        <div style="margin-top:10px">${p.level?`${levelChip(p.level)}<span class="levelchip" style="margin-left:8px">Level ${p.level}</span>`:'<span class="muted">Unranked</span>'}${genBadge(p)}</div>
+        <div class="ph-chips">${p.level?`${levelChip(p.level)}<span class="levelchip">Level ${p.level}</span>`:'<span class="muted">Unranked</span>'}${genBadge(p)}${groupBadges(p)}</div>
         <div class="ph-follow">${followBtn('p', p.slug, p.name)}</div>
       </div>
       ${spark?`<div class="ph-spark"><div class="ph-spark-h">Career rating points</div>${spark}</div>`:''}
@@ -5702,6 +5702,7 @@ function setupSearch(){
   const index = [
     ...DATA.teams.map(t=>({name:t.name, type:"Team", href:`#/team/${t.slug}`, logo:t.logo})),
     ...allPlayers().map(p=>({name:p.name, type:p.pool==="pro"?"Pro":p.pool==="amateur"?"Amateur":"Solo", href:`#/player/${p.slug}`, sub:p.team})),
+    ...(DATA.groups||[]).map(g=>({name:g.name, type:"Group", href:`#/groups/${g.slug}`, sub:`${new Set(g.sections.flatMap(x=>x.members)).size} players`})),
     ...(DATA.tournaments||[]).map(t=>({name:t.name, type:"Event", href:`#/tournament/${t.slug}`, sub:t.year})),
     // humans and league admins (Solo Queue only): found by name, by their in-game name, or by typing "admin" / "human"
     ...(DATA.soloHumans||[]).map(h=>({name:h.name, type:h.kind==="admin"?"Admin":"Human", href:`#/human/${h.slug}`, iso:h.iso,
@@ -6490,7 +6491,7 @@ const NAV = [
   {label:"Tournaments", href:"#/tournaments", routes:"tournaments tournament"},
   {label:"Teams", href:"#/teams", items:[["Teams","#/teams","teams team compareteams rivalries"],["Rankings","#/rankings","rankings"],
     ["Transfers","#/transfers","transfers"]]},
-  {label:"Players", href:"#/players", items:[["Players","#/players","players player human compare"],["Skins","#/skins","skins"]]},
+  {label:"Players", href:"#/players", items:[["Players","#/players","players player human compare"],["Groups","#/groups","groups"],["Skins","#/skins","skins"]]},
   {label:"Stats", href:"#/stats", items:[["League stats","#/stats","stats"],["Records","#/records","records"],["Maps","#/maps","maps heatmaps"],
     ["Awards","#/awards","awards"],["Trackers","#/trackers","trackers"]]},
   {label:"Play", href:"#/prophets", items:[["Prophets","#/prophets","prophets predict"],["Fantasy","#/fantasy","fantasy"],["BPL-dle","#/dle","dle"]]},
@@ -7043,6 +7044,118 @@ function drawSkinPlayer(cat, slug){
     <h3 class="rec-group" style="margin-top:20px">Every other gun</h3>
     <div class="sk-items">${rest.map(it=>skinItemHtml(it)).join("")}</div>
     <div class="hc-note" style="margin-top:14px">The same set every match, from their name and prize money: it only changes when their earnings rank moves enough to tip an item into another price range. Pictures: Steam.</div>`;
+}
+
+// ================= Groups (Players menu, 25 Dec 2026) =================
+// Players who belong together outside the BPL (VSPO! first), whatever team they play for: data/groups.json, by way
+// of build/groups.py. Only the member list is stored; everything shown here is worked out from the players.
+const GROUP_TEAMS = 12;            // team cards shown before "Show all"
+let groupSec = "", groupSort = {key:"Rating Points", dir:-1};
+// a player's groups; one that only holds them through a smaller group (VTubers through VSPO!) is left out
+const groupsOf = p => { const gs=(DATA.groups||[]).filter(g=>g.sections.some(s=>s.members.includes(p.slug)));
+  return gs.filter(g=>!g.sections.some(s=>s.group && gs.some(x=>x.slug===s.group))); };
+function groupBadges(p){
+  return groupsOf(p).map(g=>`<a class="gen-badge grp-badge" href="#/groups/${esc(g.slug)}" style="${heroVars(g.color)}" title="${esc(`${g.name}: see everyone in this group`)}">${esc(g.tag||g.name)}</a>`).join("");
+}
+// "pro" means on a pro team right now; amateur and provisional teams are not
+function groupMembers(g){
+  const bySlug = new Map(allPlayers().map(p=>[p.slug,p]));
+  const secs = new Map();            // slug -> the sections they're in (some are in two)
+  g.sections.forEach((s,i)=>s.members.forEach(slug=>{ if(!secs.has(slug)) secs.set(slug,[]); secs.get(slug).push(i); }));
+  return [...secs].filter(([slug])=>bySlug.has(slug)).map(([slug,is])=>{
+    const p = bySlug.get(slug);
+    const t = p.team ? teamByName(p.team) : null;
+    return {...p, _sec:is.map(i=>g.sections[i].short).filter(Boolean).join(" + "), _si:is.map(String), _t:t, _pro:!!t && !t.provisional, _titles:(p.titles||[]).length};
+  }).sort((a,b)=>(b.ratingPoints||0)-(a.ratingPoints||0));
+}
+const avgPoints = list => { const r=list.filter(p=>p.ratingPoints!=null); return r.length ? Math.round(total(r.map(p=>p.ratingPoints))/r.length) : null; };
+// the strongest five they could put out: an AWPer and an IGL where the group has them, then the best of the rest
+function groupFive(ms){
+  const five = ["Awper","IGL"].map(r=>ms.find(p=>p.role===r)).filter(Boolean);
+  ms.filter(p=>p.role!=="Awper" && p.role!=="IGL").forEach(p=>{ if(five.length<5) five.push(p); });
+  if(five.length<5) return null;
+  const avg = avgPoints(five);
+  const teams = (DATA.teams||[]).filter(t=>!t.provisional && (t.roster||[]).length>=5).map(t=>avgPoints(t.roster));
+  return {five:five.sort((a,b)=>b.ratingPoints-a.ratingPoints), avg, place:teams.filter(x=>x>avg).length+1, teams:teams.length};
+}
+function groupTeamCards(ms){
+  const by = new Map();
+  ms.forEach(p=>{ const k=p.team||""; if(!by.has(k)) by.set(k,[]); by.get(k).push(p); });
+  const n = by.size, more = n>GROUP_TEAMS+3;
+  return `<div class="grp-teams">${[...by].sort((a,b)=>b[1].length-a[1].length || avgPoints(b[1])-avgPoints(a[1])).map(([name,ps],i)=>{
+    const t = ps[0]._t;
+    return `<div class="grp-team"${more&&i>=GROUP_TEAMS?' hidden':''} style="${heroVars(t&&t.color, t&&t.colorText)}">
+      <div class="grp-th">${t?`<a class="team-inline" href="#/team/${t.slug}">${teamLogo(t)}<span>${esc(t.name)}</span></a>`:`<span>${esc(name||'No team')}</span>`}
+        <span class="grp-n" title="${ps.length} of the team's players">${ps.length}</span></div>
+      ${ps.map(p=>`<a class="grp-row" href="#/player/${p.slug}">${miniAvatar(p.name, p.photo)}
+        <span class="grp-nm"><b>${flag(p.iso)}${esc(p.name)}</b><span class="muted">${esc(roleText(p)||'—')}</span></span>${pointsBadge(p.ratingPoints)}</a>`).join("")}</div>`; }).join("")}</div>${more?`<div class="grp-more"><button class="loadmore" data-gall>Show all ${n} teams</button></div>`:''}`;
+}
+function renderGroups(slug){
+  const list = DATA.groups||[];
+  const g = slug ? list.find(x=>x.slug===slug) : list.length===1 ? list[0] : null;   // a lone group opens straight away
+  if(slug && !g){ app.innerHTML = notFound("Group"); return; }
+  if(!list.length){ app.innerHTML = `<div class="notice" style="margin-top:40px"><h2>No groups yet</h2></div>`; return; }
+  if(!g){
+    app.innerHTML = `<h2 class="section-title"><span class="accent-bar"></span>Groups</h2>
+      <p class="trk-intro muted">Players who belong together outside the BPL, whatever team they play for here.</p>
+      <div class="grp-list">${list.map(x=>{ const ms=groupMembers(x), pro=ms.filter(p=>p._pro).length;
+        return `<a class="grp-card" href="#/groups/${esc(x.slug)}" style="${heroVars(x.color)}"><b>${esc(x.name)}</b>
+          <span class="muted">${ms.length} players · ${pro} pro · average ${avgPoints(ms)??'—'}</span>
+          <span class="grp-faces">${ms.slice(0,10).map(p=>miniAvatar(p.name, p.photo)).join("")}</span></a>`; }).join("")}</div>`;
+    return;
+  }
+  drawGroup(g, "");
+}
+function drawGroup(g, sec){
+  groupSec = sec;
+  pageTheme(g.color);
+  const every = groupMembers(g), ms = sec ? every.filter(p=>p._si.includes(sec)) : every;
+  const pro = ms.filter(p=>p._pro), am = ms.filter(p=>!p._pro);
+  const wins = new Set(ms.flatMap(p=>(p.titles||[]).map(t=>t.slug)));
+  const money = total(ms.map(p=>p.earnings||0)), top = ms[0], five = groupFive(ms);
+  const stat = (v,l,acc,tip)=>`<div class="stat${acc?' accent':''}"${tip?` title="${esc(tip)}"`:''}><div class="sv">${v}</div><div class="sl">${l}</div></div>`;
+  const cols = [
+    ["#", (p,i)=>i+1, "rankcol"],
+    ["Player", p=>`<span class="tm-rank">${playerLink(p)}</span>`, "", p=>p.name],
+    ...(g.sections.length>1 ? [[g.sectionLabel||"Group", p=>p._sec?esc(p._sec):'<span class="muted">—</span>', "", p=>p._sec||"~"]] : []),
+    ["Team", p=>teamCell(p.team), "", p=>p.team||"~"],
+    ["Status", p=>p._pro?'<span class="pill grp-pro">Pro</span>':'<span class="pill role-pill">Not pro yet</span>', "", p=>p._pro?1:0],
+    ["Role", p=>roleShort(p)?`<span class="pill role-pill" title="${esc(roleText(p))}">${esc(roleShort(p))}</span>`:'—', "", p=>roleShort(p)||"~"],
+    ["Rating Points", p=>pointsBadge(p.ratingPoints), "mono", p=>p.ratingPoints??-1],
+    ["Lvl", p=>levelChip(p.level), "", p=>p.level||0],
+    ["KDR", p=>p.maps?p.kdr.toFixed(2):'—', "mono", p=>p.maps?p.kdr:-1],
+    ["Maps", p=>p.maps, "mono"],
+    ["Win%", p=>p.maps?pct(p.winrate):'—', "mono", p=>p.maps?p.winrate:-1],
+    ["Titles", p=>p._titles||'—', "mono", p=>p._titles],
+    ["Earnings", p=>p.earnings?fmtUSDc(p.earnings):'—', "mono", p=>p.earnings||0],
+  ];
+  app.innerHTML = `<div class="crumb"><a href="#/players">Players</a><span class="sep">/</span>${(DATA.groups||[]).length>1?'<a href="#/groups">Groups</a>':'Groups'}<span class="sep">/</span>${esc(g.name)}</div>
+    <div class="profile-head hero grp-hero" style="${heroVars(g.color)}">
+      <div class="ph-main"><h1>${esc(g.name)}</h1>
+        <div class="ph-sub">${esc(g.about||'')}</div>
+        <div class="ph-sub">${ms.length} in the BPL${top?` · best: <a href="#/player/${top.slug}" style="color:var(--link)">${esc(top.name)}</a> (${top.ratingPoints})`:''}${g.url?` · <a href="${esc(g.url)}" target="_blank" rel="noopener" style="color:var(--link)">Official member list ↗</a>`:''}</div></div>
+      <div class="ph-rank"><div class="big">${pro.length}</div><div class="lbl">Pro</div></div>
+      <div class="ph-rank"><div class="big">${am.length}</div><div class="lbl">Not pro yet</div></div>
+    </div>
+    ${g.sections.length>1?`<div class="tabs">${[["","Everyone",every.length],...g.sections.map((s,i)=>[String(i),s.name,every.filter(p=>p._si.includes(String(i))).length])].map(([k,l,n])=>`<button data-gsec="${esc(k)}" class="${k===sec?'active':''}">${esc(l)} <span style="opacity:.7">${n}</span></button>`).join("")}</div>`:''}
+    <div class="statgrid">
+      ${stat(avgPoints(ms)??'—',"Average Rating Points",true,`The average BPL player has ${avgPoints(DATA.players.pro||[])}`)}
+      ${stat(ms.filter(p=>{ const r=proRankOf(p); return r&&r.rank<=50; }).length,"In the league's top 50")}
+      ${stat(wins.size,"Events won",false,"Different events with at least one of them on the winning team")}
+      ${stat(fmtUSDc(money),"Prize money")}
+    </div>
+    ${five?`<h2 class="section-title"><span class="accent-bar"></span>If they made one team</h2>
+      <p class="trk-intro muted">Their highest-rated AWPer, IGL and riflers${ms.some(p=>p.role==="IGL")&&ms.some(p=>p.role==="Awper")?'':' (as far as the roles go)'}. Average ${five.avg} Rating Points: ${five.place===1?`more than any of the ${five.teams} pro teams`:`that would be the ${placeOrd(five.place)} highest among the ${five.teams} pro teams`}.</p>
+      <div class="roster grp-five">${five.five.map(p=>`<a class="pcard-mini" href="#/player/${p.slug}">${miniAvatar(p.name, p.photo)}
+        <div><div class="pm-name">${flag(p.iso)}${esc(p.name)}</div><div class="pm-sub">${esc(p.role||'—')} · ${p.ratingPoints} pts</div></div></a>`).join("")}</div>`:''}
+    ${pro.length?`<h2 class="section-title grp-h"><span class="accent-bar"></span>Pro <span class="muted" style="font-size:11px">${pro.length} on pro teams</span></h2>${groupTeamCards(pro)}`:''}
+    ${am.length?`<h2 class="section-title grp-h"><span class="accent-bar"></span>Not pro yet <span class="muted" style="font-size:11px">${am.length} without a pro team</span></h2>${groupTeamCards(am)}`:''}
+    <h2 class="section-title grp-h"><span class="accent-bar"></span>Everyone</h2><div id="grptable"></div>`;
+  const draw = ()=>{ const box=$("#grptable"); box.innerHTML = tableHtml(sortData([...ms], cols, groupSort), cols, groupSort);
+    wireSort(box, ms, cols, groupSort, s=>{ groupSort=s; draw(); }); };
+  draw();
+  app.querySelectorAll("[data-gsec]").forEach(b=>b.onclick=()=>drawGroup(g, b.dataset.gsec));
+  app.querySelectorAll("[data-gall]").forEach(b=>b.onclick=()=>{ const box=b.parentElement; box.previousElementSibling.querySelectorAll("[hidden]").forEach(x=>x.hidden=false); box.remove(); });
 }
 
 // ================= team-colour pages + motion (17 Dec 2026) =================
