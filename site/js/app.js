@@ -1044,8 +1044,22 @@ function genTip(p){
 }
 function genBadge(p){
   if(p.generation==null) return '';
-  return `<span class="gen-badge${p.generation===0?' founder':''}" title="${esc(genTip(p))}">${p.generation===0?'★ ':''}${genLabel(p.generation)}</span>`;
+  return `<a class="gen-badge${p.generation===0?' founder':''}" href="#/groups/${genSlug(p.generation)}" title="${esc(`${genTip(p)} · see everyone in this generation`)}">${p.generation===0?'★ ':''}${genLabel(p.generation)}</a>`;
 }
+// Each generation is a group too (Groups page), worked out from the players, so a new year's generation shows up by
+// itself with its first player.
+const genSlug = g => g===0 ? "founders" : `${placeOrd(g)}-generation`;
+const GEN_COLORS = ["#e0a526","#d9673a","#c94f6d","#8a5fd0","#3f7fd6","#2c9fb0","#3c9e5f","#b0506f","#a0782f","#5a6fc0"];
+let _genGroups = null;
+function genGroups(){
+  if(_genGroups) return _genGroups;
+  const by = new Map();
+  allPlayers().forEach(p=>{ if(p.generation!=null){ if(!by.has(p.generation)) by.set(p.generation, []); by.get(p.generation).push(p); } });
+  return _genGroups = [...by].sort((a,b)=>a[0]-b[0]).map(([gen,ps])=>({gen, slug:genSlug(gen), name:gen===0?"Founders":genLabel(gen),
+    color:GEN_COLORS[gen%GEN_COLORS.length], sections:[{name:"", short:"", members:ps.map(p=>p.slug)}],
+    about:gen===0 ? `Here since ${ps[0].joined}, the BPL's first year.` : `Joined the BPL in ${ps[0].joined}.`}));
+}
+const allGroups = () => [...(DATA.groups||[]), ...genGroups()];
 // #/human/<slug>: a human player's Solo Queue profile (they have no tournament career).
 function renderHuman(slug){
   const p = (DATA.soloHumans||[]).find(h=>h.slug===slug);
@@ -1253,7 +1267,7 @@ function renderPlayer(slug){
         <div class="ib-row"><span class="k">Role</span><span class="v">${esc(p.role||'—')}</span></div>
         ${p.subRole?`<div class="ib-row" title="Their job on the team; the BPL bots play it in game"><span class="k">Sub-role</span><span class="v">${esc(subRoleName(p))}</span></div>`:''}
         <div class="ib-row"><span class="k">Pool</span><span class="v">${poolName}</span></div>
-        ${p.joined?`<div class="ib-row" title="${esc(genTip(p))}"><span class="k">Joined BPL</span><span class="v">${p.joined} · ${genLabel(p.generation)}</span></div>`:''}
+        ${p.joined?`<div class="ib-row" title="${esc(genTip(p))}"><span class="k">Joined BPL</span><span class="v">${p.joined} · <a href="#/groups/${genSlug(p.generation)}" style="color:var(--link)">${genLabel(p.generation)}</a></span></div>`:''}
         ${p.debutEvent?`<div class="ib-row"><span class="k">Debut event</span><span class="v" style="font-size:12px"><a href="#/tournament/${esc(p.debutEvent.slug)}" style="color:var(--link)">${esc(p.debutEvent.name)}</a></span></div>`
           :p.joinedNoEvent?`<div class="ib-row"><span class="k">Debut event</span><span class="v muted" style="font-size:12px">None yet</span></div>`:''}
         <div class="ib-row"><span class="k">Rating Points</span><span class="v">${p.ratingPoints!=null?p.ratingPoints:'—'}</span></div>
@@ -3713,7 +3727,7 @@ function renderSfMaps(match){
 
 // ---------- Admin (local editing) ----------
 let adminEditing = null, _adminTeams = [], _adminOn = false;
-async function reloadData(){ try{ DATA = await loadData(5); _allMatches=null; _rivals=null; _allMapScores=null; _plogs=null; _rtl=null; _duos=null; _upsAll=null; _vetoTend=null; _skinWealth=null; _proSlugs=null; _soloLeague=null; livePushDirty(); }catch(e){} }
+async function reloadData(){ try{ DATA = await loadData(5); _allMatches=null; _rivals=null; _allMapScores=null; _plogs=null; _rtl=null; _duos=null; _upsAll=null; _vetoTend=null; _skinWealth=null; _proSlugs=null; _soloLeague=null; _genGroups=null; livePushDirty(); }catch(e){} }
 function apiPost(p, body){ return fetch(p,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(body)}).then(r=>r.json())
   .then(res=>{ if(res && res.ok && body && body.slug && LIVE_PATHS.test(p)) LivePush.dirty.add(body.slug); return res; })   // sent live after the reload
   .catch(e=>({ok:false,error:String(e)})); }
@@ -5819,7 +5833,7 @@ function setupSearch(){
   const index = [
     ...DATA.teams.map(t=>({name:t.name, type:"Team", href:`#/team/${t.slug}`, logo:t.logo})),
     ...allPlayers().map(p=>({name:p.name, type:p.pool==="pro"?"Pro":p.pool==="amateur"?"Amateur":"Solo", href:`#/player/${p.slug}`, sub:p.team})),
-    ...(DATA.groups||[]).map(g=>({name:g.name, type:"Group", href:`#/groups/${g.slug}`, logo:g.logo, sub:`${new Set(g.sections.flatMap(x=>x.members)).size} players`})),
+    ...allGroups().map(g=>({name:g.name, type:"Group", href:`#/groups/${g.slug}`, logo:g.logo, sub:`${new Set(g.sections.flatMap(x=>x.members)).size} players`})),
     ...(DATA.tournaments||[]).map(t=>({name:t.name, type:"Event", href:`#/tournament/${t.slug}`, sub:t.year})),
     // humans and league admins (Solo Queue only): found by name, by their in-game name, or by typing "admin" / "human"
     ...(DATA.soloHumans||[]).map(h=>({name:h.name, type:h.kind==="admin"?"Admin":"Human", href:`#/human/${h.slug}`, iso:h.iso,
@@ -7270,17 +7284,17 @@ function groupTeamCards(ms){
         <span class="grp-nm"><b>${flag(p.iso)}${esc(p.name)}</b><span class="muted">${esc(roleText(p)||'—')}</span></span>${pointsBadge(p.ratingPoints)}</a>`).join("")}</div>`; }).join("")}</div>${more?`<div class="grp-more"><button class="loadmore" data-gall>Show all ${n} teams</button></div>`:''}`;
 }
 function renderGroups(slug){
-  const list = DATA.groups||[];
-  const g = slug ? list.find(x=>x.slug===slug) : list.length===1 ? list[0] : null;   // a lone group opens straight away
+  const g = slug ? allGroups().find(x=>x.slug===slug) : null;
   if(slug && !g){ app.innerHTML = notFound("Group"); return; }
-  if(!list.length){ app.innerHTML = `<div class="notice" style="margin-top:40px"><h2>No groups yet</h2></div>`; return; }
   if(!g){
-    app.innerHTML = `<h2 class="section-title"><span class="accent-bar"></span>Groups</h2>
-      <p class="trk-intro muted">Players who belong together outside the BPL, whatever team they play for here.</p>
-      <div class="grp-list">${list.map(x=>{ const ms=groupMembers(x), pro=ms.filter(p=>p._pro).length;
+    const cards = list=>`<div class="grp-list">${list.map(x=>{ const ms=groupMembers(x), pro=ms.filter(p=>p._pro).length;
         return `<a class="grp-card" href="#/groups/${esc(x.slug)}" style="${heroVars(x.color)}"><span class="grp-top">${groupLogo(x)}<b>${esc(x.name)}</b></span>
           <span class="muted">${ms.length} players · ${pro} pro · average ${avgPoints(ms)??'—'}</span>
           <span class="grp-faces">${ms.slice(0,10).map(p=>miniAvatar(p.name, p.photo)).join("")}</span></a>`; }).join("")}</div>`;
+    app.innerHTML = `${(DATA.groups||[]).length?`<h2 class="section-title"><span class="accent-bar"></span>Groups</h2>
+      <p class="trk-intro muted">Players who belong together outside the BPL, whatever team they play for here.</p>${cards(DATA.groups)}`:''}
+      <h2 class="section-title grp-h"><span class="accent-bar"></span>Generations</h2>
+      <p class="trk-intro muted">Everyone by the year they joined, counted from their first BPL tournament. A new generation starts every year.</p>${cards(genGroups())}`;
     return;
   }
   drawGroup(g, "");
@@ -7308,7 +7322,8 @@ function drawGroup(g, sec){
     ["Titles", p=>p._titles||'—', "mono", p=>p._titles],
     ["Earnings", p=>p.earnings?fmtUSDc(p.earnings):'—', "mono", p=>p.earnings||0],
   ];
-  app.innerHTML = `<div class="crumb"><a href="#/players">Players</a><span class="sep">/</span>${(DATA.groups||[]).length>1?'<a href="#/groups">Groups</a>':'Groups'}<span class="sep">/</span>${esc(g.name)}</div>
+  app.innerHTML = `<div class="crumb"><a href="#/players">Players</a><span class="sep">/</span><a href="#/groups">Groups</a><span class="sep">/</span>${esc(g.name)}</div>
+    ${g.gen!=null?pageTabs(genGroups().map(x=>[x.slug, x.gen===0?x.name:placeOrd(x.gen), "#/groups/"+x.slug]), g.slug):''}
     <div class="profile-head hero grp-hero" style="${heroVars(g.color)}">
       ${groupLogo(g)}
       <div class="ph-main"><h1>${esc(g.name)}</h1>

@@ -1991,7 +1991,8 @@ a.ev-champ:hover{transform:translateY(-2px);background:rgba(6,10,20,.5)}
 .grp-badge{color:#fff;background:var(--th);border-color:var(--tc)}
 .ph-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-top:10px}
 .ph-chips .gen-badge{margin-left:0}
-.grp-badge:hover{filter:brightness(1.18)}
+a.gen-badge{cursor:pointer}
+a.gen-badge:hover{filter:brightness(1.18)}
 .grp-hero .ph-sub{max-width:640px}
 @media (max-width:760px){.grp-hero{flex-wrap:wrap}.grp-hero .ph-main{flex:1 1 100%}.grp-hero .ph-rank{flex:1}}
 .grp-five{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
