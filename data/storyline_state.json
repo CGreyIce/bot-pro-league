@@ -138,6 +138,7 @@
   "diamondones",
   "eiromancers",
   "beehyve",
+  "hanabusa-estate",
   "apex-space-station",
   "ukiyo",
   "team-neverseen",
@@ -1113,19 +1114,19 @@
    "mvp": 433
   },
   "rethnap": {
-   "maps": 131,
-   "kills": 2398,
-   "mvp": 350
+   "maps": 130,
+   "kills": 2377,
+   "mvp": 345
   },
   "luciddoob": {
-   "maps": 144,
-   "kills": 2399,
-   "mvp": 303
+   "maps": 143,
+   "kills": 2378,
+   "mvp": 301
   },
   "nikorasu": {
-   "maps": 134,
-   "kills": 2409,
-   "mvp": 323
+   "maps": 133,
+   "kills": 2405,
+   "mvp": 322
   },
   "redandb1ue": {
    "maps": 146,
@@ -1188,29 +1189,29 @@
    "mvp": 323
   },
   "tapiyokaaa": {
-   "maps": 101,
-   "kills": 1570,
-   "mvp": 232
+   "maps": 100,
+   "kills": 1555,
+   "mvp": 230
   },
   "tokieshepherdvt": {
-   "maps": 99,
-   "kills": 1648,
-   "mvp": 265
+   "maps": 98,
+   "kills": 1622,
+   "mvp": 262
   },
   "cursiffe": {
-   "maps": 98,
-   "kills": 1487,
-   "mvp": 205
+   "maps": 97,
+   "kills": 1479,
+   "mvp": 204
   },
   "88exp": {
-   "maps": 91,
-   "kills": 1201,
-   "mvp": 167
+   "maps": 90,
+   "kills": 1180,
+   "mvp": 164
   },
   "strigidaevt": {
-   "maps": 102,
-   "kills": 1454,
-   "mvp": 181
+   "maps": 101,
+   "kills": 1443,
+   "mvp": 180
   },
   "afayctionate": {
    "maps": 118,
@@ -1577,6 +1578,31 @@
    "kills": 559,
    "mvp": 81
   },
+  "hanabusa-lisa": {
+   "maps": 76,
+   "kills": 1217,
+   "mvp": 186
+  },
+  "trpaki": {
+   "maps": 117,
+   "kills": 2077,
+   "mvp": 325
+  },
+  "asumi-sena": {
+   "maps": 66,
+   "kills": 944,
+   "mvp": 152
+  },
+  "miki-nakai": {
+   "maps": 65,
+   "kills": 1046,
+   "mvp": 139
+  },
+  "greatmoonaroma": {
+   "maps": 59,
+   "kills": 928,
+   "mvp": 129
+  },
   "choya-hanabi": {
    "maps": 69,
    "kills": 1030,
@@ -1593,9 +1619,9 @@
    "mvp": 211
   },
   "sadgeboi": {
-   "maps": 97,
-   "kills": 1686,
-   "mvp": 231
+   "maps": 96,
+   "kills": 1674,
+   "mvp": 229
   },
   "xmeijixx": {
    "maps": 152,
@@ -1606,11 +1632,6 @@
    "maps": 86,
    "kills": 1156,
    "mvp": 146
-  },
-  "asumi-sena": {
-   "maps": 66,
-   "kills": 944,
-   "mvp": 152
   },
   "tosaki-mimi": {
    "maps": 69,
@@ -1716,11 +1737,6 @@
    "maps": 60,
    "kills": 938,
    "mvp": 131
-  },
-  "trpaki": {
-   "maps": 117,
-   "kills": 2077,
-   "mvp": 325
   },
   "wushii": {
    "maps": 74,
@@ -1907,20 +1923,15 @@
    "kills": 697,
    "mvp": 77
   },
-  "hanabusa-lisa": {
-   "maps": 76,
-   "kills": 1217,
-   "mvp": 186
-  },
   "jira-jisaki": {
    "maps": 55,
    "kills": 679,
    "mvp": 102
   },
   "l2strike": {
-   "maps": 57,
-   "kills": 822,
-   "mvp": 130
+   "maps": 56,
+   "kills": 800,
+   "mvp": 127
   },
   "swoopsy": {
    "maps": 104,
@@ -2126,11 +2137,6 @@
    "maps": 33,
    "kills": 443,
    "mvp": 51
-  },
-  "miki-nakai": {
-   "maps": 65,
-   "kills": 1046,
-   "mvp": 139
   },
   "yxie": {
    "maps": 51,
@@ -2351,11 +2357,6 @@
    "maps": 22,
    "kills": 405,
    "mvp": 52
-  },
-  "greatmoonaroma": {
-   "maps": 59,
-   "kills": 928,
-   "mvp": 129
   },
   "raivyrain": {
    "maps": 46,
@@ -2690,6 +2691,7 @@
   "promotion:eiromancers",
   "promotion:ember-wolves",
   "promotion:g-i-jokes",
+  "promotion:hanabusa-estate",
   "promotion:nightfang-covenant",
   "promotion:northwind",
   "promotion:nullpoint",

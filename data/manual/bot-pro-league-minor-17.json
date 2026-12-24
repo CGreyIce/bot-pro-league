@@ -38,7 +38,7 @@
   "Oscillate": 31
  },
  "predictionsLocked": true,
- "completed": false,
+ "completed": true,
  "stages": [
   {
    "id": 1,
