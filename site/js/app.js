@@ -1226,6 +1226,7 @@ function renderPlayer(slug){
           return `<h2 class="section-title" style="margin-top:18px"><span class="accent-bar"></span>Maps</h2>
             <div class="pmap-cards">${cards}</div>`; })()}
         ${playerDuosHtml(p)}
+        ${playerNemesisHtml(p)}
         ${(()=>{
           const med = playerMedals(p);
           if(!med.all.length) return '';      // (event MVPs sit with the other awards, in the Awards box)
@@ -1248,6 +1249,7 @@ function renderPlayer(slug){
         <div id="p-solo-games" data-slug="${esc(p.slug)}">${soloGamesTable(null)}</div>
       </div>
     </div>`;
+  wirePlayerDuos(p); wirePlayerNemesis(p);
   // filled in from site/solo_games.json, which the page fetches once (it isn't in data.json)
   loadSoloGames().then(list=>{
     const box = document.getElementById("p-solo-games");
@@ -5702,7 +5704,7 @@ function setupSearch(){
   const index = [
     ...DATA.teams.map(t=>({name:t.name, type:"Team", href:`#/team/${t.slug}`, logo:t.logo})),
     ...allPlayers().map(p=>({name:p.name, type:p.pool==="pro"?"Pro":p.pool==="amateur"?"Amateur":"Solo", href:`#/player/${p.slug}`, sub:p.team})),
-    ...(DATA.groups||[]).map(g=>({name:g.name, type:"Group", href:`#/groups/${g.slug}`, sub:`${new Set(g.sections.flatMap(x=>x.members)).size} players`})),
+    ...(DATA.groups||[]).map(g=>({name:g.name, type:"Group", href:`#/groups/${g.slug}`, logo:g.logo, sub:`${new Set(g.sections.flatMap(x=>x.members)).size} players`})),
     ...(DATA.tournaments||[]).map(t=>({name:t.name, type:"Event", href:`#/tournament/${t.slug}`, sub:t.year})),
     // humans and league admins (Solo Queue only): found by name, by their in-game name, or by typing "admin" / "human"
     ...(DATA.soloHumans||[]).map(h=>({name:h.name, type:h.kind==="admin"?"Admin":"Human", href:`#/human/${h.slug}`, iso:h.iso,
@@ -6906,14 +6908,75 @@ function duosHtml(){
         <td class="mono trk-hide" style="color:${rtgColor(d.rtg)}">${d.rtg.toFixed(2)}</td></tr>`; }).join("")
       || '<tr><td colspan="8" class="muted">No duos with that many maps.</td></tr>'}</tbody></table></div>`;
 }
-function playerDuosHtml(p){        // the player page: who they've played the most maps with
-  const mine = duoStats().list.filter(d=>(d.a===p.slug || d.b===p.slug) && d.maps>=3).sort((x,y)=>y.maps-x.maps).slice(0,6);
-  if(!mine.length) return '';
+// the player page: the teammates they've played the most maps with, in pro matches and in Solo Queue
+let _duoTab = null;                  // the tab last picked, kept from one player to the next
+const DUO_TABS = [["pro","Pro matches"],["solo","Solo Queue"]];
+function proDuosOf(p){
+  return duoStats().list.filter(d=>(d.a===p.slug || d.b===p.slug) && d.maps>=3).sort((x,y)=>y.maps-x.maps || y.wr-x.wr).slice(0,6)
+    .map(d=>({who:playerBySlug(d.a===p.slug ? d.b : d.a), maps:d.maps, w:d.w})).filter(r=>r.who);
+}
+function soloDuosOf(p, games){       // Solo Queue teams are random, so these are simply who the draw put them with
+  const me = new Set([p.name, ...(p.aka||[])].map(normKey)), by = {};
+  games.forEach(g=>{ const x = (g.players||[]).find(q=>me.has(normKey(q.name))); if(!x) return;
+    g.players.forEach(q=>{ if(q===x || q.team!==x.team) return; const k = normKey(q.name), d = by[k] = by[k] || {name:q.name, maps:0, w:0}; d.maps++; if(x.won) d.w++; }); });
+  return Object.values(by).filter(d=>d.maps>=2).sort((x,y)=>y.maps-x.maps || y.w-x.w || x.name.localeCompare(y.name)).slice(0,6)
+    .map(d=>{ const s = scrimPerson(d.name); return {...d, who:s.slug ? playerBySlug(s.slug) : s.hslug ? {...s, slug:s.hslug, name:d.name} : null}; }).filter(r=>r.who);
+}
+function duoRowsHtml(rows, none){
+  return `<div class="tablewrap"><table class="data trk-table"><thead><tr><th class="no-sort">With</th><th class="no-sort">Maps</th><th class="no-sort">W-L</th><th class="no-sort">Win %</th></tr></thead><tbody>
+    ${rows.map(d=>`<tr><td class="name-cell">${playerCellMini(d.who)}</td><td class="mono">${d.maps}</td><td class="mono">${d.w}-${d.maps-d.w}</td><td class="mono">${Math.round(d.w/d.maps*100)}%</td></tr>`).join("")
+      || `<tr><td colspan="4" class="muted">${none}</td></tr>`}</tbody></table></div>`;
+}
+function playerDuosHtml(p){
   return `<h2 class="section-title" style="margin-top:18px"><span class="accent-bar"></span>Duos <span class="muted" style="font-size:11px">most maps together · <a href="#/trackers/duos" style="color:var(--link)">best duos</a></span></h2>
-    <div class="tablewrap"><table class="data trk-table"><thead><tr><th class="no-sort">With</th><th class="no-sort">Maps</th><th class="no-sort">W-L</th><th class="no-sort">Win %</th></tr></thead><tbody>
-    ${mine.map(d=>{ const o = playerBySlug(d.a===p.slug ? d.b : d.a); if(!o) return '';
-      return `<tr><td class="name-cell">${playerCellMini(o)}</td><td class="mono">${d.maps}</td><td class="mono">${d.w}-${d.maps-d.w}</td><td class="mono">${Math.round(d.wr*100)}%</td></tr>`; }).join("")}
-    </tbody></table></div>`;
+    <div id="p-duos" data-slug="${esc(p.slug)}"></div>`;
+}
+function wirePlayerDuos(p){
+  const box = document.getElementById("p-duos"); if(!box) return;
+  const pro = proDuosOf(p); let solo = null, tab = _duoTab || (pro.length ? "pro" : "solo");
+  const draw = ()=>{
+    box.innerHTML = `<div class="tabs p-tabs">${DUO_TABS.map(([k,l])=>`<button data-pduo="${k}" aria-pressed="${k===tab}" class="${k===tab?'active':''}">${l}</button>`).join("")}</div>`
+      + (tab==="pro" ? duoRowsHtml(pro, "Nobody they've played 3 or more pro maps with yet.")
+        : duoRowsHtml(solo||[], solo ? "Nobody they've been on the same Solo Queue team with twice yet." : "Loading…"));
+    box.querySelectorAll("[data-pduo]").forEach(b=>b.onclick=()=>{ tab = _duoTab = b.dataset.pduo; draw(); box.querySelector(`[data-pduo="${tab}"]`).focus(); });
+  };
+  draw();
+  loadSoloGames().then(games=>{ if(!box.isConnected) return; solo = soloDuosOf(p, games); if(tab==="solo") draw(); });
+}
+// ----- Nemesis: who kills them most and who they kill most, from every kill recorded in tournament matches
+// (site/heatmaps/duels.json, build/heatmaps.py). Solo Queue only records who got the kill, so it isn't here.
+let _duelsP = null;
+function loadDuels(){
+  return _duelsP = _duelsP || fetch("heatmaps/duels.json?x="+encodeURIComponent(DATA.builtAt||"")).then(r=>r.ok?r.json():null).catch(()=>null);
+}
+function playerNemesisHtml(p){
+  return `<h2 class="section-title" style="margin-top:18px"><span class="accent-bar"></span>Nemesis <span class="muted" style="font-size:11px" id="p-nem-note"></span></h2>
+    <div id="p-nem" data-slug="${esc(p.slug)}"><p class="muted">Loading…</p></div>`;
+}
+function nemesisBody(p, D){
+  const me = D ? D.players.indexOf(p.slug) : -1;
+  const opp = me<0 ? [] : D.duels.filter(d=>d[0]===me || d[1]===me).map(([a,b,x,y])=>{
+    const slug = D.players[a===me ? b : a], h = (DATA.soloHumans||[]).find(z=>z.slug===slug);
+    return {who:playerBySlug(slug) || (h && {...h, human:true}), k:a===me?x:y, d:a===me?y:x}; }).filter(r=>r.who);
+  const by = (a,b)=>opp.filter(r=>r[a]>=2).sort((x,y)=>y[a]-x[a] || x[b]-y[b]).slice(0,5);
+  const worst = by("d","k"), best = by("k","d");
+  if(!worst.length && !best.length) return {maps:0, html:'<p class="muted">No pro matches with recorded kills yet.</p>'};
+  const table = (title, rows)=>`<div class="nem-col"><h3>${title}</h3><div class="tablewrap"><table class="data trk-table"><thead><tr><th class="no-sort">Player</th>
+      <th class="no-sort" title="Times ${esc(p.name)} killed them">Kills</th><th class="no-sort" title="Times they killed ${esc(p.name)}">Deaths</th><th class="no-sort">+/-</th></tr></thead><tbody>
+    ${rows.map(r=>`<tr><td class="name-cell">${playerCellMini(r.who)}</td><td class="mono">${r.k}</td><td class="mono">${r.d}</td><td class="mono"><span class="trk-d ${deltaCls(r.k-r.d)}">${sgn(r.k-r.d)}</span></td></tr>`).join("")
+      || '<tr><td colspan="4" class="muted">Nobody yet.</td></tr>'}</tbody></table></div></div>`;
+  const n = worst[0], level = n ? opp.filter(r=>r.d===n.d && r!==n).length : 0;   // others with just as many kills on them
+  const times = x=>x===1 ? "once" : x===2 ? "twice" : `${x} times`;
+  return {maps:D.maps[me], html:`${n && n.d>=5 ? `<div class="nem-top">${miniAvatar(n.who.name, n.who.photo)}<div><b>${playerLink(n.who)}</b> has killed ${esc(p.name)} ${times(n.d)}, ${level ? `level with ${level===1 ? 'one other player' : `${level} other players`} for the most` : 'more than anyone else'}.
+      <span class="muted">${n.k ? `${esc(p.name)} has killed them ${times(n.k)}.` : `${esc(p.name)} has never killed them.`}</span></div></div>` : ''}
+    <div class="nem-two">${table("Killed by most", worst)}${table("Kills most", best)}</div>`};
+}
+function wirePlayerNemesis(p){
+  const box = document.getElementById("p-nem"); if(!box) return;
+  loadDuels().then(D=>{ if(!box.isConnected) return;
+    const {maps, html} = nemesisBody(p, D); box.innerHTML = html;
+    if(maps) document.getElementById("p-nem-note").textContent = `${maps} pro map${maps===1?'':'s'}${D.since?` since ${fmtDate(D.since)}`:''}, when kills were first recorded`;
+  });
 }
 
 // =============== Map meta over time (the Maps page) ===============
@@ -7057,6 +7120,7 @@ const groupsOf = p => { const gs=(DATA.groups||[]).filter(g=>g.sections.some(s=>
 function groupBadges(p){
   return groupsOf(p).map(g=>`<a class="gen-badge grp-badge" href="#/groups/${esc(g.slug)}" style="${heroVars(g.color)}" title="${esc(`${g.name}: see everyone in this group`)}">${esc(g.tag||g.name)}</a>`).join("");
 }
+const groupLogo = g => g.logo ? `<img class="grp-logo" src="${esc(g.logo)}" alt="">` : '';
 // "pro" means on a pro team right now; amateur and provisional teams are not
 function groupMembers(g){
   const bySlug = new Map(allPlayers().map(p=>[p.slug,p]));
@@ -7099,7 +7163,7 @@ function renderGroups(slug){
     app.innerHTML = `<h2 class="section-title"><span class="accent-bar"></span>Groups</h2>
       <p class="trk-intro muted">Players who belong together outside the BPL, whatever team they play for here.</p>
       <div class="grp-list">${list.map(x=>{ const ms=groupMembers(x), pro=ms.filter(p=>p._pro).length;
-        return `<a class="grp-card" href="#/groups/${esc(x.slug)}" style="${heroVars(x.color)}"><b>${esc(x.name)}</b>
+        return `<a class="grp-card" href="#/groups/${esc(x.slug)}" style="${heroVars(x.color)}"><span class="grp-top">${groupLogo(x)}<b>${esc(x.name)}</b></span>
           <span class="muted">${ms.length} players · ${pro} pro · average ${avgPoints(ms)??'—'}</span>
           <span class="grp-faces">${ms.slice(0,10).map(p=>miniAvatar(p.name, p.photo)).join("")}</span></a>`; }).join("")}</div>`;
     return;
@@ -7131,6 +7195,7 @@ function drawGroup(g, sec){
   ];
   app.innerHTML = `<div class="crumb"><a href="#/players">Players</a><span class="sep">/</span>${(DATA.groups||[]).length>1?'<a href="#/groups">Groups</a>':'Groups'}<span class="sep">/</span>${esc(g.name)}</div>
     <div class="profile-head hero grp-hero" style="${heroVars(g.color)}">
+      ${groupLogo(g)}
       <div class="ph-main"><h1>${esc(g.name)}</h1>
         <div class="ph-sub">${esc(g.about||'')}</div>
         <div class="ph-sub">${ms.length} in the BPL${top?` · best: <a href="#/player/${top.slug}" style="color:var(--link)">${esc(top.name)}</a> (${top.ratingPoints})`:''}${g.url?` · <a href="${esc(g.url)}" target="_blank" rel="noopener" style="color:var(--link)">Official member list ↗</a>`:''}</div></div>
@@ -7226,7 +7291,7 @@ function heroJumps(){
   app.querySelectorAll("h2.section-title").forEach(h=>{
     const txt = [...h.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(" ").replace(/\s+/g," ").trim();
     const lbl = JUMP_SHORT[txt] || txt;
-    if(!lbl || seen.has(lbl) || items.length>=7 || h.closest(".profile-head")) return;
+    if(!lbl || seen.has(lbl) || items.length>=(box.closest(".ph-player")?10:7) || h.closest(".profile-head")) return;
     seen.add(lbl); items.push([lbl, h]);
   });
   if(items.length < 3){ box.remove(); return; }

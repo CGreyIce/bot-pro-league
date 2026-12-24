@@ -2014,3 +2014,16 @@ a.ev-champ:hover{transform:translateY(-2px);background:rgba(6,10,20,.5)}
 .grp-card b{font-family:var(--font-display);font-size:20px}
 .grp-card .muted{font-size:12.5px}
 .grp-faces{display:flex;flex-wrap:wrap;gap:6px;height:34px;overflow:hidden;margin-top:8px}
+.grp-top{display:flex;align-items:center;gap:12px;min-width:0}
+.grp-logo{flex:none;width:44px;height:44px;object-fit:contain;border-radius:9px}
+.grp-hero .grp-logo{position:relative;z-index:1;width:96px;height:96px;border-radius:16px}
+@media (max-width:760px){.grp-hero .grp-logo{width:60px;height:60px;border-radius:11px}.grp-hero:has(.grp-logo) .ph-main{flex:1 1 calc(100% - 96px)}}
+
+/* player page: Duos tabs and Nemesis */
+.p-tabs{margin-bottom:10px}
+.p-tabs button{padding:5px 12px;font-size:13px}
+.nem-top{display:flex;align-items:center;gap:12px;margin-bottom:12px;padding:12px 14px;background:linear-gradient(180deg,var(--panel-top),var(--panel));border:1px solid var(--border);border-left:3px solid var(--accent2);border-radius:11px;line-height:1.5}
+.nem-top .avatar{flex:none;width:52px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;object-fit:cover;background:var(--panel2);font-family:var(--font-display);font-weight:700}
+.nem-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
+.nem-col{min-width:0}
+.nem-col h3{margin:0 0 8px;font-family:var(--font-display);font-size:14px;font-weight:600;color:var(--muted)}

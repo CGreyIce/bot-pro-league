@@ -51,7 +51,7 @@ def run(players, data_dir):
             if s.get("group"):
                 sec["group"] = s["group"]
             sections.append(sec)
-        row = {k: g[k] for k in ("slug", "name", "tag", "color", "about", "url", "asOf", "sectionLabel") if g.get(k)}
+        row = {k: g[k] for k in ("slug", "name", "tag", "color", "logo", "about", "url", "asOf", "sectionLabel") if g.get(k)}
         row["sections"] = sections
         if missing:
             row["missing"] = missing

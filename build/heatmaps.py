@@ -32,6 +32,58 @@ def current_names(root):
     return (lambda n: pl.get(key(n), n) if n else n), (lambda t: tm.get(key(t), t) if t else t)
 
 
+DUELS = "duels.json"      # sits with the heatmaps, so publishing already treats it as a file the build writes
+
+
+def player_duels(root, data):
+    """site/heatmaps/duels.json (25 Dec 2026), for the Nemesis part of the player pages: who killed whom in the BPL's
+    tournament matches. Solo queue and scrim kill feeds only name the killer, so they can't be in it.
+      {"since": first event's date, "players": [slug], "maps": [recorded maps each played], "duels": [[i, j, i killed j, j killed i]]}
+    Someone who isn't on the site today is left out."""
+    key = lambda s: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", s or "").lower())
+    by = {}
+    people = [p for pool in ("pro", "amateur", "solo") for p in (data.get("players") or {}).get(pool, [])]
+    for p in people:
+        by.setdefault(key(p["name"]), p["slug"])
+    for p in people:
+        for a in p.get("aka") or []:
+            by.setdefault(key(a), p["slug"])
+    for h in data.get("soloHumans") or []:
+        by.setdefault(key(h["name"]), h["slug"])
+    by.pop("", None)
+    cur = current_names(root)[0]
+    dates = {t.get("name", t["slug"]): t.get("date") or "" for t in data.get("tournaments") or []}
+    slugs, pos, maps, duels, since = [], {}, [], {}, ""
+
+    def at(name):
+        slug = by.get(key(cur(name)))
+        if slug and slug not in pos:
+            pos[slug] = len(slugs)
+            slugs.append(slug)
+            maps.append(0)
+        return pos.get(slug)
+
+    for event, played in _tournament_kills(root, data.get("tournaments")):
+        for mp in played:
+            seen = set()
+            for k in (mp or {}).get("kills") or []:
+                a, b = at(k[2]), at(k[4])
+                seen.update((a, b))
+                if a is None or b is None or a == b:
+                    continue
+                d = duels.setdefault((min(a, b), max(a, b)), [0, 0])
+                d[0 if a < b else 1] += 1
+            for i in seen - {None}:
+                maps[i] += 1
+            if seen and dates.get(event) and (not since or dates[event] < since):
+                since = dates[event]
+    doc = {"since": since, "players": slugs, "maps": maps, "duels": [[i, j, *n] for (i, j), n in sorted(duels.items())]}
+    os.makedirs(os.path.join(root, "site", "heatmaps"), exist_ok=True)
+    with open(os.path.join(root, "site", "heatmaps", DUELS), "w", encoding="utf-8") as f:
+        json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
+    return doc
+
+
 def build(root, tournaments):
     kdir = os.path.join(root, "data", "kills")
     ndir = os.path.join(root, "data", "heatmap_nav")
@@ -96,7 +148,7 @@ def build(root, tournaments):
         written.add(fn)
         listing.append({"map": name, "kills": len(e["kills"]), "file": fn})
     for fn in os.listdir(out):                       # a map whose kills are all gone
-        if fn.endswith(".json") and fn != "index.json" and fn not in written:
+        if fn.endswith(".json") and fn not in ("index.json", DUELS) and fn not in written:
             os.remove(os.path.join(out, fn))
     with open(os.path.join(out, "index.json"), "w", encoding="utf-8") as f:
         json.dump({"maps": listing}, f, separators=(",", ":"))

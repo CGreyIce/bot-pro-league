@@ -2338,6 +2338,8 @@ def main():
         import heatmaps
         hm = heatmaps.build(ROOT, data.get("tournaments"))
         print(f"Heatmaps:            {len(hm)} map(s), {sum(m['kills'] for m in hm)} kills")
+        du = heatmaps.player_duels(ROOT, data)
+        print(f"Player duels:        {len(du['duels'])} pairs of opponents, {len(du['players'])} players")
     except Exception as e:                   # never fails the build
         print("heatmaps skipped:", e)
 
