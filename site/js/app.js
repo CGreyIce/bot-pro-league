@@ -1116,6 +1116,95 @@ function avatarFallback(img){
 // image errors don't bubble, so this listens in the capture phase (an inline onerror can't see this script's scope)
 document.addEventListener('error', e=>{ const t = e.target; if(t && t.tagName==='IMG' && (t.classList.contains('ph-photo') || t.classList.contains('pm-photo'))) avatarFallback(t); }, true);
 
+// The player page's tabs. The open one is in the address (#/player/zuann/career), so Back and a shared link keep it.
+const P_TABS = [["overview","Overview"],["stats","Stats"],["matches","Matches"],["career","Career"]];
+function playerTab(){
+  const k = location.hash.replace(/^#\/?/, "").split("/")[2];
+  return P_TABS.some(t=>t[0]===k) ? k : "overview";
+}
+function wirePlayerTabs(p){
+  app.querySelectorAll("[data-ptab]").forEach(b=>b.onclick=()=>{
+    const k = b.dataset.ptab;
+    app.querySelectorAll("[data-ptab]").forEach(x=>{ x.classList.toggle("active", x===b); x.setAttribute("aria-pressed", x===b); });
+    app.querySelectorAll("[data-ppanel]").forEach(x=>x.hidden = x.dataset.ppanel!==k);
+    history.replaceState(null, "", `#/player/${encodeURIComponent(p.slug)}${k==="overview" ? "" : "/"+k}`);
+  });
+}
+
+// ----- Playstyle: what kind of player they are, each bar measured against everyone in the same role, and the
+// players most like them. From the detailed stats (p.adv; p.soloStats.adv for Solo Queue).
+const STYLE_MIN = 60;                // rounds before there's anything to say
+const clutchesOf = a=>total(a.clutch), multisOf = a=>total(a.multi);
+const oneIn = (n, r)=>n ? `, one every ${Math.max(1, Math.round(r/n))} rounds` : '';
+// key, label, how it's said in a sentence, [got, out of], how many average rounds a small sample is padded with, the detail
+const STYLE = [
+  ["aim","Aim","aim", a=>[a.adr*a.rounds, a.rounds], 150, a=>`${a.adr.toFixed(1)} damage a round`],
+  ["open","Opening duels","opening duels", a=>[a.fk, a.fk+a.fd], 25, a=>`won ${a.fk} of ${a.fk+a.fd}`],
+  ["impact","Multi-kills","multi-kills", a=>[multisOf(a), a.rounds], 150, a=>`2 or more kills in ${Math.round(100*multisOf(a)/a.rounds)}% of rounds`],
+  ["clutch","Clutches","clutches", a=>[clutchesOf(a), a.rounds], 150, a=>`${clutchesOf(a)} won${oneIn(clutchesOf(a), a.rounds)}`],
+  ["trade","Trading","trading", a=>[a.tk, a.rounds], 150, a=>`${a.tk} trade kills${oneIn(a.tk, a.rounds)}`],
+  ["surv","Survival","survival", a=>[a.rounds-a.d, a.rounds], 150, a=>`survives ${Math.round(100*(a.rounds-a.d)/a.rounds)}% of rounds`],
+];
+// these only help find similar players
+const STYLE_MORE = [
+  ["hs", a=>[a.hs/100*a.k, a.k], 80], ["kpr", a=>[a.k, a.rounds], 150],
+  ["tries", a=>[a.fk+a.fd, a.rounds], 150], ["util", a=>[a.udr*a.rounds, a.rounds], 150],
+];
+const styleRole = p => /awp/i.test(p.role||'') ? "AWPers" : /igl/i.test(p.role||'') ? "IGLs" : "riflers";
+const styleAdv = (p, mode) => { const a = mode==="solo" ? (p.pool==="solo" ? p.adv : (p.soloStats||{}).adv) : p.pool==="solo" ? null : p.adv;
+  return a && a.rounds>=STYLE_MIN && a.d!=null ? a : null; };
+let _styles = {};
+function stylePeers(role, mode){     // everyone in the role with their padded rates, percentiles and distances from the average
+  if(_styles.data!==DATA) _styles = {data:DATA};
+  const id = role+mode; if(_styles[id]) return _styles[id];
+  const list = allPlayers().filter(p=>styleRole(p)===role).map(p=>({p, a:styleAdv(p, mode), v:{}, z:{}, pct:{}})).filter(x=>x.a);
+  [...STYLE.map(s=>[s[0],s[3],s[4]]), ...STYLE_MORE].forEach(([k,f,pad])=>{
+    const raw = list.map(x=>f(x.a)), mean = total(raw.map(r=>r[0]))/Math.max(1, total(raw.map(r=>r[1])));
+    list.forEach((x,i)=>{ x.v[k] = (raw[i][0]+pad*mean)/(raw[i][1]+pad); });
+    const vs = list.map(x=>x.v[k]), m = total(vs)/vs.length, sd = Math.sqrt(total(vs.map(v=>(v-m)**2))/vs.length)||1;
+    list.forEach(x=>{ x.z[k] = (x.v[k]-m)/sd; x.pct[k] = list.length>1 ? Math.round(100*vs.filter(v=>v<x.v[k]).length/(list.length-1)) : 50; });
+  });
+  return _styles[id] = list;
+}
+function similarTo(me, list){
+  return list.filter(x=>x.p.slug!==me.p.slug).map(x=>({x, d:Math.sqrt(total(Object.keys(me.z).map(k=>(me.z[k]-x.z[k])**2))/Object.keys(me.z).length)
+      + ((x.p.subRole||'')===(me.p.subRole||'') ? 0 : .25)}))      // the same sub-role counts as a little closer
+    .sort((a,b)=>a.d-b.d).slice(0,3).map(o=>o.x);
+}
+const andList = l => l.length>1 ? l.slice(0,-1).join(", ")+" and "+l[l.length-1] : l[0]||'';
+function alikeIn(me, x){
+  const by = STYLE.map(s=>({n:s[2], a:me.pct[s[0]], b:x.pct[s[0]]})).sort((p,q)=>Math.abs(p.a-p.b)-Math.abs(q.a-q.b));
+  const strong = by.filter(o=>o.a>=65&&o.b>=65).slice(0,2).map(o=>o.n), weak = by.filter(o=>o.a<=35&&o.b<=35).slice(0,2).map(o=>o.n);
+  return strong.length ? `Both strong in ${andList(strong)}` : weak.length ? `Both struggle with ${andList(weak)}` : `Closest in ${andList(by.slice(0,2).map(o=>o.n))}`;
+}
+let _styleMode = null;               // the tab last picked, kept from one player to the next
+function playerStyleHtml(p, mode){
+  const role = styleRole(p), list = stylePeers(role, mode), me = list.find(x=>x.p.slug===p.slug), solo = mode==="solo";
+  const word = solo ? "Solo Queue games" : "pro maps";
+  const head = `<h2 class="section-title" style="margin-top:0"><span class="accent-bar"></span>Playstyle ${me?`<span class="muted" style="font-size:11px">${me.a.maps} ${word} with detailed stats, ${me.a.rounds} rounds</span>`:''}</h2>
+    <div class="tabs p-tabs">${DUO_TABS.map(([k,l])=>`<button data-pstyle="${k}" aria-pressed="${k===mode}" class="${k===mode?'active':''}">${l}</button>`).join("")}</div>`;
+  if(!me) return head+`<p class="muted">Not enough ${word} with detailed stats yet. It shows up after about ${STYLE_MIN} rounds.</p>`;
+  const st = (v,l,acc)=>`<div class="stat${acc?' accent':''}"><div class="sv">${v}</div><div class="sl">${l}</div></div>`;
+  const rank = STYLE.map(s=>({n:s[2], v:me.pct[s[0]]})).sort((a,b)=>b.v-a.v), best = rank.filter(r=>r.v>=60).slice(0,2), low = rank[rank.length-1];
+  const line = [best.length ? `Strongest in ${andList(best.map(r=>r.n))}` : '', low.v<=40 ? `${best.length?'weakest':'Weakest'} in ${low.n}` : ''].filter(Boolean).join(", ");
+  return head+`<div class="statgrid">${st(me.a.adr.toFixed(1),"ADR",true)}${st(me.a.kast.toFixed(1)+'%',"KAST")}${st(me.a.hs.toFixed(0)+'%',"Headshot kills")}${st((me.a.k/me.a.rounds).toFixed(2),"Kills / Round")}</div>
+    <div class="ps-box"><div class="ps-top">${line?`<b>${line}.</b> `:''}<span class="muted">Compared with the ${list.length-1} other ${role}. The line in the middle is an average one.</span></div>
+      ${STYLE.map(([k,l,,,,say])=>`<div class="ps-row"><div class="ps-l">${l}</div><div class="ps-bar" role="img" aria-label="${esc(`${l}: better than ${me.pct[k]}% of the other ${role}`)}"><i style="width:${Math.max(2, me.pct[k])}%"></i></div>
+        <div class="ps-n"><b>${me.pct[k]}%</b></div><div class="ps-d muted">${say(me.a)}</div></div>`).join("")}
+      <div class="ps-note muted">87% means better than 87% of them.${me.a.rounds<200?` Only ${me.a.rounds} rounds so far, so this can still change a lot.`:''}</div></div>
+    <h2 class="section-title" style="margin-top:18px"><span class="accent-bar"></span>Similar players <span class="muted" style="font-size:11px">closest ${role}</span></h2>
+    <div class="ps-like">${similarTo(me, list).map(x=>{ const t = x.p.team ? teamByName(x.p.team) : null;
+      return `<a class="pcard-mini" href="#/player/${x.p.slug}">${miniAvatar(x.p.name, x.p.photo)}<div class="ps-who"><div class="pm-name">${flag(x.p.iso)}${esc(x.p.name)}</div>
+        <div class="pm-sub">${esc([roleText(x.p), t?(t.tag||t.name):x.p.team].filter(Boolean).join(' · '))}</div><div class="ps-why">${alikeIn(me, x)}</div></div></a>`; }).join("")}</div>`;
+}
+function wirePlayerStyle(p){
+  const box = document.getElementById("p-style"); if(!box) return;
+  let mode = _styleMode || (styleAdv(p,"pro") || !styleAdv(p,"solo") ? "pro" : "solo");
+  const draw = ()=>{ box.innerHTML = playerStyleHtml(p, mode);
+    box.querySelectorAll("[data-pstyle]").forEach(b=>b.onclick=()=>{ mode = _styleMode = b.dataset.pstyle; draw(); box.querySelector(`[data-pstyle="${mode}"]`).focus(); }); };
+  draw();
+}
+
 function renderPlayer(slug){
   const p = playerBySlug(slug);
   // a human on a team line-up (roster popups, career teams) links here with their h- profile slug
@@ -1127,6 +1216,7 @@ function renderPlayer(slug){
   const spark = heroSpark(p);
   const stat = (v,l,acc)=>`<div class="stat${acc?' accent':''}"><div class="sv">${v}</div><div class="sl">${l}</div></div>`;
   const poolName = p.pool==="pro"?"Pro Circuit":p.pool==="amateur"?"Amateur":"Solo Queue";
+  const tab = playerTab(), hide = k=>k===tab ? '' : ' hidden';
   app.innerHTML = `
     <div class="crumb"><a href="#/players">Players</a><span class="sep">/</span>${esc(p.name)}</div>
     <div class="profile-head hero ph-player${p.name.length>16?' nm-xl':p.name.length>11?' nm-l':''}" style="${heroVars(t&&t.color, t&&t.colorText)}">
@@ -1140,8 +1230,9 @@ function renderPlayer(slug){
       ${spark?`<div class="ph-spark"><div class="ph-spark-h">Career rating points</div>${spark}</div>`:''}
       ${pr?`<div class="ph-rank"${peakAttr(p.peak)}><div class="big">#${pr.rank}</div><div class="lbl">Pro Rank</div></div>`:''}
       <div class="ph-rank"><div class="big">${p.ratingPoints!=null?p.ratingPoints:'—'}</div><div class="lbl">Rating Points</div></div>
-      <div class="ph-jumps"></div>
     </div>
+    <div class="tabs p-main" id="p-tabs">${P_TABS.map(([k,l])=>`<button data-ptab="${k}" aria-pressed="${k===tab}" class="${k===tab?'active':''}">${l}</button>`).join("")}</div>
+    <div class="p-panel" data-ppanel="overview"${hide('overview')}>
     ${p.bio?`<div class="player-bio">${esc(p.bio)}</div>`:''}
     <div class="profile-grid">
       <div class="profile-side">
@@ -1159,6 +1250,7 @@ function renderPlayer(slug){
         ${pr?`<div class="ib-row"><span class="k">Pro Rank</span><span class="v"${peakAttr(p.peak)}>#${pr.rank} <span class="muted" style="font-size:11px">of ${pr.total}</span></span></div>`:''}
         <div class="ib-row"><span class="k">Level</span><span class="v">${p.level||'—'} / 10</span></div>
         <div class="ib-row"><span class="k">Record</span><span class="v">${p.wins}-${p.losses} (${pct(p.winrate)})</span></div>
+        ${p.maps?`<div class="ib-row"><span class="k">K/D Ratio</span><span class="v">${p.kdr.toFixed(2)}</span></div>`:''}
         <div class="ib-row"><span class="k">Maps</span><span class="v">${p.maps}</span></div>
         ${p.marketValue?`<div class="ib-row" title="${esc(valueTip(p))}"><span class="k">Market value</span><span class="v">${fmtUSD(p.marketValue)}</span></div>`:''}
         ${p.earnings?`<div class="ib-row"><span class="k">Earnings</span><span class="v">${fmtUSD(p.earnings)}</span></div>`:''}
@@ -1172,24 +1264,18 @@ function renderPlayer(slug){
           const ic=AWARD_ICON[a.award]||'⭐';
           const yr=String(a.year).includes('-')?(()=>{const [y,m]=String(a.year).split('-'); return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m-1]+' '+y;})():a.year;
           return `<a class="aw-chip" href="#/awards">${ic} ${esc(a.award)} <span class="muted">${esc(String(yr))}</span></a>`; }).join("")}</div></div>`:''}
-      ${(p.prizeHistory&&p.prizeHistory.length)?`<div class="infobox prize-box"><div class="ib-title">Prize Money <span class="muted" style="font-size:11px;font-weight:400">${fmtUSD(p.earnings)} · ${p.prizeHistory.length} event${p.prizeHistory.length===1?'':'s'}</span></div>
-        <div class="pz-list">${p.prizeHistory.map(h=>`<a class="pz-row" href="#/tournament/${esc(h.slug)}" title="${esc(`${h.event}: ${placeOrd(h.place)} with ${h.team}, ${fmtUSD(h.amount)}`)}"><span class="pz-ev">${esc(h.event)}<span class="muted"> · ${placeOrd(h.place)} with ${esc(h.team)}</span></span><span class="pz-amt">${fmtUSD(h.amount)}</span></a>`).join("")}</div></div>`:''}
-      ${(p.teamHistory&&p.teamHistory.length)?`
-      <div class="infobox teamhist">
-        <div class="ib-title">Career Teams</div>
-        ${p.teamHistory.map(th=>{
-          const tm = th.teamSlug ? teamBySlug(th.teamSlug) : null;
-          const logo = tm&&tm.logo ? `<img src="${esc(tm.logo)}" alt="">` : '';
-          const nm = th.teamSlug
-            ? `<a class="team-inline th-pro" href="#/team/${th.teamSlug}">${logo}<span>${esc(th.team)}</span></a>`
-            : `<span class="th-am">${esc(th.team)}</span>`;
-          const ridx = (th.roster&&th.roster.length) ? rosterIdx({team:th.team, teamSlug:th.teamSlug, players:th.roster}) : null;
-          const dr = ridx!=null ? ` data-roster="${ridx}"` : '';
-          return `<div class="th-row"${dr}>${nm}<span class="th-years">${th.years.join(', ')}</span></div>`;
-        }).join("")}
-      </div>` : ''}
       </div>
       <div>
+        <div id="p-style"></div>
+        ${(()=>{ const log=playerFormLog(p.slug); if(!log.length) return '';
+          const last=log.slice(-10); const w=last.filter(x=>x.won===true).length, l=last.filter(x=>x.won===false).length;
+          const avg=last.reduce((a,x)=>a+x.rtg,0)/last.length;
+          return `<h2 class="section-title" style="margin-top:18px"><span class="accent-bar"></span>Recent Form
+            <span class="muted" style="font-size:11px">last ${last.length} map${last.length===1?'':'s'} · ${w}-${l} · ${avg.toFixed(2)} avg RTG</span></h2>
+            <div class="form-row">${formDots(log)}${formSpark(log)}</div>`; })()}
+      </div>
+    </div></div>
+    <div class="p-panel" data-ppanel="stats"${hide('stats')}>
         ${p.pool==="solo" ? soloSectionHtml(p, stat, {top:true}) : `${p.soloStats?`<h2 class="section-title" style="margin-top:0"><span class="accent-bar"></span>Tournament
           <span class="muted" style="font-size:11px">S-Tier &amp; Major</span></h2>`:''}
         <div class="statgrid">
@@ -1204,14 +1290,6 @@ function renderPlayer(slug){
         </div>
         ${advGridHtml(p.adv, stat)}`}
         ${p.soloStats ? soloSectionHtml(p.soloStats, stat) : ''}
-        ${(()=>{ const log=playerFormLog(p.slug); if(!log.length) return '';
-          const last=log.slice(-10); const w=last.filter(x=>x.won===true).length, l=last.filter(x=>x.won===false).length;
-          const avg=last.reduce((a,x)=>a+x.rtg,0)/last.length;
-          return `<h2 class="section-title" style="margin-top:18px"><span class="accent-bar"></span>Recent Form
-            <span class="muted" style="font-size:11px">last ${last.length} map${last.length===1?'':'s'} · ${w}-${l} · ${avg.toFixed(2)} avg RTG</span></h2>
-            <div class="form-row">${formDots(log)}${formSpark(log)}</div>`; })()}
-        ${historyChartHtml("p-"+p.slug, playerHistorySeries(p), {title:"Rating History", ptsLabel:"Rating points",
-          note:"after every recorded match · hover for details, click a point to open the event"})}
         ${(()=>{ const ms=playerMapStats(playerFormLog(p.slug)); if(!ms) return '';
           const wr=m=>`${Math.round(m.wr*100)}% <span class="pmap-rec">${m.w}-${m.l}</span>`;
           const bg=m=> VETO_IMG[m.map] ? `<div class="pmap-bg" style="background-image:url('assets/maps/${VETO_IMG[m.map]}')"></div>` : '';
@@ -1225,8 +1303,36 @@ function renderPlayer(slug){
           ].join('');
           return `<h2 class="section-title" style="margin-top:18px"><span class="accent-bar"></span>Maps</h2>
             <div class="pmap-cards">${cards}</div>`; })()}
+    </div>
+    <div class="p-panel" data-ppanel="matches"${hide('matches')}>
         ${playerDuosHtml(p)}
         ${playerNemesisHtml(p)}
+        <h2 class="section-title" style="margin-top:22px"><span class="accent-bar"></span>Recent Solo Queue games</h2>
+        <div id="p-solo-games" data-slug="${esc(p.slug)}">${soloGamesTable(null)}</div>
+    </div>
+    <div class="p-panel" data-ppanel="career"${hide('career')}>
+    <div class="${(p.prizeHistory&&p.prizeHistory.length)||(p.teamHistory&&p.teamHistory.length)?'profile-grid':''}">
+      <div class="profile-side">
+      ${(p.teamHistory&&p.teamHistory.length)?`
+      <div class="infobox teamhist">
+        <div class="ib-title">Career Teams</div>
+        ${p.teamHistory.map(th=>{
+          const tm = th.teamSlug ? teamBySlug(th.teamSlug) : null;
+          const logo = tm&&tm.logo ? `<img src="${esc(tm.logo)}" alt="">` : '';
+          const nm = th.teamSlug
+            ? `<a class="team-inline th-pro" href="#/team/${th.teamSlug}">${logo}<span>${esc(th.team)}</span></a>`
+            : `<span class="th-am">${esc(th.team)}</span>`;
+          const ridx = (th.roster&&th.roster.length) ? rosterIdx({team:th.team, teamSlug:th.teamSlug, players:th.roster}) : null;
+          const dr = ridx!=null ? ` data-roster="${ridx}"` : '';
+          return `<div class="th-row"${dr}>${nm}<span class="th-years">${th.years.join(', ')}</span></div>`;
+        }).join("")}
+      </div>` : ''}
+      ${(p.prizeHistory&&p.prizeHistory.length)?`<div class="infobox prize-box"><div class="ib-title">Prize Money <span class="muted" style="font-size:11px;font-weight:400">${fmtUSD(p.earnings)} · ${p.prizeHistory.length} event${p.prizeHistory.length===1?'':'s'}</span></div>
+        <div class="pz-list">${p.prizeHistory.map(h=>`<a class="pz-row" href="#/tournament/${esc(h.slug)}" title="${esc(`${h.event}: ${placeOrd(h.place)} with ${h.team}, ${fmtUSD(h.amount)}`)}"><span class="pz-ev">${esc(h.event)}<span class="muted"> · ${placeOrd(h.place)} with ${esc(h.team)}</span></span><span class="pz-amt">${fmtUSD(h.amount)}</span></a>`).join("")}</div></div>`:''}
+      </div>
+      <div class="p-career">
+        ${historyChartHtml("p-"+p.slug, playerHistorySeries(p), {title:"Rating History", ptsLabel:"Rating points",
+          note:"after every recorded match · hover for details, click a point to open the event"})}
         ${(()=>{
           const med = playerMedals(p);
           if(!med.all.length) return '';      // (event MVPs sit with the other awards, in the Awards box)
@@ -1245,10 +1351,9 @@ function renderPlayer(slug){
             <span class="muted" style="font-size:11px">${tally.join(' · ')}</span></h2>
             <div class="honors">${medHtml}</div>`;
         })()}
-        <h2 class="section-title" style="margin-top:22px"><span class="accent-bar"></span>Recent Solo Queue games</h2>
-        <div id="p-solo-games" data-slug="${esc(p.slug)}">${soloGamesTable(null)}</div>
       </div>
-    </div>`;
+    </div></div>`;
+  wirePlayerTabs(p); wirePlayerStyle(p);
   wirePlayerDuos(p); wirePlayerNemesis(p);
   // filled in from site/solo_games.json, which the page fetches once (it isn't in data.json)
   loadSoloGames().then(list=>{
@@ -7291,7 +7396,7 @@ function heroJumps(){
   app.querySelectorAll("h2.section-title").forEach(h=>{
     const txt = [...h.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(" ").replace(/\s+/g," ").trim();
     const lbl = JUMP_SHORT[txt] || txt;
-    if(!lbl || seen.has(lbl) || items.length>=(box.closest(".ph-player")?10:7) || h.closest(".profile-head")) return;
+    if(!lbl || seen.has(lbl) || items.length>=7 || h.closest(".profile-head")) return;
     seen.add(lbl); items.push([lbl, h]);
   });
   if(items.length < 3){ box.remove(); return; }

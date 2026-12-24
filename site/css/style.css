@@ -2027,3 +2027,23 @@ a.ev-champ:hover{transform:translateY(-2px);background:rgba(6,10,20,.5)}
 .nem-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}
 .nem-col{min-width:0}
 .nem-col h3{margin:0 0 8px;font-family:var(--font-display);font-size:14px;font-weight:600;color:var(--muted)}
+
+/* player page: its tabs, Playstyle and Similar players */
+.p-main{margin:0 0 16px}
+.p-main button{padding:9px 18px;font-size:15px}
+.p-panel>.section-title:first-child,.p-career>.section-title:first-child{margin-top:0!important}
+.ps-box{padding:14px 16px 12px;background:linear-gradient(180deg,var(--panel-top),var(--panel));border:1px solid var(--border);border-radius:12px}
+.ps-top{margin-bottom:12px;line-height:1.5}
+.ps-row{display:grid;grid-template-columns:112px minmax(80px,1fr) 44px minmax(0,220px);align-items:center;gap:12px;padding:6px 0}
+.ps-l{font-family:var(--font-display);font-weight:600}
+.ps-bar{position:relative;height:10px;border-radius:5px;background:rgba(255,255,255,.07)}
+.ps-bar i{display:block;height:100%;border-radius:5px;background:var(--tct,var(--accent))}
+.ps-bar::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:rgba(255,255,255,.4)}
+.ps-n{text-align:right;font-variant-numeric:tabular-nums}
+.ps-d{font-size:12.5px}
+.ps-note{margin-top:8px;font-size:12px}
+.ps-like{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-bottom:18px}
+.ps-who{min-width:0}
+.ps-why{margin-top:4px;font-size:12px;color:var(--text);line-height:1.35}
+@media(max-width:620px){.p-main{gap:5px}.p-main button{flex:1 1 auto;padding:8px 8px;font-size:14px}
+  .ps-row{grid-template-columns:1fr 44px;gap:4px 10px;padding:8px 0}.ps-l{grid-column:1}.ps-n{grid-column:2;grid-row:1}.ps-bar{grid-column:1/3}.ps-d{grid-column:1/3}}
