@@ -301,6 +301,15 @@ function eventTier(name){
   return {c:"et-a",t:"A-TIER"};
 }
 
+// ---------- a tab never moves the page ----------
+// The new tab can be shorter than how far down the reader is; the browser would then pull the page up under their
+// thumb. So the page keeps at least the height it needs to stay where it is, until the next page opens.
+document.addEventListener("click", e=>{
+  if(!e.target.closest(".tabs button")) return;
+  const rest = document.documentElement.scrollHeight - app.offsetHeight;      // everything around the page: top bar, footer
+  app.style.minHeight = `max(70vh, ${Math.ceil(window.scrollY + window.innerHeight - rest)}px)`;
+}, true);
+
 // ---------- router ----------
 const routes = {
   "": renderHome, "home": renderHome,
@@ -324,6 +333,7 @@ function router(){
   const {route, arg} = parseHash();
   const fn = routes[route] || renderHome;
   document.body.dataset.route = route;   // per-page layout tweaks (e.g. the wider player leaderboard)
+  app.style.minHeight = "";              // let go of the height a tab held (above)
   window.scrollTo(0,0);
   PAGE_ROSTERS = []; PAGE_MAPSCORES = [];
   pageTheme(null);                    // team/player/tournament pages set their own colour (team-colour pages)
@@ -1201,7 +1211,7 @@ function wirePlayerStyle(p){
   const box = document.getElementById("p-style"); if(!box) return;
   let mode = _styleMode || (styleAdv(p,"pro") || !styleAdv(p,"solo") ? "pro" : "solo");
   const draw = ()=>{ box.innerHTML = playerStyleHtml(p, mode);
-    box.querySelectorAll("[data-pstyle]").forEach(b=>b.onclick=()=>{ mode = _styleMode = b.dataset.pstyle; draw(); box.querySelector(`[data-pstyle="${mode}"]`).focus(); }); };
+    box.querySelectorAll("[data-pstyle]").forEach(b=>b.onclick=()=>{ mode = _styleMode = b.dataset.pstyle; draw(); box.querySelector(`[data-pstyle="${mode}"]`).focus({preventScroll:true}); }); };
   draw();
 }
 
@@ -7043,7 +7053,7 @@ function wirePlayerDuos(p){
     box.innerHTML = `<div class="tabs p-tabs">${DUO_TABS.map(([k,l])=>`<button data-pduo="${k}" aria-pressed="${k===tab}" class="${k===tab?'active':''}">${l}</button>`).join("")}</div>`
       + (tab==="pro" ? duoRowsHtml(pro, "Nobody they've played 3 or more pro maps with yet.")
         : duoRowsHtml(solo||[], solo ? "Nobody they've been on the same Solo Queue team with twice yet." : "Loading…"));
-    box.querySelectorAll("[data-pduo]").forEach(b=>b.onclick=()=>{ tab = _duoTab = b.dataset.pduo; draw(); box.querySelector(`[data-pduo="${tab}"]`).focus(); });
+    box.querySelectorAll("[data-pduo]").forEach(b=>b.onclick=()=>{ tab = _duoTab = b.dataset.pduo; draw(); box.querySelector(`[data-pduo="${tab}"]`).focus({preventScroll:true}); });
   };
   draw();
   loadSoloGames().then(games=>{ if(!box.isConnected) return; solo = soloDuosOf(p, games); if(tab==="solo") draw(); });
@@ -7591,11 +7601,24 @@ async function loadData(tries){          // the local server can reset the big d
 function setupNav(){
   const btn = $("#navtoggle"), menu = $("#navcollapse");
   if(!btn || !menu) return;
-  const close = ()=>{ menu.classList.remove("open"); btn.setAttribute("aria-expanded","false"); };
+  const input = $("#search"), hits = $("#search-results"), vv = window.visualViewport;
+  const close = ()=>{
+    if(!menu.classList.contains("open")) return;
+    menu.classList.remove("open"); btn.setAttribute("aria-expanded","false");
+    input.value = ""; hits.classList.remove("show"); input.blur();              // the next open starts clean
+  };
+  // the phone menu ends where the screen does, or where the keyboard starts
+  const fit = ()=>{
+    if(!menu.classList.contains("open") || (vv && vv.scale > 1.05)) return;
+    const bottom = vv ? vv.offsetTop + vv.height : window.innerHeight;
+    menu.style.setProperty("--menu-h", Math.max(160, Math.round(bottom - menu.getBoundingClientRect().top)) + "px");
+  };
   btn.addEventListener("click", ()=>{
-    const open = menu.classList.toggle("open");
-    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if(menu.classList.contains("open")) return close();
+    menu.classList.add("open"); btn.setAttribute("aria-expanded","true");
+    menu.scrollTop = 0; fit();
   });
+  if(vv){ vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); }
   menu.addEventListener("click", e=>{ if(e.target.closest("a")) close(); });   // close after picking a link
   window.addEventListener("hashchange", close);                                 // and on any route change
   window.addEventListener("hashchange", ()=>{ const a=document.activeElement; if(a && a.closest && a.closest(".mainnav")) a.blur(); });   // shut a dropdown opened by focus

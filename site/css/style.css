@@ -75,14 +75,17 @@ h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;letter-spacing:.4px;
 @media(max-width:1000px){
   .navtoggle{display:flex}
   .nav-collapse{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;
-    background:var(--panel);border-bottom:1px solid var(--border);padding:10px 14px 14px;gap:10px;
-    box-shadow:0 16px 32px rgba(0,0,0,.45);max-height:calc(100vh - 62px);overflow-y:auto}
+    background:var(--panel);border-bottom:1px solid var(--border);padding:0 14px 14px;
+    box-shadow:0 16px 32px rgba(0,0,0,.45);max-height:var(--menu-h,calc(100dvh - 62px));overflow-y:auto;overscroll-behavior:contain}   /* --menu-h: the room above the keyboard (setupNav) */
   .nav-collapse.open{display:flex}
+  /* a search takes over the whole menu: the box stays on top and its results fill the space under it */
+  .nav-collapse:has(.search-results.show){height:var(--menu-h,calc(100dvh - 62px));overflow:hidden}
+  .nav-collapse:has(.search-results.show) .mainnav{display:none}
   .mainnav{flex-direction:column;gap:2px;margin:0;width:100%}
   .mainnav a{font-size:15px;padding:11px 12px;letter-spacing:.5px}
-  .search{margin:0;width:100%}
+  .search{order:-1;flex:none;position:sticky;top:0;z-index:1;margin:0;width:100%;padding:12px 0 8px;background:var(--panel)}
   .search input{width:100%;font-size:16px}
-  .search-results{position:static;width:100%;box-shadow:none;margin-top:6px}
+  .search-results{position:static;width:100%;box-shadow:none;margin-top:8px;max-height:calc(var(--menu-h,calc(100dvh - 62px)) - 78px);overflow-y:auto;overscroll-behavior:contain}
 }
 
 /* ---------- layout ---------- */
@@ -1641,8 +1644,10 @@ tr:has(.gc-out) .name-cell{opacity:.75}
 .navgrp>.navtop{display:block}   /* same box as the plain links, so every menu word sits on one line */
 .navcaret{font-size:9px;margin-left:4px;opacity:.6;display:inline-block;transform:translateY(-1px)}
 .navdrop{display:none;position:absolute;top:100%;left:0;min-width:190px;padding:6px;background:var(--panel);border:1px solid var(--border);border-radius:10px;box-shadow:0 16px 32px rgba(0,0,0,.5);z-index:60}
-.navgrp:hover .navdrop,.navgrp:focus-within .navdrop{display:block}
-.navgrp.shut .navdrop{display:none}
+@media(min-width:1001px){   /* not on phones: there the lists are always open, and a touch would redraw them and move the menu */
+  .navgrp:hover .navdrop,.navgrp:focus-within .navdrop{display:block}
+  .navgrp.shut .navdrop{display:none}
+}
 .mainnav .navdrop a{display:block;text-transform:none;font-family:'Inter',sans-serif;font-size:13px;font-weight:500;letter-spacing:0;padding:8px 10px;border-radius:6px;color:var(--muted)}
 .mainnav .navdrop a:hover{background:rgba(255,255,255,.05);color:var(--text)}
 .mainnav .navdrop a.active{color:var(--text);background:rgba(255,106,61,.10)}
@@ -1652,7 +1657,7 @@ tr:has(.gc-out) .name-cell{opacity:.75}
   .mainnav a.active::after{right:auto;left:12px;width:36px}   /* short underline in the phone menu */
   .navgrp{width:100%}
   .navcaret{display:none}
-  .navdrop,.navgrp.shut .navdrop{display:grid;position:static;grid-template-columns:1fr 1fr;gap:2px;min-width:0;padding:0 0 6px 12px;background:none;border:0;box-shadow:none}
+  .navdrop{display:grid;position:static;grid-template-columns:1fr 1fr;gap:2px;min-width:0;padding:0 0 6px 12px;background:none;border:0;box-shadow:none}
   .mainnav .navdrop a{font-size:14px;padding:8px 10px}
 }
 
