@@ -1291,7 +1291,9 @@ def main():
 
     # ---- Playoff & S-Tier history: auto-update from completed site-run (manual) S-tier/Major
     # events. Historical scraped events stay in the sheet; a manual event is authoritative for
-    # its own (category, year). Categories: Major Playoffs (reached the Conquerors Stage),
+    # its own (category, year). Categories: Major Playoffs (got out of the groups at the
+    # Conquerors Stage and played in the playoff bracket. 2026 was the first year with groups; 2022-2025 were
+    # one bracket from the first round, so every team there counts and the sheet stays as it is, 26 Dec 2026),
     # Audax Esse Playoffs (made the AUXE playoff bracket), Pro Cup Top 16 (top-16 finish). ----
     computed_po = {}  # (label, year) -> set(team slug)
     for tr in tournaments:
@@ -1305,7 +1307,7 @@ def main():
             makers = {s["teamSlug"] for s in fs if s.get("teamSlug") and s.get("result") != "Group Stage"}
         elif "Conquerors" in nm:
             label = "Major Playoffs"
-            makers = {s["teamSlug"] for s in fs if s.get("teamSlug")}
+            makers = {s["teamSlug"] for s in fs if s.get("teamSlug") and s.get("result") != "Group Stage"}
         elif "Pro Cup" in nm:
             label = "Pro Cup Top 16"
             makers = {s["teamSlug"] for s in fs if s.get("teamSlug") and s.get("rank", 99) <= 16}
