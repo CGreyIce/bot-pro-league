@@ -2300,6 +2300,10 @@ def main():
     import storylines
     data["storylines"] = storylines.run(data, DATA, climbers=_elo["climbers"])
 
+    # ---- how each team wins its rounds (build/team_style.py): the Playstyle card on team pages ----
+    import team_style
+    data["teamStyle"] = team_style.build(ROOT, data.get("tournaments"))
+
     # ---- site health check (build/health.py): results go to the log + the admin Site Health panel ----
     from health import run as run_health
     data["health"] = run_health(data, DATA)

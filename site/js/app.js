@@ -322,7 +322,7 @@ const routes = {
   "compareteams": renderTeamCompare, "stats": renderStats,
   "admin": renderAdmin, "match": renderMatch, "predict": renderPredict, "prophets": renderProphets, "fantasy": renderFantasy, "rivalries": renderRivalries, "dle": renderDle, "ranked": renderSoloGames, "solo": renderSoloGames,
   "news": renderNews, "article": renderArticle,
-  "trackers": renderTrackers, "skins": renderSkins, "groups": renderGroups,
+  "trackers": renderTrackers, "skins": renderSkins, "groups": renderGroups, "world": renderWorld,
 };
 function parseHash(){
   const h = location.hash.replace(/^#\/?/, "");
@@ -369,7 +369,7 @@ function renderHome(){
 
   const pro = DATA.players.pro.filter(p=>p.rating!=null);
   const leader = (title, arr, fmt) => `<div class="leader-card"><h4>${title}</h4>${
-    arr.map((p,i)=>`<div class="leader-row"><span class="lr-rank">${i+1}</span>
+    arr.map((p,i)=>`<div class="leader-row${i?'':' lr-top'}"><span class="lr-rank">${i+1}</span>${i?'':miniAvatar(p.name, p.photo)}
       <span class="lr-name">${playerLink(p)}</span><span class="lr-val">${fmt(p)}</span></div>`).join("")}</div>`;
   const proQ     = pro.filter(p=>p.maps>=10);   // stat leaders: min 10 maps played
   const byRating = [...pro].sort((a,b)=>b.rating-a.rating).slice(0,5);
@@ -378,12 +378,13 @@ function renderHome(){
   const byMvp    = [...proQ].sort((a,b)=>b.mvp-a.mvp).slice(0,5);
 
   app.innerHTML = `
+    ${homeHeroHtml()}
     ${followFeedHtml()}
-    ${(DATA.articles&&DATA.articles.length)?`
+    ${(DATA.articles&&DATA.articles.length>1)?`
     <div class="home-news">
       <h2 class="section-title"><span class="accent-bar"></span>Latest News
         <a href="#/news" class="muted" style="margin-left:auto;font-size:12px">All news →</a></h2>
-      <div class="news-list">${DATA.articles.slice(0,3).map(newsCard).join('')}</div>
+      <div class="news-list home-4">${DATA.articles.slice(1,5).map(newsCard).join('')}</div>
     </div>`:''}
     ${storylinesHtml()}
     <div class="grid home-grid">
@@ -402,21 +403,90 @@ function renderHome(){
         ${(DATA.tournaments&&DATA.tournaments.length)?`
         <h2 class="section-title"><span class="accent-bar"></span>Latest Results</h2>
         <div class="leader-card" style="margin-bottom:18px">
-          ${DATA.tournaments.slice(0,6).map(tr=>`<a class="leader-row lr-result" href="#/tournament/${tr.slug}" style="align-items:center">
+          ${DATA.tournaments.slice(0,8).map(tr=>`<a class="leader-row lr-result" href="#/tournament/${tr.slug}">
             <span class="event-tier ${TIER_CLASS[tr.tier]}">${esc(tr.tierLabel[0]==='M'?'MAJ':tr.tierLabel[0]==='S'?'S':'A')}</span>
-            <span class="lr-name" style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(tr.name)}</span>
-            ${tr.champion?`<span class="lr-val" style="font-size:12px;white-space:nowrap;flex:0 0 auto">🏆 ${esc(tr.champion)}</span>`:`<span class="lr-val muted" style="font-size:11px;white-space:nowrap;flex:0 0 auto">${LIVE.seen[tr.slug]?'<span class="live-dot">●</span> live':'ongoing'}</span>`}</a>`).join("")}
+            <span class="lr-ev"><b>${esc(tr.name)}</b>${tr.champion?`<span class="muted">Won by ${esc(tr.champion)}</span>`:`<span class="muted">${LIVE.seen[tr.slug]?'<span class="live-dot">●</span> live':'ongoing'}</span>`}</span>
+            ${(()=>{ const t = tr.champion && tr.championTeam ? teamBySlug(tr.championTeam) : null; return t&&t.logo ? `<img src="${esc(t.logo)}" alt="" loading="lazy">` : ''; })()}</a>`).join("")}
           <div style="margin-top:8px"><a href="#/tournaments" class="muted" style="font-size:12px">All tournaments →</a></div>
         </div>`:''}
-        <h2 class="section-title"><span class="accent-bar"></span>Stat Leaders <span class="muted" style="font-size:11px">(pro)</span></h2>
-        <div class="leaders">
-          ${leader("Rating Points", byRating, p=>p.ratingPoints)}
-          ${leader("Total Kills", byKills, p=>p.kills)}
-          ${leader("K/D Ratio", byKdr, p=>p.kdr.toFixed(2))}
-          ${leader("MVPs", byMvp, p=>p.mvp)}
-        </div>
       </div>
+    </div>
+    <h2 class="section-title" style="margin-top:26px"><span class="accent-bar"></span>Stat Leaders <span class="muted" style="font-size:11px">(pro)</span>
+      <a href="#/rankings" class="muted" style="margin-left:auto;font-size:12px">All leaderboards →</a></h2>
+    <div class="leaders">
+      ${leader("Rating Points", byRating, p=>p.ratingPoints)}
+      ${leader("Total Kills", byKills, p=>p.kills)}
+      ${leader("K/D Ratio", byKdr, p=>p.kdr.toFixed(2))}
+      ${leader("MVPs", byMvp, p=>p.mvp)}
     </div>`;
+  wireHomeHero();
+}
+
+// ---- the banner at the top (25 Dec 2026): the event being played, the top story, the newest champions and the player of the month ----
+const HOME_TURN = 8000;                    // how long a slide stays up
+let _homeTimer = null, _homeStop = false;  // _homeStop: the visitor picked a slide, so it stays put for the rest of the visit
+const articleLinks = (a, kind)=>[...String(a.body||"").matchAll(new RegExp(`\\]\\(#/${kind}/([^)]+)\\)`,"g"))].map(m=>decodeURIComponent(m[1]));
+function articlePlayer(a){                 // who a Top 20 article is about, whatever they're called by now
+  const m = /^top-20-players-\d{4}-\d{2}-(.+)$/.exec(a.slug); if(!m) return null;
+  return playerBySlug(m[1]) || allPlayers().find(p=>p.name===t20Name(a)) || null;
+}
+function homeSlides(){
+  const out = [], evs = DATA.tournaments||[];
+  const played = tr=>((tr.stages||[]).some(st=>st.rounds.some(r=>r.matches.some(m=>m.w))) || (tr.bracket||[]).some(r=>r.matches.some(m=>m.w)));
+  const run = evs.filter(tr=>!tr.champion && played(tr))[0], next = !run && evs.filter(tr=>!tr.champion)[0], ev = run||next;
+  if(ev) out.push({tab: run?"On now":"Coming up", title:ev.name, href:"#/tournament/"+ev.slug, cta: run?"Follow the event":"See the teams",
+    date:fmtDate(ev.date), text:[`${ev.participantCount||(ev.field||[]).length} teams`, ev.prizePool?`${fmtUSD(ev.prizePool)} prize pool`:'', ev.format].filter(Boolean).join(" · "),
+    logos:(ev.attending||[]).map(r=>r.teamSlug&&teamBySlug(r.teamSlug)).filter(t=>t&&t.logo).sort((a,b)=>(a.rank||999)-(b.rank||999)).slice(0,9)});
+  const a = (DATA.articles||[])[0];
+  if(a){
+    const p = articlePlayer(a) || articleLinks(a,"player").map(playerBySlug).find(x=>x&&x.photo), t20 = T20_RE.test(a.slug);
+    const t = t20 ? (p&&teamByName(p.team)) : articleLinks(a,"team").map(teamBySlug).find(Boolean) || (p&&teamByName(p.team));
+    out.push({tab:"Top story", title:a.title, href:"#/article/"+a.slug, cta:"Read the story", date:fmtArticleDate(a.date),
+      text:snipText(a, 210), team:t, player: t20||!(t&&t.logo) ? p : null});
+  }
+  const won = evs.find(tr=>tr.champion);
+  if(won){
+    const t = won.championTeam ? teamBySlug(won.championTeam) : null, second = (won.finalStandings||[]).find(s=>s.rank===2);
+    out.push({tab:"Champions", title:`${won.champion} win ${won.name}`, href:"#/tournament/"+won.slug, cta:"See how they did it", date:fmtDate(won.date),
+      text:[second?`They beat ${second.name} in the final`:'', won.mvp?`${won.mvp.name} was the MVP${won.mvp.rating!=null?` with a ${won.mvp.rating.toFixed(2)} rating`:''}`:''].filter(Boolean).join(", and ")+".",
+      team:t, faces:t ? t.roster||[] : []});
+  }
+  const month = new Date().toISOString().slice(0,7), pm = (DATA.playerOfMonth||[]).filter(m=>m.month<month).pop(), pp = pm && playerBySlug(pm.slug);
+  if(pp) out.push({tab:"Player of the month", title:pp.name, href:"#/player/"+pp.slug, cta:"See the profile",
+    date:new Date(pm.month+"-15T00:00:00").toLocaleDateString(undefined,{year:"numeric",month:"long"}), player:pp, team:teamByName(pp.team),
+    text:`A ${pm.rating.toFixed(2)} rating over ${pm.maps} maps for ${pm.team}, the best of anyone in the league that month.`});
+  return out;
+}
+function homeHeroHtml(){
+  const ss = homeSlides(); if(!ss.length) return '';
+  const pic = s=> s.player ? `<div class="hh-pic">${bigAvatar(s.player)}${s.team&&s.team.logo?`<img class="hh-badge" src="${esc(s.team.logo)}" alt="">`:''}</div>`
+    : s.team&&s.team.logo ? `<div class="hh-pic hh-crest"><img src="${esc(s.team.logo)}" alt=""></div>`
+    : s.logos&&s.logos.length ? `<div class="hh-pic hh-logos">${s.logos.map(t=>`<img src="${esc(t.logo)}" alt="">`).join("")}</div>` : '';
+  return `<section class="home-hero" aria-label="Highlights">
+    <div class="hh-stage">${ss.map((s,i)=>`<a class="hh-slide${i?'':' on'}" data-hh="${i}" href="${esc(s.href)}" style="${heroVars(s.team&&s.team.color, s.team&&s.team.colorText)}"${i?' inert':''}>
+      ${s.team&&s.team.logo?`<img class="hh-mark" src="${esc(s.team.logo)}" alt="" aria-hidden="true">`:''}
+      <div class="hh-txt"><div class="hh-date">${esc(s.date)}</div><h2 class="hh-title">${esc(s.title)}</h2><p>${esc(s.text)}</p>
+        ${s.faces&&s.faces.length?`<div class="hh-faces">${s.faces.map(p=>miniAvatar(p.name, p.photo||photoOf(p.slug))).join("")}</div>`:''}
+        <span class="hh-go">${esc(s.cta)} →</span></div>
+      ${pic(s)}</a>`).join("")}</div>
+    ${ss.length>1?`<div class="hh-tabs">${ss.map((s,i)=>`<button data-hht="${i}" class="${i?'':'on'}" aria-pressed="${!i}"><i></i>${esc(s.tab)}</button>`).join("")}</div>`:''}</section>`;
+}
+function wireHomeHero(){
+  clearInterval(_homeTimer);
+  const box = app.querySelector(".home-hero"); if(!box) return;
+  const slides = [...box.querySelectorAll(".hh-slide")], tabs = [...box.querySelectorAll(".hh-tabs button")]; if(slides.length<2) return;
+  let at = 0, left = HOME_TURN;
+  const show = i=>{ at = i; left = HOME_TURN;
+    slides.forEach((s,k)=>{ s.classList.toggle("on", k===i); s.inert = k!==i; });
+    tabs.forEach((b,k)=>{ b.classList.toggle("on", k===i); b.setAttribute("aria-pressed", k===i); }); };
+  tabs.forEach((b,i)=>b.onclick=()=>{ _homeStop = true; box.classList.remove("auto"); clearInterval(_homeTimer); show(i); });
+  if(_homeStop || _calm()) return;
+  box.classList.add("auto"); box.style.setProperty("--hh", HOME_TURN+"ms");
+  _homeTimer = setInterval(()=>{
+    if(!box.isConnected){ clearInterval(_homeTimer); return; }
+    if(document.hidden || box.matches(":hover") || box.contains(document.activeElement)) return;
+    left -= 200; if(left<=0) show((at+1)%slides.length);
+  }, 200);
 }
 
 // ---- Storylines (build/storylines.py: what just happened, recomputed every build) ----
@@ -476,12 +546,17 @@ function typesetMath(root){
   })).catch(()=>{});
 }
 function stripMd(s){ return String(s||"").replace(/\$\$[\s\S]*?\$\$/g,"").replace(/\\\((.+?)\\\)/g,"$1").replace(/\[([^\]]+)\]\([^)]+\)/g,"$1").replace(/\*\*([^*]+)\*\*/g,"$1").replace(/\*/g,""); }
+// the start of an article, cut between words
+function snipText(a, n){
+  const s = stripMd(a.body || a.snippet || "").replace(/\s+/g," ").trim();
+  return s.length>n ? s.slice(0, n+1).replace(/\s+\S*$/,"").replace(/[,;:]$/,"")+"…" : s;
+}
 function newsCard(a){
-  const snip = stripMd(a.snippet || a.body || "");
+  const snip = snipText(a, 180);
   return `<a class="news-card" href="#/article/${esc(a.slug)}">
     <div class="news-date">${fmtArticleDate(a.date)}</div>
     <div class="news-title">${esc(a.title)}</div>
-    ${snip?`<div class="news-snip">${esc(snip.length>180?snip.slice(0,180).trimEnd()+"…":snip)}</div>`:''}
+    ${snip?`<div class="news-snip">${esc(snip)}</div>`:''}
     ${a.author?`<div class="news-author">${esc(a.author)}</div>`:''}</a>`;
 }
 // "Top 20 Players of the Year" countdown series: slugs top-20-players-<year>-<rank>-<name>, #20 published first
@@ -849,6 +924,7 @@ function renderTeam(slug){
           const title = `${r.result==='W'?'Won':'Lost'} vs ${esc(r.opp||'?')}${r.sf!=null?` (${r.sf}-${r.sa})`:''} · ${esc(r.event)}`;
           return `<a class="formpill ${r.result==='W'?'fw':'fl'}" href="#/tournament/${r.eventSlug}" title="${title}">${r.result}</a>`;
         }).join("")}</div>`:''}
+        ${teamStyleHtml(t)}
         ${t.provisional?'':historyChartHtml("t-"+t.slug, teamHistorySeries(t), {title:"Ranking History", ptsLabel:"BPL points", time:true,
           note:"BPL points and rank after every completed event · filled dots = events they played"})}
         <h2 class="section-title"><span class="accent-bar"></span>Roster</h2>
@@ -1229,6 +1305,71 @@ function wirePlayerStyle(p){
     box.querySelectorAll("[data-pstyle]").forEach(b=>b.onclick=()=>{ mode = _styleMode = b.dataset.pstyle; draw(); box.querySelector(`[data-pstyle="${mode}"]`).focus({preventScroll:true}); }); };
   draw();
 }
+// ----- Team playstyle (25 Dec 2026): the same bars for a team, against every other team (DATA.teamStyle, build/team_style.py)
+const TEAM_ROUNDS = 60, TEAM_HALVES = 3;   // the least rounds, and maps led or trailed at half-time, before a bar shows
+// key, label, how it's said in a sentence, [got, out of], how many average ones a small sample is padded with, the detail, enough to show?
+const TEAM_STYLE = [
+  ["ct","CT side","CT rounds", 60, v=>`won ${v[0]} of ${v[1]} rounds`],
+  ["t","T side","T rounds", 60, v=>`won ${v[0]} of ${v[1]} rounds`],
+  ["pistol","Pistol rounds","pistol rounds", 16, v=>`won ${v[0]} of ${v[1]}`],
+  ["open","Opening duels","opening duels", 80, v=>`won ${v[0]} of ${v[1]}`],
+  ["trade","Trading","trading", 150, v=>`${(v[0]/v[1]).toFixed(2)} trade kills a round`],
+  ["clutch","Clutches","clutches", 150, v=>`${v[0]} won${oneIn(v[0], v[1])}`],
+  ["back","Comebacks","comebacks", 6, v=>`won ${v[0]} of ${v[1]} maps after trailing at half-time`],
+  ["close","Closing out leads","closing out leads", 6, v=>`won ${v[0]} of ${v[1]} maps after leading at half-time`],
+];
+const teamStyleHas = (s, k) => !!s && (k==="back"||k==="close" ? s[k][1]>=TEAM_HALVES : k==="open"||k==="trade"||k==="clutch" ? s.frounds>=TEAM_ROUNDS : s.rounds>=TEAM_ROUNDS);
+let _teamStyles = {};
+function teamStylePct(){                   // slug -> {key: better than this many % of the other teams}
+  if(_teamStyles.data===DATA) return _teamStyles.pct;
+  const all = DATA.teamStyle||{}, slugs = (DATA.teams||[]).map(t=>t.slug), pct = {};
+  TEAM_STYLE.forEach(([k,,,pad])=>{
+    const on = slugs.filter(s=>teamStyleHas(all[s], k)), mean = total(on.map(s=>all[s][k][0]))/Math.max(1, total(on.map(s=>all[s][k][1])));
+    const v = on.map(s=>(all[s][k][0]+pad*mean)/(all[s][k][1]+pad));
+    on.forEach((s,i)=>{ (pct[s] = pct[s]||{})[k] = on.length>1 ? Math.round(100*v.filter(x=>x<v[i]).length/(on.length-1)) : 50; });
+  });
+  _teamStyles = {data:DATA, pct}; return pct;
+}
+function styleLine(rank){                  // "Strongest in a and b, weakest in c": rank = [{n, v}], v in %
+  const r = [...rank].sort((a,b)=>b.v-a.v), best = r.filter(x=>x.v>=60).slice(0,2), low = r[r.length-1];
+  return [best.length ? `Strongest in ${andList(best.map(x=>x.n))}` : '', low && low.v<=40 ? `${best.length?'weakest':'Weakest'} in ${low.n}` : ''].filter(Boolean).join(", ");
+}
+function teamStyleHtml(t){
+  const s = (DATA.teamStyle||{})[t.slug], pct = teamStylePct()[t.slug]; if(!s || !pct) return '';
+  const st = (k,l,acc)=>pct[k]==null ? '' : `<div class="stat${acc?' accent':''}"><div class="sv">${(100*s[k][0]/s[k][1]).toFixed(0)}%</div><div class="sl">${l}</div></div>`;
+  const line = styleLine(TEAM_STYLE.filter(x=>pct[x[0]]!=null).map(x=>({n:x[2], v:pct[x[0]]})));
+  const off = TEAM_STYLE.filter(x=>pct[x[0]]==null).map(x=>x[1]==="T side"||x[1]==="CT side" ? x[1] : x[1].toLowerCase()), offText = andList(off);
+  return `<h2 class="section-title" style="margin-top:18px"><span class="accent-bar"></span>Playstyle <span class="muted" style="font-size:11px">${s.fmaps} maps with detailed stats${s.maps?`, ${s.maps} with every round`:''}</span></h2>
+    <div class="statgrid">${st("ct","CT rounds won",true)}${st("t","T rounds won")}${st("pistol","Pistol rounds won")}${st("open","Opening duels won")}</div>
+    <div class="ps-box"><div class="ps-top">${line?`<b>${line}.</b> `:''}<span class="muted">Compared with the other BPL teams. The line in the middle is an average one.</span></div>
+      ${TEAM_STYLE.map(([k,l,,,say])=>pct[k]==null ? '' : `<div class="ps-row"><div class="ps-l">${l}</div><div class="ps-bar" role="img" aria-label="${esc(`${l}: better than ${pct[k]}% of the other teams`)}"><i style="width:${Math.max(2, pct[k])}%"></i></div>
+        <div class="ps-n"><b>${pct[k]}%</b></div><div class="ps-d muted">${say(s[k])}</div></div>`).join("")}
+      <div class="ps-note muted">87% means better than 87% of them. Counted since October 2026, whoever was on the team at the time.${s.est?` ${s.est===s.maps?'The':`${s.est} of the`} maps with every round were worked out from the kill feed, which gets about 98% of rounds right.`:''}${off.length?` ${offText[0].toUpperCase()+offText.slice(1)}: not enough maps yet.`:''}</div></div>`;
+}
+// ----- two of them side by side, for the Compare pages: rows = [label, left %, right %, left detail, right detail]
+function duelBarsHtml(a, b, rows, note){
+  const side = (v, d, k)=>`<div class="pd-${k}"><div class="pd-t"><b>${v==null?'—':v+'%'}</b><span class="muted">${d}</span></div><div class="ps-bar">${v==null?'':`<i style="width:${Math.max(2,v)}%"></i>`}</div></div>`;
+  return `<div class="ps-box pd"><div class="pd-row pd-head"><div class="pd-a"><i></i>${esc(a)}</div><div></div><div class="pd-b"><i></i>${esc(b)}</div></div>
+    ${rows.map(([l,x,y,dx,dy])=>`<div class="pd-row" role="group" aria-label="${esc(`${l}: ${a} ${x==null?'no data':x+'%'}, ${b} ${y==null?'no data':y+'%'}`)}">${side(x,dx,'a')}<div class="pd-l">${l}</div>${side(y,dy,'b')}</div>`).join("")}
+    <div class="ps-note muted">${note}</div></div>`;
+}
+function compareStyleHtml(A, B, mode){
+  const ra = styleRole(A), rb = styleRole(B), role = ra===rb ? ra : "players", list = stylePeers(role, mode);
+  const a = list.find(x=>x.p.slug===A.slug), b = list.find(x=>x.p.slug===B.slug), word = mode==="solo" ? "ranked games" : "pro maps";
+  const head = `<h2 class="section-title"><span class="accent-bar"></span>Playstyle</h2>
+    <div class="tabs p-tabs">${DUO_TABS.map(([k,l])=>`<button data-cstyle="${k}" aria-pressed="${k===mode}" class="${k===mode?'active':''}">${l}</button>`).join("")}</div>`;
+  if(!a || !b){ const miss = [!a&&A.name, !b&&B.name].filter(Boolean);
+    return head+`<p class="muted">${esc(andList([...new Set(miss)]))} ${miss.length>1?"haven't":"hasn't"} played enough ${word} with detailed stats yet.</p>`; }
+  return head+duelBarsHtml(A.name, B.name, STYLE.map(([k,l,,,,say])=>[l, a.pct[k], b.pct[k], say(a.a), say(b.a)]),
+    `Each bar is how many of the ${list.length} ${role} they do better than${ra===rb?'':` (they play different roles, so it's against everyone)`}. From ${a.a.maps} ${word} for ${esc(A.name)} and ${b.a.maps} for ${esc(B.name)}.`);
+}
+function compareTeamStyleHtml(A, B){
+  const all = DATA.teamStyle||{}, P = teamStylePct(), a = P[A.slug], b = P[B.slug]; if(!a && !b) return '';
+  const say = (T, p, k, f)=>p && p[k]!=null ? f(all[T.slug][k]) : 'not enough maps yet';
+  return `<h2 class="section-title"><span class="accent-bar"></span>Playstyle</h2>`+duelBarsHtml(A.name, B.name,
+    TEAM_STYLE.map(([k,l,,,f])=>[l, a?a[k]:null, b?b[k]:null, say(A,a,k,f), say(B,b,k,f)]), "Each bar is how many of the other BPL teams they do better than. Counted since October 2026.");
+}
+
 
 function renderPlayer(slug){
   const p = playerBySlug(slug);
@@ -2811,7 +2952,7 @@ function renderCompare(){
     if(!p) return '<div class="cmp-player"></div>';
     const t=teamByName(p.team);
     return `<div class="cmp-player">
-      <div class="avatar cmp-av">${initials(p.name)}</div>
+      ${p.photo?`<img class="avatar cmp-av pm-photo" src="${esc(p.photo)}" alt="" data-ini="${esc(initials(p.name))}" data-cls="avatar cmp-av">`:`<div class="avatar cmp-av">${initials(p.name)}</div>`}
       <div class="cmp-pname">${flag(p.iso)}<a href="#/player/${p.slug}">${esc(p.name)}</a></div>
       <div class="cmp-pteam">${t?`<a href="#/team/${t.slug}" style="color:var(--link)">${esc(p.team)}</a>`:esc(p.team||'Teamless')}</div>
       <div class="cmp-ptier">${p.level?`${levelChip(p.level)} <span class="muted" style="font-size:12px">Lvl ${p.level} · ${p.ratingPoints} pts</span>`:'<span class="muted">Unranked</span>'}</div></div>`;
@@ -2825,7 +2966,14 @@ function renderCompare(){
       <select id="cmpB">${opts(cmpB)}</select>
     </div>
     <div class="cmp-heads">${head(A)}<div class="cmp-vs-big">VS</div>${head(B)}</div>
+    <div id="cmp-style"></div>
+    <h2 class="section-title" style="margin-top:22px"><span class="accent-bar"></span>Career numbers</h2>
     <div class="tablewrap"><table class="data cmp-table"><tbody>${body}</tbody></table></div>`;
+  const drawStyle = ()=>{ const box = $("#cmp-style"); if(!A || !B) return;
+    const mode = _styleMode || ([A,B].every(p=>styleAdv(p,"pro")) || ![A,B].every(p=>styleAdv(p,"solo")) ? "pro" : "solo");
+    box.innerHTML = compareStyleHtml(A, B, mode);
+    box.querySelectorAll("[data-cstyle]").forEach(b=>b.onclick=()=>{ _styleMode = b.dataset.cstyle; drawStyle(); box.querySelector(`[data-cstyle="${_styleMode}"]`).focus({preventScroll:true}); }); };
+  drawStyle();
   $("#cmpA").onchange=e=>{cmpA=e.target.value;renderCompare();};
   $("#cmpB").onchange=e=>{cmpB=e.target.value;renderCompare();};
 }
@@ -2834,7 +2982,7 @@ function renderCompare(){
 let tcmpA=null, tcmpB=null;
 function rosterAvg(t){ const rs=(t.roster||[]).map(p=>p.rating).filter(r=>r!=null); return rs.length?rs.reduce((a,b)=>a+b,0)/rs.length:null; }
 function renderTeamCompare(){
-  const teams=[...DATA.teams].sort((a,b)=>a.rank-b.rank);
+  const teams=[...DATA.teams].sort((a,b)=>(a.rank||999)-(b.rank||999));      // unranked (provisional) teams last
   if(!tcmpA) tcmpA=teams[0]&&teams[0].slug;
   if(!tcmpB) tcmpB=teams[1]&&teams[1].slug;
   const opts=sel=>teams.map(t=>`<option value="${t.slug}" ${t.slug===sel?'selected':''}>${esc(t.name)}</option>`).join("");
@@ -2861,7 +3009,7 @@ function renderTeamCompare(){
     return `<div class="cmp-player">
       ${logo}
       <div class="cmp-pname"><a href="#/team/${t.slug}">${esc(t.name)}</a></div>
-      <div class="cmp-pteam">#${t.rank} · ${t.rank_points} pts${t.tag?' · '+esc(t.tag):''}</div></div>`;
+      <div class="cmp-pteam">${t.rank?`#${t.rank}`:'Unranked'} · ${t.rank_points} pts${t.tag?' · '+esc(t.tag):''}</div></div>`;
   };
   const h2h=(A&&B)?((A.h2h||[]).find(h=>h.opp===B.slug)):null;
   const h2hHtml=h2h?`<div class="cmp-h2h"><span class="cmp-h2h-t">Head-to-head</span>
@@ -2878,6 +3026,8 @@ function renderTeamCompare(){
     </div>
     <div class="cmp-heads">${head(A)}<div class="cmp-vs-big">VS</div>${head(B)}</div>
     ${h2hHtml}
+    ${A&&B?compareTeamStyleHtml(A, B):''}
+    <h2 class="section-title" style="margin-top:22px"><span class="accent-bar"></span>Results</h2>
     <div class="tablewrap"><table class="data cmp-table"><tbody>${body}</tbody></table></div>`;
   $("#tcmpA").onchange=e=>{tcmpA=e.target.value;renderTeamCompare();};
   $("#tcmpB").onchange=e=>{tcmpB=e.target.value;renderTeamCompare();};
@@ -2949,7 +3099,7 @@ function renderStats(){
       ${tile(matchCount,"Matches")}
     </div>
     <div class="stats2col">
-      <div><h3 class="rec-group">Players by Country <span class="muted" style="font-size:11px">(top 14)</span></h3>
+      <div><h3 class="rec-group">Players by Country <span class="muted" style="font-size:11px">(top 14)</span> <a href="#/world" class="muted" style="font-size:11px">World map →</a></h3>
         <div class="bars">${natBars}</div>
         <h3 class="rec-group" style="margin-top:22px">Players by Region <span class="muted" style="font-size:11px">(hover for top player)</span></h3>
         <div class="bars">${regBars}</div></div>
@@ -5602,6 +5752,9 @@ function renderTournament(slug){
       <td class="rankcol fs-rank">${(s.rank<=3?fsMedal(s.rank)+' ':'')}${s.rank}</td>
       <td class="name-cell">${crest(s.name, s.teamSlug)}</td>
       <td><span class="fs-result ${fsResultCls(s.result)}">${esc(s.result)}</span></td>${prizeCell(s)}</tr>`;
+  // six or more places go in two columns side by side (one on a phone), read down the left one first
+  const fsCols = list=>{ const half = Math.ceil(list.length/2), tbl = rows=>`<div class="tablewrap fs-wrap${hasPrizes?' fs-prize':''}"><table class="data fs-table"><tbody>${rows.map(fsRow).join("")}</tbody></table></div>`;
+    return list.length<6 ? tbl(list) : `<div class="fs-cols">${tbl(list.slice(0,half))}${tbl(list.slice(half))}</div>`; };
   // final leaderboard (no playoff games): the top teams of every group ranked on their group results
   const lb = tr.leaderboard;
   const lbSection = (lb && lb.rows && lb.rows.length) ? (()=>{
@@ -5634,12 +5787,12 @@ function renderTournament(slug){
   const fsPlayoff = fs.filter(s=>s.result!=='Group Stage');
   const fsGroup = fs.filter(s=>s.result==='Group Stage');
   const finalStandingsSection = lb ? (lbSection + (fsGroup.length&&lb.complete?`<details class="fs-details"><summary>Group stage — ${fsGroup.length} teams that didn't qualify</summary>
-       <div class="tablewrap fs-wrap${hasPrizes?' fs-prize':''}"><table class="data fs-table"><tbody>${fsGroup.map(fsRow).join("")}</tbody></table></div></details>`:'')) : fs.length ? `
+       ${fsCols(fsGroup)}</details>`:'')) : fs.length ? `
     <h2 class="section-title" style="margin-top:22px"><span class="accent-bar"></span>Final Standings${hasPrizes?`
       <span class="muted" style="font-size:11px">${fmtUSD(tr.prizePool)} prize pool · split equally between each team's players</span>`:''}</h2>
-    <div class="tablewrap fs-wrap${hasPrizes?' fs-prize':''}"><table class="data fs-table"><tbody>${fsPlayoff.map(fsRow).join("")}</tbody></table></div>
+    ${fsCols(fsPlayoff)}
     ${fsGroup.length?`<details class="fs-details"><summary>Group stage — ${fsGroup.length} teams that didn't advance</summary>
-       <div class="tablewrap fs-wrap${hasPrizes?' fs-prize':''}"><table class="data fs-table"><tbody>${fsGroup.map(fsRow).join("")}</tbody></table></div></details>`:''}` : '';
+       ${fsCols(fsGroup)}</details>`:''}` : '';
 
   const upcoming = !!(tr.field&&tr.field.length) && !(tr.stages&&tr.stages.length);
   const tbcLeft = (tr.attending||[]).filter(r=>r.tbc);
@@ -6624,7 +6777,7 @@ const NAV = [
   {label:"Tournaments", href:"#/tournaments", routes:"tournaments tournament"},
   {label:"Teams", href:"#/teams", items:[["Teams","#/teams","teams team compareteams rivalries"],["Rankings","#/rankings","rankings"],
     ["Transfers","#/transfers","transfers"]]},
-  {label:"Players", href:"#/players", items:[["Players","#/players","players player human compare"],["Groups","#/groups","groups"],["Skins","#/skins","skins"]]},
+  {label:"Players", href:"#/players", items:[["Players","#/players","players player human compare"],["Groups","#/groups","groups"],["World map","#/world","world"],["Skins","#/skins","skins"]]},
   {label:"Stats", href:"#/stats", items:[["League stats","#/stats","stats"],["Records","#/records","records"],["Maps","#/maps","maps heatmaps"],
     ["Awards","#/awards","awards"],["Trackers","#/trackers","trackers"]]},
   {label:"Play", href:"#/prophets", items:[["Prophets","#/prophets","prophets predict"],["Fantasy","#/fantasy","fantasy"],["BPL-dle","#/dle","dle"]]},
@@ -7353,6 +7506,98 @@ function drawGroup(g, sec){
   draw();
   app.querySelectorAll("[data-gsec]").forEach(b=>b.onclick=()=>drawGroup(g, b.dataset.gsec));
   app.querySelectorAll("[data-gall]").forEach(b=>b.onclick=()=>{ const box=b.parentElement; box.previousElementSibling.querySelectorAll("[hidden]").forEach(x=>x.hidden=false); box.remove(); });
+}
+
+// ================= World map (Players menu, 25 Dec 2026) =================
+// Where the players come from. The country shapes are in site/world.json (build/make_world_map.py), loaded only here.
+const WORLD_STEPS = [[1,"1"],[2,"2–4"],[5,"5–19"],[20,"20–99"],[100,"100+"]];
+const WORLD_VIEWS = [["world","World",null],["sea","Southeast Asia",[1488,345,300,245]],["asia","Asia & Oceania",[1440,165,480,650]],
+  ["eu","Europe",[868,85,370,205]],["na","North America",[280,130,440,290]]];
+const WORLD_NAMES = {us:"United States", ba:"Bosnia and Herzegovina", kr:"South Korea"};
+const MAKE_BELIEVE = "neutral";            // on no map, so it gets an island of its own
+const ISLAND = {x:330, y:735, d:"M-34,4c-4,-12 8,-20 18,-17c4,-10 18,-12 24,-4c10,-5 24,1 23,12c9,3 9,16 -1,18c-6,9 -20,8 -26,3c-9,6 -22,4 -25,-3c-7,1 -13,-3 -13,-9z"};
+const WORLD_MORE = 12, WORLD_TEAMS = 16;
+let _worldP = null, _worldIso = "", _worldView = "world";
+const loadWorld = ()=>_worldP = _worldP || fetch("world.json").then(r=>r.ok?r.json():null).catch(()=>null).then(w=>{ if(!w) _worldP = null; return w; });
+function worldCountries(){                 // [{iso, name, n, players}], most players first
+  const by = {};
+  allPlayers().forEach(p=>{ if(p.iso) (by[p.iso] = by[p.iso] || {iso:p.iso, name:WORLD_NAMES[p.iso]||p.nat||p.iso.toUpperCase(), players:[]}).players.push(p); });
+  return Object.values(by).map(c=>({...c, n:c.players.length, players:c.players.sort((a,b)=>(b.ratingPoints||0)-(a.ratingPoints||0))}))
+    .sort((a,b)=>b.n-a.n || a.name.localeCompare(b.name));
+}
+const worldStep = n=>WORLD_STEPS.reduce((k,s,i)=>n>=s[0]?i+1:k, 0);
+function renderWorld(iso){
+  const list = worldCountries(), real = list.filter(c=>c.iso!==MAKE_BELIEVE), none = list.find(c=>c.iso===MAKE_BELIEVE);
+  _worldIso = list.some(c=>c.iso===iso) ? iso : "";
+  if(!_worldIso) _worldView = "world";
+  app.innerHTML = `<h2 class="section-title"><span class="accent-bar"></span>World Map <span class="muted" style="font-size:11px">where the players come from</span></h2>
+    <p class="trk-intro muted">${total(list.map(c=>c.n))} players: ${total(real.map(c=>c.n))} from ${real.length} real countries${none?` and ${none.n} from the Land of Make Believe`:''}. Pick a country to see its players, its teams and its best five.</p>
+    <div class="tabs wm-views">${WORLD_VIEWS.map(([k,l])=>`<button data-wv="${k}" class="${k===_worldView?'active':''}" aria-pressed="${k===_worldView}">${l}</button>`).join("")}</div>
+    <div class="wm-box" id="wm-box"><div class="muted wm-load">Loading the map…</div></div>
+    <div class="wm-key muted">Players: ${WORLD_STEPS.map(([,l],i)=>`<span><i class="wm-s${i+1}"></i>${l}</span>`).join("")}<span><i class="wm-s0"></i>None yet</span></div>
+    <div class="wm-chips">${list.map(c=>`<button data-wc="${esc(c.iso)}" aria-pressed="${c.iso===_worldIso}">${flag(c.iso)}<span>${esc(c.name)}</span><b>${c.n}</b></button>`).join("")}</div>
+    <div id="wm-more"></div>`;
+  const byIso = new Map(list.map(c=>[c.iso, c]));
+  const pick = (k, scroll)=>{
+    _worldIso = k; history.replaceState(null, "", "#/world/"+encodeURIComponent(k));
+    app.querySelectorAll("[data-wc]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.wc===k));
+    app.querySelectorAll("#wm-box .wm-on").forEach(e=>e.classList.remove("wm-on"));
+    app.querySelectorAll(`#wm-box [data-iso="${CSS.escape(k)}"]`).forEach(e=>{ e.classList.add("wm-on"); if(e.tagName==="path" && !e.closest(".wm-isle")) e.parentNode.appendChild(e); });
+    drawWorldCountry(byIso.get(k));
+    if(scroll){ const m = $("#wm-more"); if(m.getBoundingClientRect().top > innerHeight-160) m.scrollIntoView({behavior:_calm()?"auto":"smooth", block:"start"}); }
+  };
+  app.querySelectorAll("[data-wc]").forEach(b=>b.onclick=()=>pick(b.dataset.wc, true));
+  if(_worldIso) drawWorldCountry(byIso.get(_worldIso));
+  loadWorld().then(w=>{
+    const box = $("#wm-box"); if(!box) return;
+    if(!w){ box.innerHTML = '<div class="muted wm-load">Couldn\'t load the map. The list below still works.</div>'; return; }
+    const tip = c=>{ const top = c.players[0]; return ` data-tip="${esc(`${c.name}: ${c.n} player${c.n===1?'':'s'}\n${c.n>1?'Best':'It\'s'} ${top.name}${top.ratingPoints!=null?` (${top.ratingPoints})`:''}`)}"`; };
+    const full = [0, 0, w.w, w.h];
+    box.innerHTML = `<svg viewBox="${full.join(" ")}" role="img" aria-label="World map of where BPL players come from. The same countries are in the list below.">
+      <g>${w.c.map(([k,name,d])=>{ const c = byIso.get(k); return `<path d="${d}" class="wm-s${c?worldStep(c.n):0}${c&&k===_worldIso?' wm-on':''}"${c?` data-iso="${k}"${tip(c)}`:` data-tip="${esc(name)}"`}/>`; }).join("")}</g>
+      ${none?`<g class="wm-isle" transform="translate(${ISLAND.x},${ISLAND.y})"><path d="${ISLAND.d}" class="wm-s${worldStep(none.n)}${_worldIso===MAKE_BELIEVE?' wm-on':''}" data-iso="${MAKE_BELIEVE}"${tip(none)}/><text y="44" text-anchor="middle">Land of Make Believe</text></g>`:''}
+      <g>${w.c.filter(r=>byIso.has(r[0]) && r[5]<14).sort((a,b)=>byIso.get(b[0]).n-byIso.get(a[0]).n).map(([k,,,x,y,size])=>{ const c = byIso.get(k); return `<circle cx="${x}" cy="${y}" data-size="${size}" class="wm-dot wm-s${worldStep(c.n)}${k===_worldIso?' wm-on':''}" data-iso="${k}"${tip(c)}/>`; }).join("")}</g></svg>`;
+    setupChartTip();
+    const svg = box.firstElementChild; let now = full, raf = 0;
+    // the dots keep their size on screen, and go once their country is big enough to click
+    const frame = v=>{ now = v; svg.setAttribute("viewBox", v.map(n=>+n.toFixed(2)).join(" "));
+      const px = Math.max(v[2]/svg.clientWidth, v[3]/svg.clientHeight) || 1;
+      svg.querySelectorAll(".wm-dot").forEach(c=>{ c.setAttribute("r", (5.5*px).toFixed(2)); c.style.display = c.dataset.size/px > 16 ? "none" : ""; }); };
+    const go = (k, quick)=>{
+      _worldView = k; const to = (WORLD_VIEWS.find(v=>v[0]===k)||[])[2] || full, from = now, t0 = performance.now(); cancelAnimationFrame(raf);
+      app.querySelectorAll("[data-wv]").forEach(b=>{ b.classList.toggle("active", b.dataset.wv===k); b.setAttribute("aria-pressed", b.dataset.wv===k); });
+      if(quick || _calm() || document.hidden){ frame(to); return; }
+      const step = t=>{ const f = Math.min(1, (t-t0)/450), e = 1-Math.pow(1-f, 3); if(!svg.isConnected) return;
+        frame(from.map((n,i)=>n+(to[i]-n)*e)); if(f<1) raf = requestAnimationFrame(step); };
+      raf = requestAnimationFrame(step);
+    };
+    app.querySelectorAll("[data-wv]").forEach(b=>b.onclick=()=>go(b.dataset.wv));
+    svg.addEventListener("click", e=>{ const el = e.target.closest("[data-iso]"); if(el) pick(el.dataset.iso, true); });
+    if(window.ResizeObserver) new ResizeObserver(()=>{ if(svg.isConnected) frame(now); }).observe(svg);
+    go(_worldView, true);
+  });
+}
+function drawWorldCountry(c){
+  const box = $("#wm-more"); if(!box || !c) return;
+  const ms = groupMembers({sections:[{members:c.players.map(p=>p.slug)}]}), pro = ms.filter(p=>p._pro), five = groupFive(ms);
+  const teams = (DATA.teams||[]).filter(t=>t.originIso===c.iso).sort((a,b)=>(a.rank||999)-(b.rank||999));
+  const stat = (v,l,acc)=>`<div class="stat${acc?' accent':''}"><div class="sv">${v}</div><div class="sl">${l}</div></div>`;
+  const card = (p, best)=>`<a class="pcard-mini" href="#/player/${p.slug}">${miniAvatar(p.name, p.photo)}<div class="ps-who"><div class="pm-name">${esc(p.name)}</div>
+    <div class="pm-sub">${esc([best?p.role:roleShort(p), best?p.ratingPoints+' pts':p._t?(p._t.tag||p._t.name):p.team].filter(Boolean).join(' · '))||'—'}</div></div>${best?'':pointsBadge(p.ratingPoints)}</a>`;
+  box.innerHTML = `<h2 class="section-title grp-h wm-h"><span class="accent-bar"></span>${flag(c.iso)}${esc(c.name)}
+      <a href="#/players/${esc(c.iso)}" class="muted" style="margin-left:auto;font-size:12px">Leaderboard →</a></h2>
+    <div class="statgrid">${stat(ms.length,ms.length===1?"Player":"Players",true)}${stat(pro.length,"On a pro team")}${stat(ms.filter(p=>{ const r=proRankOf(p); return r&&r.rank<=50; }).length,"In the league's top 50")}${stat(avgPoints(ms)??'—',"Average Rating Points")}</div>
+    ${five?`<h3 class="rec-group">Best five <span class="muted" style="font-size:11px">average ${five.avg}: ${five.place===1?`more than any of the ${five.teams} pro teams`:`${placeOrd(five.place)} among the ${five.teams} pro teams`}</span></h3>
+      <div class="roster grp-five">${five.five.map(p=>card(p, true)).join("")}</div>`:''}
+    ${teams.length?`<h3 class="rec-group">Teams from there <span class="muted" style="font-size:11px">${teams.length}</span></h3>
+      <div class="attend-wall">${teams.map((t,i)=>`<a class="aw-tile" href="#/team/${t.slug}"${i>=WORLD_TEAMS?' hidden':''}>${t.logo?`<img src="${esc(t.logo)}" alt="">`:`<span class="aw-noimg">${initials(t.name)}</span>`}<span class="aw-txt"><span class="aw-name">${esc(t.name)}</span><span class="aw-from">${t.provisional?'Not pro yet':'BPL #'+t.rank}</span></span></a>`).join("")}</div>
+      ${teams.length>WORLD_TEAMS?`<div class="grp-more"><button class="loadmore" data-wall>Show all ${teams.length} teams</button></div>`:''}`:''}
+    <h3 class="rec-group">${five?'Everyone':'Players'} <span class="muted" style="font-size:11px">best first</span></h3>
+    <div class="roster wm-all">${ms.slice(0,WORLD_MORE).map(p=>card(p)).join("")}</div>
+    ${ms.length>WORLD_MORE?`<div class="grp-more"><button class="loadmore" data-wrest>Show all ${ms.length} players</button></div>`:''}`;
+  const wt = box.querySelector("[data-wall]"), wr = box.querySelector("[data-wrest]");
+  if(wt) wt.onclick = ()=>{ box.querySelectorAll(".aw-tile[hidden]").forEach(x=>x.hidden=false); wt.parentElement.remove(); };
+  if(wr) wr.onclick = ()=>{ box.querySelector(".wm-all").insertAdjacentHTML("beforeend", ms.slice(WORLD_MORE).map(p=>card(p)).join("")); wr.parentElement.remove(); };
 }
 
 // ================= team-colour pages + motion (17 Dec 2026) =================
