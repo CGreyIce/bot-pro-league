@@ -176,7 +176,7 @@ def refresh_bio_dynamics(pro, amateur, solo):
         if not bio:
             return
         ss = p.get("soloStats") or {}
-        lvl = p.get("level") or ss.get("level")                            # fall back to solo-queue standing
+        lvl = p.get("level") or ss.get("level")                            # fall back to BPL Ranked standing
         pts = p.get("ratingPoints") if p.get("ratingPoints") is not None else ss.get("ratingPoints")
         if lvl:
             new = re.sub(r"\b(?:Champion|Grandmaster|Master|Diamond|Emerald|Platinum|Gold|Silver|Bronze|Iron)-tier\b",
@@ -189,7 +189,7 @@ def refresh_bio_dynamics(pro, amateur, solo):
             bio = re.sub(r"\b(?:1\.\d\d|0\.\d\d)\s+rating\b", f"{pts} points", bio)                         # "1.14 rating" -> "1609 points"
         # live counting stats so hard numbers in the prose never go stale (kills / MVP / assists / deaths / K-D)
         kills, mvp, assists, deaths, kdr = p["kills"], p["mvp"], p["assists"], p["deaths"], p["kdr"]
-        if not p.get("maps") and ss:            # unranked in the main pool -> use solo-queue figures
+        if not p.get("maps") and ss:            # unranked in the main pool -> use BPL Ranked figures
             kills, mvp = ss.get("kills", kills), ss.get("mvp", mvp)
             assists, deaths, kdr = ss.get("assists", assists), ss.get("deaths", deaths), ss.get("kdr", kdr)
         bio = re.sub(r"\b\d+(\s+career)?\s+kills\b", lambda m: f"{kills}{m.group(1) or ''} kills", bio)     # "535 kills" -> "683 kills"
@@ -342,7 +342,7 @@ def _rating_value(kills, deaths, assists, mvp, wins, losses, avg):
     return (WEIGHTS["kdr"] * r_kdr + WEIGHTS["kpm"] * r_kpm +
             WEIGHTS["mvppm"] * r_mvp + WEIGHTS["apm"] * r_apm + WEIGHTS["wr"] * r_wr)
 
-# ---------- Solo Queue rating (different philosophy from the tournament pools) ----------
+# ---------- Ranked rating (different philosophy from the tournament pools) ----------
 # Win rate is the primary driver, made trustworthy by volume (win rate counts more the more
 # maps you've played), but GATED by individual fragging so a weak fragger can't reach the top
 # no matter how many games they win. Fragging = K/D + kills/map + MVP/map, regressed toward the
@@ -368,7 +368,7 @@ def _solo_rating_value(kills, deaths, assists, mvp, wins, losses, avg):
     return 1.0 + SOLO_WIN_A * win_dev * conf * gate + SOLO_PERF_B * (perf - 1.0)
 
 def compute_solo_ratings(players, min_maps=0, adj=None):
-    """Solo Queue variant of compute_ratings: win-rate-led, volume-rewarded, frag-gated.
+    """BPL Ranked variant of compute_ratings: win-rate-led, volume-rewarded, frag-gated.
     Players under min_maps stay unrated ('provisional'). Returns pool means {kdr, kpm, mvp}.
     adj: {slug: [dw, dn]}, the softened games' change to the weighted win rate (build/solo_seasons.py)."""
     from solo_seasons import eff_wins
@@ -400,7 +400,7 @@ def compute_solo_ratings(players, min_maps=0, adj=None):
 def compute_player_deltas(players, avg, contrib, rating_fn=_rating_value, adj=None):
     """Set p['rankDelta'] = places moved in the pool's rating order vs. before the most
     recent recorded match (whose per-player stat contributions are in `contrib`).
-    adj: Solo Queue's softened-games win-rate change {slug: [dw, dn]} (contrib then carries its own dw/dn)."""
+    adj: BPL Ranked's softened-games win-rate change {slug: [dw, dn]} (contrib then carries its own dw/dn)."""
     from solo_seasons import eff_wins
     rated = [p for p in players if p.get("rating") is not None]
     if not rated:
@@ -924,14 +924,14 @@ def main():
         t["bestMaps"] = order[:2]
         t["worstMaps"] = [order[-1], order[-2]]
 
-    # ---- solo-queue scoreboards (admin-entered) on top of the competitive_me sheet base ----
+    # ---- BPL Ranked scoreboards (admin-entered) on top of the competitive_me sheet base ----
     solo_by_name = {}
     for p in solo:
         solo_by_name.setdefault(norm_key(p["name"]), p)
     ssp = os.path.join(DATA, "solo_scoreboards.json")
     solo_sb = json.load(open(ssp, encoding="utf-8")) if os.path.exists(ssp) else []
     # A tournament player who isn't on the solo sheet (bot_competitive_me.csv: anyone signed after it was
-    # made) still plays solo queue: give them an empty solo record before the games are added, or every
+    # made) still plays BPL Ranked: give them an empty solo record before the games are added, or every
     # game they play is dropped and they sit at 0 maps, unranked (69 players on 6 Dec 2026, user).
     _tourney_by = {norm_key(p["name"]): p for p in pro + amateur}
     _added = []
@@ -948,7 +948,7 @@ def main():
                       "slug": tp["slug"] + "-solo", "nat": tp.get("nat", ""), "iso": tp.get("iso", "")}
                 solo.append(sp); solo_by_name[bk] = sp; _added.append(tp["name"])
     if _added:
-        print(f"Solo Queue: {len(_added)} tournament players not on the solo sheet, counted from their games")
+        print(f"BPL Ranked: {len(_added)} tournament players not on the solo sheet, counted from their games")
     # the solo sheet's own totals, before any game: where the Preseason starts (build/solo_seasons.py)
     solo_base = {k: {f: p[f] for f in ("kills", "deaths", "assists", "mvp", "wins", "losses")} for k, p in solo_by_name.items()}
     # Softening (16 Dec 2026, user; the rule is in build/solo_seasons.py): from then on, a game that went the
@@ -979,7 +979,7 @@ def main():
                 _sa[1] += _sf - 1
             add_xs(tgt, pl)
 
-    # per-player contributions from the MOST RECENT solo game -> drives the solo tab's rank arrows
+    # per-player contributions from the MOST RECENT ranked game -> drives the solo tab's rank arrows
     # (the tournament scoreboard equivalent, latest_contrib, is built below for the pro/amateur tabs)
     solo_contrib = defaultdict(lambda: {"k": 0, "a": 0, "d": 0, "mvp": 0, "w": 0, "l": 0, "dw": 0.0, "dn": 0.0})
     if solo_sb:
@@ -998,7 +998,7 @@ def main():
             o["dn"] += _sf - 1
 
     # ---- ratings (computed AFTER scoreboards are merged into totals) ----
-    # Solo Queue needs a placement minimum: many players have only a game or two, and an
+    # BPL Ranked needs a placement minimum: many players have only a game or two, and an
     # extreme small-sample K/D would otherwise top the board over a proven high-volume player.
     SOLO_MIN_MAPS = 5
     pro_avg = compute_ratings(pro); am_avg = compute_ratings(amateur)
@@ -1033,15 +1033,15 @@ def main():
     _elo = elo.apply(pro, tournaments, pro_avg, WEIGHTS, tier_for, _LEVEL_CUTS, scoreboard_contrib, norm_key,
                      now_ts=_time.time())
     compute_player_deltas(amateur, am_avg, latest_contrib)
-    compute_player_deltas(solo, solo_avg, solo_contrib, rating_fn=_solo_rating_value, adj=solo_adj)   # solo arrows follow the last solo game
+    compute_player_deltas(solo, solo_avg, solo_contrib, rating_fn=_solo_rating_value, adj=solo_adj)   # solo arrows follow the last ranked game
 
-    # ---- fold solo-queue stats into tournament profiles; keep only solo-ONLY players standalone ----
+    # ---- fold Ranked stats into tournament profiles; keep only solo-ONLY players standalone ----
     solo_ranked = sorted([p for p in solo if p.get("rating") is not None], key=lambda p: -p["rating"])
     for i, p in enumerate(solo_ranked):
         p["soloRank"] = i + 1
 
-    # ---- per-game rating-point gain (marginal contribution of each solo game) ----
-    # For every recorded solo game, how many rating points each player's record moved by
+    # ---- per-game rating-point gain (marginal contribution of each ranked game) ----
+    # For every recorded ranked game, how many rating points each player's record moved by
     # having played it: points(current totals) − points(totals minus this game). Shown in the
     # admin game popup. Keyed by game id, then by the player's normalized name.
     solo_game_stats = {}
@@ -1063,7 +1063,7 @@ def main():
                         "soloRank": tgt.get("soloRank")}
         solo_game_stats[str(g.get("id"))] = entry
 
-    # ---- human players (Solo Queue only, data/solo_humans.json; build/solo_humans.py) ----
+    # ---- human players (BPL Ranked only, data/solo_humans.json; build/solo_humans.py) ----
     # Rated on the bots' scale without touching the bots' averages or ranks, and kept out of
     # DATA.players so no other part of the site picks them up.
     import solo_humans as _sh
@@ -1108,7 +1108,7 @@ def main():
             tm.setdefault("humans", []).append({"name": h["name"], "slug": h["slug"], "kind": h["kind"],
                                                 "iso": h.get("iso", ""), "role": h.get("role"), "joined": h.get("joined")})
 
-    # ---- Solo Queue seasons (build/solo_seasons.py, 23 Nov 2026): each player's record per season, newest
+    # ---- Ranked seasons (build/solo_seasons.py, 23 Nov 2026): each player's record per season, newest
     # first ("seasons"), with placement, rank, peak and final standing. The season games' ±Pts in the game
     # popups become season points. Career solo stats (and BPL Bots' play rating) stay as they are. ----
     import solo_seasons
@@ -1131,9 +1131,9 @@ def main():
     for h in solo_humans:
         h["seasons"] = _seas.get(("human", norm_key(h["name"])), [])
     _cs = next(x for x in solo_season_meta["seasons"] if x["id"] == solo_season_meta["current"])
-    print(f"Solo Queue seasons:  {_cs['name']} (from {_cs['start']}): {_cs['games']} games, {_cs['ranked']} ranked")
+    print(f"Ranked seasons:  {_cs['name']} (from {_cs['start']}): {_cs['games']} games, {_cs['ranked']} ranked")
 
-    # ---- the Solo Queue tab's games (build/solo_games.py): site/solo_games.json, read only by that tab;
+    # ---- the Ranked tab's games (build/solo_games.py): site/solo_games.json, read only by that tab;
     # each side named team_<its highest-rated player going in> (user, 17 Nov 2026) ----
     import solo_games
     def _solo_resolve(name):
@@ -1145,7 +1145,7 @@ def main():
         return (h["name"], h) if h else None
     _n = solo_games.build(solo_sb, _solo_resolve, _solo_rating_value, points_for, solo_avg, solo_game_stats,
                           norm_key, SITE)
-    print(f"Solo Queue games:    {_n} (site/solo_games.json)")
+    print(f"Ranked games:    {_n} (site/solo_games.json)")
     for pool in (pro, amateur, solo):
         for p in pool:
             if "_xs" in p:
@@ -1164,10 +1164,10 @@ def main():
     for pool in (pro, amateur):
         for p in pool:
             sp = solo_lookup.get(norm_key(p["name"]))
-            # any solo game at all (6 Dec 2026): under 5 maps they're unranked, but their maps still show
+            # any ranked game at all (6 Dec 2026): under 5 maps they're unranked, but their maps still show
             if sp and (sp.get("rating") is not None or sp.get("maps") or sp.get("seasons")):
                 p["soloStats"] = solo_block(sp)
-    # standalone Solo Queue pool = players with no pro/amateur (tournament) profile
+    # standalone BPL Ranked pool = players with no pro/amateur (tournament) profile
     solo = [p for p in solo if norm_key(p["name"]) not in tourney_names]
 
     # ---- player bios: provisional copy from the previous build (gender + early fallback only).
@@ -1342,8 +1342,8 @@ def main():
                 continue
             pmap.setdefault(norm_key(p["name"]), p)
 
-    # ---- solo-queue co-play: teammates in recorded solo games ----
-    # "played with" = same team in a solo game; a game's teams are its winners vs its losers, so
+    # ---- BPL Ranked co-play: teammates in recorded ranked games ----
+    # "played with" = same team in a ranked game; a game's teams are its winners vs its losers, so
     # only games with both sides are usable (an all-loss legacy entry can't be split into teams).
     def _canon(nm):
         k = norm_key(nm); nn = old2new.get(k); return norm_key(nn) if nn else k
@@ -1358,8 +1358,8 @@ def main():
                 for j in range(i + 1, len(side)):
                     if side[i] and side[j] and side[i] != side[j]:
                         co_play[frozenset((side[i], side[j]))] += 1
-    STACKS_MIN = 3                                # shared solo games before a pair counts as a stack
-    # each player's most-frequent solo-queue partner (shown on the profile; pros included if they queue).
+    STACKS_MIN = 3                                # shared ranked games before a pair counts as a stack
+    # each player's most-frequent BPL Ranked partner (shown on the profile; pros included if they queue).
     # Bots only count other bots: humans are kept off bot pages (see build/solo_humans.py).
     for p in (pro + amateur + solo):
         pk = norm_key(p["name"]); best, bestc = None, 0
@@ -2306,7 +2306,7 @@ def main():
 
     # ---- former names a player asked us never to show (data/private_old_names.json, 21 Dec 2026) ----
     # Everything above still used them to join old results to the player. Here they leave the output:
-    # "aka" lists ("Also known as"), the old name shown on event line-ups ("hist") and Solo Queue game
+    # "aka" lists ("Also known as"), the old name shown on event line-ups ("hist") and ranked game
     # keys under the old name (the page looks games up by the current name, so those were never read).
     _pn = os.path.join(DATA, "private_old_names.json")
     _private = {norm_key(n) for n in (json.load(open(_pn, encoding="utf-8")).get("names") or [])} if os.path.exists(_pn) else set()
@@ -2380,7 +2380,7 @@ def main():
     print(f"Teams w/ 0 players:  {len(empty_roster)} {empty_roster if empty_roster else ''}")
     print(f"Pro players:         {len(pro)}")
     print(f"Amateur players:     {len(amateur)}")
-    print(f"Solo-queue players:  {len(solo)}")
+    print(f"BPL Ranked players:  {len(solo)}")
     print(f"Pool avg (pro):      KDR {pro_avg['kdr']:.2f}  KPM {pro_avg['kpm']:.1f}  MVP/map {pro_avg['mvp']:.2f}")
     top = sorted([p for p in pro if p['rating']], key=lambda p: -p['rating'])[:12]
     print("\nTop 12 pro players by new BPL Rating:")

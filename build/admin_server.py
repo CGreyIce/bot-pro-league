@@ -110,7 +110,7 @@ BUILT_FILES = ("site/data.json", "site/solo_games.json", "site/index.html", "sit
 def _built_file(path):
     return path in BUILT_FILES or path.startswith("site/heatmaps/")
 
-# A Solo Queue season's locked final standings (build/solo_seasons.py, 26 Nov 2026): each PC's build locks them
+# A Ranked season's locked final standings (build/solo_seasons.py, 26 Nov 2026): each PC's build locks them
 # on the same day, so when two PCs both did, the one GitHub already has stays (the first lock wins) and the
 # rebuild reads it. During a rebase, "ours" is GitHub's side.
 FIRST_WINS = ("data/solo_season_finals.json",)
@@ -312,7 +312,7 @@ class Handler(SimpleHTTPRequestHandler):
                             "won": bool(p.get("won")),
                             **({k: int(p.get(k, 0) or 0) for k in XS_KEYS} if int(p.get("rnd", 0) or 0) > 0 else {})}
                            for p in b.get("players", []) if (p.get("name") or "").strip()]
-                # the two sides' names as shown in game (BPL Bots, 17 Nov 2026): the Solo Queue tab uses them
+                # the two sides' names as shown in game (BPL Bots, 17 Nov 2026): the Ranked tab uses them
                 tm = b.get("teams") if isinstance(b.get("teams"), dict) else {}
                 teams = {"won": str(tm["won"])[:48], "lost": str(tm["lost"])[:48]} if tm.get("won") and tm.get("lost") else None
                 games.append({"id": nid, "map": b.get("map", ""), "date": b.get("date", ""), "players": players,

@@ -27,9 +27,9 @@ function ratingBadge(r){ if(r==null) return '<span class="muted">—</span>'; re
 function pointsBadge(pts){ if(pts==null) return '<span class="muted">—</span>'; return `<span class="rating-badge">${pts}</span>`; }
 function levelChip(lvl){ if(!lvl) return '<span class="muted">—</span>'; return `<span class="lvl-chip lvl-${lvl}" title="Level ${lvl}">${lvl}</span>`; }
 function levelColor(lvl){ return lvl>=10?'#ff4655':lvl>=8?'#ff8c42':lvl>=5?'#ffce54':lvl>=3?'#3ddc84':'#c7ccd6'; }
-// The solo-queue league is open to the WHOLE league: every player appears — with their
-// solo-queue record if they have one (folded soloStats, or the solo-only players), or a
-// blank/unranked row if they haven't played a solo game yet.
+// The BPL Ranked league is open to the WHOLE league: every player appears — with their
+// BPL Ranked record if they have one (folded soloStats, or the solo-only players), or a
+// blank/unranked row if they haven't played a ranked game yet.
 let _soloLeague=null;
 function soloLeague(){
   if(_soloLeague) return _soloLeague;
@@ -45,7 +45,7 @@ function soloLeague(){
   }));
   return _soloLeague=out;
 }
-// ---- Solo Queue seasons (build/solo_seasons.py, 23 Nov 2026) ----
+// ---- Ranked seasons (build/solo_seasons.py, 23 Nov 2026) ----
 // Every solo record (DATA.players.solo, soloStats, DATA.soloHumans) has "seasons": one record per season,
 // newest first: that season's stats, rating, rank (bots) or place (humans), placement, peak and final flag.
 function soloSeasonsMeta(){ return DATA.soloSeasons || {current:null, seasons:[], minMaps:5}; }
@@ -102,7 +102,7 @@ function seasonLineHtml(s, m, human){
   if(s.ranked) return `Level ${s.level} · ${s.ratingPoints} pts${human?(s.place?` · would sit #${s.place}`:''):(s.rank?` · #${s.rank} of ${m.ranked}`:'')}`;
   return `${m.status==="live"?'in placements':'unranked'} · ${s.maps}/${min} games${s.ratingPoints!=null?` · ${s.placement&&s.placement.reset&&!s.maps?'starting':'placed'} at Level ${s.level}`:''}`;
 }
-// A profile's Solo Queue section: a tab per season (current first, Preseason included) and Overall.
+// A profile's BPL Ranked section: a tab per season (current first, Preseason included) and Overall.
 // opts.human: a human profile; opts.top: the first section on the page; opts.place: the human's Overall place text.
 function soloSectionHtml(rec, stat, opts={}){
   const M = soloSeasonsMeta(), min = M.minMaps||5;
@@ -112,7 +112,7 @@ function soloSectionHtml(rec, stat, opts={}){
   const grid = s=>`<div class="statgrid">${stat(s.kills,"Kills")}${stat(s.deaths,"Deaths")}${stat(s.maps&&s.deaths?s.kdr.toFixed(2):'—',"K/D Ratio",true)}${stat(s.mvp,"MVPs")}${stat(s.assists,"Assists")}${stat(s.maps?(s.kills/s.maps).toFixed(1):'—',"Kills / Map")}${stat(s.wins+'-'+s.losses,"Record")}${stat(s.maps?pct(s.winrate):'—',"Win Rate")}</div>`;
   const overall = ()=>{
     const pos = opts.human ? (opts.place||'') : (rec.soloRank?`#${rec.soloRank}${rec.soloTotal?' of '+rec.soloTotal:''} all-time`:'');
-    return `<div class="sq-ranks"><div class="sq-rank" title="All-time Solo Queue rating: never resets"><div class="lbl">All-time rating</div><div class="v">${levelChip(rec.level)}<b class="mono">${rec.ratingPoints!=null?rec.ratingPoints:'—'}</b><span class="muted" style="font-size:12px">pts</span></div>${pos?`<div class="sub">${pos}</div>`:''}</div></div>
+    return `<div class="sq-ranks"><div class="sq-rank" title="All-time Ranked rating: never resets"><div class="lbl">All-time rating</div><div class="v">${levelChip(rec.level)}<b class="mono">${rec.ratingPoints!=null?rec.ratingPoints:'—'}</b><span class="muted" style="font-size:12px">pts</span></div>${pos?`<div class="sub">${pos}</div>`:''}</div></div>
       ${grid(rec)}${advGridHtml(rec.adv, stat)}`;
   };
   const body = t=>{
@@ -121,7 +121,7 @@ function soloSectionHtml(rec, stat, opts={}){
     if(!s) return `<p class="muted" style="font-size:13px">No ${esc(t.m.name)} games yet. They're ranked after ${min}.</p>`;
     return `${seasonBoxesHtml(s, t.m, opts.human)}${grid(s)}${advGridHtml(s.adv, stat)}`;
   };
-  return `<h2 class="section-title" style="margin-top:${opts.top?0:18}px"><span class="accent-bar"></span>Solo Queue
+  return `<h2 class="section-title" style="margin-top:${opts.top?0:18}px"><span class="accent-bar"></span>BPL Ranked
       <span class="muted" style="font-size:11px">${cur?`${esc(cur.name)}: ${seasonLineHtml(seasonRec(rec, cur.id), cur, opts.human)}`:''}</span></h2>
     <div class="tabs sq-tabs">${tabs.map(t=>`<button data-sqt="${t.k}" class="${t.k===def?'active':''}">${esc(t.label)}${t.m&&t.m.status==="live"?' <span class="sq-live">LIVE</span>':''}</button>`).join("")}</div>
     ${tabs.map(t=>`<div class="sq-body" data-sqb="${t.k}"${t.k===def?'':' hidden'}>${body(t)}</div>`).join("")}`;
@@ -150,7 +150,7 @@ function playerLink(p){
   if(p && p.human) return `${flag(p.iso)}<a href="#/human/${p.slug}">${esc(p.name)}</a>${humanBadge(p)}`;
   return `${flag(p.iso)}<a href="#/player/${p.slug}">${esc(p.name)}</a>`;
 }
-// Human players (Solo Queue only, DATA.soloHumans): an (ADMIN) or (HUMAN) tag after the name.
+// Human players (BPL Ranked only, DATA.soloHumans): an (ADMIN) or (HUMAN) tag after the name.
 function humanBadge(p){
   const admin = p.kind==="admin";
   return `<span class="human-badge${admin?' admin':''}" title="${admin?'League admin':'Human player'}: a person playing alongside the BPL bots">${admin?'ADMIN':'HUMAN'}</span>`;
@@ -320,7 +320,7 @@ const routes = {
   "results": renderResults, "scrims": renderScrims, "records": renderRecords, "compare": renderCompare,
   "transfers": renderTransfers, "matches": renderMatches, "awards": renderAwards, "maps": renderMaps, "heatmaps": renderHeatmaps,
   "compareteams": renderTeamCompare, "stats": renderStats,
-  "admin": renderAdmin, "match": renderMatch, "predict": renderPredict, "prophets": renderProphets, "fantasy": renderFantasy, "rivalries": renderRivalries, "dle": renderDle, "solo": renderSoloGames,
+  "admin": renderAdmin, "match": renderMatch, "predict": renderPredict, "prophets": renderProphets, "fantasy": renderFantasy, "rivalries": renderRivalries, "dle": renderDle, "ranked": renderSoloGames, "solo": renderSoloGames,
   "news": renderNews, "article": renderArticle,
   "trackers": renderTrackers, "skins": renderSkins, "groups": renderGroups,
 };
@@ -914,7 +914,7 @@ function renderTeam(slug){
 }
 
 let playersPool = "pro", playersSort = {key:"Rating Points", dir:-1}, playersCountry = "";
-let soloView = null;   // the Solo Queue board's season id, or "all" (Overall); null = the current season
+let soloView = null;   // the Ranked board's season id, or "all" (Overall); null = the current season
 function poolList(pk){ return pk==="solo" ? soloLeague() : (DATA.players[pk]||[]); }
 // Countries in a pool, most players first: [{iso, nat, n}]
 function countryList(list){
@@ -924,15 +924,16 @@ function countryList(list){
 }
 // #/players/<iso> shows one country's players, ranked among themselves.
 function renderPlayers(arg){
-  // #/players/solo and #/players/pro open that board (articles link to them); anything else is a country
+  // #/players/ranked (or its old address, #/players/solo) and #/players/pro open that board (articles link to them); anything else is a country
+  if(arg==="ranked") arg="solo";
   if(arg==="solo" || arg==="pro"){ if(playersPool!==arg) playersSort={key:"Rating Points",dir:-1}; playersPool=arg; if(arg==="solo") soloView=null; arg=""; }
   if(arg !== undefined) playersCountry = /^[a-z]{2,8}$/.test(arg||'') ? arg : '';
   const pool = playersPool;
-  // Solo Queue shows the bots; humans (DATA.soloHumans) only when switched on, with no rank number
+  // BPL Ranked shows the bots; humans (DATA.soloHumans) only when switched on, with no rank number
   // of their own so the bots' places don't move. Pro: the humans on a team (or with tournament
   // maps), with their Pro block (build/solo_humans.py attach_pro).
   const humans = pool==="solo" ? (DATA.soloHumans||[]) : proHumans();
-  // Solo Queue: one season (the current one by default) or Overall (career, never resets)
+  // BPL Ranked: one season (the current one by default) or Overall (career, never resets)
   const SQ = soloSeasonsMeta(), sqMin = SQ.minMaps||5;
   const sqv = pool==="solo" ? (soloView==null ? (SQ.current!=null?SQ.current:"all") : soloView) : null;
   const sqm = sqv!=null && sqv!=="all" ? seasonMeta(sqv) : null;
@@ -943,7 +944,7 @@ function renderPlayers(arg){
   const players = playersCountry ? all.filter(p=>p.iso===playersCountry) : all;
   const cols = [
     ["#", (p,i)=>p.human?'<span class="muted" title="Humans aren\'t ranked against the bots">—</span>':p._unranked?'<span class="muted" title="Not ranked this season yet">—</span>':(p._rk||i+1), "rankcol"],
-    ["Player", p=>`<span class="tm-rank">${playerLink(p)}${p.provisional?'<span class="prov-badge" title="Provisional — under 5 maps played">PROV</span>':''}${p._s&&!p._s.ranked?`<span class="prov-badge" title="${sqm&&sqm.status==='live'?'In placements: ranked after '+sqMin+' games this season':'Unranked: under '+sqMin+' games that season'}">${sqm&&sqm.status==='live'?'PLACEMENT ':''}${p._s.maps}/${sqMin}</span>`:''}${playersSort.key==="Rating Points"?rankDeltaBadge(p, pool==="solo"?"their last solo game":"their last match"):''}</span>`, "name-cell", p=>p.name],
+    ["Player", p=>`<span class="tm-rank">${playerLink(p)}${p.provisional?'<span class="prov-badge" title="Provisional — under 5 maps played">PROV</span>':''}${p._s&&!p._s.ranked?`<span class="prov-badge" title="${sqm&&sqm.status==='live'?'In placements: ranked after '+sqMin+' games this season':'Unranked: under '+sqMin+' games that season'}">${sqm&&sqm.status==='live'?'PLACEMENT ':''}${p._s.maps}/${sqMin}</span>`:''}${playersSort.key==="Rating Points"?rankDeltaBadge(p, pool==="solo"?"their last ranked game":"their last match"):''}</span>`, "name-cell", p=>p.name],
     ["Team", p=>teamCell(p.team), "", p=>p.team],
     ["Role", p=>roleShort(p)?`<span class="pill role-pill" title="${esc(roleText(p))}">${esc(roleShort(p))}</span>`:'—', "", p=>roleShort(p)],
     ["Rating Points", p=>p._s&&!p._s.ranked&&p._s.ratingPoints!=null?`<span class="muted mono" title="Placed here: ranked after ${sqMin} games">${p._s.ratingPoints}</span>`:pointsBadge(p.ratingPoints), "mono",
@@ -977,7 +978,7 @@ function renderPlayers(arg){
     <div class="pl-filters">
       <div class="tabs">
         ${["pro","solo"].map(k=>`<button data-pool="${k}" class="${k===pool?'active':''}">${
-          k==="pro"?"Pro":"Solo Queue"} <span style="opacity:.7">${poolList(k).length}</span></button>`).join("")}
+          k==="pro"?"Pro":"Ranked"} <span style="opacity:.7">${poolList(k).length}</span></button>`).join("")}
       </div>
       <select id="pl-country" class="pl-country" aria-label="Country">
         <option value="">🌐 All countries (${countries.length})</option>
@@ -987,7 +988,7 @@ function renderPlayers(arg){
       <div class="tabs pl-view" title="Advanced: ADR, KAST and the rest, from maps recorded with the BPL Bots plugin">
         <button data-view="basic" class="${playersView==="basic"?'active':''}">Basic</button><button data-view="adv" class="${playersView==="adv"?'active':''}">Advanced</button>
       </div>
-      ${humans.length ? `<label class="pl-humans" title="${pool==="solo"?'People who play Solo Queue against the BPL bots':'People who play for BPL teams alongside the bots'}"><input type="checkbox" id="pl-humans"${showHumans?' checked':''}> Show humans &amp; admins <span class="muted">${humans.length}</span></label>` : ''}
+      ${humans.length ? `<label class="pl-humans" title="${pool==="solo"?'People who play BPL Ranked against the BPL bots':'People who play for BPL teams alongside the bots'}"><input type="checkbox" id="pl-humans"${showHumans?' checked':''}> Show humans &amp; admins <span class="muted">${humans.length}</span></label>` : ''}
     </div>
     ${playersCountry ? (()=>{
       const ranked = players.filter(p=>p.ratingPoints!=null).sort((a,b)=>b.ratingPoints-a.ratingPoints);
@@ -998,9 +999,9 @@ function renderPlayers(arg){
         <span class="muted">${players.length} player${players.length===1?'':'s'}${top?` · best: ${playerLink(top)} (${top.ratingPoints} pts)`:''}${avg!=null?` · average ${avg} pts`:''}</span>
         <a href="#/players" class="muted country-clear">✕ All countries</a></div>`; })() : ''}
     ${pool==="solo"?`<div class="tabs sq-view">${[...(SQ.seasons||[])].reverse().map(m=>`<button data-sqv="${m.id}" class="${sqm&&sqm.id===m.id?'active':''}">${esc(m.name)}${m.status==="live"?' <span class="sq-live">LIVE</span>':''}</button>`).join("")}<button data-sqv="all" class="${sqm?'':'active'}">Overall</button></div>
-    <p class="muted" style="font-size:12px;margin:-4px 0 12px">${sqm?soloSeasonNote(sqm):'Overall: all-time Solo Queue stats, which never reset · under 5 maps stay provisional (unranked) at the bottom.'}</p>`:''}
+    <p class="muted" style="font-size:12px;margin:-4px 0 12px">${sqm?soloSeasonNote(sqm):'Overall: all-time Ranked stats, which never reset · under 5 maps stay provisional (unranked) at the bottom.'}</p>`:''}
     ${playersView==="adv"?'<p class="muted" style="font-size:12px;margin:-4px 0 12px">Advanced stats only exist for maps played with the BPL Bots plugin since October 2026. “Rec. maps” is how many each player has.</p>':''}
-    ${players.length ? '<div id="ptable"></div>' : `<p class="muted">No ${pool==="solo"?"solo queue":"pro"} players from ${esc(country?country.nat:playersCountry.toUpperCase())}.</p>`}`;
+    ${players.length ? '<div id="ptable"></div>' : `<p class="muted">No ${pool==="solo"?"BPL Ranked":"pro"} players from ${esc(country?country.nat:playersCountry.toUpperCase())}.</p>`}`;
   app.querySelectorAll("[data-pool]").forEach(b=>b.onclick=()=>{playersPool=b.dataset.pool;playersSort={key:playersView==="adv"?"ADR":"Rating Points",dir:-1};renderPlayers();});
   app.querySelectorAll("[data-sqv]").forEach(b=>b.onclick=()=>{ soloView = b.dataset.sqv==="all" ? "all" : +b.dataset.sqv; renderPlayers(); });
   app.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{
@@ -1060,14 +1061,14 @@ function genGroups(){
     about:gen===0 ? `Here since ${ps[0].joined}, the BPL's first year.` : `Joined the BPL in ${ps[0].joined}.`}));
 }
 const allGroups = () => [...(DATA.groups||[]), ...genGroups()];
-// #/human/<slug>: a human player's Solo Queue profile (they have no tournament career).
+// #/human/<slug>: a human player's BPL Ranked profile (they have no tournament career).
 function renderHuman(slug){
   const p = (DATA.soloHumans||[]).find(h=>h.slug===slug);
   if(!p){ app.innerHTML = notFound("Player"); return; }
   const stat = (v,l,acc)=>`<div class="stat${acc?' accent':''}"><div class="sv">${v}</div><div class="sl">${l}</div></div>`;
   const bots = soloLeague().filter(b=>b.ratingPoints!=null).length;
-  const place = p.placeAmongBots ? `Would sit <b>#${p.placeAmongBots}</b> of ${bots} on the bots' Solo Queue board`
-    : p.maps ? `Provisional: ${p.maps} of 5 maps played before a rating` : 'No Solo Queue games yet';
+  const place = p.placeAmongBots ? `Would sit <b>#${p.placeAmongBots}</b> of ${bots} on the bots' Ranked board`
+    : p.maps ? `Provisional: ${p.maps} of 5 maps played before a rating` : 'No ranked games yet';
   const gains = DATA.soloGameStats||{};
   const games = (p.games||[]).map(g=>{
     const gs = (gains[String(g.id)]||{})[normKey(p.name)];
@@ -1104,17 +1105,17 @@ function renderHuman(slug){
       ${bigAvatar(p)}
       <div class="ph-main">
         <h1>${flag(p.iso)}${esc(p.name)}${humanBadge(p)}</h1>
-        <div class="ph-sub">${p.kind==="admin"?'League admin':'Human player'} · ${teamLink?`${teamLink}${p.role?' · '+esc(p.role):''}`:ftNote||'Solo Queue only'}${p.ingame&&p.ingame.length?` · plays as “${esc(p.ingame.join('”, “'))}”`:''}</div>
+        <div class="ph-sub">${p.kind==="admin"?'League admin':'Human player'} · ${teamLink?`${teamLink}${p.role?' · '+esc(p.role):''}`:ftNote||'BPL Ranked only'}${p.ingame&&p.ingame.length?` · plays as “${esc(p.ingame.join('”, “'))}”`:''}</div>
         <div style="margin-top:10px">${p.level?`${levelChip(p.level)}<span class="levelchip" style="margin-left:8px">Level ${p.level}</span>`:'<span class="muted">Unranked</span>'}${p.provisional?'<span class="prov-badge" style="margin-left:8px">PROV</span>':''}</div>
       </div>
     </div>
     ${proHtml}
     ${soloSectionHtml(p, stat, {human:true, place})}
-    ${p.playsWith?`<div class="hm-with" title="The teammate they've shared the most Solo Queue games with">🤝 <span class="muted">Most played with</span>
+    ${p.playsWith?`<div class="hm-with" title="The teammate they've shared the most ranked games with">🤝 <span class="muted">Most played with</span>
       ${p.playsWith.human?playerLink(p.playsWith):`<a href="#/player/${esc(p.playsWith.slug)}">${flag(p.playsWith.iso)}${esc(p.playsWith.name)}</a>`}
-      <span class="muted">· ${p.playsWith.games} solo game${p.playsWith.games===1?'':'s'} together</span></div>`:''}
+      <span class="muted">· ${p.playsWith.games} ranked game${p.playsWith.games===1?'':'s'} together</span></div>`:''}
     <p class="muted" style="font-size:12px;margin:10px 0 0">Humans are rated on the same scale as the bots, but kept off the bots' rankings, awards and records.</p>
-    <h2 class="section-title" style="margin-top:22px"><span class="accent-bar"></span>Recent Solo Queue games</h2>
+    <h2 class="section-title" style="margin-top:22px"><span class="accent-bar"></span>Recent ranked games</h2>
     ${games ? `<div class="tablewrap"><table class="data"><thead><tr><th class="no-sort">Date</th><th class="no-sort">Map</th><th class="no-sort">Result</th><th class="no-sort">K-D-A</th><th class="no-sort">MVP</th><th class="no-sort" title="How the game moved their rating points">Pts</th></tr></thead><tbody>${games}</tbody></table></div>`
       : '<p class="muted">No games recorded yet.</p>'}`;
 }
@@ -1156,7 +1157,7 @@ function wirePlayerTabs(p){
 }
 
 // ----- Playstyle: what kind of player they are, each bar measured against everyone in the same role, and the
-// players most like them. From the detailed stats (p.adv; p.soloStats.adv for Solo Queue).
+// players most like them. From the detailed stats (p.adv; p.soloStats.adv for BPL Ranked).
 const STYLE_MIN = 60;                // rounds before there's anything to say
 const clutchesOf = a=>total(a.clutch), multisOf = a=>total(a.multi);
 const oneIn = (n, r)=>n ? `, one every ${Math.max(1, Math.round(r/n))} rounds` : '';
@@ -1204,7 +1205,7 @@ function alikeIn(me, x){
 let _styleMode = null;               // the tab last picked, kept from one player to the next
 function playerStyleHtml(p, mode){
   const role = styleRole(p), list = stylePeers(role, mode), me = list.find(x=>x.p.slug===p.slug), solo = mode==="solo";
-  const word = solo ? "Solo Queue games" : "pro maps";
+  const word = solo ? "ranked games" : "pro maps";
   const head = `<h2 class="section-title" style="margin-top:0"><span class="accent-bar"></span>Playstyle ${me?`<span class="muted" style="font-size:11px">${me.a.maps} ${word} with detailed stats, ${me.a.rounds} rounds</span>`:''}</h2>
     <div class="tabs p-tabs">${DUO_TABS.map(([k,l])=>`<button data-pstyle="${k}" aria-pressed="${k===mode}" class="${k===mode?'active':''}">${l}</button>`).join("")}</div>`;
   if(!me) return head+`<p class="muted">Not enough ${word} with detailed stats yet. It shows up after about ${STYLE_MIN} rounds.</p>`;
@@ -1239,7 +1240,7 @@ function renderPlayer(slug){
   const pr = proRankOf(p);
   const spark = heroSpark(p);
   const stat = (v,l,acc)=>`<div class="stat${acc?' accent':''}"><div class="sv">${v}</div><div class="sl">${l}</div></div>`;
-  const poolName = p.pool==="pro"?"Pro Circuit":p.pool==="amateur"?"Amateur":"Solo Queue";
+  const poolName = p.pool==="pro"?"Pro Circuit":p.pool==="amateur"?"Amateur":"BPL Ranked";
   const tab = playerTab(), hide = k=>k===tab ? '' : ' hidden';
   app.innerHTML = `
     <div class="crumb"><a href="#/players">Players</a><span class="sep">/</span>${esc(p.name)}</div>
@@ -1279,7 +1280,7 @@ function renderPlayer(slug){
         ${p.marketValue?`<div class="ib-row" title="${esc(valueTip(p))}"><span class="k">Market value</span><span class="v">${fmtUSD(p.marketValue)}</span></div>`:''}
         ${p.earnings?`<div class="ib-row"><span class="k">Earnings</span><span class="v">${fmtUSD(p.earnings)}</span></div>`:''}
         <div class="ib-row"><span class="k">Skins</span><span class="v"><a href="#/skins/${p.slug}" style="color:var(--link)">Open their locker →</a></span></div>
-        ${p.playsWith?`<div class="ib-row"><span class="k">Plays with</span><span class="v"><a href="#/player/${p.playsWith.slug}" style="color:var(--link)">${flag(p.playsWith.iso)}${esc(p.playsWith.name)}</a> <span class="muted" style="font-size:11px">· ${p.playsWith.games} solo game${p.playsWith.games===1?'':'s'}</span></span></div>`:''}
+        ${p.playsWith?`<div class="ib-row"><span class="k">Plays with</span><span class="v"><a href="#/player/${p.playsWith.slug}" style="color:var(--link)">${flag(p.playsWith.iso)}${esc(p.playsWith.name)}</a> <span class="muted" style="font-size:11px">· ${p.playsWith.games} ranked game${p.playsWith.games===1?'':'s'}</span></span></div>`:''}
       </div>
       ${((p.awards&&p.awards.length)||(p.mvpAwards&&p.mvpAwards.length))?`<div class="infobox prize-box"><div class="ib-title">Awards</div>
         <div class="aw-shelf">${[...(p.awards||[]), ...(p.mvpAwards||[]).map(m=>({...m, mvpOf:true}))].sort((a,b)=>String(b.year).slice(0,4).localeCompare(String(a.year).slice(0,4)) || (a.rank?2:a.mvpOf?1:0)-(b.rank?2:b.mvpOf?1:0) || (a.rank||0)-(b.rank||0)).map(a=>{
@@ -1331,7 +1332,7 @@ function renderPlayer(slug){
     <div class="p-panel" data-ppanel="matches"${hide('matches')}>
         ${playerDuosHtml(p)}
         ${playerNemesisHtml(p)}
-        <h2 class="section-title" style="margin-top:22px"><span class="accent-bar"></span>Recent Solo Queue games</h2>
+        <h2 class="section-title" style="margin-top:22px"><span class="accent-bar"></span>Recent ranked games</h2>
         <div id="p-solo-games" data-slug="${esc(p.slug)}">${soloGamesTable(null)}</div>
     </div>
     <div class="p-panel" data-ppanel="career"${hide('career')}>
@@ -1392,7 +1393,7 @@ function renderPlayer(slug){
     box.innerHTML = soloGamesTable(rows.slice(0, 30));
   });
 }
-// A bot's recent solo games, like the table on a human's page. null = still loading; [] = none yet
+// A bot's recent ranked games, like the table on a human's page. null = still loading; [] = none yet
 // (the table stays, empty, as the user asked).
 let _soloGamesP = null;
 function loadSoloGames(){
@@ -1401,13 +1402,13 @@ function loadSoloGames(){
 }
 function soloGamesTable(rows){
   const body = rows==null ? '<tr><td colspan="6" class="muted">Loading…</td></tr>'
-    : !rows.length ? '<tr><td colspan="6" class="muted">No Solo Queue games yet.</td></tr>'
+    : !rows.length ? '<tr><td colspan="6" class="muted">No ranked games yet.</td></tr>'
     : rows.map(g=>{
       const gain = g.gain!=null ? `<span style="color:var(${g.gain>=0?'--good':'--accent2'})">${g.gain>=0?'+':''}${g.gain}</span>` : '<span class="muted">—</span>';
       return `<tr><td class="muted">${esc(g.date||'')}</td><td>${esc(g.map||'—')}</td>
         <td><span class="form-dot ${g.won?'w':'l'}">${g.won?'W':'L'}</span></td>
         <td class="mono">${g.k}-${g.d}-${g.a}</td><td class="mono">${g.mvp}</td><td class="mono">${gain}</td></tr>`; }).join("");
-  return `<div class="tablewrap"><table class="data"><thead><tr><th class="no-sort">Date</th><th class="no-sort">Map</th><th class="no-sort">Result</th><th class="no-sort">K-D-A</th><th class="no-sort">MVP</th><th class="no-sort" title="How the game moved their Solo Queue points">Pts</th></tr></thead><tbody>${body}</tbody></table></div>`;
+  return `<div class="tablewrap"><table class="data"><thead><tr><th class="no-sort">Date</th><th class="no-sort">Map</th><th class="no-sort">Result</th><th class="no-sort">K-D-A</th><th class="no-sort">MVP</th><th class="no-sort" title="How the game moved their Ranked points">Pts</th></tr></thead><tbody>${body}</tbody></table></div>`;
 }
 
 function renderRankings(){
@@ -1645,15 +1646,16 @@ function scrimLeadersHtml(){
   </div>`;
 }
 
-// ---------- Solo Queue (#/solo, 17 Nov 2026): every recorded solo queue game ----------
+// ---------- BPL Ranked (#/ranked, 17 Nov 2026): every recorded game. It was called Solo Queue until 25 Dec 2026, so
+// the data, the code and its old address (#/solo) still say "solo". ----------
 // From site/solo_games.json (build/solo_games.py), which only this page reads. The two sides are random,
 // so each is named team_<its highest-rated player going into the game>. BPL-dle moved off the menu to make
 // room; it's still on the home page.
 let _soloGames = [], _soloOpen = null, soloQ = "", soloShown = 50;
 function renderSoloGames(){
-  app.innerHTML = `<h2 class="section-title"><span class="accent-bar"></span>Solo Queue</h2><p class="muted">Loading…</p>`;
+  app.innerHTML = `<h2 class="section-title"><span class="accent-bar"></span>BPL Ranked</h2><p class="muted">Loading…</p>`;
   fetch("solo_games.json", {cache:"no-cache"}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(list=>{
-    if(parseHash().route!=="solo") return;
+    if(routes[parseHash().route]!==renderSoloGames) return;
     _soloGames = Array.isArray(list) ? list : [];
     drawSoloGames();
   });
@@ -1665,7 +1667,7 @@ function drawSoloGames(){
   const teamHtml = (g, side)=>{
     const [cap, pts] = side==='a' ? g.capA : g.capB;
     const who = scrimPerson(cap);
-    const tip = `Named after ${cap}, the highest Solo Queue rating on this side going in${pts!=null?` (${pts} pts)`:''}`;
+    const tip = `Named after ${cap}, the highest Ranked rating on this side going in${pts!=null?` (${pts} pts)`:''}`;
     return `<span class="team-inline ${side==='a'?'rwin':''}" title="${esc(tip)}">${flag(who.iso)}<span>${esc(side==='a'?g.a:g.b).replace(/^team_/, 'team_<wbr>')}</span></span>`;   // a phone breaks the line there
   };
   const rows = shown.map(g=>{
@@ -1680,13 +1682,13 @@ function drawSoloGames(){
     </tr>${open?`<tr class="scrim-detail"><td colspan="6">${soloScoreboardHtml(g)}</td></tr>`:''}`;
   }).join("");
   app.innerHTML = `
-    <h2 class="section-title"><span class="accent-bar"></span>Solo Queue <span class="muted" style="font-size:11px">(${list.length} game${list.length===1?'':'s'})</span></h2>
+    <h2 class="section-title"><span class="accent-bar"></span>BPL Ranked <span class="muted" style="font-size:11px">(${list.length} game${list.length===1?'':'s'})</span></h2>
     <div class="tabs" style="align-items:center">
-      <span class="muted" style="font-size:13px">Ten players split into two random teams. Each team is named after its highest-rated player going into the game. These count towards Solo Queue ratings only${(()=>{const m=seasonMeta(soloSeasonsMeta().current);return m&&m.start?`; from ${fmtDate(m.start)} they're ${esc(m.name)} games, so ±Pts are season points`:'';})()}. <a href="#/players" id="solo-board" style="color:var(--link)">Solo Queue rankings →</a></span>
+      <span class="muted" style="font-size:13px">Ten players split into two even teams, alone or queued up with friends. Each team is named after its highest-rated player going into the game. These count towards BPL Ranked ratings only${(()=>{const m=seasonMeta(soloSeasonsMeta().current);return m&&m.start?`; from ${fmtDate(m.start)} they're ${esc(m.name)} games, so ±Pts are season points`:'';})()}. <a href="#/players" id="solo-board" style="color:var(--link)">Ranked leaderboard →</a></span>
       <input id="solo-q" class="rq" type="text" placeholder="Filter by player…" value="${esc(soloQ)}">
     </div>
     ${rows?`<div class="tablewrap"><table class="data results-table solo-table"><tbody>${rows}</tbody></table></div>`
-      :`<p class="muted">${_soloGames.length?'No games for that player.':'No solo queue games yet.'}</p>`}
+      :`<p class="muted">${_soloGames.length?'No games for that player.':'No ranked games yet.'}</p>`}
     ${shown.length<list.length?`<div style="text-align:center;margin-top:14px"><button id="solo-more" class="loadmore">Load more (${list.length-shown.length} left)</button></div>`:''}`;
   app.querySelectorAll(".scrim-row").forEach(r=>r.onclick=e=>{
     if(e.target.closest("a")) return;
@@ -1697,8 +1699,8 @@ function drawSoloGames(){
   const mb=$("#solo-more"); if(mb) mb.onclick=()=>{soloShown+=50;drawSoloGames();};
   const sb=$("#solo-board"); if(sb) sb.onclick=()=>{ playersPool="solo"; soloView=null; };
 }
-// One game's scoreboard: the winners, then the losers. No in-game score is recorded for solo games, so
-// there's no match rating; ±Pts is how the game moved each player's Solo Queue rating points.
+// One game's scoreboard: the winners, then the losers. No in-game score is recorded for ranked games, so
+// there's no match rating; ±Pts is how the game moved each player's Ranked rating points.
 function soloScoreboardHtml(g){
   const hasXs = g.players.some(p=>p.rnd>0);
   const xsHead = hasXs ? '<th class="no-sort" title="Average damage per round">ADR</th><th class="no-sort" title="Rounds with a kill, assist, survival or trade">KAST</th><th class="no-sort" title="Headshot kills">HS%</th><th class="no-sort" title="Opening kills–deaths">FK–FD</th>' : '';
@@ -1713,7 +1715,7 @@ function soloScoreboardHtml(g){
       <div class="tablewrap"><table class="data sb-table">
         <thead><tr><th class="no-sort">Player</th><th class="no-sort">K</th><th class="no-sort">A</th><th class="no-sort">D</th>
           <th class="no-sort">+/–</th>${xsHead}<th class="no-sort">MVP</th>
-          <th class="no-sort" title="How this game moved their Solo Queue rating points">±Pts</th></tr></thead>
+          <th class="no-sort" title="How this game moved their Ranked rating points">±Pts</th></tr></thead>
         <tbody>${ps.map(p=>{ const who = scrimPerson(p.name), pm = p.k-p.d;
           const nm = who.slug ? `<a href="#/player/${esc(who.slug)}">${esc(p.name)}</a>` : who.hslug ? `<a href="#/human/${esc(who.hslug)}">${esc(p.name)}</a>${humanBadge(who)}` : esc(p.name);
           const gain = p.gain==null ? '<span class="muted">–</span>' : `<span style="color:var(${p.gain>=0?'--good':'--accent2'})">${p.gain>0?'+':''}${p.gain}</span>`;
@@ -1855,7 +1857,7 @@ function extendedRecords(){
   });
   return {best, mapCount, overtime, veto, titleYears, evCount, byMap};
 }
-const REC_TABS=[["all","All"],["teams","Teams"],["players","Players"],["advanced","Advanced"],["matches","Matches & Feats"],["money","Money"],["maps","Maps & Events"],["bymap","By Map"],["weapons","Weapons"],["solo","Solo Queue"]];
+const REC_TABS=[["all","All"],["teams","Teams"],["players","Players"],["advanced","Advanced"],["matches","Matches & Feats"],["money","Money"],["maps","Maps & Events"],["bymap","By Map"],["weapons","Weapons"],["solo","Ranked"]];
 let _recTab='all';
 // The top 10 behind each record: a card registers a function that lists its entries, best first, and opens them on a click.
 let _recTop=[];
@@ -1888,7 +1890,7 @@ let _weaponsP=null;
 function loadWeapons(){ return _weaponsP=_weaponsP||fetch("weapons.json?x="+encodeURIComponent(DATA.builtAt||"")).then(r=>r.ok?r.json():null).catch(()=>null); }
 // ---- Play rating (20 Nov 2026): the one rating a player's bot plays at in BPL Bots, in team matches, scrims and solo
 // queue. A copy of bpl-bots lib/bpl.js (playAt) and lib/scrim.js (practiceBonuses), so the Records card shows the
-// same numbers as the app's line-ups: mostly the tournament rating, the Solo Queue rating mixed in by how much it's
+// same numbers as the app's line-ups: mostly the tournament rating, the Ranked rating mixed in by how much it's
 // been played (35% x solo maps / (solo maps + 10)), plus the scrim practice bonus, worked out from site/scrims.json.
 // It's only shown here; it never feeds a stat, a rank or a record of its own.
 const PLAY_SOLO_MAX=0.35, PLAY_SOLO_HALF=10;
@@ -1923,7 +1925,7 @@ function practiceBonuses(scrims){
   }));
   const now=Date.now()/1000, out=new Map(); held.forEach((e,k)=>out.set(k,faded(e,now))); return out;
 }
-// Every player's play rating, best first: {p, v, T (tournament), S (Solo Queue), share (% of S), b (scrim bonus)}
+// Every player's play rating, best first: {p, v, T (tournament), S (BPL Ranked), share (% of S), b (scrim bonus)}
 function playRatings(scrims){
   const bonus=practiceBonuses(scrims), seen=new Set(), out=[];
   [...(DATA.players.pro||[]),...(DATA.players.solo||[])].forEach(p=>{
@@ -1965,7 +1967,7 @@ function renderRecords(){
     "Highest Win Rate":"min 12 maps", "Highest MVP Rate":"min 12 maps", "Best Event MVP Rating":"min 6 maps",
     "Highest ADR":"min 12 maps", "Highest KAST":"min 12 maps", "Highest Headshot %":"min 12 maps",
     "Highest Utility Damage / Round":"min 12 maps", "Best Opening Duel Win Rate":"min 12 maps, 30 opening duels",
-    "Best Solo K/D":"min 8 maps", "Best Solo Win Rate":"min 8 maps"};
+    "Best Ranked K/D":"min 8 maps", "Best Ranked Win Rate":"min 8 maps"};
   const recCard = (title, holder, val, href, sub, list) => { const key=topKey(title,href), fn=list||tops[key], mn=REC_MIN[key];
     return `<div class="rec-card${fn?' rec-click':''}"${fn?recTopAttr(title,fn,mn):''}>
       <div class="rec-title">${title}</div>
@@ -2061,10 +2063,10 @@ function renderRecords(){
     "Most Deaths":P(num('deaths')),
     "Biggest Blowout":rowsOf(mapsAll,m=>m.marg,(v,m)=>`${Math.max(m.sa,m.sb)}–${Math.min(m.sa,m.sb)}`,m=>`#/tournament/${m.eventSlug}`,m=>`${m.sa>=m.sb?m.a:m.b} vs ${m.sa>=m.sb?m.b:m.a}`,m=>m.map),
     "Highest-Scoring Map":rowsOf(mapsAll,m=>m.tot,(v,m)=>`${m.sa}–${m.sb}`,m=>`#/tournament/${m.eventSlug}`,m=>`${m.a} vs ${m.b}`,m=>m.map),
-    "Top Solo Rating":rowsOf(soloRated,num('ratingPoints'),v=>v+" pts",x=>`#/player/${x.slug}`),
-    "Most Solo Kills":rowsOf(soloAll,num('kills'),v=>v,x=>`#/player/${x.slug}`),
-    "Best Solo K/D":rowsOf(soloQ.length?soloQ:soloAll,num('kdr'),x2,x=>`#/player/${x.slug}`),
-    "Best Solo Win Rate":rowsOf(soloQ.length?soloQ:soloAll,num('winrate'),pv,x=>`#/player/${x.slug}`),
+    "Top Ranked Rating":rowsOf(soloRated,num('ratingPoints'),v=>v+" pts",x=>`#/player/${x.slug}`),
+    "Most Ranked Kills":rowsOf(soloAll,num('kills'),v=>v,x=>`#/player/${x.slug}`),
+    "Best Ranked K/D":rowsOf(soloQ.length?soloQ:soloAll,num('kdr'),x2,x=>`#/player/${x.slug}`),
+    "Best Ranked Win Rate":rowsOf(soloQ.length?soloQ:soloAll,num('winrate'),pv,x=>`#/player/${x.slug}`),
   };
   // teams
   const mapRec=recBest();
@@ -2170,9 +2172,9 @@ function renderRecords(){
     feat("Most Matches at an Event","matchesAt",v=>v,()=>''),
   ].join("");
   const soloCards=[
-    listCard("Most Solo Games","player",soloAll,p=>p.maps),
-    listCard("Most Solo Wins","player",soloAll,p=>p.wins),
-    listCard("Most Solo MVPs","player",soloAll,p=>p.mvp),
+    listCard("Most Ranked Games","player",soloAll,p=>p.maps),
+    listCard("Most Ranked Wins","player",soloAll,p=>p.wins),
+    listCard("Most Ranked MVPs","player",soloAll,p=>p.mvp),
   ].join("");
   // one card per map: every line opens its own top 10
   const perMapCards=Object.entries(X.byMap).filter(([m,d])=>d.n>=20).sort((a,b)=>b[1].n-a[1].n).map(([m,d])=>{
@@ -2189,10 +2191,10 @@ function renderRecords(){
       ${line("Best Game Rating",bRows(d.rtg,x2,game))}
       ${line("Best Game ADR",bRows(d.adr,x1,game))}
     </div>`; }).join("");
-  // label: "" for the tournaments (site/weapons.json's top level), "Scrims" / "Solo Queue" for its scrims / solo blocks
+  // label: "" for the tournaments (site/weapons.json's top level), "Scrims" / "BPL Ranked" for its scrims / solo blocks
   const weaponSection=(W,label='')=>{
     const head=label?`Weapons · ${label}`:'Weapons';
-    if(!W||!W.kills) return `<h3 class="rec-group">${esc(head)}</h3><p class="muted" style="font-size:13px;margin:4px 0 0">No ${label==='Scrims'?'scrim':'solo queue'} kill feeds recorded yet. BPL Bots saves one with every ${label==='Scrims'?'scrim':'solo game'} and fills in older ones from the kill files on the PC that played them.</p>`;
+    if(!W||!W.kills) return `<h3 class="rec-group">${esc(head)}</h3><p class="muted" style="font-size:13px;margin:4px 0 0">No ${label==='Scrims'?'scrim':'ranked'} kill feeds recorded yet. BPL Bots saves one with every ${label==='Scrims'?'scrim':'ranked game'} and fills in older ones from the kill files on the PC that played them.</p>`;
     const by=new Map(allPlayers().map(p=>[normKey(p.name),p])), hum=new Map((DATA.soloHumans||[]).map(h=>[normKey(h.name),h]));
     const link=n=>{ const p=by.get(normKey(n)), h=hum.get(normKey(n)); return p?`#/player/${p.slug}`:h?`#/human/${h.slug}`:null; };
     const tied=rows=>{ const n=rows.filter(r=>r.raw===rows[0].raw).length-1; return !n?'':n===1?`tied with ${rows[1].name}`:`${n} others tied`; };
@@ -2203,7 +2205,7 @@ function renderRecords(){
     const hsRate=(title,key,min)=>show(title,((W.groups[key]||{}).players||[]).filter(([n,k])=>k>=min).map(([n,k,hs])=>({name:n,href:link(n),raw:hs/k,val:pct(hs/k),sub:`${hs} of ${k} kills`})).sort((a,b)=>b.raw-a.raw));
     const wRows=W.weapons.map(([n,k,hs])=>({name:n,val:k+" kills",raw:k,sub:`${(100*k/W.kills).toFixed(1)}% of all kills`}));
     const hsRows=W.weapons.filter(([n,k])=>k>=100).map(([n,k,hs])=>({name:n,val:pct(hs/k),raw:hs/k,sub:`${hs} of ${k} kills`})).sort((a,b)=>b.raw-a.raw);
-    return `<h3 class="rec-group">${esc(head)} <span class="muted" style="font-size:11px">from the ${W.kills.toLocaleString('en-US')} kills on ${W.maps} ${label?(label==='Scrims'?'scrim ':'solo queue '):''}map${W.maps===1?'':'s'} with a recorded kill feed</span></h3>
+    return `<h3 class="rec-group">${esc(head)} <span class="muted" style="font-size:11px">from the ${W.kills.toLocaleString('en-US')} kills on ${W.maps} ${label?(label==='Scrims'?'scrim ':'ranked '):''}map${W.maps===1?'':'s'} with a recorded kill feed</span></h3>
     <div class="rec-grid">
       ${show("Most Used Weapon",wRows)}${show("Best Headshot Weapon",hsRows)}
       ${group("Most AK-47 Kills","AK-47")}${group("Most M4 Kills","M4")}${group("Most AWP Kills","AWP")}${group("Most Scout Kills","Scout")}
@@ -2299,12 +2301,12 @@ function renderRecords(){
     <section class="rec-sec" data-rg="weapons"><div id="rec-weapons"></div></section>
     <section class="rec-sec" data-rg="weapons" data-only="1"><div id="rec-weapons-scrims"></div></section>
     <section class="rec-sec" data-rg="weapons" data-only="1"><div id="rec-weapons-solo"></div></section>
-    <section class="rec-sec" data-rg="solo"><h3 class="rec-group">Solo Queue <span class="muted" style="font-size:11px">(rate stats min 8 maps)</span></h3>
+    <section class="rec-sec" data-rg="solo"><h3 class="rec-group">BPL Ranked <span class="muted" style="font-size:11px">(rate stats min 8 maps)</span></h3>
     <div class="rec-grid">
-      ${soloTopRtg?recCard("Top Solo Rating", soloTopRtg.name, soloTopRtg.ratingPoints+" pts", `#/player/${soloTopRtg.slug}`):''}
-      ${soloTopK?recCard("Most Solo Kills", soloTopK.name, soloTopK.kills, `#/player/${soloTopK.slug}`):''}
-      ${soloBestKD?recCard("Best Solo K/D", soloBestKD.name, (soloBestKD.kdr||0).toFixed(2), `#/player/${soloBestKD.slug}`):''}
-      ${soloBestWR?recCard("Best Solo Win Rate", soloBestWR.name, pct(soloBestWR.winrate), `#/player/${soloBestWR.slug}`):''}
+      ${soloTopRtg?recCard("Top Ranked Rating", soloTopRtg.name, soloTopRtg.ratingPoints+" pts", `#/player/${soloTopRtg.slug}`):''}
+      ${soloTopK?recCard("Most Ranked Kills", soloTopK.name, soloTopK.kills, `#/player/${soloTopK.slug}`):''}
+      ${soloBestKD?recCard("Best Ranked K/D", soloBestKD.name, (soloBestKD.kdr||0).toFixed(2), `#/player/${soloBestKD.slug}`):''}
+      ${soloBestWR?recCard("Best Ranked Win Rate", soloBestWR.name, pct(soloBestWR.winrate), `#/player/${soloBestWR.slug}`):''}
       ${soloCards}
     </div></section>
     <section class="rec-sec" data-rg="players">${(()=>{ const inform=inFormPlayers(); if(!inform.length) return '';
@@ -2313,18 +2315,18 @@ function renderRecords(){
       <tbody>${inform.map((x,i)=>`<tr><td class="rankcol">${i+1}</td><td class="name-cell">${x.p?playerLink(x.p):esc(x.name)}</td>
         <td class="mono" style="color:${rtgColor(x.avg)}"><strong>${x.avg.toFixed(2)}</strong></td>
         <td>${formDots(x.log)}</td></tr>`).join("")}</tbody></table></div>`; })()}</section>`;
-  // data-only: only on its own tab, not under All (the scrim and solo queue weapon records aren't official records)
+  // data-only: only on its own tab, not under All (the scrim and BPL Ranked weapon records aren't official records)
   const recShow=()=>{ app.querySelectorAll(".rec-sec").forEach(s=>{ s.hidden=_recTab==='all'?!!s.dataset.only:s.dataset.rg!==_recTab; });
     app.querySelectorAll(".rec-tabs button").forEach(b=>b.classList.toggle("active",b.dataset.rt===_recTab)); };
   app.querySelectorAll(".rec-tabs button").forEach(b=>b.onclick=()=>{ _recTab=b.dataset.rt; recShow(); });
   recShow();
-  const wBoxes=[["rec-weapons",W=>W,""],["rec-weapons-scrims",W=>W.scrims,"Scrims"],["rec-weapons-solo",W=>W.solo,"Solo Queue"]]
+  const wBoxes=[["rec-weapons",W=>W,""],["rec-weapons-scrims",W=>W.scrims,"Scrims"],["rec-weapons-solo",W=>W.solo,"Ranked"]]
     .map(([id,pick,label])=>[document.getElementById(id),pick,label]);
   loadWeapons().then(W=>{ if(W) wBoxes.forEach(([box,pick,label])=>{ if(box&&box.isConnected) box.innerHTML=weaponSection(pick(W),label); }); });
   const pBox=document.getElementById("rec-play");
   loadScrimsJson().then(sc=>{ if(!pBox||!pBox.isConnected) return;
     const rows=playRatings(sc); if(!rows.length){ pBox.remove(); return; }
-    const parts=x=>[x.T?`${x.T} tournament`:'', x.share?`${x.S} solo (${x.share}%)`:'', x.b?`+${x.b} scrims`:''].filter(Boolean).join(' · ');
+    const parts=x=>[x.T?`${x.T} tournament`:'', x.share?`${x.S} ranked (${x.share}%)`:'', x.b?`+${x.b} scrims`:''].filter(Boolean).join(' · ');
     const top=rows[0], tied=rows.filter(x=>x.v===top.v).length-1;
     pBox.outerHTML=recCard("Highest Play Rating", top.p.name, top.v+" pts", `#/player/${top.p.slug}`,
       subOf(parts(top), tied?`${tied} other${tied>1?'s':''} tied`:''),
@@ -2786,7 +2788,7 @@ function renderCompare(){
   const byRating=[...pool].filter(p=>p.rating!=null).sort((a,b)=>b.rating-a.rating);
   if(!cmpA) cmpA=byRating[0]&&byRating[0].slug;
   if(!cmpB) cmpB=byRating[1]&&byRating[1].slug;
-  const opts=(sel)=>["pro","amateur","solo"].map(pk=>`<optgroup label="${pk==='pro'?'Pro':pk==='amateur'?'Amateur':'Solo'}">`+
+  const opts=(sel)=>["pro","amateur","solo"].map(pk=>`<optgroup label="${pk==='pro'?'Pro':pk==='amateur'?'Amateur':'Ranked'}">`+
     DATA.players[pk].map(p=>`<option value="${p.slug}" ${p.slug===sel?'selected':''}>${esc(p.name)}</option>`).join("")+`</optgroup>`).join("");
   const A=playerBySlug(cmpA), B=playerBySlug(cmpB);
   const rows=[
@@ -2935,7 +2937,7 @@ function renderStats(){
   const levelBars=[10,9,8,7,6,5,4,3,2,1].map(lv=>levelCount[lv]?bar(`<span class="dot" style="background:${levelColor(lv)}"></span>Level ${lv}`,levelCount[lv],levelMax,levelColor(lv)):'').join("");
   const poolSize=pk=>pk==='solo'?soloLeague().length:DATA.players[pk].length;
   const poolMax=Math.max(...pools.map(poolSize));
-  const poolBars=pools.map(pk=>bar(pk==='pro'?'Pro':pk==='amateur'?'Amateur':'Solo Queue',poolSize(pk),poolMax)).join("");
+  const poolBars=pools.map(pk=>bar(pk==='pro'?'Pro':pk==='amateur'?'Amateur':'BPL Ranked',poolSize(pk),poolMax)).join("");
   const tile=(v,l)=>`<div class="stat"><div class="sv">${v}</div><div class="sl">${l}</div></div>`;
   app.innerHTML=`
     <h2 class="section-title"><span class="accent-bar"></span>League Stats</h2>
@@ -3941,11 +3943,11 @@ async function renderAdmin(){
       </div>
     </div>
     <div class="adm-solo" style="margin-top:26px">
-      <h2 class="section-title"><span class="accent-bar"></span>Solo Queue Scoreboards</h2>
-      <p class="muted" style="font-size:12px;margin:-4px 0 12px">Record a solo-queue game. These stats stack on top of the sheet into each player's <strong>Solo Queue</strong> block only — tournament stats are never touched. Check <strong>W</strong> for players on the winning side.</p>
+      <h2 class="section-title"><span class="accent-bar"></span>BPL Ranked Scoreboards</h2>
+      <p class="muted" style="font-size:12px;margin:-4px 0 12px">Record a ranked game. These stats stack on top of the sheet into each player's <strong>BPL Ranked</strong> block only — tournament stats are never touched. Check <strong>W</strong> for players on the winning side.</p>
       <div class="profile-grid" style="grid-template-columns:360px 1fr">
         <div class="infobox" style="padding:14px">
-          <div class="ib-title" style="margin:-14px -14px 12px">New Solo Game</div>
+          <div class="ib-title" style="margin:-14px -14px 12px">New Ranked Game</div>
           <div style="display:flex;gap:8px">
             <div style="flex:1"><label class="adm-l">Map (optional)</label><input id="sq-map" class="adm-in" placeholder="Dust2"></div>
             <div style="flex:1"><label class="adm-l">Date</label><input id="sq-date" class="adm-in" type="date"></div>
@@ -3965,19 +3967,19 @@ async function renderAdmin(){
           <button class="adm-btn sq-teamadd" data-team="b" style="margin-top:4px;background:var(--panel);border:1px solid var(--border);color:var(--text);font-size:11px;padding:3px 8px">+ add</button>
           <button id="sq-save" class="adm-btn" style="margin-top:10px">Save game</button>
           <div id="sq-msg" class="muted" style="font-size:12px;margin-top:8px"></div>
-          <button id="sq-rand" class="adm-btn" style="margin-top:12px;background:var(--panel);border:1px solid var(--border);color:var(--text)" title="Pick 10 players of similar Solo Queue rank and output bot_add lines">🎲 Random balanced lineup (10)</button>
+          <button id="sq-rand" class="adm-btn" style="margin-top:12px;background:var(--panel);border:1px solid var(--border);color:var(--text)" title="Pick 10 players close together in BPL Ranked and output bot_add lines">🎲 Random balanced lineup (10)</button>
           <textarea id="sq-randout" class="adm-in" rows="3" readonly placeholder="bot_add lines appear here…" style="margin-top:6px;font-family:monospace;font-size:11px;line-height:1.5" hidden></textarea>
           <div id="sq-randmsg" class="muted" style="font-size:11px;margin-top:4px"></div>
         </div>
         <div>
-          <h3 class="rec-group" style="margin-top:0">Recorded Solo Games</h3>
+          <h3 class="rec-group" style="margin-top:0">Recorded Ranked Games</h3>
           <div id="sq-list" class="adm-list"><p class="muted">Loading…</p></div>
         </div>
       </div>
     </div>
     <div class="adm-shuffle" style="margin-top:26px">
       <h2 class="section-title"><span class="accent-bar"></span>Amateur Team Shuffler</h2>
-      <p class="muted" style="font-size:12px;margin:-4px 0 12px">Shuffles all <strong>${amateurShufflePool().length}</strong> non-pro players (everyone except the ${DATA.teams.filter(t=>!t.provisional).length} ranked pro teams, incl. solo-queue-only players) into teams of 5. Each team gets 1 IGL + 1 Awper first (scarce roles spread as far as they go), then fills by shared country/region. Nothing is saved — this is a scratch tool.</p>
+      <p class="muted" style="font-size:12px;margin:-4px 0 12px">Shuffles all <strong>${amateurShufflePool().length}</strong> non-pro players (everyone except the ${DATA.teams.filter(t=>!t.provisional).length} ranked pro teams, incl. ranked-only players) into teams of 5. Each team gets 1 IGL + 1 Awper first (scarce roles spread as far as they go), then fills by shared country/region. Nothing is saved — this is a scratch tool.</p>
       <div class="profile-grid" style="grid-template-columns:360px 1fr">
         <div class="infobox" style="padding:14px">
           <div class="ib-title" style="margin:-14px -14px 12px">Locked Groups</div>
@@ -4299,7 +4301,7 @@ function renderVetoResult(A,B,fmt,res){
   });
 }
 
-// the shuffler works on AMATEURS only: everyone (tournament pool + solo-queue-only players)
+// the shuffler works on AMATEURS only: everyone (tournament pool + BPL Ranked-only players)
 // except the players signed to one of the ranked pro teams.
 function amateurShufflePool(){
   const proTeams = new Set(DATA.teams.filter(t=>!t.provisional).map(t=>normKey(t.name)));
@@ -4742,7 +4744,7 @@ function setupNewsAdmin(){
   };
 }
 
-const SOLO_HALF = 5;                               // a solo game is 5v5
+const SOLO_HALF = 5;                               // a ranked game is 5v5
 function setupSoloAdmin(){
   const teamA=$("#sq-players-a"), teamB=$("#sq-players-b"); if(!teamA||!teamB) return;
   // autocomplete list of every bot in BPL (alphabetical), so any player can be typed quickly
@@ -4788,11 +4790,11 @@ function setupSoloAdmin(){
   if(randBtn) randBtn.onclick=()=>{
     const out=$("#sq-randout"), rmsg=$("#sq-randmsg");
     const line=soloRandomLineup(SOLO_HALF*2);
-    if(!line){ out.hidden=false; out.value=""; rmsg.textContent=`Need at least ${SOLO_HALF*2} ranked solo players to build a lineup.`; return; }
+    if(!line){ out.hidden=false; out.value=""; rmsg.textContent=`Need at least ${SOLO_HALF*2} ranked players to build a lineup.`; return; }
     fillTeams(line.teamA, line.teamB);            // stack-mates kept on the same side where they fit
     out.hidden=false; out.value=line.str; out.focus(); out.select();
     let copied=false; try{ copied=document.execCommand("copy"); }catch(e){}
-    rmsg.textContent=(copied?"Copied. ":"")+`${line.rankLo}–${line.rankHi} in Solo Queue · filled both teams`;
+    rmsg.textContent=(copied?"Copied. ":"")+`${line.rankLo}–${line.rankHi} in BPL Ranked · filled both teams`;
   };
   $("#sq-save").onclick = async ()=>{
     const msg = $("#sq-msg");
@@ -4822,7 +4824,7 @@ async function loadSoloList(){
   const box = $("#sq-list"); if(!box) return;
   let games = [];
   try{ const r = await (await fetch("/api/solo/list")).json(); games = r.games||[]; }catch(e){}
-  if(!games.length){ box.innerHTML = '<p class="muted">No solo games recorded yet.</p>'; return; }
+  if(!games.length){ box.innerHTML = '<p class="muted">No ranked games recorded yet.</p>'; return; }
   box.innerHTML = games.slice().reverse().map(g=>{
     const w = g.players.filter(p=>p.won).map(p=>esc(p.name)).join(", ");
     const l = g.players.filter(p=>!p.won).map(p=>esc(p.name)).join(", ");
@@ -4838,12 +4840,12 @@ async function loadSoloList(){
   });
   box.querySelectorAll("[data-solodel]").forEach(b=>b.onclick=async e=>{
     e.stopPropagation();
-    if(!confirm("Delete this solo game?")) return;
+    if(!confirm("Delete this ranked game?")) return;
     await apiPost("/api/solo/delete",{id:+b.dataset.solodel}); await reloadData(); loadSoloList();
   });
 }
 
-// click a recorded solo game -> scoreboard popup (like the pro match card) with each
+// click a recorded ranked game -> scoreboard popup (like the pro match card) with each
 // player's stats and the rating-point gain this game earned them.
 function showSoloGameCard(g){
   const stats=(DATA.soloGameStats||{})[String(g.id)]||{};
@@ -4863,14 +4865,14 @@ function showSoloGameCard(g){
   let ov=$("#sqgame-ov");
   if(!ov){ ov=document.createElement("div"); ov.id="sqgame-ov"; document.body.appendChild(ov); }
   ov.innerHTML=`<div class="sqgame-card">
-      <div class="sqgame-head"><div><div class="sqgame-map">${esc(g.map||"Solo Queue")}</div>
+      <div class="sqgame-head"><div><div class="sqgame-map">${esc(g.map||"BPL Ranked")}</div>
         <div class="sqgame-sub muted">${g.date?esc(g.date)+" · ":""}${w} won · ${l} lost</div></div>
         <button class="sqgame-x" aria-label="Close">✕</button></div>
       <div class="sqgame-body"><table class="data sqgame-tbl"><thead><tr>
         <th class="no-sort">Player</th><th class="no-sort">K</th><th class="no-sort">A</th><th class="no-sort">D</th>
         <th class="no-sort">K/D</th><th class="no-sort">MVP</th><th class="no-sort" title="Rating points earned">±Pts</th>
         </tr></thead><tbody>${rows.map(line).join("")}</tbody></table></div>
-      <div class="sqgame-foot muted">Rating points = how this game moved each player's Solo Queue score.</div></div>`;
+      <div class="sqgame-foot muted">Rating points = how this game moved each player's Ranked rating.</div></div>`;
   ov.style.display="flex";
   const close=()=>{ ov.style.display="none"; };
   ov.querySelector(".sqgame-x").onclick=close;
@@ -4907,7 +4909,7 @@ function splitByStacks(players){
   while(teams[1].length>H) teams[0].push(teams[1].pop());
   return [teams[0].map(s=>bySlug[s].name), teams[1].map(s=>bySlug[s].name)];
 }
-// a random block of n similarly-ranked Solo Queue players -> a bot_add string + stack-aware teams
+// a random block of n similarly-ranked BPL Ranked players -> a bot_add string + stack-aware teams
 function soloRandomLineup(n){
   const ranked = soloLeague().filter(p=>p.rating!=null).sort((a,b)=>b.rating-a.rating);
   if(ranked.length < n) return null;
@@ -4918,9 +4920,9 @@ function soloRandomLineup(n){
   return { str: parts.map(x=>`bot_add ${x.text};`).join(" "), names: pick.map(p=>p.name), teamA, teamB,
            rankLo: "#"+(start+1), rankHi: "#"+(start+n), teams: parts.filter(x=>x.tagged).length };
 }
-// snapshot of the solo-queue ranking (rated players, rating desc — mirrors parse.py's solo_ranked)
+// snapshot of the BPL Ranked ranking (rated players, rating desc — mirrors parse.py's solo_ranked)
 function soloRankSnapshot(){
-  // the WHOLE Solo Queue board (solo-only + pro/amateur who also queue), same as the tab —
+  // the WHOLE Ranked board (solo-only + pro/amateur who also queue), same as the tab —
   // not just DATA.players.solo, or games between tournament players would look rank-neutral.
   const cur=soloSeasonsMeta().current;   // the current season's board (ranked players), else the all-time one
   const rated=(cur!=null ? soloSeasonRows(cur,false).filter(p=>!p._unranked) : soloLeague().filter(p=>p.rating!=null))
@@ -4928,7 +4930,7 @@ function soloRankSnapshot(){
   const m={}; rated.forEach((p,i)=>{ m[normKey(p.name)]={rank:i+1, name:p.name, iso:p.iso}; });
   return m;
 }
-// after a solo scoreboard is recorded, pop out a summary of how the solo-queue ranks moved.
+// after a solo scoreboard is recorded, pop out a summary of how the BPL Ranked ranks moved.
 function showSoloRankSummary(before, after, participantKeys){
   const parts=participantKeys||[], keys=new Set(parts);
   Object.keys(after).forEach(k=>{ if(!before[k] || before[k].rank!==after[k].rank) keys.add(k); });
@@ -4949,7 +4951,7 @@ function showSoloRankSummary(before, after, participantKeys){
   let ov=$("#sqsum-ov");
   if(!ov){ ov=document.createElement("div"); ov.id="sqsum-ov"; document.body.appendChild(ov); }
   ov.innerHTML=`<div class="sqsum-card">
-      <div class="sqsum-head"><span>Solo rank changes</span><button class="sqsum-x" aria-label="Close">✕</button></div>
+      <div class="sqsum-head"><span>Rank changes</span><button class="sqsum-x" aria-label="Close">✕</button></div>
       <div class="sqsum-body">${body||'<p class="muted" style="padding:14px">No ranked players affected.</p>'}</div>
       <div class="sqsum-foot muted">${moved} player${moved===1?"":"s"} moved${rows.length>moved?" · "+(rows.length-moved)+" unchanged":""}</div></div>`;
   ov.style.display="flex";
@@ -5832,12 +5834,12 @@ function setupSearch(){
   const input = $("#search"), box = $("#search-results");
   const index = [
     ...DATA.teams.map(t=>({name:t.name, type:"Team", href:`#/team/${t.slug}`, logo:t.logo})),
-    ...allPlayers().map(p=>({name:p.name, type:p.pool==="pro"?"Pro":p.pool==="amateur"?"Amateur":"Solo", href:`#/player/${p.slug}`, sub:p.team})),
+    ...allPlayers().map(p=>({name:p.name, type:p.pool==="pro"?"Pro":p.pool==="amateur"?"Amateur":"Ranked", href:`#/player/${p.slug}`, sub:p.team})),
     ...allGroups().map(g=>({name:g.name, type:"Group", href:`#/groups/${g.slug}`, logo:g.logo, sub:`${new Set(g.sections.flatMap(x=>x.members)).size} players`})),
     ...(DATA.tournaments||[]).map(t=>({name:t.name, type:"Event", href:`#/tournament/${t.slug}`, sub:t.year})),
-    // humans and league admins (Solo Queue only): found by name, by their in-game name, or by typing "admin" / "human"
+    // humans and league admins (BPL Ranked only): found by name, by their in-game name, or by typing "admin" / "human"
     ...(DATA.soloHumans||[]).map(h=>({name:h.name, type:h.kind==="admin"?"Admin":"Human", href:`#/human/${h.slug}`, iso:h.iso,
-      sub:h.ingame&&h.ingame.length?`plays as ${h.ingame.join(", ")}`:"Solo Queue",
+      sub:h.ingame&&h.ingame.length?`plays as ${h.ingame.join(", ")}`:"BPL Ranked",
       terms:[h.name, ...(h.ingame||[]), h.kind==="admin"?"admin":"human"]})),
   ];
   const seen=new Set(); const uniq=index.filter(x=>{const k=x.href;if(seen.has(k))return false;seen.add(k);return true;});
@@ -6618,7 +6620,7 @@ const NAV = [
   {label:"Home", href:"#/", routes:"home"},
   {label:"News", href:"#/news", routes:"news article"},
   {label:"Matches", href:"#/matches", items:[["Upcoming & live","#/matches","matches match"],["Results","#/results","results"],
-    ["Scrims","#/scrims","scrims"],["Solo Queue","#/solo","solo"]]},
+    ["Scrims","#/scrims","scrims"],["Ranked","#/ranked","ranked solo"]]},
   {label:"Tournaments", href:"#/tournaments", routes:"tournaments tournament"},
   {label:"Teams", href:"#/teams", items:[["Teams","#/teams","teams team compareteams rivalries"],["Rankings","#/rankings","rankings"],
     ["Transfers","#/transfers","transfers"]]},
@@ -7037,14 +7039,14 @@ function duosHtml(){
         <td class="mono trk-hide" style="color:${rtgColor(d.rtg)}">${d.rtg.toFixed(2)}</td></tr>`; }).join("")
       || '<tr><td colspan="8" class="muted">No duos with that many maps.</td></tr>'}</tbody></table></div>`;
 }
-// the player page: the teammates they've played the most maps with, in pro matches and in Solo Queue
+// the player page: the teammates they've played the most maps with, in pro matches and in BPL Ranked
 let _duoTab = null;                  // the tab last picked, kept from one player to the next
-const DUO_TABS = [["pro","Pro matches"],["solo","Solo Queue"]];
+const DUO_TABS = [["pro","Pro matches"],["solo","Ranked"]];
 function proDuosOf(p){
   return duoStats().list.filter(d=>(d.a===p.slug || d.b===p.slug) && d.maps>=3).sort((x,y)=>y.maps-x.maps || y.wr-x.wr).slice(0,6)
     .map(d=>({who:playerBySlug(d.a===p.slug ? d.b : d.a), maps:d.maps, w:d.w})).filter(r=>r.who);
 }
-function soloDuosOf(p, games){       // Solo Queue teams are random, so these are simply who the draw put them with
+function soloDuosOf(p, games){       // BPL Ranked teams are random, so these are simply who the draw put them with
   const me = new Set([p.name, ...(p.aka||[])].map(normKey)), by = {};
   games.forEach(g=>{ const x = (g.players||[]).find(q=>me.has(normKey(q.name))); if(!x) return;
     g.players.forEach(q=>{ if(q===x || q.team!==x.team) return; const k = normKey(q.name), d = by[k] = by[k] || {name:q.name, maps:0, w:0}; d.maps++; if(x.won) d.w++; }); });
@@ -7066,14 +7068,14 @@ function wirePlayerDuos(p){
   const draw = ()=>{
     box.innerHTML = `<div class="tabs p-tabs">${DUO_TABS.map(([k,l])=>`<button data-pduo="${k}" aria-pressed="${k===tab}" class="${k===tab?'active':''}">${l}</button>`).join("")}</div>`
       + (tab==="pro" ? duoRowsHtml(pro, "Nobody they've played 3 or more pro maps with yet.")
-        : duoRowsHtml(solo||[], solo ? "Nobody they've been on the same Solo Queue team with twice yet." : "Loading…"));
+        : duoRowsHtml(solo||[], solo ? "Nobody they've been on the same ranked team with twice yet." : "Loading…"));
     box.querySelectorAll("[data-pduo]").forEach(b=>b.onclick=()=>{ tab = _duoTab = b.dataset.pduo; draw(); box.querySelector(`[data-pduo="${tab}"]`).focus({preventScroll:true}); });
   };
   draw();
   loadSoloGames().then(games=>{ if(!box.isConnected) return; solo = soloDuosOf(p, games); if(tab==="solo") draw(); });
 }
 // ----- Nemesis: who kills them most and who they kill most, from every kill recorded in tournament matches
-// (site/heatmaps/duels.json, build/heatmaps.py). Solo Queue only records who got the kill, so it isn't here.
+// (site/heatmaps/duels.json, build/heatmaps.py). BPL Ranked only records who got the kill, so it isn't here.
 let _duelsP = null;
 function loadDuels(){
   return _duelsP = _duelsP || fetch("heatmaps/duels.json?x="+encodeURIComponent(DATA.builtAt||"")).then(r=>r.ok?r.json():null).catch(()=>null);
@@ -7413,7 +7415,7 @@ function heroSpark(p){
 // "jump to" links in a banner: one per section on the page (filled in after the page is drawn)
 const JUMP_SHORT = {"Trophy Cabinet":"Trophies","Recent Form":"Form","Tournament Results":"Results","Playoff & S-Tier History":"Playoffs",
   "Head-to-Head":"Head-to-head","Player Leaderboard":"Leaderboard","Player Leaderboards":"Leaderboards","Former Players":"Former players",
-  "Recent Solo Queue games":"Solo Queue","Team Points Ladder":"Points ladder","Final Standings":"Standings","Match Results":"Results",
+  "Recent ranked games":"Ranked","Team Points Ladder":"Points ladder","Final Standings":"Standings","Match Results":"Results",
   "Ranking History":"Ranking","Rating History":"Rating"};
 function heroJumps(){
   const box = app.querySelector(".ph-jumps"); if(!box) return;

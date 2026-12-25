@@ -1,4 +1,4 @@
-"""Human players in Solo Queue: people who play solo-queue games against the BPL bots.
+"""Human players in BPL Ranked: people who play ranked games against the BPL bots.
 
 They're listed in data/solo_humans.json:
     [{"name": "CGreyIce", "kind": "admin", "ingame": ["Ice"]}, ...]
@@ -25,7 +25,7 @@ import os
 import re
 
 KINDS = ("admin", "human")
-MAX_GAMES = 30   # recent solo games kept on each profile
+MAX_GAMES = 30   # recent ranked games kept on each profile
 
 
 def load(data_dir):
@@ -139,7 +139,7 @@ def attach_pro(humans, tournaments, norm_key, rating_fn, avg, points_for, tier_f
         else:
             b["rating"] = b["ratingPoints"] = b["tier"] = b["level"] = None
         if not h.get("team") and not b["maps"]:
-            h.pop("pro")                        # Solo Queue only: no Pro block
+            h.pop("pro")                        # BPL Ranked only: no Pro block
     return humans
 
 
@@ -208,7 +208,7 @@ def build(profiles, solo_sb, avg, rating_fn, points_for, tier_for, level_for, no
         h["tier"] = tier_for(r)
         h["level"] = level_for(r)
         h["kpm"] = round(h["kills"] / h["maps"], 1)
-        # where they'd sit on the bots' Solo Queue board: one more than the bots rated higher
+        # where they'd sit on the bots' Ranked board: one more than the bots rated higher
         h["placeAmongBots"] = 1 + sum(1 for br in ranked_bots if br > r)
     out.sort(key=lambda h: (h["ratingPoints"] is None, -(h["ratingPoints"] or 0), h["name"].lower()))
     return out

@@ -37,7 +37,7 @@ DUELS = "duels.json"      # sits with the heatmaps, so publishing already treats
 
 def player_duels(root, data):
     """site/heatmaps/duels.json (25 Dec 2026), for the Nemesis part of the player pages: who killed whom in the BPL's
-    tournament matches. Solo queue and scrim kill feeds only name the killer, so they can't be in it.
+    tournament matches. BPL Ranked and scrim kill feeds only name the killer, so they can't be in it.
       {"since": first event's date, "players": [slug], "maps": [recorded maps each played], "duels": [[i, j, i killed j, j killed i]]}
     Someone who isn't on the site today is left out."""
     key = lambda s: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", s or "").lower())
@@ -212,7 +212,8 @@ def _side_kills(root, folder, fallback):
                 doc = json.load(open(os.path.join(d, fn), encoding="utf-8"))
             except (OSError, ValueError):
                 continue
-            yield doc.get("event") or fallback, doc.get("maps", [])
+            # BPL Ranked was called Solo Queue until 25 Dec 2026: older files (and older BPL Bots) say so in their label
+            yield re.sub(r"^Solo Queue\b", "Ranked", doc.get("event") or fallback), doc.get("maps", [])
 
 
 def _weapon_doc(sources, cur=lambda n: n):
@@ -263,12 +264,12 @@ def _weapon_doc(sources, cur=lambda n: n):
 
 def weapon_records(root, tournaments):
     """site/weapons.json: the tournaments' weapon records at the top level (as before), plus "scrims" and "solo", the same
-    records from the scrims' and solo queue games' kill feeds (Records > Weapons, 21 Nov 2026). Scrims and solo games
+    records from the scrims' and BPL Ranked games' kill feeds (Records > Weapons, 21 Nov 2026). Scrims and solo games
     never reach the heatmaps or anyone's stats: only this file reads their kills."""
     cur = current_names(root)[0]
     doc = _weapon_doc(_tournament_kills(root, tournaments), cur)
     doc["scrims"] = _weapon_doc(_side_kills(root, "kills_scrims", "Scrim"), cur)
-    doc["solo"] = _weapon_doc(_side_kills(root, "kills_solo", "Solo Queue"), cur)
+    doc["solo"] = _weapon_doc(_side_kills(root, "kills_solo", "Ranked"), cur)
     with open(os.path.join(root, "site", "weapons.json"), "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
     return doc
@@ -285,4 +286,4 @@ if __name__ == "__main__":
         except (OSError, ValueError):
             tours = []
         d = weapon_records(root, tours)
-        print(f"weapons.json: {d['kills']} tournament kills, {d['scrims']['kills']} scrim kills, {d['solo']['kills']} solo queue kills")
+        print(f"weapons.json: {d['kills']} tournament kills, {d['scrims']['kills']} scrim kills, {d['solo']['kills']} BPL Ranked kills")

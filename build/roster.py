@@ -417,8 +417,8 @@ class Roster:
         name = (name or "").strip()
         if not name:
             raise RosterError("Name is required.")
-        # Someone with only solo-queue games has no tournament profile yet: adding them gives them one
-        # (their solo queue stats stay as they are and show on the same profile).
+        # Someone with only ranked games has no tournament profile yet: adding them gives them one
+        # (their Ranked stats stay as they are and show on the same profile).
         solo_only = bool(self.solo.find(name)) and not self.pro.find(name) and not self.am.find(name)
         if not solo_only and (norm(name) in self.by_key or self.pro.find(name) or self.am.find(name) or self.solo.find(name)):
             raise RosterError(f"A player called '{name}' already exists.")
@@ -442,8 +442,8 @@ class Roster:
             self.allp.lines[idx] = f"{name}\t{country}"
         self.allp.dirty = True
         if solo_only:
-            self.note(f"{name} already plays solo queue: they now also get a tournament profile, so their "
-                      f"tournament stats go there (solo queue stats stay as they are).")
+            self.note(f"{name} already plays BPL Ranked: they now also get a tournament profile, so their "
+                      f"tournament stats go there (Ranked stats stay as they are).")
         self.note(f"{'Registered' if solo_only else 'New player'} {name}: {country}, {role or 'no role'}, " +
                   (f"team {team}." if team and norm(team) != norm(FREE_AGENT) else "free agent."))
         if gender in ("M", "F", "NB"):
@@ -587,7 +587,7 @@ class Roster:
                         s_["players"] = [new_slug if x == old_slug else x for x in s_["players"]]; hit = True
                 if hit:
                     self.extra_writes.append(lambda: save_json("stacks.json", st))
-                    self.note("Solo-queue stacks: update.")
+                    self.note("BPL Ranked stacks: update.")
 
     def rename_team(self, old, new):
         old, new = (old or "").strip(), (new or "").strip()

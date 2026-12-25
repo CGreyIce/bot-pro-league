@@ -1,15 +1,15 @@
-"""Solo Queue games for the site's Solo Queue tab (#/solo, 17 Nov 2026, user request).
+"""BPL Ranked games for the site's Ranked tab (#/ranked, 17 Nov 2026, user request).
 
 Every game in data/solo_scoreboards.json, newest first, written to site/solo_games.json. Only that
 tab reads the file (like site/scrims.json), so data.json doesn't grow with every game.
 
-The two sides of a solo game are random, so each is named after its highest-rated player going
+The two sides of a ranked game are random, so each is named after its highest-rated player going
 into the game: "team_<name>" (the user's pick). A game BPL Bots launched after 17 Nov 2026 carries the
 names it had in game ("teams": {won, lost}) and those are used as they are. Older games are worked out:
-"going in" = their Solo Queue rating points from their totals without this game and every later one,
+"going in" = their Ranked rating points from their totals without this game and every later one,
 so an old game keeps its names as ratings move on (a player still in placements counts by the rating
 their maps so far give: most bots have only a few solo maps). Humans (data/solo_humans.json) count by
-their own Solo Queue points, on the bots' scale.
+their own Ranked points, on the bots' scale.
 
 The score isn't stored, so it comes from the MVP stars: a team's stars equal the rounds it won
 (this held on every recorded BPL map). With the rounds played recorded (BPL Bots' advanced stats),

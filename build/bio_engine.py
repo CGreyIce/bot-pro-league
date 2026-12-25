@@ -199,11 +199,11 @@ class BioEngine:
         if p.get("pool") == "solo" or not maps:
             if p.get("pool") == "solo" and p.get("soloRank"):
                 return (f"{cap(P['he'])} {P['has']} yet to play a BPL tournament map, but {P['is']} "
-                        f"ranked #{p['soloRank']} in Solo Queue at {p.get('ratingPoints')} points "
+                        f"#{p['soloRank']} in BPL Ranked at {p.get('ratingPoints')} points "
                         f"(Level {p.get('level')}).")
             if ss.get("soloRank"):
-                return (f"{cap(P['he'])} {P['has']} yet to play a tournament map, but {P['is']} ranked "
-                        f"#{ss['soloRank']} of {ss.get('soloTotal')} in Solo Queue.")
+                return (f"{cap(P['he'])} {P['has']} yet to play a tournament map, but {P['is']} "
+                        f"#{ss['soloRank']} of {ss.get('soloTotal')} in BPL Ranked.")
             return f"{cap(P['he'])} {P['has']} yet to play a recorded map, so the story is still unwritten."
         r, n = self.rank.get(p["slug"]), self.n_ranked
         pts, lvl = p.get("ratingPoints"), p.get("level")

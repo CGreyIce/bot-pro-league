@@ -1,8 +1,8 @@
-"""Solo Queue seasons (build/parse.py; 23 Nov 2026, user).
+"""Ranked seasons (build/parse.py; 23 Nov 2026, user).
 
-A season is a stretch of dated solo games. The dates live in data/solo_seasons.json: each season ends the day
+A season is a stretch of dated ranked games. The dates live in data/solo_seasons.json: each season ends the day
 before the next one starts, and a new season starts every `months` months on its own ("Season N").
-The Preseason is everything before Season 1: the old solo sheet's totals plus every solo game up to its end.
+The Preseason is everything before Season 1: the old solo sheet's totals plus every ranked game up to its end.
 
 The rules, the same for everyone:
 - Placement: a player's final rating last season, one Level down, at the same spot inside the lower Level
