@@ -1117,7 +1117,7 @@ function proRankOf(p){
 function genLabel(g){ return g===0 ? 'Founder' : `${placeOrd(g)} Generation`; }
 function genTip(p){
   return p.joinedNoEvent ? `Hasn't played a BPL tournament yet, so counted as joining in ${p.joined}`
-    : `Joined the BPL in ${p.joined}${p.debutEvent?` · first tournament: ${p.debutEvent.name}`:''}`;
+    : `${p.joined>new Date().getFullYear()?"Joining":"Joined"} the BPL in ${p.joined}${p.debutEvent?` · first tournament: ${p.debutEvent.name}`:''}`;
 }
 function genBadge(p){
   if(p.generation==null) return '';
@@ -1134,7 +1134,7 @@ function genGroups(){
   allPlayers().forEach(p=>{ if(p.generation!=null){ if(!by.has(p.generation)) by.set(p.generation, []); by.get(p.generation).push(p); } });
   return _genGroups = [...by].sort((a,b)=>a[0]-b[0]).map(([gen,ps])=>({gen, slug:genSlug(gen), name:gen===0?"Founders":genLabel(gen),
     color:GEN_COLORS[gen%GEN_COLORS.length], sections:[{name:"", short:"", members:ps.map(p=>p.slug)}],
-    about:gen===0 ? `Here since ${ps[0].joined}, the BPL's first year.` : `Joined the BPL in ${ps[0].joined}.`}));
+    about:gen===0 ? `Here since ${ps[0].joined}, the BPL's first year.` : `${ps[0].joined>new Date().getFullYear()?"Joining":"Joined"} the BPL in ${ps[0].joined}.`}));
 }
 const allGroups = () => [...(DATA.groups||[]), ...genGroups()];
 // #/human/<slug>: a human player's BPL Ranked profile (they have no tournament career).
@@ -7419,6 +7419,7 @@ function groupMembers(g){
 const avgPoints = list => { const r=list.filter(p=>p.ratingPoints!=null); return r.length ? Math.round(total(r.map(p=>p.ratingPoints))/r.length) : null; };
 // the strongest five they could put out: an AWPer and an IGL where the group has them, then the best of the rest
 function groupFive(ms){
+  ms = ms.filter(p=>p.ratingPoints!=null);          // newcomers have no rating yet
   const five = ["Awper","IGL"].map(r=>ms.find(p=>p.role===r)).filter(Boolean);
   ms.filter(p=>p.role!=="Awper" && p.role!=="IGL").forEach(p=>{ if(five.length<5) five.push(p); });
   if(five.length<5) return null;
@@ -7483,7 +7484,7 @@ function drawGroup(g, sec){
       ${groupLogo(g)}
       <div class="ph-main"><h1>${esc(g.name)}</h1>
         <div class="ph-sub">${esc(g.about||'')}</div>
-        <div class="ph-sub">${ms.length} in the BPL${top?` · best: <a href="#/player/${top.slug}" style="color:var(--link)">${esc(top.name)}</a> (${top.ratingPoints})`:''}${g.url?` · <a href="${esc(g.url)}" target="_blank" rel="noopener" style="color:var(--link)">Official member list ↗</a>`:''}</div></div>
+        <div class="ph-sub">${ms.length} in the BPL${top&&top.ratingPoints!=null?` · best: <a href="#/player/${top.slug}" style="color:var(--link)">${esc(top.name)}</a> (${top.ratingPoints})`:''}${g.url?` · <a href="${esc(g.url)}" target="_blank" rel="noopener" style="color:var(--link)">Official member list ↗</a>`:''}</div></div>
       <div class="ph-rank"><div class="big">${pro.length}</div><div class="lbl">Pro</div></div>
       <div class="ph-rank"><div class="big">${am.length}</div><div class="lbl">Not pro yet</div></div>
     </div>
@@ -7890,7 +7891,7 @@ function setupNav(){
 // team. Prices come from each player's Rating Points before the event (cheapest $100k, best $300k). Picks lock
 // when the event's first match is played; an entry saved after that moment doesn't count. Points come from
 // the real scoreboards. Entries are stored with the predictions (same Firebase, "fantasy:<event>" keys).
-const FANTASY = {budget:1000000, size:5, perTeam:2, minPrice:100000, maxPrice:300000,
+const FANTASY = {budget:1000000, size:5, perTeam:2, minPrice:100000, maxPrice:300000, newRp:1150,   // newRp: what everyone starts on (build/elo.py)
   pts:{k:2, a:1, d:-1, mvp:4, win:10}};
 const FANTASY_RULES = `Kill +${FANTASY.pts.k} · Assist +${FANTASY.pts.a} · Death ${FANTASY.pts.d} · MVP star +${FANTASY.pts.mvp} · Map won +${FANTASY.pts.win}`;
 function fantasyMatches(tr){
@@ -7923,9 +7924,10 @@ function fantasyPool(tr){
   (tr.attending||[]).forEach(row=>(row.players||[]).forEach(pl=>{
     if(!pl.slug || pool.some(x=>x.slug===pl.slug)) return;
     const p=playerBySlug(pl.slug); if(!p) return;
-    const rp = before[pl.slug]!=null ? before[pl.slug] : p.ratingPoints;
+    const own = before[pl.slug]!=null ? before[pl.slug] : p.ratingPoints;
+    const rp = own!=null ? own : tr.champion ? null : FANTASY.newRp;      // a newcomer's first match will say the same
     if(rp==null) return;
-    pool.push({slug:pl.slug, name:p.name, iso:p.iso, team:row.team, teamSlug:row.teamSlug, rp});
+    pool.push({slug:pl.slug, name:p.name, iso:p.iso, team:row.team, teamSlug:row.teamSlug, rp, isNew:own==null});
   }));
   const rs=pool.map(x=>x.rp).sort((a,b)=>a-b), q=f=>rs[Math.min(rs.length-1, Math.max(0, Math.round(f*(rs.length-1))))];
   const lo=q(0.05), hi=q(0.95);
@@ -8071,7 +8073,7 @@ function fantasyPickUI(tr, pool, mine, entries){
       const blocked=!on && (picks.length>=FANTASY.size || x.price>left-reserve || (teamCount[x.team]||0)>=FANTASY.perTeam);
       return `<div class="fy-p ${on?'on':''} ${blocked?'blocked':''}" data-s="${esc(x.slug)}">
         <span class="fy-pn">${flag(x.iso)}${esc(x.name)}</span><span class="fy-pt muted">${esc(x.team)}</span>
-        <span class="fy-rp mono">${x.rp}</span><span class="fy-pr">${fmtMoney(x.price)}</span>
+        <span class="fy-rp mono"${x.isNew?` title="No rating yet: priced at the ${x.rp} everyone starts on"`:''}>${x.isNew?'New':x.rp}</span><span class="fy-pr">${fmtMoney(x.price)}</span>
         <span class="fy-add">${on?'✓':'+'}</span></div>`; };
     const groups = sort==='team' ? Object.entries(list.reduce((g,x)=>((g[x.team]=g[x.team]||[]).push(x),g),{}))
         .map(([t,xs])=>`<div class="fy-tg">${esc(t)}</div>${xs.map(row).join("")}`).join("") : list.map(row).join("");

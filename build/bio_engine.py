@@ -25,7 +25,7 @@ NAT_ADJ = {
     "canada": "Canadian", "new zealand": "New Zealand", "austria": "Austrian",
     "poland": "Polish", "finland": "Finnish", "italy": "Italian", "belgium": "Belgian",
     "iceland": "Icelandic", "sweden": "Swedish", "kazakhstan": "Kazakh", "hong kong": "Hong Kong",
-    "vietnam": "Vietnamese", "china": "Chinese", "india": "Indian", "brazil": "Brazilian",
+    "vietnam": "Vietnamese", "china": "Chinese", "india": "Indian", "pakistan": "Pakistani", "brazil": "Brazilian",
     "spain": "Spanish", "mexico": "Mexican", "denmark": "Danish", "norway": "Norwegian",
 }
 ROLE = {"igl": "in-game leader", "awper": "AWPer", "awp": "AWPer", "rifler": "rifler",
@@ -108,7 +108,7 @@ class BioEngine:
         ladder = [p for p in players if p.get("pool") != "solo"]
         ladder = sorted(ladder, key=lambda p: -(p["ratingPoints"] if p.get("ratingPoints") is not None else -1))
         self.rank = {p["slug"]: i + 1 for i, p in enumerate(ladder)}
-        self.n_ranked = len(ladder)
+        self.n_ranked = sum(1 for p in ladder if p.get("ratingPoints") is not None)     # newcomers have no rating yet
         ranked = [p for p in ladder if (p.get("maps") or 0) > 0 and p.get("rating") is not None]
         sample = [p for p in ranked if (p.get("maps") or 0) >= 5]
         self.kd_sorted = sorted(p.get("kdr") or 0 for p in sample)

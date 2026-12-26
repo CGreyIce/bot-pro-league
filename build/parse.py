@@ -57,7 +57,7 @@ COUNTRY_ISO = {
     "france":"fr","netherlands":"nl","korea":"kr","south korea":"kr","canada":"ca",
     "new zealand":"nz","austria":"at","poland":"pl","finland":"fi","italy":"it",
     "belgium":"be","iceland":"is","sweden":"se","kazakhstan":"kz","hong kong":"hk",
-    "brazil":"br","china":"cn","vietnam":"vn",
+    "brazil":"br","china":"cn","vietnam":"vn","india":"in","pakistan":"pk",
     "bosnia&herzegovina":"ba","bosnia and herzegovina":"ba","bosnia":"ba",
     "czechia":"cz","czech republic":"cz","greece":"gr","lithuania":"lt","norway":"no",
     "russia":"neutral","russian":"neutral","land of make believe":"neutral",  # neutral (flagless) flag
@@ -73,6 +73,7 @@ REGION_BY_ISO = {
     "pl":"Europe","fi":"Europe","it":"Europe","is":"Europe","se":"Europe","ua":"Europe",
     "ba":"Europe","cz":"Europe","gr":"Europe","lt":"Europe","no":"Europe",
     "kz":"Central Asia",
+    "in":"South Asia","pk":"South Asia",
 }
 def team_region(isos, origin_iso=None):
     """A team's region from its players' countries: the region most of them come from, or
@@ -451,8 +452,9 @@ def compute_team_points(teams, tournaments):
     """Override each team's rank_points with a value derived from completed events:
     Σ placement_points(rank) × tier_mult × recency_decay. Then re-sort + re-rank, and
     record how each team's rank moved vs. before the most recent completed event."""
-    dated = [t["date"] for t in tournaments if t.get("date")]
-    ref = max((_pdate(d) for d in dated), default=None)   # newest event = "now"
+    import extras
+    now = extras.league_now(tournaments)
+    ref = _pdate(now) if now else None                    # newest event that has begun = "now"
     # Only COMPLETED events award points: a champion name plus a date. An in-progress event (no
     # champion yet, e.g. Bot Pro Cup while the playoffs are still being played) awards nothing until
     # it finishes. Champion NAME is used, not the resolved slug, so an event won by a non-tracked
@@ -1809,8 +1811,9 @@ def main():
                 e["roster"] = row["players"]  # loop is date-ascending, so this ends as the latest lineup
     # ensure each pro player's CURRENT team (from the roster/sheet) is in their career history,
     # even if no historical line-up captured it (e.g. a 2026 move into a manual event)
-    cur_year = max((t["year"] for t in tournaments if t.get("year")), default="")
-    cur_date = max((t["date"] for t in tournaments if t.get("date")), default="")
+    import extras
+    cur_date = extras.league_now(tournaments)
+    cur_year = cur_date[:4]
     for p in pro:
         tn = p.get("team")
         tm = team_by_key.get(norm_key(tn)) if tn else None
@@ -1878,8 +1881,8 @@ def main():
             # drop any auto-generated entry this move supersedes (same player + same real destination)
             if toSlug:
                 transfers[:] = [t for t in transfers if not (t["playerSlug"] == p["slug"] and t.get("toSlug") == toSlug)]
-            elif toName:                      # a team with no page: the same move worked out from that day's event roster
-                transfers[:] = [t for t in transfers if not (t["playerSlug"] == p["slug"] and not t.get("toSlug") and t.get("date") == mv.get("date")
+            elif toName:                      # a team with no page: the same move worked out from the roster of its next event
+                transfers[:] = [t for t in transfers if not (t["playerSlug"] == p["slug"] and not t.get("toSlug") and (t.get("date") or "") >= mv.get("date", "")
                                                              and norm_key(t.get("toTeam") or "") == norm_key(toName))]
             transfers.append({
                 "type": "transfer", "player": p["name"], "playerSlug": p["slug"], "iso": p.get("iso", ""),
@@ -2185,7 +2188,7 @@ def main():
     # positive climb ever observed in data/rank_climb_record.json and only overwrite it when beaten.
     rc_path = os.path.join(DATA, "rank_climb_record.json")
     rank_climb = json.load(open(rc_path, encoding="utf-8")) if os.path.exists(rc_path) else {}
-    _ref_date = max((t["date"] for t in tournaments if t.get("date")), default="")
+    _ref_date = extras.league_now(tournaments)
     _best = max((p for p in pro if (p.get("rankDelta") or 0) > 0), key=lambda p: p["rankDelta"], default=None)
     if _best and _best["rankDelta"] > rank_climb.get("delta", 0):
         rank_climb = {"slug": _best["slug"], "name": _best["name"],

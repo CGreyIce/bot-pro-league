@@ -142,6 +142,18 @@ def _sgt_today():
     return datetime.now(SGT).date()
 
 
+def league_now(tournaments):
+    """The newest event that has begun (its day has come, or it already has a result). An event put up
+    early, like a January Minor in December, doesn't move the league's calendar until then."""
+    today = _sgt_today().isoformat()
+    def begun(t):
+        if t["date"] <= today or t.get("champion"):
+            return True
+        rounds = [r for s in t.get("stages") or [] for r in s.get("rounds") or []] + list(t.get("bracket") or [])
+        return any(m.get("w") in (1, 2) for r in rounds for m in r.get("matches") or [])
+    return max((t["date"] for t in tournaments if t.get("date") and begun(t)), default="")
+
+
 def dle(pro, data_dir):
     path = os.path.join(data_dir, "dle_schedule.json")
     try:

@@ -1,0 +1,1153 @@
+{
+ "slug": "bot-pro-league-minor-18",
+ "name": "Bot Pro League Minor 18",
+ "tier": "a",
+ "date": "2027-01-03",
+ "formatNote": "43 teams in one double-elimination bracket, seeded by their players' average Rating Points, with new players (no rating yet) counted as 1000. The top 21 seeds skip the Pre Qualifier, and its losers drop into the lower bracket. A team is out after its second loss. Upper bracket: Bo1 until the Quarterfinals, then Bo3, and the Grandfinals are a Bo5. Lower bracket: Bo1 until the Losers Quarterfinals, then Bo3 up to and including the Losers Finals. The Grandfinals are one series, with no bracket reset. The champion is promoted to a pro team.",
+ "seeds": {
+  "Dreamstate": 1,
+  "Frostbyte": 2,
+  "Meiji Restoration": 3,
+  "From The Ashes": 4,
+  "Defiant Order": 5,
+  "Snowlit Temple": 6,
+  "Ashen Styx": 7,
+  "Audax Esse": 8,
+  "Lone Pine": 9,
+  "Neon Frontier": 10,
+  "Invictus": 11,
+  "Pariah": 12,
+  "Thousand Cranes": 13,
+  "darkmatter": 14,
+  "Perfectly Abnormal": 15,
+  "Sampaguita": 16,
+  "Lux Brumalis": 17,
+  "Ravenmoor": 18,
+  "Sumination": 19,
+  "Twin Theory": 20,
+  "Cinnamon Garden": 21,
+  "Sinister Wisteria": 22,
+  "Night Codex": 23,
+  "Queen's Bakery": 24,
+  "High Caliber": 25,
+  "Eclipse 404": 26,
+  "Hellflower": 27,
+  "Moon Rabbits": 28,
+  "Summer Vale": 29,
+  "Duck Pond": 30,
+  "Stardragon": 31,
+  "Phantom Surf": 32,
+  "Stray Storm": 33,
+  "Iced Tea": 34,
+  "Sweet Thunder": 35,
+  "Cherry Crystal": 36,
+  "Berry Blessed": 37,
+  "Ominous Harvest": 38,
+  "Soapbox Society": 39,
+  "Royal Union": 40,
+  "Golden Arrows": 41,
+  "Orchid Circuit": 42,
+  "Scorpion Court": 43
+ },
+ "predictionsLocked": false,
+ "completed": false,
+ "stages": [
+  {
+   "id": 1,
+   "name": "Main Bracket",
+   "format": "double_elim",
+   "bestOf": 1,
+   "teams": [
+    "Dreamstate",
+    "Frostbyte",
+    "Meiji Restoration",
+    "From The Ashes",
+    "Defiant Order",
+    "Snowlit Temple",
+    "Ashen Styx",
+    "Audax Esse",
+    "Lone Pine",
+    "Neon Frontier",
+    "Invictus",
+    "Pariah",
+    "Thousand Cranes",
+    "darkmatter",
+    "Perfectly Abnormal",
+    "Sampaguita",
+    "Lux Brumalis",
+    "Ravenmoor",
+    "Sumination",
+    "Twin Theory",
+    "Cinnamon Garden",
+    "Sinister Wisteria",
+    "Night Codex",
+    "Queen's Bakery",
+    "High Caliber",
+    "Eclipse 404",
+    "Hellflower",
+    "Moon Rabbits",
+    "Summer Vale",
+    "Duck Pond",
+    "Stardragon",
+    "Phantom Surf",
+    "Stray Storm",
+    "Iced Tea",
+    "Sweet Thunder",
+    "Cherry Crystal",
+    "Berry Blessed",
+    "Ominous Harvest",
+    "Soapbox Society",
+    "Royal Union",
+    "Golden Arrows",
+    "Orchid Circuit",
+    "Scorpion Court"
+   ],
+   "matches": [
+    {
+     "id": 1,
+     "round": 1,
+     "fa": {
+      "seed": 32
+     },
+     "fb": {
+      "seed": 33
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 2,
+     "round": 1,
+     "fa": {
+      "seed": 25
+     },
+     "fb": {
+      "seed": 40
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 3,
+     "round": 1,
+     "fa": {
+      "seed": 24
+     },
+     "fb": {
+      "seed": 41
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 4,
+     "round": 1,
+     "fa": {
+      "seed": 29
+     },
+     "fb": {
+      "seed": 36
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 5,
+     "round": 1,
+     "fa": {
+      "seed": 28
+     },
+     "fb": {
+      "seed": 37
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 6,
+     "round": 1,
+     "fa": {
+      "seed": 31
+     },
+     "fb": {
+      "seed": 34
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 7,
+     "round": 1,
+     "fa": {
+      "seed": 26
+     },
+     "fb": {
+      "seed": 39
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 8,
+     "round": 1,
+     "fa": {
+      "seed": 23
+     },
+     "fb": {
+      "seed": 42
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 9,
+     "round": 1,
+     "fa": {
+      "seed": 30
+     },
+     "fb": {
+      "seed": 35
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 10,
+     "round": 1,
+     "fa": {
+      "seed": 27
+     },
+     "fb": {
+      "seed": 38
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 11,
+     "round": 1,
+     "fa": {
+      "seed": 22
+     },
+     "fb": {
+      "seed": 43
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 12,
+     "round": 2,
+     "fa": {
+      "seed": 1
+     },
+     "fb": {
+      "match": 1
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 13,
+     "round": 2,
+     "fa": {
+      "seed": 16
+     },
+     "fb": {
+      "seed": 17
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 14,
+     "round": 2,
+     "fa": {
+      "seed": 8
+     },
+     "fb": {
+      "match": 2
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 15,
+     "round": 2,
+     "fa": {
+      "seed": 9
+     },
+     "fb": {
+      "match": 3
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 16,
+     "round": 2,
+     "fa": {
+      "seed": 4
+     },
+     "fb": {
+      "match": 4
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 17,
+     "round": 2,
+     "fa": {
+      "seed": 13
+     },
+     "fb": {
+      "seed": 20
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 18,
+     "round": 2,
+     "fa": {
+      "seed": 5
+     },
+     "fb": {
+      "match": 5
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 19,
+     "round": 2,
+     "fa": {
+      "seed": 12
+     },
+     "fb": {
+      "seed": 21
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 20,
+     "round": 2,
+     "fa": {
+      "seed": 2
+     },
+     "fb": {
+      "match": 6
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 21,
+     "round": 2,
+     "fa": {
+      "seed": 15
+     },
+     "fb": {
+      "seed": 18
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 22,
+     "round": 2,
+     "fa": {
+      "seed": 7
+     },
+     "fb": {
+      "match": 7
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 23,
+     "round": 2,
+     "fa": {
+      "seed": 10
+     },
+     "fb": {
+      "match": 8
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 24,
+     "round": 2,
+     "fa": {
+      "seed": 3
+     },
+     "fb": {
+      "match": 9
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 25,
+     "round": 2,
+     "fa": {
+      "seed": 14
+     },
+     "fb": {
+      "seed": 19
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 26,
+     "round": 2,
+     "fa": {
+      "seed": 6
+     },
+     "fb": {
+      "match": 10
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 27,
+     "round": 2,
+     "fa": {
+      "seed": 11
+     },
+     "fb": {
+      "match": 11
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 28,
+     "round": 3,
+     "fa": {
+      "match": 12
+     },
+     "fb": {
+      "match": 13
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 29,
+     "round": 3,
+     "fa": {
+      "match": 14
+     },
+     "fb": {
+      "match": 15
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 30,
+     "round": 3,
+     "fa": {
+      "match": 16
+     },
+     "fb": {
+      "match": 17
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 31,
+     "round": 3,
+     "fa": {
+      "match": 18
+     },
+     "fb": {
+      "match": 19
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 32,
+     "round": 3,
+     "fa": {
+      "match": 20
+     },
+     "fb": {
+      "match": 21
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 33,
+     "round": 3,
+     "fa": {
+      "match": 22
+     },
+     "fb": {
+      "match": 23
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 34,
+     "round": 3,
+     "fa": {
+      "match": 24
+     },
+     "fb": {
+      "match": 25
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 35,
+     "round": 3,
+     "fa": {
+      "match": 26
+     },
+     "fb": {
+      "match": 27
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 36,
+     "round": 4,
+     "fa": {
+      "match": 28
+     },
+     "fb": {
+      "match": 29
+     },
+     "sa": null,
+     "sb": null,
+     "bestOf": 3
+    },
+    {
+     "id": 37,
+     "round": 4,
+     "fa": {
+      "match": 30
+     },
+     "fb": {
+      "match": 31
+     },
+     "sa": null,
+     "sb": null,
+     "bestOf": 3
+    },
+    {
+     "id": 38,
+     "round": 4,
+     "fa": {
+      "match": 32
+     },
+     "fb": {
+      "match": 33
+     },
+     "sa": null,
+     "sb": null,
+     "bestOf": 3
+    },
+    {
+     "id": 39,
+     "round": 4,
+     "fa": {
+      "match": 34
+     },
+     "fb": {
+      "match": 35
+     },
+     "sa": null,
+     "sb": null,
+     "bestOf": 3
+    },
+    {
+     "id": 40,
+     "round": 5,
+     "fa": {
+      "match": 36
+     },
+     "fb": {
+      "match": 37
+     },
+     "sa": null,
+     "sb": null,
+     "bestOf": 3
+    },
+    {
+     "id": 41,
+     "round": 5,
+     "fa": {
+      "match": 38
+     },
+     "fb": {
+      "match": 39
+     },
+     "sa": null,
+     "sb": null,
+     "bestOf": 3
+    },
+    {
+     "id": 42,
+     "round": 6,
+     "fa": {
+      "match": 40
+     },
+     "fb": {
+      "match": 41
+     },
+     "sa": null,
+     "sb": null,
+     "bestOf": 3
+    },
+    {
+     "id": 43,
+     "round": -1,
+     "fa": {
+      "loserOf": 1
+     },
+     "fb": {
+      "loserOf": 27
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 44,
+     "round": -1,
+     "fa": {
+      "loserOf": 2
+     },
+     "fb": {
+      "loserOf": 25
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 45,
+     "round": -1,
+     "fa": {
+      "loserOf": 3
+     },
+     "fb": {
+      "loserOf": 24
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 46,
+     "round": -1,
+     "fa": {
+      "loserOf": 4
+     },
+     "fb": {
+      "loserOf": 23
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 47,
+     "round": -1,
+     "fa": {
+      "loserOf": 5
+     },
+     "fb": {
+      "loserOf": 21
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 48,
+     "round": -1,
+     "fa": {
+      "loserOf": 6
+     },
+     "fb": {
+      "loserOf": 19
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 49,
+     "round": -1,
+     "fa": {
+      "loserOf": 7
+     },
+     "fb": {
+      "loserOf": 17
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 50,
+     "round": -1,
+     "fa": {
+      "loserOf": 8
+     },
+     "fb": {
+      "loserOf": 16
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 51,
+     "round": -1,
+     "fa": {
+      "loserOf": 9
+     },
+     "fb": {
+      "loserOf": 15
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 52,
+     "round": -1,
+     "fa": {
+      "loserOf": 10
+     },
+     "fb": {
+      "loserOf": 13
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 53,
+     "round": -1,
+     "fa": {
+      "loserOf": 11
+     },
+     "fb": {
+      "loserOf": 12
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 54,
+     "round": -2,
+     "fa": {
+      "match": 43
+     },
+     "fb": {
+      "loserOf": 26
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 55,
+     "round": -2,
+     "fa": {
+      "match": 44
+     },
+     "fb": {
+      "match": 45
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 56,
+     "round": -2,
+     "fa": {
+      "match": 46
+     },
+     "fb": {
+      "loserOf": 22
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 57,
+     "round": -2,
+     "fa": {
+      "match": 47
+     },
+     "fb": {
+      "loserOf": 20
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 58,
+     "round": -2,
+     "fa": {
+      "match": 48
+     },
+     "fb": {
+      "loserOf": 18
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 59,
+     "round": -2,
+     "fa": {
+      "match": 49
+     },
+     "fb": {
+      "match": 50
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 60,
+     "round": -2,
+     "fa": {
+      "match": 51
+     },
+     "fb": {
+      "loserOf": 14
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 61,
+     "round": -2,
+     "fa": {
+      "match": 52
+     },
+     "fb": {
+      "match": 53
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 62,
+     "round": -3,
+     "fa": {
+      "match": 54
+     },
+     "fb": {
+      "loserOf": 32
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 63,
+     "round": -3,
+     "fa": {
+      "match": 55
+     },
+     "fb": {
+      "loserOf": 33
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 64,
+     "round": -3,
+     "fa": {
+      "match": 56
+     },
+     "fb": {
+      "loserOf": 34
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 65,
+     "round": -3,
+     "fa": {
+      "match": 57
+     },
+     "fb": {
+      "loserOf": 35
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 66,
+     "round": -3,
+     "fa": {
+      "match": 58
+     },
+     "fb": {
+      "loserOf": 28
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 67,
+     "round": -3,
+     "fa": {
+      "match": 59
+     },
+     "fb": {
+      "loserOf": 29
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 68,
+     "round": -3,
+     "fa": {
+      "match": 60
+     },
+     "fb": {
+      "loserOf": 30
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 69,
+     "round": -3,
+     "fa": {
+      "match": 61
+     },
+     "fb": {
+      "loserOf": 31
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 70,
+     "round": -4,
+     "fa": {
+      "match": 62
+     },
+     "fb": {
+      "match": 63
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 71,
+     "round": -4,
+     "fa": {
+      "match": 64
+     },
+     "fb": {
+      "match": 65
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 72,
+     "round": -4,
+     "fa": {
+      "match": 66
+     },
+     "fb": {
+      "match": 67
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 73,
+     "round": -4,
+     "fa": {
+      "match": 68
+     },
+     "fb": {
+      "match": 69
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 74,
+     "round": -5,
+     "fa": {
+      "match": 70
+     },
+     "fb": {
+      "loserOf": 39
+     },
+     "sa": null,
+     "sb": null,
+     "bestOf": 3
+    },
+    {
+     "id": 75,
+     "round": -5,
+     "fa": {
+      "match": 71
+     },
+     "fb": {
+      "loserOf": 38
+     },
+     "sa": null,
+     "sb": null,
+     "bestOf": 3
+    },
+    {
+     "id": 76,
+     "round": -5,
+     "fa": {
+      "match": 72
+     },
+     "fb": {
+      "loserOf": 37
+     },
+     "sa": null,
+     "sb": null,
+     "bestOf": 3
+    },
+    {
+     "id": 77,
+     "round": -5,
+     "fa": {
+      "match": 73
+     },
+     "fb": {
+      "loserOf": 36
+     },
+     "sa": null,
+     "sb": null,
+     "bestOf": 3
+    },
+    {
+     "id": 78,
+     "round": -6,
+     "fa": {
+      "match": 74
+     },
+     "fb": {
+      "match": 75
+     },
+     "sa": null,
+     "sb": null,
+     "bestOf": 3
+    },
+    {
+     "id": 79,
+     "round": -6,
+     "fa": {
+      "match": 76
+     },
+     "fb": {
+      "match": 77
+     },
+     "sa": null,
+     "sb": null,
+     "bestOf": 3
+    },
+    {
+     "id": 80,
+     "round": -7,
+     "fa": {
+      "match": 78
+     },
+     "fb": {
+      "loserOf": 41
+     },
+     "sa": null,
+     "sb": null,
+     "bestOf": 3
+    },
+    {
+     "id": 81,
+     "round": -7,
+     "fa": {
+      "match": 79
+     },
+     "fb": {
+      "loserOf": 40
+     },
+     "sa": null,
+     "sb": null,
+     "bestOf": 3
+    },
+    {
+     "id": 82,
+     "round": -8,
+     "fa": {
+      "match": 80
+     },
+     "fb": {
+      "match": 81
+     },
+     "sa": null,
+     "sb": null,
+     "bestOf": 3
+    },
+    {
+     "id": 83,
+     "round": -9,
+     "fa": {
+      "match": 82
+     },
+     "fb": {
+      "loserOf": 42
+     },
+     "sa": null,
+     "sb": null,
+     "bestOf": 3
+    },
+    {
+     "id": 84,
+     "round": 7,
+     "fa": {
+      "match": 42
+     },
+     "fb": {
+      "match": 83
+     },
+     "sa": null,
+     "sb": null,
+     "bestOf": 5
+    }
+   ],
+   "roundTitles": {
+    "1": "Pre Qualifier",
+    "2": "Qualifiers",
+    "3": "RO16",
+    "4": "Quarterfinals",
+    "5": "Semifinals",
+    "6": "Finals",
+    "7": "Grandfinals",
+    "-1": "Last Chance Pre Qualifier",
+    "-2": "Last Chance Qualifier",
+    "-3": "Last Chance RO16",
+    "-4": "Last Chance Quarterfinals",
+    "-5": "Losers Quarterfinals",
+    "-6": "Last Chance Semifinals",
+    "-7": "Losers Semifinals",
+    "-8": "Last Chance Finals",
+    "-9": "Losers Finals"
+   }
+  }
+ ]
+}

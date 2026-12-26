@@ -24,6 +24,8 @@ import re, unicodedata
 from collections import defaultdict
 from datetime import date
 
+import extras
+
 SCALE, ALPHA, K, BETA = 600, 0.2, 32, 1.0
 FIELD_DIV, FMIN, FMAX = 500, 0.6, 1.4
 FORM_FLOOR = 0.5            # the results-Elo penalty is capped at this share of a team's placement points
@@ -157,7 +159,7 @@ def apply(teams, tournaments, players, tier_mult, placement_points, group_points
         return {s: i + 1 for i, s in enumerate(ranked)}
 
     # ---------------------------------------------------------------- now (live table, newest event date)
-    ref_now = max((t["date"] for t in tournaments if t.get("date")), default=done[-1]["date"] if done else "2000-01-01")
+    ref_now = extras.league_now(tournaments) or "2000-01-01"
     now, bd = table(ref_now, lambda s: current.get(s, set()), dict(elo), dict(last), with_breakdown=True)
     for t in teams:
         r = now.get(t["slug"])
