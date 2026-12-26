@@ -163,10 +163,14 @@ def git_publish():
             return False, "Couldn't stage changes: " + (add.stderr or add.stdout)[-300:]
         status = run(["status", "--porcelain"])
         if not status.stdout.strip():
-            return True, "Nothing new to publish — the live site is already up to date."
-        commit = run(["commit", "-m", "Update stats (via admin)"])
-        if commit.returncode != 0:
-            return False, "Commit failed: " + (commit.stderr or commit.stdout)[-300:]
+            # a commit an earlier publish couldn't upload still has to go (27 Dec 2026)
+            ahead = run(["rev-list", "--count", "@{u}..HEAD"])
+            if ahead.returncode != 0 or ahead.stdout.strip() in ("", "0"):
+                return True, "Nothing new to publish — the live site is already up to date."
+        else:
+            commit = run(["commit", "-m", "Update stats (via admin)"])
+            if commit.returncode != 0:
+                return False, "Commit failed: " + (commit.stderr or commit.stdout)[-300:]
         merged_any = False
         for attempt in range(3):                 # another PC can push in the minute this takes
             ok, why, merged = sync_with_github(run)

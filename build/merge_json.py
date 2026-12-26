@@ -8,6 +8,9 @@ clash in one of these is merged here from git's three copies (the common base, G
   data/article_drafts.json  draft by draft (by id): a draft new on either side is added, one removed on
                             either side is removed
   data/match_stats.json     event by event, match by match: each PC adds the matches of its own event
+  data/solo_scoreboards.json  ranked games: both PCs number a new one with the next free id, so one added here
+                            whose id GitHub has already used gets the next free one after it (27 Dec 2026: a
+                            friend's game added on this PC while the laptop played ranked)
 
 Only a real clash stops it: the same match (or draft) changed differently on both PCs. Then nothing is
 written and the publish stops with "needs merging by hand", as before.
@@ -21,6 +24,7 @@ MERGEABLE = {
     "data/storyline_log.json": "log",
     "data/article_drafts.json": "list",
     "data/match_stats.json": "events",
+    "data/solo_scoreboards.json": "games",
 }
 LOG_KEEP = 200                    # build/storylines.py keeps the newest 200
 
@@ -70,6 +74,32 @@ def merge_list(base, ours, theirs):
             out.append(v)
     return out
 
+def merge_games(base, ours, theirs):
+    """Ranked games: GitHub's, then this PC's new ones, renumbered when GitHub has used their id. The same game
+    added on both PCs (a friend's result code entered twice) stays once."""
+    b, o, t = _by_id(base, "base"), _by_id(ours, "GitHub's copy"), _by_id(theirs, "this PC's copy")
+    out = []
+    for x in ours:                # the games both started from can be corrected or removed on either side
+        v = _pick(x["id"], b[x["id"]], x, t.get(x["id"], _GONE)) if x["id"] in b else x
+        if v is not _GONE:
+            out.append(v)
+    def same(g):
+        return json.dumps({k: v for k, v in g.items() if k != "id"}, sort_keys=True)
+    have = {same(x) for x in ours if b.get(x["id"]) != x}
+    used = set(b) | set(o)
+    for x in theirs:
+        if x["id"] in b:
+            if x["id"] not in o and x != b[x["id"]]:
+                raise Clash(x["id"])          # removed on GitHub, changed here
+            continue
+        if same(x) in have:
+            continue
+        if x["id"] in used:
+            x = {**x, "id": max(used) + 1}
+        used.add(x["id"])
+        out.append(x)
+    return out
+
 def merge_log(base, ours, theirs):
     seen = {}
     for e in ours + theirs:       # GitHub's first: an entry both have stays as it was published
@@ -106,6 +136,8 @@ def merge(path, cwd=ROOT):
             m = merge_log(b, o, t)
         elif kind == "list":
             m = merge_list(b, o, t)
+        elif kind == "games":
+            m = merge_games(b, o, t)
         else:
             m = merge_events(b, o, t)
     except Clash as e:
