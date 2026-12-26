@@ -18,5 +18,13 @@
       "Kai"
     ],
     "iso": "sg"
+  },
+  {
+    "name": "Mashiro",
+    "kind": "human",
+    "ingame": [
+      "Nikorasu"
+    ],
+    "iso": "my"
   }
 ]
