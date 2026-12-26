@@ -675,6 +675,11 @@ def main():
     slug_to_player = {p["slug"]: p for pool in (pro, amateur, solo) for p in pool}
     ncp = os.path.join(DATA, "name_changes.json")
     old2new = {norm_key(k): v for k, v in json.load(open(ncp, encoding="utf-8")).items()} if os.path.exists(ncp) else {}
+    # A human player may go by a name a bot used to have (Mashiro, 27 Dec 2026: the bot is Nikorasu now). In ranked
+    # games that name is the human's, so the bot renames leave it alone there.
+    import solo_humans as _shn
+    _human_names = {norm_key(h["name"]) for h in _shn.load(DATA)}
+    ranked_old2new = {k: v for k, v in old2new.items() if k not in _human_names}
 
     # ---- tournaments (built early so recorded scoreboards can feed player stats) ----
     import manual as manual_mod
@@ -939,7 +944,7 @@ def main():
     _added = []
     for g in solo_sb:
         for pl in g.get("players", []):
-            k = norm_key(pl.get("name", "")); nn = old2new.get(k)
+            k = norm_key(pl.get("name", "")); nn = ranked_old2new.get(k)
             bk = norm_key(nn) if nn else k
             tp = _tourney_by.get(bk)
             if tp and bk not in solo_by_name:
@@ -958,7 +963,7 @@ def main():
     # going into it. solo_w8: {(game id, norm name): weight}; solo_adj: {slug: [dw, dn]} for the formula.
     import solo_seasons as _soft
     def _overall_key(name):
-        k = norm_key(name); nn = old2new.get(k)
+        k = norm_key(name); nn = ranked_old2new.get(k)
         bk = norm_key(nn) if nn else k
         return bk if bk in solo_by_name else "human:" + k
     solo_w8 = _soft.overall_weights(solo_sb, solo_base, _overall_key, _solo_rating_value, norm_key)
@@ -967,7 +972,7 @@ def main():
         return solo_w8.get((str(g.get("id")), norm_key(pl.get("name", ""))), 1.0)
     for g in solo_sb:
         for pl in g.get("players", []):
-            k = norm_key(pl.get("name", "")); nn = old2new.get(k)
+            k = norm_key(pl.get("name", "")); nn = ranked_old2new.get(k)
             tgt = solo_by_name.get(norm_key(nn) if nn else k)
             if not tgt:
                 continue
@@ -987,7 +992,7 @@ def main():
     if solo_sb:
         latest_solo = max(enumerate(solo_sb), key=lambda t: (t[1].get("date") or "", t[0]))[1]
         for pl in latest_solo.get("players", []):
-            k = norm_key(pl.get("name", "")); nn = old2new.get(k)
+            k = norm_key(pl.get("name", "")); nn = ranked_old2new.get(k)
             tgt = solo_by_name.get(norm_key(nn) if nn else k)
             if not tgt:
                 continue
@@ -1050,7 +1055,7 @@ def main():
     for g in solo_sb:
         entry = {}
         for pl in g.get("players", []):
-            k = norm_key(pl.get("name", "")); nn = old2new.get(k)
+            k = norm_key(pl.get("name", "")); nn = ranked_old2new.get(k)
             tgt = solo_by_name.get(norm_key(nn) if nn else k)
             if not tgt or tgt.get("ratingPoints") is None:
                 continue
@@ -1116,7 +1121,7 @@ def main():
     import solo_seasons
     _hum_keys = {norm_key(h["name"]): h for h in solo_humans}
     def _season_who(name):
-        k = norm_key(name); nn = old2new.get(k)
+        k = norm_key(name); nn = ranked_old2new.get(k)
         bk = norm_key(nn) if nn else k
         if bk in solo_by_name:
             return ("bot", bk)
@@ -1139,7 +1144,7 @@ def main():
     # each side named team_<its highest-rated player going in> (user, 17 Nov 2026) ----
     import solo_games
     def _solo_resolve(name):
-        k = norm_key(name); nn = old2new.get(k)
+        k = norm_key(name); nn = ranked_old2new.get(k)
         tgt = solo_by_name.get(norm_key(nn) if nn else k)
         if tgt:
             return tgt["name"], tgt
@@ -1350,7 +1355,7 @@ def main():
     # "played with" = same team in a ranked game; a game's teams are its winners vs its losers, so
     # only games with both sides are usable (an all-loss legacy entry can't be split into teams).
     def _canon(nm):
-        k = norm_key(nm); nn = old2new.get(k); return norm_key(nn) if nn else k
+        k = norm_key(nm); nn = ranked_old2new.get(k); return norm_key(nn) if nn else k
     co_play = defaultdict(int)                    # frozenset({nkA, nkB}) -> games together
     for g in solo_sb:
         wnr = [_canon(pl.get("name", "")) for pl in g.get("players", []) if pl.get("won")]
