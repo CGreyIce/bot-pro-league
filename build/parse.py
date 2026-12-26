@@ -937,6 +937,19 @@ def main():
         solo_by_name.setdefault(norm_key(p["name"]), p)
     ssp = os.path.join(DATA, "solo_scoreboards.json")
     solo_sb = json.load(open(ssp, encoding="utf-8")) if os.path.exists(ssp) else []
+    # Each PC numbers its own new games, so when several wait on one PC git can merge the file cleanly with a
+    # number used twice: the later game gets the next free one (27 Dec 2026).
+    _ids, _renumbered = set(), []
+    for g in solo_sb:
+        if g["id"] in _ids:
+            _renumbered.append(g["id"])
+            g["id"] = max(x["id"] for x in solo_sb) + 1
+        _ids.add(g["id"])
+    if _renumbered:
+        _nl = "\r\n" if b"\r\n" in open(ssp, "rb").read(4096) else "\n"
+        with open(ssp, "w", encoding="utf-8", newline=_nl) as f:
+            json.dump(solo_sb, f, ensure_ascii=False, indent=1)
+        print(f"BPL Ranked: {len(_renumbered)} games had a number already in use and got a new one")
     # A tournament player who isn't on the solo sheet (bot_competitive_me.csv: anyone signed after it was
     # made) still plays BPL Ranked: give them an empty solo record before the games are added, or every
     # game they play is dropped and they sit at 0 maps, unranked (69 players on 6 Dec 2026, user).
