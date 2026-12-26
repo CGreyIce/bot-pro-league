@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:raviaseir:maps:100",
-  "type": "milestone",
-  "ts": 1796978589,
-  "date": "2026-12-11",
-  "title": "RaviasEir: 100 maps played",
-  "text": "RaviasEir reached 100 maps played",
-  "link": "#/player/raviaseir"
- },
- {
-  "id": "milestone:lyrazal:maps:150",
-  "type": "milestone",
-  "ts": 1796979251,
-  "date": "2026-12-11",
-  "title": "Lyrazal: 150 maps played",
-  "text": "Lyrazal reached 150 maps played",
-  "link": "#/player/lyrazal"
- },
- {
   "id": "upset:pistol-palace:2-25",
   "type": "upset",
   "ts": 1796980033,
@@ -1798,5 +1780,23 @@
   "title": "Hanabusa Estate join the pro ranks",
   "text": "New pro team [H.E], 5 players",
   "link": "#/team/hanabusa-estate"
+ },
+ {
+  "id": "transfer:fromtheashes:2026-12-26:iceenblue",
+  "type": "transfer",
+  "ts": 1798289773,
+  "date": "2026-12-26",
+  "title": "From The Ashes sign iceenblue",
+  "text": "in: iceenblue",
+  "link": "#/team/from-the-ashes"
+ },
+ {
+  "id": "transfer:darkmatter:2026-12-26:darklite+scorn",
+  "type": "transfer",
+  "ts": 1798289773,
+  "date": "2026-12-26",
+  "title": "darkmatter sign scorn and DarkLite",
+  "text": "in: scorn and DarkLite",
+  "link": "#/team/darkmatter"
  }
 ]

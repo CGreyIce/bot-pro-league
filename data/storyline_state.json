@@ -157,7 +157,7 @@
   "cyanide",
   "lunar-cadence"
  ],
- "movesSeen": 434,
+ "movesSeen": 568,
  "top": {
   "player": "zuann",
   "team": "flood-flashers"
@@ -2437,6 +2437,331 @@
    "maps": 8,
    "kills": 110,
    "mvp": 10
+  },
+  "starrylightvt": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "starbiivt": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "akiwo-0412": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "xroselily": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "juh0rse": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "yomiiok": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "plainoldsimple": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "yuzudous": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "mrfwogvt": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "akitok": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "evaneris": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "sleptzyy": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "kadooon": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "sinn": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "kaslinsasori111": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "vtuberannjyui": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "blessaims": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "tano-vt": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "miyuwanchan": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "kirisaki-ritsu": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "appleline02": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "ominousturnip": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "ravn-codex": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "lylaek": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "syukihoshi": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "xplusrep": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "sinisterdoodle": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "rufujisaki": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "faexe": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "ysa-hong": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "himetokki": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "cherrypie-uk": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "trashysage": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "silvercrystal": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "star-phyz": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "ysa-abel": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "thour": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "stoirmastray": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "kochi-yh": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "muffm1n": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "queensell91": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "9tiful3": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "lv5plant": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "kaimonvt": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "cinnamika": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "codaisgone": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "celiavalevt": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "heyheixin": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "franzj": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "cosyducky": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "solryusei": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "luca404-vt": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "tsukiyoru-desu": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "iantips": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "phantomprimepp": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "loejeez": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "tsuavie": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "thenoobflower": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "zerephiehell": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "thelottcaliber": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "yuuxievt": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "woop3rr": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "y33tea": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "blossumvt": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
+  },
+  "lutra-ruf": {
+   "maps": 0,
+   "kills": 0,
+   "mvp": 0
   }
  },
  "upsetsSeen": [
@@ -2720,11 +3045,13 @@
   "transfer:aimpunch:2026-10-04:aranionja+mond33",
   "transfer:aspire:2026-09-30:chisascarlett+mikuryne+moira+stylus",
   "transfer:astralbloom:2026-09-29:ginjosaine+kogaratoto+yumenoakari",
+  "transfer:darkmatter:2026-12-26:darklite+scorn",
   "transfer:degree:2026-11-23:lilraxxx",
   "transfer:diamondones:2026-11-23:altheavt",
   "transfer:eiromancers:2026-10-19:codedecho+twentyrosie",
   "transfer:eiromancers:2026-11-02:codedecho",
   "transfer:eiromancers:2026-11-09:yuvirei",
+  "transfer:fromtheashes:2026-12-26:iceenblue",
   "transfer:lemontree:2026-10-19:kkayyteeee+rebebx",
   "transfer:lunarcadence:2026-09-29:erissuzukami+shiranamiramune+tsumugikokage",
   "transfer:masmark:2026-09-28:estellyy+hikariifloofie",
