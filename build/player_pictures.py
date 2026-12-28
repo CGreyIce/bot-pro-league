@@ -7,7 +7,12 @@ list they were given on 2026-11-10) and drops them in a folder outside the repo.
   python build/player_pictures.py <folder>
       makes site/assets/players/<number>.webp from each numbered picture: cropped to a square (the middle,
       a little above centre for tall ones), at most 256 x 256, never enlarged. Run it on each new batch,
-      then build and publish as usual. Needs Pillow.
+      then build and publish as usual. Needs Pillow. Also redraws the sheet of small faces.
+
+  python build/player_pictures.py --faces
+      only redraws that sheet: site/assets/faces.webp, every picture at 96 x 96 for the Connections map (one
+      download instead of 500), and faces.json, which says where each one is and which picture it was made
+      from (a picture changed since then is loaded by itself).
 
   attach(players, humans, site_dir, data_dir)   (called by parse.py on every build; no Pillow needed)
       gives each player with a picture a "photo" path. A number keeps its player through renames: it's
@@ -16,6 +21,7 @@ list they were given on 2026-11-10) and drops them in a folder outside the repo.
 import hashlib, json, os, re, sys
 
 SIZE = 256
+FACE, FACE_COLS = 96, 24
 EXTS = (".png", ".jpg", ".jpeg", ".webp", ".gif", ".bmp")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -96,6 +102,7 @@ def convert(src_dir, site_dir=os.path.join(ROOT, "site"), data_dir=os.path.join(
         made.append(n)
     total = sum(os.path.getsize(os.path.join(out, f"{n}.webp")) for n in made)
     print(f"made {len(made)} pictures in site/assets/players ({total // 1024} KB)")
+    faces(site_dir)
     if small:
         print("small, so they'll look soft on the page:", ", ".join(small))
     if unknown:
@@ -103,7 +110,31 @@ def convert(src_dir, site_dir=os.path.join(ROOT, "site"), data_dir=os.path.join(
     return made
 
 
+def faces(site_dir=os.path.join(ROOT, "site")):
+    from PIL import Image
+    folder = _out_dir(site_dir)
+    names = sorted(f for f in os.listdir(folder) if re.fullmatch(r"\d+\.webp", f))
+    sheet = Image.new("RGB", (FACE_COLS * FACE, -(-len(names) // FACE_COLS) * FACE), "#1b2540")
+    at = {}
+    for i, name in enumerate(names):
+        path = os.path.join(folder, name)
+        with open(path, "rb") as fh:
+            at[name[:-5]] = [i, hashlib.md5(fh.read()).hexdigest()[:8]]      # the same mark as in attach()
+        im = Image.open(path).convert("RGBA").resize((FACE, FACE), Image.LANCZOS)
+        sheet.paste(im, (i % FACE_COLS * FACE, i // FACE_COLS * FACE), im)
+    out = os.path.join(site_dir, "assets", "faces")
+    sheet.save(out + ".webp", "WEBP", quality=72, method=6)
+    with open(out + ".webp", "rb") as fh:
+        v = hashlib.md5(fh.read()).hexdigest()[:8]
+    with open(out + ".json", "w", encoding="utf-8", newline="\n") as f:
+        json.dump({"v": v, "cell": FACE, "cols": FACE_COLS, "at": at}, f, separators=(",", ":"))
+    print(f"faces sheet: {len(names)} pictures ({os.path.getsize(out + '.webp') // 1024} KB)")
+
+
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        sys.exit("usage: python build/player_pictures.py <folder of numbered pictures>")
-    convert(sys.argv[1])
+        sys.exit("usage: python build/player_pictures.py <folder of numbered pictures>   (or --faces)")
+    if sys.argv[1] == "--faces":
+        faces()
+    else:
+        convert(sys.argv[1])

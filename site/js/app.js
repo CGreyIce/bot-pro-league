@@ -322,7 +322,7 @@ const routes = {
   "compareteams": renderTeamCompare, "stats": renderStats,
   "admin": renderAdmin, "match": renderMatch, "predict": renderPredict, "prophets": renderProphets, "fantasy": renderFantasy, "rivalries": renderRivalries, "dle": renderDle, "ranked": renderSoloGames, "solo": renderSoloGames,
   "news": renderNews, "article": renderArticle,
-  "trackers": renderTrackers, "skins": renderSkins, "groups": renderGroups, "world": renderWorld,
+  "trackers": renderTrackers, "skins": renderSkins, "groups": renderGroups, "world": renderWorld, "connections": renderConnections,
 };
 function parseHash(){
   const h = location.hash.replace(/^#\/?/, "");
@@ -1189,7 +1189,7 @@ function renderHuman(slug){
     ${soloSectionHtml(p, stat, {human:true, place})}
     ${p.playsWith?`<div class="hm-with" title="The teammate they've shared the most ranked games with">🤝 <span class="muted">Most played with</span>
       ${p.playsWith.human?playerLink(p.playsWith):`<a href="#/player/${esc(p.playsWith.slug)}">${flag(p.playsWith.iso)}${esc(p.playsWith.name)}</a>`}
-      <span class="muted">· ${p.playsWith.games} ranked game${p.playsWith.games===1?'':'s'} together</span></div>`:''}
+      <span class="muted">· ${p.playsWith.games} ranked game${p.playsWith.games===1?'':'s'} together · <a href="#/connections/${encodeURIComponent(p.slug)}" style="color:var(--link)">connections map</a></span></div>`:''}
     <p class="muted" style="font-size:12px;margin:10px 0 0">Humans are rated on the same scale as the bots, but kept off the bots' rankings, awards and records.</p>
     <h2 class="section-title" style="margin-top:22px"><span class="accent-bar"></span>Recent ranked games</h2>
     ${games ? `<div class="tablewrap"><table class="data"><thead><tr><th class="no-sort">Date</th><th class="no-sort">Map</th><th class="no-sort">Result</th><th class="no-sort">K-D-A</th><th class="no-sort">MVP</th><th class="no-sort" title="How the game moved their rating points">Pts</th></tr></thead><tbody>${games}</tbody></table></div>`
@@ -1823,7 +1823,7 @@ function drawSoloGames(){
     </tr>${open?`<tr class="scrim-detail"><td colspan="6">${soloScoreboardHtml(g)}</td></tr>`:''}`;
   }).join("");
   app.innerHTML = `
-    <h2 class="section-title"><span class="accent-bar"></span>BPL Ranked <span class="muted" style="font-size:11px">(${list.length} game${list.length===1?'':'s'})</span></h2>
+    <h2 class="section-title"><span class="accent-bar"></span>BPL Ranked <span class="muted" style="font-size:11px">(${list.length} game${list.length===1?'':'s'})</span><a href="#/connections" class="loadmore cn-link">See the Connections map</a></h2>
     <div class="tabs" style="align-items:center">
       <span class="muted" style="font-size:13px">Ten players split into two even teams, alone or queued up with friends. Each team is named after its highest-rated player going into the game. These count towards BPL Ranked ratings only${(()=>{const m=seasonMeta(soloSeasonsMeta().current);return m&&m.start?`; from ${fmtDate(m.start)} they're ${esc(m.name)} games, so ±Pts are season points`:'';})()}. <a href="#/players" id="solo-board" style="color:var(--link)">Ranked leaderboard →</a></span>
       <input id="solo-q" class="rq" type="text" placeholder="Filter by player…" value="${esc(soloQ)}">
@@ -6777,7 +6777,7 @@ const NAV = [
   {label:"Tournaments", href:"#/tournaments", routes:"tournaments tournament"},
   {label:"Teams", href:"#/teams", items:[["Teams","#/teams","teams team compareteams rivalries"],["Rankings","#/rankings","rankings"],
     ["Transfers","#/transfers","transfers"]]},
-  {label:"Players", href:"#/players", items:[["Players","#/players","players player human compare"],["Groups","#/groups","groups"],["World map","#/world","world"],["Skins","#/skins","skins"]]},
+  {label:"Players", href:"#/players", items:[["Players","#/players","players player human compare"],["Groups","#/groups","groups"],["World map","#/world","world"],["Connections map","#/connections","connections"],["Skins","#/skins","skins"]]},
   {label:"Stats", href:"#/stats", items:[["League stats","#/stats","stats"],["Records","#/records","records"],["Maps","#/maps","maps heatmaps"],
     ["Awards","#/awards","awards"],["Trackers","#/trackers","trackers"]]},
   {label:"Play", href:"#/prophets", items:[["Prophets","#/prophets","prophets predict"],["Fantasy","#/fantasy","fantasy"],["BPL-dle","#/dle","dle"]]},
@@ -7200,8 +7200,8 @@ function proDuosOf(p){
     .map(d=>({who:playerBySlug(d.a===p.slug ? d.b : d.a), maps:d.maps, w:d.w})).filter(r=>r.who);
 }
 function soloDuosOf(p, games){       // BPL Ranked teams are random, so these are simply who the draw put them with
-  const me = new Set([p.name, ...(p.aka||[])].map(normKey)), by = {};
-  games.forEach(g=>{ const x = (g.players||[]).find(q=>me.has(normKey(q.name))); if(!x) return;
+  const me = normKey(p.name), by = {};      // the games carry today's names; an old name can be someone else's now (Mashiro)
+  games.forEach(g=>{ const x = (g.players||[]).find(q=>normKey(q.name)===me); if(!x) return;
     g.players.forEach(q=>{ if(q===x || q.team!==x.team) return; const k = normKey(q.name), d = by[k] = by[k] || {name:q.name, maps:0, w:0}; d.maps++; if(x.won) d.w++; }); });
   return Object.values(by).filter(d=>d.maps>=2).sort((x,y)=>y.maps-x.maps || y.w-x.w || x.name.localeCompare(y.name)).slice(0,6)
     .map(d=>{ const s = scrimPerson(d.name); return {...d, who:s.slug ? playerBySlug(s.slug) : s.hslug ? {...s, slug:s.hslug, name:d.name} : null}; }).filter(r=>r.who);
@@ -7212,7 +7212,7 @@ function duoRowsHtml(rows, none){
       || `<tr><td colspan="4" class="muted">${none}</td></tr>`}</tbody></table></div>`;
 }
 function playerDuosHtml(p){
-  return `<h2 class="section-title" style="margin-top:18px"><span class="accent-bar"></span>Duos <span class="muted" style="font-size:11px">most maps together · <a href="#/trackers/duos" style="color:var(--link)">best duos</a></span></h2>
+  return `<h2 class="section-title" style="margin-top:18px"><span class="accent-bar"></span>Duos <span class="muted" style="font-size:11px">most maps together · <a href="#/trackers/duos" style="color:var(--link)">best duos</a>${p.soloStats&&p.soloStats.maps?` · <a href="#/connections/${encodeURIComponent(p.slug)}" style="color:var(--link)">connections map</a>`:''}</span></h2>
     <div id="p-duos" data-slug="${esc(p.slug)}"></div>`;
 }
 function wirePlayerDuos(p){
@@ -7507,6 +7507,35 @@ function drawGroup(g, sec){
   draw();
   app.querySelectorAll("[data-gsec]").forEach(b=>b.onclick=()=>drawGroup(g, b.dataset.gsec));
   app.querySelectorAll("[data-gall]").forEach(b=>b.onclick=()=>{ const box=b.parentElement; box.previousElementSibling.querySelectorAll("[hidden]").forEach(x=>x.hidden=false); box.remove(); });
+}
+
+// ================= Connections map (Players menu, 28 Dec 2026) =================
+// Who plays BPL Ranked with whom, on a globe you can turn. The globe itself is js/connections.js and the small faces
+// come from one sheet (build/player_pictures.py); both load only here. #/connections/<slug> opens on that player.
+let _connP = null;
+const loadConnections = ()=>{
+  const x = "?x="+encodeURIComponent(DATA.builtAt||"");
+  return _connP = _connP || Promise.all([
+    new Promise((ok, no)=>{ const s = document.createElement("script"); s.src = "js/connections.js"+x; s.onload = ok; s.onerror = no; document.head.append(s); }),
+    loadSoloGames(), fetch("assets/faces.json"+x).then(r=>r.ok?r.json():null).catch(()=>null)
+  ]).then(([, games, sheet])=>({games, sheet:sheet && {...sheet, src:"assets/faces.webp?v="+sheet.v}})).catch(()=>{ _connP = null; return null; });
+};
+function connectionsPeople(){              // everyone, with this season's Ranked level and their all-time games
+  const cur = soloSeasonsMeta().current;
+  const one = (p, s, human)=>{ const now = (cur!=null ? seasonRec(s, cur) : s) || {}, t = p.team ? teamByName(p.team) : null, up = cur==null || now.ranked;
+    return {n:p.name, s:p.slug, href:`#/${human?'human':'player'}/${encodeURIComponent(p.slug)}`, h:human, t:p.team||"", ts:t?t.slug:"", c:t&&t.color||"",
+      f:p.photo||"", w:s.wins||0, l:s.losses||0, p:now.ratingPoints||0, level:up?now.level||0:0, r:up&&!human?now.rank||now.soloRank||0:0, now:cur!=null?now.maps||0:s.maps||0}; };
+  return [...allPlayers().map(p=>one(p, p.soloStats||{}, false)), ...(DATA.soloHumans||[]).map(p=>one(p, p, true))];
+}
+function renderConnections(slug){
+  app.innerHTML = `<div class="cn" id="cn"><div class="muted wm-load">Loading the map…</div></div>`;
+  loadConnections().then(d=>{
+    const box = $("#cn"); if(!box) return;
+    if(!d || !d.games.length){ box.innerHTML = `<div class="muted wm-load">${d?'No ranked games yet.':"Couldn't load the map. Try again in a moment."}</div>`; return; }
+    // the address follows who is picked, so a link opens on the same player
+    BPLConnections(box, connectionsPeople(), d.games, {sheet:d.sheet, start:slug||"", minMaps:soloSeasonsMeta().minMaps||5,
+      onPick:k=>{ if(box.isConnected) history.replaceState(null, "", "#/connections"+(k?"/"+encodeURIComponent(k):"")); }});
+  }).catch(e=>{ console.error(e); const box = $("#cn"); if(box) box.innerHTML = `<div class="muted wm-load">Couldn't draw the map. Try again in a moment.</div>`; });
 }
 
 // ================= World map (Players menu, 25 Dec 2026) =================
