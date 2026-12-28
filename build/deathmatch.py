@@ -7,8 +7,8 @@ BPL Bots saves every counted deathmatch (24 players, free for all) as one file, 
 Points start at 1000 and are what the games add up to, the same sum BPL Bots does (lib/deathmatch.js ranking()). Nothing here
 reaches BPL stats, ratings or rankings.
 
-build() writes site/deathmatch.json, which only the Records tab fetches: the leaderboard and ready-made cards, each with its
-top 10. Runs with every full build, and by itself after a deathmatch (python build/deathmatch.py; with the weapon records).
+build() writes site/deathmatch.json, which the player leaderboard's Deathmatch tab (#/players/deathmatch) and the Records tab
+fetch: "board", everyone who has played, best first, and ready-made record cards, each with its top 10. Runs with every full build, and by itself after a deathmatch (python build/deathmatch.py; with the weapon records).
 """
 import datetime
 import json
@@ -100,7 +100,7 @@ def build(root=ROOT, data=None):
         for x in g["players"]:
             key, name, href, tslug, team, iso = who(x["key"], x["name"])
             keys.append(key)
-            r = P.setdefault(key, {"p": START, "peak": START, "peakAt": "", "g": 0, "k": 0, "d": 0, "a": 0, "hs": 0, "ns": 0, "wb": 0, "win": 0, "top3": 0, "knife": 0})
+            r = P.setdefault(key, {"p": START, "peak": START, "peakAt": "", "g": 0, "k": 0, "d": 0, "a": 0, "hs": 0, "ns": 0, "wb": 0, "win": 0, "top3": 0, "knife": 0, "best": 0})
             r.update(name=name, href=href, team=team, tslug=tslug, iso=iso, human=key.startswith("@"))
         # places in a game: by kills, then fewest deaths. Only a game played to the end has a winner.
         order = sorted(range(len(keys)), key=lambda i: (-g["players"][i]["k"], g["players"][i]["d"]))
@@ -115,6 +115,7 @@ def build(root=ROOT, data=None):
             n_kills += x["k"]
             knife = ((x.get("w") or {}).get("knife") or [0])[0]
             r["knife"] += knife
+            r["best"] = max(r["best"], x.get("best") or 0)
             if g.get("done"):
                 r["win"] += x["k"] == g["players"][order[0]]["k"]
                 r["top3"] += i in order[:3]
@@ -189,7 +190,8 @@ def build(root=ROOT, data=None):
 
     board = sorted(P.values(), key=lambda r: (-r["p"], -r["k"], r["name"].lower()))
     doc = {"games": n_games_all, "kills": n_kills, "players": len(P), "cards": cards,
-           "board": [[r["name"], r["href"], r["team"], r["iso"], r["p"], r["k"], r["d"], r["a"], r["hs"], r["g"], r["win"], r["human"]] for r in board[:50]]}
+           "board": [[r["name"], r["href"], r["team"], r["iso"], r["p"], r["k"], r["d"], r["a"], r["hs"], r["g"], r["win"], r["human"],
+                      r["ns"], r["wb"], r["knife"], r["best"]] for r in board]}
     with open(os.path.join(root, "site", "deathmatch.json"), "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
     return doc

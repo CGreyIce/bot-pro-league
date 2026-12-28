@@ -1000,11 +1000,13 @@ function countryList(list){
 }
 // #/players/<iso> shows one country's players, ranked among themselves.
 function renderPlayers(arg){
-  // #/players/ranked (or its old address, #/players/solo) and #/players/pro open that board (articles link to them); anything else is a country
+  // #/players/ranked (or its old address, #/players/solo), #/players/pro and #/players/deathmatch open that board (articles link to them); anything else is a country
   if(arg==="ranked") arg="solo";
   if(arg==="solo" || arg==="pro"){ if(playersPool!==arg) playersSort={key:"Rating Points",dir:-1}; playersPool=arg; if(arg==="solo") soloView=null; arg=""; }
+  if(arg==="deathmatch"){ if(playersPool!=="dm") playersSort={key:"Points",dir:-1}; playersPool="dm"; arg=""; }
   if(arg !== undefined) playersCountry = /^[a-z]{2,8}$/.test(arg||'') ? arg : '';
   const pool = playersPool;
+  if(pool==="dm"){ renderPlayersDm(); return; }
   // BPL Ranked shows the bots; humans (DATA.soloHumans) only when switched on, with no rank number
   // of their own so the bots' places don't move. Pro: the humans on a team (or with tournament
   // maps), with their Pro block (build/solo_humans.py attach_pro).
@@ -1052,15 +1054,8 @@ function renderPlayers(arg){
   app.innerHTML = `<h2 class="section-title"><span class="accent-bar"></span>Player Leaderboard
       <a href="#/compare" class="muted" style="margin-left:auto;font-size:12px">⇄ Compare players</a></h2>
     <div class="pl-filters">
-      <div class="tabs">
-        ${["pro","solo"].map(k=>`<button data-pool="${k}" class="${k===pool?'active':''}">${
-          k==="pro"?"Pro":"Ranked"} <span style="opacity:.7">${poolList(k).length}</span></button>`).join("")}
-      </div>
-      <select id="pl-country" class="pl-country" aria-label="Country">
-        <option value="">🌐 All countries (${countries.length})</option>
-        ${countries.map(c=>`<option value="${esc(c.iso)}"${c.iso===playersCountry?' selected':''}>${esc(c.nat)} · ${c.n}</option>`).join("")}
-        ${playersCountry && !country ? `<option value="${esc(playersCountry)}" selected>${esc(playersCountry.toUpperCase())} · 0</option>` : ''}
-      </select>
+      ${poolTabsHtml(pool)}
+      ${countrySelectHtml(countries)}
       <div class="tabs pl-view" title="Advanced: ADR, KAST and the rest, from maps recorded with the BPL Bots plugin">
         <button data-view="basic" class="${playersView==="basic"?'active':''}">Basic</button><button data-view="adv" class="${playersView==="adv"?'active':''}">Advanced</button>
       </div>
@@ -1078,15 +1073,86 @@ function renderPlayers(arg){
     <p class="muted" style="font-size:12px;margin:-4px 0 12px">${sqm?soloSeasonNote(sqm):'Overall: all-time Ranked stats, which never reset · under 5 maps stay provisional (unranked) at the bottom.'}</p>`:''}
     ${playersView==="adv"?'<p class="muted" style="font-size:12px;margin:-4px 0 12px">Advanced stats only exist for maps played with the BPL Bots plugin since October 2026. “Rec. maps” is how many each player has.</p>':''}
     ${players.length ? '<div id="ptable"></div>' : `<p class="muted">No ${pool==="solo"?"BPL Ranked":"pro"} players from ${esc(country?country.nat:playersCountry.toUpperCase())}.</p>`}`;
-  app.querySelectorAll("[data-pool]").forEach(b=>b.onclick=()=>{playersPool=b.dataset.pool;playersSort={key:playersView==="adv"?"ADR":"Rating Points",dir:-1};renderPlayers();});
+  wirePlayerFilters();
   app.querySelectorAll("[data-sqv]").forEach(b=>b.onclick=()=>{ soloView = b.dataset.sqv==="all" ? "all" : +b.dataset.sqv; renderPlayers(); });
   app.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{
     playersView=b.dataset.view; playersSort={key:playersView==="adv"?"ADR":"Rating Points",dir:-1};
     try { localStorage.setItem("bpl_players_view", playersView); } catch(e) {}
     renderPlayers(); });
-  $("#pl-country").onchange = e=>{ location.hash = e.target.value ? "#/players/"+e.target.value : "#/players"; };
   const ht = $("#pl-humans");
   if(ht) ht.onchange = ()=>{ showHumans = ht.checked; try { localStorage.setItem("bpl_show_humans", showHumans?"1":"0"); } catch(e) {} renderPlayers(); };
+  if(players.length) drawPlayerTable(players, cols);
+}
+// The leaderboard's tabs (Pro, Ranked, Deathmatch) and the country list, the same on all three.
+function poolTabsHtml(pool){
+  const tab = (k,l,n)=>`<button data-pool="${k}" class="${k===pool?'active':''}">${l} <span style="opacity:.7"${k==="dm"?' id="pl-dm-n"':''}>${n}</span></button>`;
+  return `<div class="tabs">${tab("pro","Pro",poolList("pro").length)}${tab("solo","Ranked",poolList("solo").length)}${tab("dm","Deathmatch",_dm?_dm.board.length:"")}</div>`;
+}
+function countrySelectHtml(countries){
+  return `<select id="pl-country" class="pl-country" aria-label="Country">
+        <option value="">🌐 All countries (${countries.length})</option>
+        ${countries.map(c=>`<option value="${esc(c.iso)}"${c.iso===playersCountry?' selected':''}>${esc(c.nat)} · ${c.n}</option>`).join("")}
+        ${playersCountry && !countries.some(c=>c.iso===playersCountry) ? `<option value="${esc(playersCountry)}" selected>${esc(playersCountry.toUpperCase())} · 0</option>` : ''}
+      </select>`;
+}
+function wirePlayerFilters(){
+  app.querySelectorAll("[data-pool]").forEach(b=>b.onclick=()=>{ playersPool=b.dataset.pool;
+    playersSort={key:playersPool==="dm"?"Points":playersView==="adv"?"ADR":"Rating Points",dir:-1}; renderPlayers(); });
+  $("#pl-country").onchange = e=>{ location.hash = e.target.value ? "#/players/"+e.target.value : "#/players"; };
+  if(!_dm) deathmatchBoard().then(d=>{ const n=document.getElementById("pl-dm-n"); if(n) n.textContent=d.board.length; });
+}
+// Deathmatch (28 Dec 2026, user: "it should have a leaderboard like under player leaderboard, have a tab for deathmatch"):
+// everyone who has played BPL Bots' 24-player free for all, people included, by its own points (build/deathmatch.py).
+let _dm = null;
+function deathmatchBoard(){
+  return loadDeathmatch().then(D=>{
+    const bySlug = {}; allPlayers().forEach(p=>{ if(!bySlug[p.slug]) bySlug[p.slug]=p; });
+    const people = {}; (DATA.soloHumans||[]).forEach(h=>people[h.slug]=h);
+    return _dm = {games:(D&&D.games)||0, kills:(D&&D.kills)||0, board:((D&&D.board)||[]).map(([name,href,team,iso,pts,k,d,a,hs,g,win,human,ns,wb,knife,best])=>{
+      const slug = href ? href.split("/").pop() : null, p = (human?people[slug]:bySlug[slug])||{};
+      return {name, slug, iso, nat:p.nat||iso.toUpperCase(), team, role:p.role, subRole:p.subRole, kind:p.kind, human, _dm:true, link:!!href,
+        pts, k, d, a, hs, g, win, ns:ns||0, wb:wb||0, knife:knife||0, best:best||0}; })};
+  });
+}
+function renderPlayersDm(){
+  const head = countries=>`<h2 class="section-title"><span class="accent-bar"></span>Player Leaderboard
+      <a href="#/compare" class="muted" style="margin-left:auto;font-size:12px">⇄ Compare players</a></h2>
+    <div class="pl-filters">${poolTabsHtml("dm")}${countrySelectHtml(countries)}
+      <a href="#/records" id="pl-dm-rec" class="muted" style="font-size:12px">Deathmatch records →</a></div>`;
+  if(!_dm){
+    app.innerHTML = head([])+'<p class="muted">Loading…</p>';
+    wirePlayerFilters();
+    deathmatchBoard().then(()=>{ if(playersPool==="dm" && document.getElementById("pl-dm-rec")) renderPlayersDm(); });
+    return;
+  }
+  const countries = countryList(_dm.board), players = playersCountry ? _dm.board.filter(p=>p.iso===playersCountry) : _dm.board;
+  const country = countries.find(c=>c.iso===playersCountry), cname = country ? country.nat : playersCountry.toUpperCase();
+  const cols = [
+    ["#", p=>p._rk, "rankcol"],
+    ["Player", p=>p.link ? playerLink(p) : `${flag(p.iso)}${esc(p.name)}${humanBadge(p)}`, "name-cell", p=>p.name],
+    ["Team", p=>p.team?teamCell(p.team):'<span class="muted">—</span>', "", p=>p.team],
+    ["Role", p=>roleShort(p)?`<span class="pill role-pill" title="${esc(roleText(p))}">${esc(roleShort(p))}</span>`:'—', "", p=>roleShort(p)||''],
+    ["Points", p=>pointsBadge(p.pts), "mono", p=>p.pts],
+    ["K", p=>p.k, "mono"],
+    ["D", p=>p.d, "mono"],
+    ["A", p=>p.a, "mono"],
+    ["KDR", p=>(p.k/Math.max(1,p.d)).toFixed(2), "mono", p=>p.k/Math.max(1,p.d)],
+    ["HS%", p=>p.k?Math.round(100*p.hs/p.k)+'%':'—', "mono", p=>p.k?p.hs/p.k:-1],
+    ["Noscopes", p=>p.ns, "mono"],
+    ["Wallbangs", p=>p.wb, "mono"],
+    ["Knife", p=>p.knife, "mono"],
+    ["Best streak", p=>p.best, "mono"],
+    ["Games", p=>p.g, "mono"],
+    ["Wins", p=>p.win, "mono"],
+  ];
+  app.innerHTML = head(countries)+`
+    ${playersCountry ? `<div class="country-head">${flag(playersCountry)}<b>${esc(cname)}</b>
+        <span class="muted">${players.length} player${players.length===1?'':'s'}${players.length?` · best: ${esc(players[0].name)} (${players[0].pts} pts)`:''}</span>
+        <a href="#/players" class="muted country-clear">✕ All countries</a></div>` : ''}
+    <p class="muted" style="font-size:12px;margin:-4px 0 12px">24 players, free for all, 15 minutes. Everyone starts at 1000 points and takes them from the players they kill: 2 to 25, more from someone above them. It has nothing to do with Pro or Ranked. ${_dm.games} game${_dm.games===1?'':'s'} so far.</p>
+    ${players.length ? '<div id="ptable"></div>' : `<p class="muted">${_dm.board.length?`Nobody from ${esc(cname)} has played a deathmatch yet.`:'No deathmatch played yet.'}</p>`}`;
+  wirePlayerFilters();
+  $("#pl-dm-rec").onclick = ()=>{ _recTab = "dm"; };
   if(players.length) drawPlayerTable(players, cols);
 }
 // Humans as rows of the Pro table: their Pro block over the profile (team, role, no market value).
@@ -1098,7 +1164,7 @@ function proHumans(){
 function drawPlayerTable(players, cols){
   const sorted = sortData([...players], cols, playersSort);
   let rk = 0;
-  sorted.forEach(p=>{ if(!p.human && !p._unranked) p._rk = ++rk; });   // the rank column counts the ranked bots only
+  sorted.forEach(p=>{ if((!p.human || p._dm) && !p._unranked) p._rk = ++rk; });   // the rank column counts the ranked bots only (deathmatch: people too)
   $("#ptable").innerHTML = tableHtml(sorted, cols, playersSort);
   wireSort($("#ptable"), players, cols, playersSort, (s)=>{playersSort=s;drawPlayerTable(players,cols);});
 }
@@ -2478,9 +2544,9 @@ function renderRecords(){
     const plural=(n,w)=>`${n.toLocaleString('en-US')} ${w}${n===1?'':'s'}`;
     const secs=[...new Set(D.cards.map(c=>c.sec))].map((s,i)=>`<h3 class="rec-group">${i?esc(s):'Deathmatch'}${i?'':` <span class="muted" style="font-size:11px">24 players, free for all, everyone starts at 1000 points · ${plural(D.games,'game')}, ${plural(D.kills,'kill')}, ${plural(D.players,'player')}</span>`}</h3>
       <div class="rec-grid">${D.cards.filter(c=>c.sec===s).map(card).join("")}</div>`).join("");
-    box.innerHTML=secs+`<h3 class="rec-group">Leaderboard${D.players>D.board.length?` <span class="muted" style="font-size:11px">top ${D.board.length} of ${D.players}</span>`:''}</h3>
+    box.innerHTML=secs+`<h3 class="rec-group">Leaderboard <span class="muted" style="font-size:11px">${D.players>50?`top 50 of ${D.players} · `:''}<a href="#/players/deathmatch">full leaderboard →</a></span></h3>
       <div class="tablewrap"><table class="data"><thead><tr>${["#","Player","Points","K","D","A","K/D","HS","Games","Wins"].map((h,i)=>`<th class="no-sort${i?'':' rankcol'}">${h}</th>`).join("")}</tr></thead><tbody>${
-        D.board.map(([n,href,team,iso,p,k,d,a,hs,g,w],i)=>`<tr><td class="rankcol">${i+1}</td><td class="name-cell">${iso?flag(iso)+' ':''}${href?`<a href="${href}">${esc(n)}</a>`:esc(n)}${team?` <span class="muted" style="font-size:12px">${esc(team)}</span>`:''}</td>
+        D.board.slice(0,50).map(([n,href,team,iso,p,k,d,a,hs,g,w],i)=>`<tr><td class="rankcol">${i+1}</td><td class="name-cell">${iso?flag(iso)+' ':''}${href?`<a href="${href}">${esc(n)}</a>`:esc(n)}${team?` <span class="muted" style="font-size:12px">${esc(team)}</span>`:''}</td>
           <td class="mono"><strong>${p}</strong></td><td class="mono">${k}</td><td class="mono">${d}</td><td class="mono">${a}</td><td class="mono">${(k/Math.max(1,d)).toFixed(2)}</td><td class="mono">${k?Math.round(100*hs/k):0}%</td><td class="mono">${g}</td><td class="mono">${w}</td></tr>`).join("")}</tbody></table></div>`; });
   const pBox=document.getElementById("rec-play");
   loadScrimsJson().then(sc=>{ if(!pBox||!pBox.isConnected) return;
