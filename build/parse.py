@@ -1420,10 +1420,15 @@ def main():
     #   group: any 2, 3 or 5 of them ("sizes") queue together, at most one of each "alts" pair; "core" players are
     #          in every premade it sends, "team" (a team slug) adds that team's current roster to it, and
     #          "clusters" (with "bias") make a member pick mates from their own cluster that often
+    #          "friends_of" (28 Dec 2026): its players can queue with whoever that player queues with, worked out
+    #          below at every build, so a new friend of theirs counts too
     #   avoid (once "apart"): the two never queue together or play on one team
+    #   no-queue (28 Dec 2026): the two never form a stack by themselves, but can land on one team. Only used here.
     _roster_of = {t["slug"]: [p["slug"] for p in t.get("roster", [])] for t in teams}
-    stacks = []
+    stacks, _joiners = [], [s for s in _manual if s.get("friends_of")]
     for s in _manual:
+        if s.get("friends_of") or s.get("type") == "no-queue":
+            continue
         if s.get("team"):
             if s["team"] not in _roster_of:
                 print(f"  ! stacks.json: no team '{s['team']}' for {s.get('players')}")
@@ -1442,7 +1447,7 @@ def main():
     # players only covers the pairs with one of them in.
     _covered = {frozenset((a, b)) for s in stacks for a in s["players"] for b in s["players"]
                 if a != b and (not s.get("core") or a in s["core"] or b in s["core"])}
-    _apart = {frozenset(s["players"]) for s in stacks if s.get("type") in ("avoid", "apart")}
+    _apart = {frozenset(s["players"]) for s in _manual if s.get("type") in ("avoid", "apart", "no-queue")}
     hot = {pair for pair, c in co_play.items() if c >= STACKS_MIN}
     _hadj = defaultdict(set)
     for pair in hot:
@@ -1467,6 +1472,22 @@ def main():
         if a and b and frozenset((a, b)) not in _have and frozenset((a, b)) not in _covered:
             stacks.append({"type": "duo", "players": [a, b], "source": "auto", "games": co_play[pair]})
             _have.add(frozenset((a, b)))
+    # "friends_of": that player, everyone they queue with in the entries above (hand-kept and formed by playing
+    # together; from an entry with core players only those, they're the friend) and the others joining them
+    def _friends(who):
+        out = []
+        for s in stacks:
+            if who in s["players"] and s.get("type") not in ("avoid", "apart"):
+                out += s["players"] if not s.get("core") or who in s["core"] else s["core"]
+        return out
+    _of = {w: _friends(w) for w in {s["friends_of"] for s in _joiners}}
+    for s in _joiners:
+        w = s["friends_of"]; me = [x for x in s["players"] if x in _valid]
+        if w not in _valid or len(me) < len(s["players"]):
+            print(f"  ! stacks.json: friends_of {w}: {s['players']} has players BPL doesn't know"); continue
+        pl = me + [w] + _of[w] + [x for o in _joiners if o["friends_of"] == w for x in o["players"]]
+        pl = [x for x in dict.fromkeys(pl) if x in _valid and not any(frozenset((x, m)) in _apart for m in me)]
+        stacks.append({**s, "players": pl})
 
     hist_path = os.path.join(DATA, "hist_rosters.json")
     hist_rosters = json.load(open(hist_path, encoding="utf-8")) if os.path.exists(hist_path) else {}

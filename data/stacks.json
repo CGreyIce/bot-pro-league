@@ -1170,5 +1170,656 @@
   "bias": 0.75,
   "source": "manual",
   "added": "2026-11-17"
+ },
+ {
+  "type": "group",
+  "players": [
+   "altheavt",
+   "phantomprimepp",
+   "ominousturnip"
+  ],
+  "source": "manual",
+  "added": "2026-12-28",
+  "sizes": [
+   2,
+   3
+  ],
+  "core": [
+   "altheavt"
+  ]
+ },
+ {
+  "type": "duo",
+  "players": [
+   "sinisterdoodle",
+   "remia-aotsuki"
+  ],
+  "source": "manual",
+  "added": "2026-12-28"
+ },
+ {
+  "type": "group",
+  "players": [
+   "yomiiok"
+  ],
+  "source": "manual",
+  "added": "2026-12-28",
+  "friends_of": "aleaka",
+  "sizes": [
+   2,
+   3,
+   5
+  ],
+  "core": [
+   "yomiiok"
+  ]
+ },
+ {
+  "type": "group",
+  "players": [
+   "heyheixin",
+   "ice",
+   "yojareddo"
+  ],
+  "source": "manual",
+  "added": "2026-12-28",
+  "sizes": [
+   2,
+   3
+  ],
+  "core": [
+   "heyheixin"
+  ]
+ },
+ {
+  "type": "duo",
+  "players": [
+   "lylaek",
+   "suzuyunn"
+  ],
+  "source": "manual",
+  "added": "2026-12-28"
+ },
+ {
+  "type": "group",
+  "players": [
+   "muffm1n",
+   "suzuyunn",
+   "ice"
+  ],
+  "source": "manual",
+  "added": "2026-12-28",
+  "sizes": [
+   2,
+   3
+  ],
+  "core": [
+   "muffm1n"
+  ]
+ },
+ {
+  "type": "group",
+  "players": [
+   "luca404-vt",
+   "ice",
+   "tokieshepherdvt",
+   "aleaka"
+  ],
+  "source": "manual",
+  "added": "2026-12-28",
+  "sizes": [
+   2,
+   3
+  ],
+  "core": [
+   "luca404-vt"
+  ]
+ },
+ {
+  "type": "group",
+  "players": [
+   "ysa-hong",
+   "ice",
+   "akitok"
+  ],
+  "source": "manual",
+  "added": "2026-12-28",
+  "sizes": [
+   2,
+   3
+  ],
+  "core": [
+   "ysa-hong"
+  ]
+ },
+ {
+  "type": "group",
+  "players": [
+   "thenoobflower"
+  ],
+  "source": "manual",
+  "added": "2026-12-28",
+  "friends_of": "suzuyunn",
+  "sizes": [
+   2,
+   3,
+   5
+  ],
+  "core": [
+   "thenoobflower"
+  ]
+ },
+ {
+  "type": "duo",
+  "players": [
+   "stoirmastray",
+   "dotematian"
+  ],
+  "source": "manual",
+  "added": "2026-12-28"
+ },
+ {
+  "type": "group",
+  "players": [
+   "mrfwogvt"
+  ],
+  "source": "manual",
+  "added": "2026-12-28",
+  "friends_of": "wizstara",
+  "sizes": [
+   2,
+   3,
+   5
+  ],
+  "core": [
+   "mrfwogvt"
+  ]
+ },
+ {
+  "type": "group",
+  "players": [
+   "cherrypie-uk"
+  ],
+  "source": "manual",
+  "added": "2026-12-28",
+  "friends_of": "wizstara",
+  "sizes": [
+   2,
+   3,
+   5
+  ],
+  "core": [
+   "cherrypie-uk"
+  ]
+ },
+ {
+  "type": "duo",
+  "players": [
+   "kadooon",
+   "gigichiii"
+  ],
+  "source": "manual",
+  "added": "2026-12-28"
+ },
+ {
+  "type": "group",
+  "players": [
+   "9tiful3",
+   "ice",
+   "thehidz"
+  ],
+  "source": "manual",
+  "added": "2026-12-28",
+  "sizes": [
+   2,
+   3
+  ],
+  "core": [
+   "9tiful3"
+  ]
+ },
+ {
+  "type": "group",
+  "players": [
+   "sinn",
+   "kritial",
+   "ice"
+  ],
+  "source": "manual",
+  "added": "2026-12-28",
+  "sizes": [
+   2,
+   3
+  ],
+  "core": [
+   "sinn"
+  ]
+ },
+ {
+  "type": "group",
+  "players": [
+   "thelottcaliber",
+   "nicsman",
+   "yarimell"
+  ],
+  "source": "manual",
+  "added": "2026-12-28",
+  "sizes": [
+   2,
+   3
+  ],
+  "core": [
+   "thelottcaliber"
+  ]
+ },
+ {
+  "type": "group",
+  "players": [
+   "blessaims"
+  ],
+  "source": "manual",
+  "added": "2026-12-28",
+  "friends_of": "suzuyunn",
+  "sizes": [
+   2,
+   3,
+   5
+  ],
+  "core": [
+   "blessaims"
+  ]
+ },
+ {
+  "type": "duo",
+  "players": [
+   "kaslinsasori111",
+   "yixl"
+  ],
+  "source": "manual",
+  "added": "2026-12-28"
+ },
+ {
+  "type": "group",
+  "players": [
+   "rufujisaki",
+   "itzmaigo",
+   "suzuyunn"
+  ],
+  "source": "manual",
+  "added": "2026-12-28",
+  "sizes": [
+   2,
+   3
+  ],
+  "core": [
+   "rufujisaki"
+  ]
+ },
+ {
+  "type": "duo",
+  "players": [
+   "yuuxievt",
+   "suzuyunn"
+  ],
+  "source": "manual",
+  "added": "2026-12-28"
+ },
+ {
+  "type": "duo",
+  "players": [
+   "ysa-abel",
+   "soapdax"
+  ],
+  "source": "manual",
+  "added": "2026-12-28"
+ },
+ {
+  "type": "group",
+  "players": [
+   "woop3rr",
+   "xyrolizea",
+   "tif2"
+  ],
+  "source": "manual",
+  "added": "2026-12-28",
+  "sizes": [
+   2,
+   3
+  ],
+  "core": [
+   "woop3rr"
+  ]
+ },
+ {
+  "type": "group",
+  "players": [
+   "akiwo-0412",
+   "itzmaigo",
+   "suzuyunn"
+  ],
+  "source": "manual",
+  "added": "2026-12-28",
+  "sizes": [
+   2,
+   3
+  ],
+  "core": [
+   "akiwo-0412"
+  ]
+ },
+ {
+  "type": "group",
+  "players": [
+   "xplusrep",
+   "ice",
+   "mike",
+   "laburi"
+  ],
+  "source": "manual",
+  "added": "2026-12-28",
+  "sizes": [
+   2,
+   3
+  ],
+  "core": [
+   "xplusrep"
+  ]
+ },
+ {
+  "type": "duo",
+  "players": [
+   "vtuberannjyui",
+   "suzuyunn"
+  ],
+  "source": "manual",
+  "added": "2026-12-28"
+ },
+ {
+  "type": "duo",
+  "players": [
+   "zerephiehell",
+   "xolalotl"
+  ],
+  "source": "manual",
+  "added": "2026-12-28"
+ },
+ {
+  "type": "duo",
+  "players": [
+   "syukihoshi",
+   "utsuhonull"
+  ],
+  "source": "manual",
+  "added": "2026-12-28"
+ },
+ {
+  "type": "group",
+  "players": [
+   "kochi-yh",
+   "4-naru",
+   "itzmaigo"
+  ],
+  "source": "manual",
+  "added": "2026-12-28",
+  "sizes": [
+   2,
+   3
+  ],
+  "core": [
+   "kochi-yh"
+  ]
+ },
+ {
+  "type": "duo",
+  "players": [
+   "iantips",
+   "just-ansel"
+  ],
+  "source": "manual",
+  "added": "2026-12-28"
+ },
+ {
+  "type": "duo",
+  "players": [
+   "silvercrystal",
+   "surf"
+  ],
+  "source": "manual",
+  "added": "2026-12-28"
+ },
+ {
+  "type": "group",
+  "players": [
+   "plainoldsimple",
+   "xyrolizea",
+   "tif2"
+  ],
+  "source": "manual",
+  "added": "2026-12-28",
+  "sizes": [
+   2,
+   3
+  ],
+  "core": [
+   "plainoldsimple"
+  ]
+ },
+ {
+  "type": "duo",
+  "players": [
+   "tano-vt",
+   "suzuyunn"
+  ],
+  "source": "manual",
+  "added": "2026-12-28"
+ },
+ {
+  "type": "duo",
+  "players": [
+   "tano-vt",
+   "emily-melody"
+  ],
+  "source": "manual",
+  "added": "2026-12-28"
+ },
+ {
+  "type": "no-queue",
+  "players": [
+   "emily-melody",
+   "suzuyunn"
+  ],
+  "source": "manual",
+  "added": "2026-12-28"
+ },
+ {
+  "type": "duo",
+  "players": [
+   "lv5plant",
+   "ice"
+  ],
+  "source": "manual",
+  "added": "2026-12-28"
+ },
+ {
+  "type": "duo",
+  "players": [
+   "starrylightvt",
+   "ice"
+  ],
+  "source": "manual",
+  "added": "2026-12-28"
+ },
+ {
+  "type": "group",
+  "players": [
+   "queensell91",
+   "kimmixd",
+   "yixl"
+  ],
+  "source": "manual",
+  "added": "2026-12-28",
+  "sizes": [
+   2,
+   3
+  ],
+  "core": [
+   "queensell91"
+  ]
+ },
+ {
+  "type": "duo",
+  "players": [
+   "star-phyz",
+   "xolalotl"
+  ],
+  "source": "manual",
+  "added": "2026-12-28"
+ },
+ {
+  "type": "duo",
+  "players": [
+   "tsukiyoru-desu",
+   "utsuhonull"
+  ],
+  "source": "manual",
+  "added": "2026-12-28"
+ },
+ {
+  "type": "duo",
+  "players": [
+   "sleptzyy",
+   "xolalotl"
+  ],
+  "source": "manual",
+  "added": "2026-12-28"
+ },
+ {
+  "type": "group",
+  "players": [
+   "cosyducky"
+  ],
+  "source": "manual",
+  "added": "2026-12-28",
+  "friends_of": "utsuhonull",
+  "sizes": [
+   2,
+   3,
+   5
+  ],
+  "core": [
+   "cosyducky"
+  ]
+ },
+ {
+  "type": "duo",
+  "players": [
+   "y33tea",
+   "tokieshepherdvt"
+  ],
+  "source": "manual",
+  "added": "2026-12-28"
+ },
+ {
+  "type": "duo",
+  "players": [
+   "ravn-codex",
+   "ice"
+  ],
+  "source": "manual",
+  "added": "2026-12-28"
+ },
+ {
+  "type": "group",
+  "players": [
+   "juh0rse",
+   "swoopsy",
+   "ice"
+  ],
+  "source": "manual",
+  "added": "2026-12-28",
+  "sizes": [
+   2,
+   3
+  ],
+  "core": [
+   "juh0rse"
+  ]
+ },
+ {
+  "type": "group",
+  "players": [
+   "zoastro"
+  ],
+  "source": "manual",
+  "added": "2026-12-28",
+  "friends_of": "aleaka",
+  "sizes": [
+   2,
+   3,
+   5
+  ],
+  "core": [
+   "zoastro"
+  ]
+ },
+ {
+  "type": "group",
+  "players": [
+   "nattunknown"
+  ],
+  "source": "manual",
+  "added": "2026-12-28",
+  "friends_of": "aleaka",
+  "sizes": [
+   2,
+   3,
+   5
+  ],
+  "core": [
+   "nattunknown"
+  ]
+ },
+ {
+  "type": "group",
+  "players": [
+   "firethesummoner",
+   "ice",
+   "starrylightvt"
+  ],
+  "source": "manual",
+  "added": "2026-12-28",
+  "sizes": [
+   2,
+   3
+  ],
+  "core": [
+   "firethesummoner"
+  ]
+ },
+ {
+  "type": "duo",
+  "players": [
+   "firethesummoner",
+   "miyaleile"
+  ],
+  "source": "manual",
+  "added": "2026-12-28"
+ },
+ {
+  "type": "group",
+  "players": [
+   "syberiak",
+   "remia-aotsuki",
+   "sinisterdoodle"
+  ],
+  "source": "manual",
+  "added": "2026-12-28",
+  "sizes": [
+   2,
+   3
+  ],
+  "core": [
+   "syberiak"
+  ]
  }
 ]
