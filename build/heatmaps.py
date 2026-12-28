@@ -216,6 +216,15 @@ def _side_kills(root, folder, fallback):
             yield re.sub(r"^Solo Queue\b", "Ranked", doc.get("event") or fallback), doc.get("maps", [])
 
 
+def _deathmatch_kills(root):
+    """(label, maps) for each deathmatch (build/deathmatch.py): its kills are counts per gun, turned back into kills here.
+    Its "round" is one that's no pistol round."""
+    import deathmatch
+    for g in deathmatch.games(root):
+        kills = [[1, x["name"], wpn, 1 if i < hs else 0] for x in g["players"] for wpn, (n, hs) in (x.get("w") or {}).items() for i in range(n)]
+        yield f"Deathmatch, {deathmatch.day(g)}", [{"map": deathmatch.map_name(g["map"]), "kills": kills}]
+
+
 def _weapon_doc(sources, cur=lambda n: n):
     """{"maps", "kills", "weapons": [[name, kills, headshots]], "groups": {group: {"players": [[name, kills, headshots]], "maps":
     [[kills, name, map, event]]}}}: the top 50 players per group, and the top 15 single-map hauls. sources: (event, maps).
@@ -263,13 +272,14 @@ def _weapon_doc(sources, cur=lambda n: n):
 
 
 def weapon_records(root, tournaments):
-    """site/weapons.json: the tournaments' weapon records at the top level (as before), plus "scrims" and "solo", the same
+    """site/weapons.json: the tournaments' weapon records at the top level (as before), plus "scrims", "solo" and "dm" (deathmatch), the same
     records from the scrims' and BPL Ranked games' kill feeds (Records > Weapons, 21 Nov 2026). Scrims and solo games
     never reach the heatmaps or anyone's stats: only this file reads their kills."""
     cur = current_names(root)[0]
     doc = _weapon_doc(_tournament_kills(root, tournaments), cur)
     doc["scrims"] = _weapon_doc(_side_kills(root, "kills_scrims", "Scrim"), cur)
     doc["solo"] = _weapon_doc(_side_kills(root, "kills_solo", "Ranked"), cur)
+    doc["dm"] = _weapon_doc(_deathmatch_kills(root), cur)
     with open(os.path.join(root, "site", "weapons.json"), "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
     return doc

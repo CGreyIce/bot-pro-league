@@ -104,7 +104,7 @@ def save_prize_pools(updates):
 
 # Files the build writes. When this PC and another both changed one, the merge keeps this PC's copy and the
 # rebuild after it writes the file again from the merged sources.
-BUILT_FILES = ("site/data.json", "site/solo_games.json", "site/index.html", "site/weapons.json",
+BUILT_FILES = ("site/data.json", "site/solo_games.json", "site/index.html", "site/weapons.json", "site/deathmatch.json",
                "data/storyline_state.json", "data/dle_schedule.json", "data/player_bios.json", "data/rank_climb_record.json")
 
 def _built_file(path):

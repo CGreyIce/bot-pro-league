@@ -1998,7 +1998,7 @@ function extendedRecords(){
   });
   return {best, mapCount, overtime, veto, titleYears, evCount, byMap};
 }
-const REC_TABS=[["all","All"],["teams","Teams"],["players","Players"],["advanced","Advanced"],["matches","Matches & Feats"],["money","Money"],["maps","Maps & Events"],["bymap","By Map"],["weapons","Weapons"],["solo","Ranked"]];
+const REC_TABS=[["all","All"],["teams","Teams"],["players","Players"],["advanced","Advanced"],["matches","Matches & Feats"],["money","Money"],["maps","Maps & Events"],["bymap","By Map"],["weapons","Weapons"],["solo","Ranked"],["dm","Deathmatch"]];
 let _recTab='all';
 // The top 10 behind each record: a card registers a function that lists its entries, best first, and opens them on a click.
 let _recTop=[];
@@ -2028,6 +2028,8 @@ document.addEventListener("keydown",e=>{
 });
 // weapon records: site/weapons.json (build/heatmaps.py), kept out of data.json and only fetched here
 let _weaponsP=null;
+let _dmP=null;
+function loadDeathmatch(){ return _dmP=_dmP||fetch("deathmatch.json?x="+encodeURIComponent(DATA.builtAt||""),{cache:"no-cache"}).then(r=>r.ok?r.json():null).catch(()=>null); }
 function loadWeapons(){ return _weaponsP=_weaponsP||fetch("weapons.json?x="+encodeURIComponent(DATA.builtAt||"")).then(r=>r.ok?r.json():null).catch(()=>null); }
 // ---- Play rating (20 Nov 2026): the one rating a player's bot plays at in BPL Bots, in team matches, scrims and solo
 // queue. A copy of bpl-bots lib/bpl.js (playAt) and lib/scrim.js (practiceBonuses), so the Records card shows the
@@ -2335,7 +2337,7 @@ function renderRecords(){
   // label: "" for the tournaments (site/weapons.json's top level), "Scrims" / "BPL Ranked" for its scrims / solo blocks
   const weaponSection=(W,label='')=>{
     const head=label?`Weapons · ${label}`:'Weapons';
-    if(!W||!W.kills) return `<h3 class="rec-group">${esc(head)}</h3><p class="muted" style="font-size:13px;margin:4px 0 0">No ${label==='Scrims'?'scrim':'ranked'} kill feeds recorded yet. BPL Bots saves one with every ${label==='Scrims'?'scrim':'ranked game'} and fills in older ones from the kill files on the PC that played them.</p>`;
+    if(!W||!W.kills) return `<h3 class="rec-group">${esc(head)}</h3><p class="muted" style="font-size:13px;margin:4px 0 0">${label==='Deathmatch'?'No deathmatch played yet. BPL Bots saves the kills of every one.':`No ${label==='Scrims'?'scrim':'ranked'} kill feeds recorded yet. BPL Bots saves one with every ${label==='Scrims'?'scrim':'ranked game'} and fills in older ones from the kill files on the PC that played them.`}</p>`;
     const by=new Map(allPlayers().map(p=>[normKey(p.name),p])), hum=new Map((DATA.soloHumans||[]).map(h=>[normKey(h.name),h]));
     const link=n=>{ const p=by.get(normKey(n)), h=hum.get(normKey(n)); return p?`#/player/${p.slug}`:h?`#/human/${h.slug}`:null; };
     const tied=rows=>{ const n=rows.filter(r=>r.raw===rows[0].raw).length-1; return !n?'':n===1?`tied with ${rows[1].name}`:`${n} others tied`; };
@@ -2346,14 +2348,14 @@ function renderRecords(){
     const hsRate=(title,key,min)=>show(title,((W.groups[key]||{}).players||[]).filter(([n,k])=>k>=min).map(([n,k,hs])=>({name:n,href:link(n),raw:hs/k,val:pct(hs/k),sub:`${hs} of ${k} kills`})).sort((a,b)=>b.raw-a.raw));
     const wRows=W.weapons.map(([n,k,hs])=>({name:n,val:k+" kills",raw:k,sub:`${(100*k/W.kills).toFixed(1)}% of all kills`}));
     const hsRows=W.weapons.filter(([n,k])=>k>=100).map(([n,k,hs])=>({name:n,val:pct(hs/k),raw:hs/k,sub:`${hs} of ${k} kills`})).sort((a,b)=>b.raw-a.raw);
-    return `<h3 class="rec-group">${esc(head)} <span class="muted" style="font-size:11px">from the ${W.kills.toLocaleString('en-US')} kills on ${W.maps} ${label?(label==='Scrims'?'scrim ':'ranked '):''}map${W.maps===1?'':'s'} with a recorded kill feed</span></h3>
+    return `<h3 class="rec-group">${esc(head)} <span class="muted" style="font-size:11px">from the ${W.kills.toLocaleString('en-US')} kills on ${W.maps} ${label==='Deathmatch'?`deathmatch game${W.maps===1?'':'s'}`:`${label?(label==='Scrims'?'scrim ':'ranked '):''}map${W.maps===1?'':'s'} with a recorded kill feed`}</span></h3>
     <div class="rec-grid">
       ${show("Most Used Weapon",wRows)}${show("Best Headshot Weapon",hsRows)}
       ${group("Most AK-47 Kills","AK-47")}${group("Most M4 Kills","M4")}${group("Most AWP Kills","AWP")}${group("Most Scout Kills","Scout")}
       ${group("Most AUG & SG 553 Kills","AUG & SG")}${group("Most SMG Kills","SMGs")}${group("Most Pistol Kills","Pistols")}${group("Most Desert Eagle Kills","Desert Eagle")}
       ${group("Most Pistol Round Kills","Pistol Rounds")}${group("Most Grenade & Fire Kills","Grenades",true)}${group("Most Knife Kills","Knife",true)}
       ${hsRate("Best AK-47 Headshot %","AK-47",40)}
-      ${inMap("Most AK-47 Kills in a Map","AK-47")}${inMap("Most AWP Kills in a Map","AWP")}${inMap("Most Pistol Kills in a Map","Pistols")}
+      ${inMap(`Most AK-47 Kills in a ${label==='Deathmatch'?'Game':'Map'}`,"AK-47")}${inMap(`Most AWP Kills in a ${label==='Deathmatch'?'Game':'Map'}`,"AWP")}${inMap(`Most Pistol Kills in a ${label==='Deathmatch'?'Game':'Map'}`,"Pistols")}
     </div>`; };
   app.innerHTML = `
     <h2 class="section-title"><span class="accent-bar"></span>Records &amp; Hall of Fame</h2>
@@ -2442,6 +2444,8 @@ function renderRecords(){
     <section class="rec-sec" data-rg="weapons"><div id="rec-weapons"></div></section>
     <section class="rec-sec" data-rg="weapons" data-only="1"><div id="rec-weapons-scrims"></div></section>
     <section class="rec-sec" data-rg="weapons" data-only="1"><div id="rec-weapons-solo"></div></section>
+    <section class="rec-sec" data-rg="weapons" data-only="1"><div id="rec-weapons-dm"></div></section>
+    <section class="rec-sec" data-rg="dm" data-only="1"><div id="rec-dm"></div></section>
     <section class="rec-sec" data-rg="solo"><h3 class="rec-group">BPL Ranked <span class="muted" style="font-size:11px">(rate stats min 8 maps)</span></h3>
     <div class="rec-grid">
       ${soloTopRtg?recCard("Top Ranked Rating", soloTopRtg.name, soloTopRtg.ratingPoints+" pts", `#/player/${soloTopRtg.slug}`):''}
@@ -2461,9 +2465,23 @@ function renderRecords(){
     app.querySelectorAll(".rec-tabs button").forEach(b=>b.classList.toggle("active",b.dataset.rt===_recTab)); };
   app.querySelectorAll(".rec-tabs button").forEach(b=>b.onclick=()=>{ _recTab=b.dataset.rt; recShow(); });
   recShow();
-  const wBoxes=[["rec-weapons",W=>W,""],["rec-weapons-scrims",W=>W.scrims,"Scrims"],["rec-weapons-solo",W=>W.solo,"Ranked"]]
+  const wBoxes=[["rec-weapons",W=>W,""],["rec-weapons-scrims",W=>W.scrims,"Scrims"],["rec-weapons-solo",W=>W.solo,"Ranked"],["rec-weapons-dm",W=>W.dm,"Deathmatch"]]
     .map(([id,pick,label])=>[document.getElementById(id),pick,label]);
   loadWeapons().then(W=>{ if(W) wBoxes.forEach(([box,pick,label])=>{ if(box&&box.isConnected) box.innerHTML=weaponSection(pick(W),label); }); });
+  // Deathmatch (28 Dec 2026): site/deathmatch.json (build/deathmatch.py) has the leaderboard and every card with its top 10
+  loadDeathmatch().then(D=>{ const box=document.getElementById("rec-dm"); if(!box) return;
+    if(!D||!D.games){ box.innerHTML=`<h3 class="rec-group">Deathmatch</h3><p class="muted" style="font-size:13px;margin:4px 0 0">No deathmatch played yet. BPL Bots saves one with every game of its Deathmatch tab.</p>`; return; }
+    const card=c=>{ const rows=c.rows.map(([name,href,val,raw,sub])=>({name,href,val,raw,sub})), r=rows[0];
+      const tie=!c.tied?'':c.tied===1&&rows[1]?`tied with ${rows[1].name}`:`${c.tied} others tied`;
+      return `<div class="rec-card rec-click"${recTopAttr(`Deathmatch · ${c.t}`,()=>rows,c.min)}><div class="rec-title">${esc(c.t)}</div>
+        <div class="rec-holder">${r.href?`<a href="${r.href}">${esc(r.name)}</a>`:esc(r.name)}</div><div class="rec-val">${esc(r.val)}</div>${r.sub||tie?`<div class="rec-sub">${esc(subOf(r.sub,tie))}</div>`:''}${c.min?`<div class="rec-min">${esc(c.min)}</div>`:''}</div>`; };
+    const plural=(n,w)=>`${n.toLocaleString('en-US')} ${w}${n===1?'':'s'}`;
+    const secs=[...new Set(D.cards.map(c=>c.sec))].map((s,i)=>`<h3 class="rec-group">${i?esc(s):'Deathmatch'}${i?'':` <span class="muted" style="font-size:11px">24 players, free for all, everyone starts at 1000 points · ${plural(D.games,'game')}, ${plural(D.kills,'kill')}, ${plural(D.players,'player')}</span>`}</h3>
+      <div class="rec-grid">${D.cards.filter(c=>c.sec===s).map(card).join("")}</div>`).join("");
+    box.innerHTML=secs+`<h3 class="rec-group">Leaderboard${D.players>D.board.length?` <span class="muted" style="font-size:11px">top ${D.board.length} of ${D.players}</span>`:''}</h3>
+      <div class="tablewrap"><table class="data"><thead><tr>${["#","Player","Points","K","D","A","K/D","HS","Games","Wins"].map((h,i)=>`<th class="no-sort${i?'':' rankcol'}">${h}</th>`).join("")}</tr></thead><tbody>${
+        D.board.map(([n,href,team,iso,p,k,d,a,hs,g,w],i)=>`<tr><td class="rankcol">${i+1}</td><td class="name-cell">${iso?flag(iso)+' ':''}${href?`<a href="${href}">${esc(n)}</a>`:esc(n)}${team?` <span class="muted" style="font-size:12px">${esc(team)}</span>`:''}</td>
+          <td class="mono"><strong>${p}</strong></td><td class="mono">${k}</td><td class="mono">${d}</td><td class="mono">${a}</td><td class="mono">${(k/Math.max(1,d)).toFixed(2)}</td><td class="mono">${k?Math.round(100*hs/k):0}%</td><td class="mono">${g}</td><td class="mono">${w}</td></tr>`).join("")}</tbody></table></div>`; });
   const pBox=document.getElementById("rec-play");
   loadScrimsJson().then(sc=>{ if(!pBox||!pBox.isConnected) return;
     const rows=playRatings(sc); if(!rows.length){ pBox.remove(); return; }

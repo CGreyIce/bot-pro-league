@@ -2392,6 +2392,12 @@ def main():
         print(f"Player duels:        {len(du['duels'])} pairs of opponents, {len(du['players'])} players")
     except Exception as e:                   # never fails the build
         print("heatmaps skipped:", e)
+    try:
+        import deathmatch
+        dm = deathmatch.build(ROOT, data)
+        print(f"Deathmatch:          {dm['games']} games, {dm['players']} players, {len(dm['cards'])} records")
+    except Exception as e:                   # never fails the build
+        print("deathmatch skipped:", e)
 
     # sync team logos into the deployable site folder so site/ is self-contained
     import shutil
