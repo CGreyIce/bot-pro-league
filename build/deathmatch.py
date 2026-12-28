@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Deathmatch records for the site (28 Dec 2026, user): Records > Deathmatch, and a Deathmatch part under Records > Weapons.
 
-BPL Bots saves every counted deathmatch (24 players, free for all) as one file, data/deathmatch/<id>.json:
+BPL Bots saves every counted deathmatch (free for all) as one file, data/deathmatch/<id>.json:
   {"id", "map", "at" (ms), "time" (s), "done", "left", "players": [{"key": slug or "@name" for a person, "name", "human", "gain",
    "k", "d", "a", "hs", "ns" (AWP noscope kills), "wb" (wallbang kills), "best" (longest streak), "w": {weapon: [kills, headshots]}, "vs": [kills on each of the others, in this order]}]}
 Points start at 1000 and are what the games add up to, the same sum BPL Bots does (lib/deathmatch.js ranking()). Nothing here

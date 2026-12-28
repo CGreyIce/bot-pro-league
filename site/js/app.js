@@ -1102,7 +1102,7 @@ function wirePlayerFilters(){
   if(!_dm) deathmatchBoard().then(d=>{ const n=document.getElementById("pl-dm-n"); if(n) n.textContent=d.board.length; });
 }
 // Deathmatch (28 Dec 2026, user: "it should have a leaderboard like under player leaderboard, have a tab for deathmatch"):
-// everyone who has played BPL Bots' 24-player free for all, people included, by its own points (build/deathmatch.py).
+// everyone who has played BPL Bots' free for all, people included, by its own points (build/deathmatch.py).
 let _dm = null;
 function deathmatchBoard(){
   return loadDeathmatch().then(D=>{
@@ -1149,7 +1149,7 @@ function renderPlayersDm(){
     ${playersCountry ? `<div class="country-head">${flag(playersCountry)}<b>${esc(cname)}</b>
         <span class="muted">${players.length} player${players.length===1?'':'s'}${players.length?` · best: ${esc(players[0].name)} (${players[0].pts} pts)`:''}</span>
         <a href="#/players" class="muted country-clear">✕ All countries</a></div>` : ''}
-    <p class="muted" style="font-size:12px;margin:-4px 0 12px">24 players, free for all, 15 minutes. Everyone starts at 1000 points and takes them from the players they kill: 2 to 25, more from someone above them. It has nothing to do with Pro or Ranked. ${_dm.games} game${_dm.games===1?'':'s'} so far.</p>
+    <p class="muted" style="font-size:12px;margin:-4px 0 12px">18 to 30 players, free for all, 10 minutes. Everyone starts at 1000 points and takes them from the players they kill: 2 to 25, more from someone above them. It has nothing to do with Pro or Ranked. ${_dm.games} game${_dm.games===1?'':'s'} so far.</p>
     ${players.length ? '<div id="ptable"></div>' : `<p class="muted">${_dm.board.length?`Nobody from ${esc(cname)} has played a deathmatch yet.`:'No deathmatch played yet.'}</p>`}`;
   wirePlayerFilters();
   $("#pl-dm-rec").onclick = ()=>{ _recTab = "dm"; };
@@ -2542,7 +2542,7 @@ function renderRecords(){
       return `<div class="rec-card rec-click"${recTopAttr(`Deathmatch · ${c.t}`,()=>rows,c.min)}><div class="rec-title">${esc(c.t)}</div>
         <div class="rec-holder">${r.href?`<a href="${r.href}">${esc(r.name)}</a>`:esc(r.name)}</div><div class="rec-val">${esc(r.val)}</div>${r.sub||tie?`<div class="rec-sub">${esc(subOf(r.sub,tie))}</div>`:''}${c.min?`<div class="rec-min">${esc(c.min)}</div>`:''}</div>`; };
     const plural=(n,w)=>`${n.toLocaleString('en-US')} ${w}${n===1?'':'s'}`;
-    const secs=[...new Set(D.cards.map(c=>c.sec))].map((s,i)=>`<h3 class="rec-group">${i?esc(s):'Deathmatch'}${i?'':` <span class="muted" style="font-size:11px">24 players, free for all, everyone starts at 1000 points · ${plural(D.games,'game')}, ${plural(D.kills,'kill')}, ${plural(D.players,'player')}</span>`}</h3>
+    const secs=[...new Set(D.cards.map(c=>c.sec))].map((s,i)=>`<h3 class="rec-group">${i?esc(s):'Deathmatch'}${i?'':` <span class="muted" style="font-size:11px">18 to 30 players, free for all, everyone starts at 1000 points · ${plural(D.games,'game')}, ${plural(D.kills,'kill')}, ${plural(D.players,'player')}</span>`}</h3>
       <div class="rec-grid">${D.cards.filter(c=>c.sec===s).map(card).join("")}</div>`).join("");
     box.innerHTML=secs+`<h3 class="rec-group">Leaderboard <span class="muted" style="font-size:11px">${D.players>50?`top 50 of ${D.players} · `:''}<a href="#/players/deathmatch">full leaderboard →</a></span></h3>
       <div class="tablewrap"><table class="data"><thead><tr>${["#","Player","Points","K","D","A","K/D","HS","Games","Wins"].map((h,i)=>`<th class="no-sort${i?'':' rankcol'}">${h}</th>`).join("")}</tr></thead><tbody>${
