@@ -1108,10 +1108,31 @@ function deathmatchBoard(){
   return loadDeathmatch().then(D=>{
     const bySlug = {}; allPlayers().forEach(p=>{ if(!bySlug[p.slug]) bySlug[p.slug]=p; });
     const people = {}; (DATA.soloHumans||[]).forEach(h=>people[h.slug]=h);
-    return _dm = {games:(D&&D.games)||0, kills:(D&&D.kills)||0, board:((D&&D.board)||[]).map(([name,href,team,iso,pts,k,d,a,hs,g,win,human,ns,wb,knife,best])=>{
+    return _dm = {games:(D&&D.games)||0, kills:(D&&D.kills)||0, board:((D&&D.board)||[]).map(([name,href,team,iso,pts,k,d,a,hs,g,win,human,ns,wb,knife,best,peak,peakDay,peakRank,rankDay])=>{
       const slug = href ? href.split("/").pop() : null, p = (human?people[slug]:bySlug[slug])||{};
       return {name, slug, iso, nat:p.nat||iso.toUpperCase(), team, role:p.role, subRole:p.subRole, kind:p.kind, human, _dm:true, link:!!href,
-        pts, k, d, a, hs, g, win, ns:ns||0, wb:wb||0, knife:knife||0, best:best||0}; })};
+        pts, k, d, a, hs, g, win, ns:ns||0, wb:wb||0, knife:knife||0, best:best||0, peak, peakDay, peakRank, rankDay}; })};
+  });
+}
+// A profile's Deathmatch section, bots and people (29 Dec 2026, user): their place on that leaderboard now and at its best, the same
+// boxes as Ranked, and their numbers. The board is a file of its own, so the section fills in once it has loaded.
+function dmSectionHtml(p, human){ return `<div data-dm-profile="${esc(p.slug)}" data-human="${human?1:''}"></div>`; }
+function fillDmSection(stat){
+  const el = app.querySelector("[data-dm-profile]"); if(!el) return;
+  (_dm ? Promise.resolve(_dm) : deathmatchBoard()).then(D=>{
+    if(!D.board.length) return;
+    const i = D.board.findIndex(x=>x.slug===el.dataset.dmProfile && !!x.human===!!el.dataset.human), x = D.board[i];
+    const head = sub=>`<h2 class="section-title" style="margin-top:18px"><span class="accent-bar"></span>Deathmatch
+      <span class="muted" style="font-size:11px">${sub}</span></h2>`;
+    if(!x){ el.innerHTML = head('')+'<p class="muted" style="font-size:13px;margin:0">No deathmatch games yet.</p>'; return; }
+    const box = (lbl, rank, of, sub, title)=>`<div class="sq-rank" title="${esc(title)}"><div class="lbl">${lbl}</div><div class="v"><b class="mono">#${rank}</b>${of?`<span class="muted" style="font-size:12px">${of}</span>`:''}</div><div class="sub">${sub}</div></div>`;
+    el.innerHTML = head('<a href="#/players/deathmatch" style="color:var(--link)">leaderboard →</a>')+`
+      <div class="sq-ranks">${box("Current rank", i+1, `of ${D.board.length}`, `${x.pts} pts`, "Their place on the Deathmatch leaderboard. Everyone starts at 1000 points")}
+        ${x.peakRank?box("Peak rank", x.peakRank, '', `${fmtDate(x.rankDay)}<div class="sq-peakrank">Peak points <b>${x.peak}</b>${x.peakDay?` · ${fmtDate(x.peakDay)}`:' · the start'}</div>`,
+          "Their best place and most points after any deathmatch, each with the day they first had it"):''}</div>
+      <div class="statgrid">${stat(x.k,"Kills")}${stat(x.d,"Deaths")}${stat((x.k/Math.max(1,x.d)).toFixed(2),"K/D Ratio",true)}${stat(x.a,"Assists")}
+        ${stat((x.k/x.g).toFixed(1),"Kills / Game")}${stat(x.k?Math.round(100*x.hs/x.k)+'%':'—',"Headshot kills")}${stat(x.best,"Best kill streak")}${stat(x.win,"Wins")}
+        ${stat(x.ns,"AWP noscopes")}${stat(x.wb,"Wallbang kills")}${stat(x.knife,"Knife kills")}${stat(x.g,"Games")}</div>`;
   });
 }
 function renderPlayersDm(){
@@ -1257,9 +1278,11 @@ function renderHuman(slug){
       ${p.playsWith.human?playerLink(p.playsWith):`<a href="#/player/${esc(p.playsWith.slug)}">${flag(p.playsWith.iso)}${esc(p.playsWith.name)}</a>`}
       <span class="muted">· ${p.playsWith.games} ranked game${p.playsWith.games===1?'':'s'} together · <a href="#/connections/${encodeURIComponent(p.slug)}" style="color:var(--link)">connections map</a></span></div>`:''}
     <p class="muted" style="font-size:12px;margin:10px 0 0">Humans are rated on the same scale as the bots, but kept off the bots' rankings, awards and records.</p>
+    ${dmSectionHtml(p, true)}
     <h2 class="section-title" style="margin-top:22px"><span class="accent-bar"></span>Recent ranked games</h2>
     ${games ? `<div class="tablewrap"><table class="data"><thead><tr><th class="no-sort">Date</th><th class="no-sort">Map</th><th class="no-sort">Result</th><th class="no-sort">K-D-A</th><th class="no-sort">MVP</th><th class="no-sort" title="How the game moved their rating points">Pts</th></tr></thead><tbody>${games}</tbody></table></div>`
       : '<p class="muted">No games recorded yet.</p>'}`;
+  fillDmSection(stat);
 }
 // The big square on a player page: their picture (build/player_pictures.py), else their initials. A picture
 // that fails to load gives way to the initials.
@@ -1522,6 +1545,7 @@ function renderPlayer(slug){
         </div>
         ${advGridHtml(p.adv, stat)}`}
         ${p.soloStats ? soloSectionHtml(p.soloStats, stat) : ''}
+        ${dmSectionHtml(p)}
         ${(()=>{ const ms=playerMapStats(playerFormLog(p.slug)); if(!ms) return '';
           const wr=m=>`${Math.round(m.wr*100)}% <span class="pmap-rec">${m.w}-${m.l}</span>`;
           const bg=m=> VETO_IMG[m.map] ? `<div class="pmap-bg" style="background-image:url('assets/maps/${VETO_IMG[m.map]}')"></div>` : '';
@@ -1585,7 +1609,7 @@ function renderPlayer(slug){
         })()}
       </div>
     </div></div>`;
-  wirePlayerTabs(p); wirePlayerStyle(p);
+  wirePlayerTabs(p); wirePlayerStyle(p); fillDmSection(stat);
   wirePlayerDuos(p); wirePlayerNemesis(p);
   // filled in from site/solo_games.json, which the page fetches once (it isn't in data.json)
   loadSoloGames().then(list=>{

@@ -8,7 +8,8 @@ Points start at 1000 and are what the games add up to, the same sum BPL Bots doe
 reaches BPL stats, ratings or rankings.
 
 build() writes site/deathmatch.json, which the player leaderboard's Deathmatch tab (#/players/deathmatch) and the Records tab
-fetch: "board", everyone who has played, best first, and ready-made record cards, each with its top 10. Runs with every full build, and by itself after a deathmatch (python build/deathmatch.py; with the weapon records).
+fetch: "board", everyone who has played, best first (the player pages read theirs from it too, with their peak points and peak
+rank), and ready-made record cards, each with its top 10. Runs with every full build, and by itself after a deathmatch (python build/deathmatch.py; with the weapon records).
 """
 import datetime
 import json
@@ -92,6 +93,7 @@ def build(root=ROOT, data=None):
         data = json.load(open(os.path.join(root, "site", "data.json"), encoding="utf-8"))
     who = people(data)
     P, single, pairs, where = {}, [], {}, []
+    place = lambda r: (-r["p"], -r["k"], r["name"].lower())      # the leaderboard's order
     n_kills = n_games_all = 0
     for g in games(root):
         n_games_all += 1
@@ -100,7 +102,7 @@ def build(root=ROOT, data=None):
         for x in g["players"]:
             key, name, href, tslug, team, iso = who(x["key"], x["name"])
             keys.append(key)
-            r = P.setdefault(key, {"p": START, "peak": START, "peakAt": "", "g": 0, "k": 0, "d": 0, "a": 0, "hs": 0, "ns": 0, "wb": 0, "win": 0, "top3": 0, "knife": 0, "best": 0})
+            r = P.setdefault(key, {"p": START, "peak": START, "peakAt": "", "peakDay": "", "rank": None, "rankDay": "", "g": 0, "k": 0, "d": 0, "a": 0, "hs": 0, "ns": 0, "wb": 0, "win": 0, "top3": 0, "knife": 0, "best": 0})
             r.update(name=name, href=href, team=team, tslug=tslug, iso=iso, human=key.startswith("@"))
         # places in a game: by kills, then fewest deaths. Only a game played to the end has a winner.
         order = sorted(range(len(keys)), key=lambda i: (-g["players"][i]["k"], g["players"][i]["d"]))
@@ -108,7 +110,7 @@ def build(root=ROOT, data=None):
             key, r = keys[i], P[keys[i]]
             r["p"] = max(0, r["p"] + x["gain"])
             if r["p"] > r["peak"]:
-                r["peak"], r["peakAt"] = r["p"], at
+                r["peak"], r["peakAt"], r["peakDay"] = r["p"], at, day(g)
             r["g"] += 1
             for f in ("k", "d", "a", "hs", "ns", "wb"):
                 r[f] += x.get(f) or 0
@@ -125,6 +127,11 @@ def build(root=ROOT, data=None):
                 if n and j < len(keys):
                     pairs[(key, keys[j])] = pairs.get((key, keys[j]), 0) + n
                     where.append((n, key, keys[j], at))
+        # peak rank (29 Dec 2026, user: "their peak rank same as ranked but for deathmatch"): everyone's best place on the
+        # leaderboard after any game, their own or somebody else's, with the day they first had it
+        for i, r in enumerate(sorted(P.values(), key=place)):
+            if r["rank"] is None or i + 1 < r["rank"]:
+                r["rank"], r["rankDay"] = i + 1, day(g)
 
     need = min(MIN_GAMES, max((r["g"] for r in P.values()), default=0))
     enough = [r for r in P.values() if r["g"] >= need]
@@ -188,10 +195,10 @@ def build(root=ROOT, data=None):
     card("Teams", "Best Team", t_rows(lambda rs: round(sum(r["p"] for r in rs) / len(rs)), names, 3), lambda v: f"{v} pts", "average points, min 3 of its players", 1)
     card("Teams", "Most Kills by a Team", t_rows(lambda rs: sum(r["k"] for r in rs), names))
 
-    board = sorted(P.values(), key=lambda r: (-r["p"], -r["k"], r["name"].lower()))
+    board = sorted(P.values(), key=place)
     doc = {"games": n_games_all, "kills": n_kills, "players": len(P), "cards": cards,
            "board": [[r["name"], r["href"], r["team"], r["iso"], r["p"], r["k"], r["d"], r["a"], r["hs"], r["g"], r["win"], r["human"],
-                      r["ns"], r["wb"], r["knife"], r["best"]] for r in board]}
+                      r["ns"], r["wb"], r["knife"], r["best"], r["peak"], r["peakDay"], r["rank"], r["rankDay"]] for r in board]}
     with open(os.path.join(root, "site", "deathmatch.json"), "w", encoding="utf-8") as f:
         json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
     return doc
