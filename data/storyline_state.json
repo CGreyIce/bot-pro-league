@@ -164,29 +164,29 @@
  },
  "milestones": {
   "navikuun": {
-   "maps": 127,
-   "kills": 2147,
-   "mvp": 294
+   "maps": 128,
+   "kills": 2167,
+   "mvp": 298
   },
   "zenn1sm": {
-   "maps": 131,
-   "kills": 2264,
-   "mvp": 303
+   "maps": 132,
+   "kills": 2283,
+   "mvp": 307
   },
   "potatodepresso": {
-   "maps": 121,
-   "kills": 1912,
-   "mvp": 251
+   "maps": 122,
+   "kills": 1925,
+   "mvp": 252
   },
   "pearlim": {
-   "maps": 163,
-   "kills": 2710,
+   "maps": 164,
+   "kills": 2723,
    "mvp": 354
   },
   "milkenut": {
-   "maps": 161,
-   "kills": 2977,
-   "mvp": 394
+   "maps": 162,
+   "kills": 3000,
+   "mvp": 398
   },
   "solaonix": {
    "maps": 175,
@@ -2079,8 +2079,8 @@
    "mvp": 54
   },
   "kyomikoo": {
-   "maps": 53,
-   "kills": 685,
+   "maps": 54,
+   "kills": 693,
    "mvp": 75
   },
   "tatsumaki-chise": {
@@ -2229,9 +2229,9 @@
    "mvp": 54
   },
   "somebodynewish": {
-   "maps": 22,
-   "kills": 335,
-   "mvp": 61
+   "maps": 23,
+   "kills": 352,
+   "mvp": 65
   },
   "snowybluebell": {
    "maps": 48,
@@ -2534,19 +2534,19 @@
    "mvp": 0
   },
   "kirisaki-ritsu": {
-   "maps": 3,
-   "kills": 39,
-   "mvp": 6
+   "maps": 4,
+   "kills": 55,
+   "mvp": 8
   },
   "appleline02": {
-   "maps": 3,
-   "kills": 54,
-   "mvp": 10
+   "maps": 4,
+   "kills": 64,
+   "mvp": 11
   },
   "ominousturnip": {
-   "maps": 3,
-   "kills": 58,
-   "mvp": 8
+   "maps": 4,
+   "kills": 77,
+   "mvp": 11
   },
   "ravn-codex": {
    "maps": 0,
