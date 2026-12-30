@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:sadgeboi:kills:1500",
-  "type": "milestone",
-  "ts": 1796982990,
-  "date": "2026-12-11",
-  "title": "Sadgeboi: 1500 career kills",
-  "text": "Sadgeboi reached 1500 career kills",
-  "link": "#/player/sadgeboi"
- },
- {
   "id": "milestone:zoweya:maps:150",
   "type": "milestone",
   "ts": 1796983460,
@@ -1798,5 +1789,14 @@
   "title": "Tatsumaki Chise: 50 maps played",
   "text": "Tatsumaki Chise reached 50 maps played",
   "link": "#/player/tatsumaki-chise"
+ },
+ {
+  "id": "milestone:eris-suzukami:mvp:150",
+  "type": "milestone",
+  "ts": 1798616332,
+  "date": "2026-12-30",
+  "title": "Eris Suzukami: 150 MVP rounds",
+  "text": "Eris Suzukami reached 150 MVP rounds",
+  "link": "#/player/eris-suzukami"
  }
 ]
