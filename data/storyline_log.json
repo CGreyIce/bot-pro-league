@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:yumeno-akari:maps:50",
-  "type": "milestone",
-  "ts": 1796992674,
-  "date": "2026-12-11",
-  "title": "Yumeno Akari: 50 maps played",
-  "text": "Yumeno Akari reached 50 maps played",
-  "link": "#/player/yumeno-akari"
- },
- {
   "id": "upset:pistol-palace:2-27",
   "type": "upset",
   "ts": 1796993852,
@@ -1798,5 +1789,14 @@
   "title": "KrinoJ: 2000 career kills",
   "text": "KrinoJ reached 2000 career kills",
   "link": "#/player/krinoj"
+ },
+ {
+  "id": "milestone:redandb1ue:maps:150",
+  "type": "milestone",
+  "ts": 1798656064,
+  "date": "2026-12-31",
+  "title": "Redandb1ue: 150 maps played",
+  "text": "Redandb1ue reached 150 maps played",
+  "link": "#/player/redandb1ue"
  }
 ]
