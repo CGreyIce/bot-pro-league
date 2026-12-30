@@ -460139,6 +460139,559 @@
      }
     ]
    }
+  },
+  "4-2": {
+   "maps": [
+    {
+     "map": "Inferno",
+     "scoreA": 16,
+     "scoreB": 19,
+     "players": [
+      {
+       "team": "Aeternum",
+       "name": "CrimsynFlames",
+       "k": 43,
+       "a": 3,
+       "d": 26,
+       "mvp": 6,
+       "score": 100,
+       "dmg": 4346,
+       "ud": 210,
+       "hs": 41,
+       "fk": 3,
+       "fd": 4,
+       "tk": 9,
+       "k2": 8,
+       "k3": 2,
+       "k4": 2,
+       "k5": 1,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 26,
+       "rnd": 35
+      },
+      {
+       "team": "Aeternum",
+       "name": "Applezxc",
+       "k": 32,
+       "a": 1,
+       "d": 23,
+       "mvp": 5,
+       "score": 75,
+       "dmg": 3524,
+       "ud": 185,
+       "hs": 30,
+       "fk": 2,
+       "fd": 3,
+       "tk": 9,
+       "k2": 3,
+       "k3": 2,
+       "k4": 2,
+       "k5": 0,
+       "c1": 2,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 23,
+       "rnd": 35
+      },
+      {
+       "team": "Aeternum",
+       "name": "Suzuyunn",
+       "k": 20,
+       "a": 3,
+       "d": 26,
+       "mvp": 3,
+       "score": 64,
+       "dmg": 2060,
+       "ud": 21,
+       "hs": 15,
+       "fk": 4,
+       "fd": 2,
+       "tk": 5,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 1,
+       "c3": 1,
+       "c4": 0,
+       "c5": 0,
+       "kast": 23,
+       "rnd": 35
+      },
+      {
+       "team": "Aeternum",
+       "name": "perk",
+       "k": 12,
+       "a": 4,
+       "d": 29,
+       "mvp": 2,
+       "score": 34,
+       "dmg": 1304,
+       "ud": 109,
+       "hs": 8,
+       "fk": 2,
+       "fd": 5,
+       "tk": 3,
+       "k2": 1,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 19,
+       "rnd": 35
+      },
+      {
+       "team": "Aeternum",
+       "name": "Marsinss",
+       "k": 11,
+       "a": 1,
+       "d": 32,
+       "mvp": 0,
+       "score": 23,
+       "dmg": 1092,
+       "ud": 70,
+       "hs": 4,
+       "fk": 2,
+       "fd": 7,
+       "tk": 4,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 20,
+       "rnd": 35
+      },
+      {
+       "team": "Iced Tea",
+       "name": "IcyCrowVT",
+       "k": 30,
+       "a": 3,
+       "d": 23,
+       "mvp": 3,
+       "score": 85,
+       "dmg": 3097,
+       "ud": 186,
+       "hs": 28,
+       "fk": 4,
+       "fd": 2,
+       "tk": 8,
+       "k2": 7,
+       "k3": 0,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 26,
+       "rnd": 35
+      },
+      {
+       "team": "Iced Tea",
+       "name": "diabet0_",
+       "k": 35,
+       "a": 0,
+       "d": 25,
+       "mvp": 4,
+       "score": 78,
+       "dmg": 3392,
+       "ud": 67,
+       "hs": 34,
+       "fk": 6,
+       "fd": 2,
+       "tk": 7,
+       "k2": 7,
+       "k3": 3,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 27,
+       "rnd": 35
+      },
+      {
+       "team": "Iced Tea",
+       "name": "Y33Tea",
+       "k": 25,
+       "a": 1,
+       "d": 22,
+       "mvp": 3,
+       "score": 56,
+       "dmg": 2464,
+       "ud": 79,
+       "hs": 10,
+       "fk": 2,
+       "fd": 0,
+       "tk": 3,
+       "k2": 7,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 30,
+       "rnd": 35
+      },
+      {
+       "team": "Iced Tea",
+       "name": "blossumVT",
+       "k": 26,
+       "a": 2,
+       "d": 24,
+       "mvp": 5,
+       "score": 55,
+       "dmg": 2902,
+       "ud": 79,
+       "hs": 24,
+       "fk": 3,
+       "fd": 5,
+       "tk": 3,
+       "k2": 4,
+       "k3": 3,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 24,
+       "rnd": 35
+      },
+      {
+       "team": "Iced Tea",
+       "name": "KrinoJ",
+       "k": 20,
+       "a": 4,
+       "d": 24,
+       "mvp": 3,
+       "score": 48,
+       "dmg": 2320,
+       "ud": 120,
+       "hs": 19,
+       "fk": 6,
+       "fd": 4,
+       "tk": 4,
+       "k2": 1,
+       "k3": 3,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 1,
+       "c4": 0,
+       "c5": 0,
+       "kast": 21,
+       "rnd": 35
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "b",
+       "CT",
+       "t"
+      ],
+      [
+       2,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       3,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       4,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       5,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       6,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       7,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       8,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       9,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       11,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       12,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       13,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       14,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       15,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       16,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       17,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       18,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       19,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       20,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       21,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       22,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       23,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       24,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       25,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       26,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       27,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       28,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       29,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       30,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       31,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       32,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       33,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       34,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       35,
+       "b",
+       "T",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo3",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Dust2",
+      "reason": "removes Iced Tea's best map (38.8%)",
+      "wrA": 0.375,
+      "wrB": 0.388
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Vertigo",
+      "reason": "removes Aeternum's best map (58.3%)",
+      "wrA": 0.583,
+      "wrB": 0.233
+     },
+     {
+      "side": "a",
+      "action": "pick",
+      "map": "Inferno",
+      "reason": "Aeternum's best map (52.9%)",
+      "wrA": 0.529,
+      "wrB": 0.611,
+      "sideAB": "b",
+      "startSide": "CT",
+      "coin": false
+     },
+     {
+      "side": "b",
+      "action": "pick",
+      "map": "Cache",
+      "reason": "Iced Tea's strongest left (35.0%)",
+      "wrA": 0.125,
+      "wrB": 0.35,
+      "sideAB": "a",
+      "startSide": "CT",
+      "coin": false
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Mirage",
+      "reason": "Aeternum are weakest here (42.9%)",
+      "wrA": 0.429,
+      "wrB": 0.297
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Anubis",
+      "reason": "Iced Tea are weakest here (25.4%)",
+      "wrA": 0.389,
+      "wrB": 0.254
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Ancient",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.143,
+      "wrB": 0.296,
+      "sideAB": "b",
+      "startSide": "CT",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }
