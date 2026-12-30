@@ -1,32 +1,5 @@
 [
  {
-  "id": "upset:pistol-palace:3-23",
-  "type": "upset",
-  "ts": 1796981251,
-  "date": "2026-12-11",
-  "title": "DiamondOnes stun Kiedz",
-  "text": "3-1 at Pistol Palace",
-  "link": "#/match/pistol-palace/3-23"
- },
- {
-  "id": "milestone:altheavt:kills:1500",
-  "type": "milestone",
-  "ts": 1796981260,
-  "date": "2026-12-11",
-  "title": "AltheaVT: 1500 career kills",
-  "text": "AltheaVT reached 1500 career kills",
-  "link": "#/player/altheavt"
- },
- {
-  "id": "milestone:laavv:mvp:400",
-  "type": "milestone",
-  "ts": 1796982003,
-  "date": "2026-12-11",
-  "title": "laavv._: 400 MVP rounds",
-  "text": "laavv._ reached 400 MVP rounds",
-  "link": "#/player/laavv"
- },
- {
   "id": "milestone:mikuryne:maps:50",
   "type": "milestone",
   "ts": 1796982003,
@@ -1798,5 +1771,32 @@
   "title": "Sakuta: 150 maps played",
   "text": "Sakuta reached 150 maps played",
   "link": "#/player/sakuta"
+ },
+ {
+  "id": "milestone:yinnzx:mvp:250",
+  "type": "milestone",
+  "ts": 1798612841,
+  "date": "2026-12-30",
+  "title": "yinnzx: 250 MVP rounds",
+  "text": "yinnzx reached 250 MVP rounds",
+  "link": "#/player/yinnzx"
+ },
+ {
+  "id": "milestone:kaga-sumire:kills:500",
+  "type": "milestone",
+  "ts": 1798612841,
+  "date": "2026-12-30",
+  "title": "Kaga Sumire: 500 career kills",
+  "text": "Kaga Sumire reached 500 career kills",
+  "link": "#/player/kaga-sumire"
+ },
+ {
+  "id": "milestone:kyu:mvp:300",
+  "type": "milestone",
+  "ts": 1798612841,
+  "date": "2026-12-30",
+  "title": "Kyu: 300 MVP rounds",
+  "text": "Kyu reached 300 MVP rounds",
+  "link": "#/player/kyu"
  }
 ]
