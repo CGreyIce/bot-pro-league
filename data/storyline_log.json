@@ -1,32 +1,5 @@
 [
  {
-  "id": "upset:pistol-palace:2-25",
-  "type": "upset",
-  "ts": 1796980033,
-  "date": "2026-12-11",
-  "title": "Caelum Scala stun G.I. Jokes",
-  "text": "2-0 at Pistol Palace",
-  "link": "#/match/pistol-palace/2-25"
- },
- {
-  "id": "milestone:nyuii:maps:100",
-  "type": "milestone",
-  "ts": 1796980041,
-  "date": "2026-12-11",
-  "title": "Nyuii: 100 maps played",
-  "text": "Nyuii reached 100 maps played",
-  "link": "#/player/nyuii"
- },
- {
-  "id": "milestone:rc-ia:maps:150",
-  "type": "milestone",
-  "ts": 1796980608,
-  "date": "2026-12-11",
-  "title": "rc_ia: 150 maps played",
-  "text": "rc_ia reached 150 maps played",
-  "link": "#/player/rc-ia"
- },
- {
   "id": "upset:pistol-palace:3-23",
   "type": "upset",
   "ts": 1796981251,
@@ -1798,5 +1771,32 @@
   "title": "darkmatter sign scorn and DarkLite",
   "text": "in: scorn and DarkLite",
   "link": "#/team/darkmatter"
+ },
+ {
+  "id": "milestone:tsumugi-kokage:kills:1000",
+  "type": "milestone",
+  "ts": 1798602414,
+  "date": "2026-12-30",
+  "title": "Tsumugi Kokage: 1000 career kills",
+  "text": "Tsumugi Kokage reached 1000 career kills",
+  "link": "#/player/tsumugi-kokage"
+ },
+ {
+  "id": "milestone:eris-suzukami:kills:1000",
+  "type": "milestone",
+  "ts": 1798602414,
+  "date": "2026-12-30",
+  "title": "Eris Suzukami: 1000 career kills",
+  "text": "Eris Suzukami reached 1000 career kills",
+  "link": "#/player/eris-suzukami"
+ },
+ {
+  "id": "milestone:sakuta:maps:150",
+  "type": "milestone",
+  "ts": 1798602414,
+  "date": "2026-12-30",
+  "title": "Sakuta: 150 maps played",
+  "text": "Sakuta reached 150 maps played",
+  "link": "#/player/sakuta"
  }
 ]
