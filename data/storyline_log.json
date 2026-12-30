@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:yinnzx:kills:2000",
-  "type": "milestone",
-  "ts": 1796985805,
-  "date": "2026-12-11",
-  "title": "yinnzx: 2000 career kills",
-  "text": "yinnzx reached 2000 career kills",
-  "link": "#/player/yinnzx"
- },
- {
-  "id": "milestone:jigglypingu:mvp:100",
-  "type": "milestone",
-  "ts": 1796985805,
-  "date": "2026-12-11",
-  "title": "JigglyPingu: 100 MVP rounds",
-  "text": "JigglyPingu reached 100 MVP rounds",
-  "link": "#/player/jigglypingu"
- },
- {
   "id": "milestone:itzmaigo:maps:50",
   "type": "milestone",
   "ts": 1796985805,
@@ -1798,5 +1780,23 @@
   "title": "CRex: 100 maps played",
   "text": "CRex reached 100 maps played",
   "link": "#/player/crex"
+ },
+ {
+  "id": "milestone:kellyxleox:kills:3000",
+  "type": "milestone",
+  "ts": 1798627483,
+  "date": "2026-12-30",
+  "title": "_kellyxleox_: 3000 career kills",
+  "text": "_kellyxleox_ reached 3000 career kills",
+  "link": "#/player/kellyxleox"
+ },
+ {
+  "id": "milestone:wo4tk:mvp:150",
+  "type": "milestone",
+  "ts": 1798627483,
+  "date": "2026-12-30",
+  "title": "WO4TK: 150 MVP rounds",
+  "text": "WO4TK reached 150 MVP rounds",
+  "link": "#/player/wo4tk"
  }
 ]
