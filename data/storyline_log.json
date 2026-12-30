@@ -1,14 +1,5 @@
 [
  {
-  "id": "upset:pistol-palace:6-28",
-  "type": "upset",
-  "ts": 1797004206,
-  "date": "2026-12-11",
-  "title": "Team Neverseen stun Artisian",
-  "text": "3-1 at Pistol Palace",
-  "link": "#/match/pistol-palace/6-28"
- },
- {
   "id": "milestone:yixl:maps:150",
   "type": "milestone",
   "ts": 1797004216,
@@ -1798,5 +1789,14 @@
   "title": "treblest: 300 MVP rounds",
   "text": "treblest reached 300 MVP rounds",
   "link": "#/player/treblest"
+ },
+ {
+  "id": "milestone:hakop:mvp:200",
+  "type": "milestone",
+  "ts": 1798668517,
+  "date": "2026-12-31",
+  "title": "HakoP: 200 MVP rounds",
+  "text": "HakoP reached 200 MVP rounds",
+  "link": "#/player/hakop"
  }
 ]

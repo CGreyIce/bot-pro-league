@@ -464523,6 +464523,457 @@
      }
     ]
    }
+  },
+  "2-4": {
+   "maps": [
+    {
+     "map": "Anubis",
+     "scoreA": 13,
+     "scoreB": 5,
+     "players": [
+      {
+       "team": "Royal Union",
+       "name": "HakoP",
+       "k": 18,
+       "a": 0,
+       "d": 8,
+       "mvp": 4,
+       "score": 49,
+       "dmg": 1676,
+       "ud": 0,
+       "hs": 15,
+       "fk": 3,
+       "fd": 1,
+       "tk": 3,
+       "k2": 3,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 1,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 18
+      },
+      {
+       "team": "Royal Union",
+       "name": "Yano Kuromu",
+       "k": 18,
+       "a": 1,
+       "d": 9,
+       "mvp": 4,
+       "score": 38,
+       "dmg": 1689,
+       "ud": 0,
+       "hs": 11,
+       "fk": 3,
+       "fd": 1,
+       "tk": 1,
+       "k2": 1,
+       "k3": 2,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 1,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 18
+      },
+      {
+       "team": "Royal Union",
+       "name": "Ichinose Uruha",
+       "k": 17,
+       "a": 0,
+       "d": 10,
+       "mvp": 4,
+       "score": 36,
+       "dmg": 1843,
+       "ud": 2,
+       "hs": 15,
+       "fk": 4,
+       "fd": 1,
+       "tk": 2,
+       "k2": 2,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 18
+      },
+      {
+       "team": "Royal Union",
+       "name": "AkitoK",
+       "k": 13,
+       "a": 1,
+       "d": 10,
+       "mvp": 1,
+       "score": 30,
+       "dmg": 1362,
+       "ud": 0,
+       "hs": 13,
+       "fk": 1,
+       "fd": 0,
+       "tk": 4,
+       "k2": 1,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 13,
+       "rnd": 18
+      },
+      {
+       "team": "Royal Union",
+       "name": "Sendo Yuuhi",
+       "k": 11,
+       "a": 3,
+       "d": 10,
+       "mvp": 0,
+       "score": 25,
+       "dmg": 1338,
+       "ud": 34,
+       "hs": 11,
+       "fk": 4,
+       "fd": 0,
+       "tk": 1,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 18
+      },
+      {
+       "team": "Nightshade",
+       "name": "Kyu",
+       "k": 13,
+       "a": 1,
+       "d": 16,
+       "mvp": 2,
+       "score": 38,
+       "dmg": 1354,
+       "ud": 0,
+       "hs": 12,
+       "fk": 1,
+       "fd": 1,
+       "tk": 4,
+       "k2": 2,
+       "k3": 0,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 9,
+       "rnd": 18
+      },
+      {
+       "team": "Nightshade",
+       "name": "ItzMaigo",
+       "k": 11,
+       "a": 1,
+       "d": 13,
+       "mvp": 2,
+       "score": 24,
+       "dmg": 1215,
+       "ud": 0,
+       "hs": 9,
+       "fk": 1,
+       "fd": 3,
+       "tk": 2,
+       "k2": 1,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 10,
+       "rnd": 18
+      },
+      {
+       "team": "Nightshade",
+       "name": "JigglyPingu",
+       "k": 10,
+       "a": 1,
+       "d": 14,
+       "mvp": 0,
+       "score": 23,
+       "dmg": 1205,
+       "ud": 0,
+       "hs": 10,
+       "fk": 0,
+       "fd": 2,
+       "tk": 5,
+       "k2": 1,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 11,
+       "rnd": 18
+      },
+      {
+       "team": "Nightshade",
+       "name": "yinnzx",
+       "k": 9,
+       "a": 1,
+       "d": 17,
+       "mvp": 1,
+       "score": 19,
+       "dmg": 867,
+       "ud": 0,
+       "hs": 9,
+       "fk": 0,
+       "fd": 6,
+       "tk": 2,
+       "k2": 0,
+       "k3": 0,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 7,
+       "rnd": 18
+      },
+      {
+       "team": "Nightshade",
+       "name": "KydaSana",
+       "k": 4,
+       "a": 0,
+       "d": 17,
+       "mvp": 0,
+       "score": 8,
+       "dmg": 342,
+       "ud": 0,
+       "hs": 3,
+       "fk": 1,
+       "fd": 3,
+       "tk": 1,
+       "k2": 0,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 8,
+       "rnd": 18
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       2,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       3,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       4,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       5,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       6,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       7,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       8,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       9,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       10,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       11,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       12,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       13,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       14,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       15,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       16,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       17,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       18,
+       "a",
+       "T",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo3",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Mirage",
+      "reason": "removes Nightshade's best map (50.0%)",
+      "wrA": 0.363,
+      "wrB": 0.5
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Cache",
+      "reason": "removes Royal Union's best map (60.8%)",
+      "wrA": 0.608,
+      "wrB": 0.25
+     },
+     {
+      "side": "a",
+      "action": "pick",
+      "map": "Anubis",
+      "reason": "Royal Union's best map (44.9%)",
+      "wrA": 0.449,
+      "wrB": 0.333,
+      "sideAB": "b",
+      "startSide": "T",
+      "coin": false
+     },
+     {
+      "side": "b",
+      "action": "pick",
+      "map": "Inferno",
+      "reason": "Nightshade's strongest left (33.3%)",
+      "wrA": 0.293,
+      "wrB": 0.333,
+      "sideAB": "a",
+      "startSide": "CT",
+      "coin": false
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Ancient",
+      "reason": "removes Nightshade's best map (33.3%)",
+      "wrA": 0.2,
+      "wrB": 0.333
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Dust2",
+      "reason": "Nightshade are weakest here (0.0%)",
+      "wrA": 0.254,
+      "wrB": 0
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Vertigo",
+      "reason": "the map left after all vetoes",
+      "wrA": 0,
+      "wrB": 0.227,
+      "sideAB": "a",
+      "startSide": "T",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }
