@@ -514,29 +514,29 @@
    "mvp": 138
   },
   "ziweiv": {
-   "maps": 174,
-   "kills": 2997,
-   "mvp": 392
+   "maps": 175,
+   "kills": 3014,
+   "mvp": 394
   },
   "sakuta": {
-   "maps": 155,
-   "kills": 2788,
-   "mvp": 368
+   "maps": 156,
+   "kills": 2812,
+   "mvp": 371
   },
   "heavenweeps": {
-   "maps": 84,
-   "kills": 1026,
-   "mvp": 122
+   "maps": 85,
+   "kills": 1032,
+   "mvp": 124
   },
   "miorine": {
-   "maps": 144,
-   "kills": 2403,
-   "mvp": 316
+   "maps": 145,
+   "kills": 2423,
+   "mvp": 319
   },
   "decrease": {
-   "maps": 169,
-   "kills": 2924,
-   "mvp": 360
+   "maps": 170,
+   "kills": 2933,
+   "mvp": 363
   },
   "altheavt": {
    "maps": 103,
@@ -939,29 +939,29 @@
    "mvp": 440
   },
   "ebi": {
-   "maps": 168,
-   "kills": 2961,
-   "mvp": 440
+   "maps": 169,
+   "kills": 2974,
+   "mvp": 443
   },
   "koen": {
-   "maps": 128,
-   "kills": 1856,
+   "maps": 129,
+   "kills": 1865,
    "mvp": 239
   },
   "crex": {
-   "maps": 102,
-   "kills": 1657,
-   "mvp": 227
+   "maps": 103,
+   "kills": 1675,
+   "mvp": 228
   },
   "treblest": {
-   "maps": 162,
-   "kills": 2452,
-   "mvp": 298
+   "maps": 163,
+   "kills": 2472,
+   "mvp": 302
   },
   "des506": {
-   "maps": 95,
-   "kills": 1376,
-   "mvp": 176
+   "maps": 96,
+   "kills": 1388,
+   "mvp": 177
   },
   "caturteer": {
    "maps": 151,
@@ -2997,6 +2997,7 @@
   "upset:the-heritage-cup:1-2",
   "upset:the-heritage-cup:1-8",
   "upset:the-sub1k-invitational:1-4",
+  "upset:the-sub1k-invitational:1-7",
   "upset:the-sub1k-invitational:3-2"
  ],
  "v": 1,

@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:lenette:maps:150",
-  "type": "milestone",
-  "ts": 1796994179,
-  "date": "2026-12-11",
-  "title": "lenette: 150 maps played",
-  "text": "lenette reached 150 maps played",
-  "link": "#/player/lenette"
- },
- {
-  "id": "milestone:tuxedocat:maps:100",
-  "type": "milestone",
-  "ts": 1796998050,
-  "date": "2026-12-11",
-  "title": "TuxedoCat: 100 maps played",
-  "text": "TuxedoCat reached 100 maps played",
-  "link": "#/player/tuxedocat"
- },
- {
   "id": "upset:pistol-palace:6-28",
   "type": "upset",
   "ts": 1797004206,
@@ -1798,5 +1780,23 @@
   "title": "heavenweeps: 1000 career kills",
   "text": "heavenweeps reached 1000 career kills",
   "link": "#/player/heavenweeps"
+ },
+ {
+  "id": "milestone:ziweiv:kills:3000",
+  "type": "milestone",
+  "ts": 1798666926,
+  "date": "2026-12-31",
+  "title": "Ziweiv: 3000 career kills",
+  "text": "Ziweiv reached 3000 career kills",
+  "link": "#/player/ziweiv"
+ },
+ {
+  "id": "milestone:treblest:mvp:300",
+  "type": "milestone",
+  "ts": 1798666926,
+  "date": "2026-12-31",
+  "title": "treblest: 300 MVP rounds",
+  "text": "treblest reached 300 MVP rounds",
+  "link": "#/player/treblest"
  }
 ]

@@ -77,8 +77,9 @@
      "fb": {
       "loserOf": 5
      },
-     "sa": null,
-     "sb": null
+     "sa": 2,
+     "sb": 1,
+     "ts": 1798666916
     }
    ],
    "roundTitles": {
@@ -343,13 +344,13 @@
    "format": "single_elim",
    "bestOf": 3,
    "teams": [
+    "Lunar Cadence",
     "",
     "",
     "",
     "",
     "",
-    "",
-    "",
+    "Cyanide",
     ""
    ],
    "matches": [
