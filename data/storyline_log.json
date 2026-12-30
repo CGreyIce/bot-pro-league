@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:voidnw:mvp:100",
-  "type": "milestone",
-  "ts": 1796990334,
-  "date": "2026-12-11",
-  "title": "voidnw: 100 MVP rounds",
-  "text": "voidnw reached 100 MVP rounds",
-  "link": "#/player/voidnw"
- },
- {
   "id": "upset:pistol-palace:1-29",
   "type": "upset",
   "ts": 1796991200,
@@ -1797,6 +1788,15 @@
   "date": "2026-12-30",
   "title": "milkenut: 3000 career kills",
   "text": "milkenut reached 3000 career kills",
+  "link": "#/player/milkenut"
+ },
+ {
+  "id": "milestone:milkenut:mvp:400",
+  "type": "milestone",
+  "ts": 1798638531,
+  "date": "2026-12-30",
+  "title": "milkenut: 400 MVP rounds",
+  "text": "milkenut reached 400 MVP rounds",
   "link": "#/player/milkenut"
  }
 ]
