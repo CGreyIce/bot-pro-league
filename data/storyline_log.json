@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:zoweya:maps:150",
-  "type": "milestone",
-  "ts": 1796983460,
-  "date": "2026-12-11",
-  "title": "Zoweya: 150 maps played",
-  "text": "Zoweya reached 150 maps played",
-  "link": "#/player/zoweya"
- },
- {
   "id": "milestone:yinnzx:kills:2000",
   "type": "milestone",
   "ts": 1796985805,
@@ -1798,5 +1789,14 @@
   "title": "Eris Suzukami: 150 MVP rounds",
   "text": "Eris Suzukami reached 150 MVP rounds",
   "link": "#/player/eris-suzukami"
+ },
+ {
+  "id": "milestone:crex:maps:100",
+  "type": "milestone",
+  "ts": 1798619216,
+  "date": "2026-12-30",
+  "title": "CRex: 100 maps played",
+  "text": "CRex reached 100 maps played",
+  "link": "#/player/crex"
  }
 ]
