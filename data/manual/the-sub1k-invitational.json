@@ -162,8 +162,9 @@
      "fb": {
       "loserOf": 5
      },
-     "sa": null,
-     "sb": null
+     "sa": 2,
+     "sb": 0,
+     "ts": 1798674706
     }
    ],
    "roundTitles": {
@@ -346,13 +347,13 @@
    "bestOf": 3,
    "teams": [
     "Lunar Cadence",
-    "",
+    "Caelum Scala",
     "",
     "",
     "",
     "",
     "Cyanide",
-    ""
+    "Royal Union"
    ],
    "matches": [
     {
