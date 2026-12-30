@@ -164,29 +164,29 @@
  },
  "milestones": {
   "navikuun": {
-   "maps": 125,
-   "kills": 2125,
-   "mvp": 292
+   "maps": 126,
+   "kills": 2140,
+   "mvp": 294
   },
   "zenn1sm": {
-   "maps": 129,
-   "kills": 2227,
-   "mvp": 297
+   "maps": 130,
+   "kills": 2250,
+   "mvp": 302
   },
   "potatodepresso": {
-   "maps": 119,
-   "kills": 1890,
-   "mvp": 249
+   "maps": 120,
+   "kills": 1902,
+   "mvp": 251
   },
   "pearlim": {
-   "maps": 161,
-   "kills": 2690,
-   "mvp": 351
+   "maps": 162,
+   "kills": 2704,
+   "mvp": 353
   },
   "milkenut": {
-   "maps": 159,
-   "kills": 2953,
-   "mvp": 389
+   "maps": 160,
+   "kills": 2962,
+   "mvp": 391
   },
   "solaonix": {
    "maps": 175,
@@ -1764,8 +1764,8 @@
    "mvp": 110
   },
   "notorious47": {
-   "maps": 81,
-   "kills": 1293,
+   "maps": 82,
+   "kills": 1302,
    "mvp": 160
   },
   "vyphogrid": {
@@ -1889,9 +1889,9 @@
    "mvp": 250
   },
   "strandedpond": {
-   "maps": 42,
-   "kills": 663,
-   "mvp": 95
+   "maps": 43,
+   "kills": 679,
+   "mvp": 96
   },
   "yumeno-akari": {
    "maps": 72,
@@ -2674,19 +2674,19 @@
    "mvp": 0
   },
   "heyheixin": {
-   "maps": 1,
-   "kills": 8,
+   "maps": 2,
+   "kills": 13,
    "mvp": 0
   },
   "franzj": {
-   "maps": 1,
-   "kills": 15,
-   "mvp": 4
+   "maps": 2,
+   "kills": 20,
+   "mvp": 5
   },
   "cosyducky": {
-   "maps": 1,
-   "kills": 18,
-   "mvp": 3
+   "maps": 2,
+   "kills": 29,
+   "mvp": 4
   },
   "solryusei": {
    "maps": 0,
@@ -2995,7 +2995,8 @@
   "upset:the-heritage-cup:1-13",
   "upset:the-heritage-cup:1-16",
   "upset:the-heritage-cup:1-2",
-  "upset:the-heritage-cup:1-8"
+  "upset:the-heritage-cup:1-8",
+  "upset:the-sub1k-invitational:3-2"
  ],
  "v": 1,
  "drafted": [

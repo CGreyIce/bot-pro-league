@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:itzmaigo:maps:50",
-  "type": "milestone",
-  "ts": 1796985805,
-  "date": "2026-12-11",
-  "title": "ItzMaigo: 50 maps played",
-  "text": "ItzMaigo reached 50 maps played",
-  "link": "#/player/itzmaigo"
- },
- {
-  "id": "milestone:nattyuwus:maps:150",
-  "type": "milestone",
-  "ts": 1796986805,
-  "date": "2026-12-11",
-  "title": "nattyuwus: 150 maps played",
-  "text": "nattyuwus reached 150 maps played",
-  "link": "#/player/nattyuwus"
- },
- {
   "id": "upset:pistol-palace:6-21",
   "type": "upset",
   "ts": 1796988369,
@@ -1798,5 +1780,23 @@
   "title": "WO4TK: 150 MVP rounds",
   "text": "WO4TK reached 150 MVP rounds",
   "link": "#/player/wo4tk"
+ },
+ {
+  "id": "milestone:zenn1sm:mvp:300",
+  "type": "milestone",
+  "ts": 1798631848,
+  "date": "2026-12-30",
+  "title": "zenn1sm: 300 MVP rounds",
+  "text": "zenn1sm reached 300 MVP rounds",
+  "link": "#/player/zenn1sm"
+ },
+ {
+  "id": "milestone:potatodepresso:mvp:250",
+  "type": "milestone",
+  "ts": 1798631848,
+  "date": "2026-12-30",
+  "title": "potatodepresso: 250 MVP rounds",
+  "text": "potatodepresso reached 250 MVP rounds",
+  "link": "#/player/potatodepresso"
  }
 ]
