@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:yixl:maps:150",
-  "type": "milestone",
-  "ts": 1797004216,
-  "date": "2026-12-11",
-  "title": "Yixl: 150 maps played",
-  "text": "Yixl reached 150 maps played",
-  "link": "#/player/yixl"
- },
- {
   "id": "milestone:jhjj80:kills:2500",
   "type": "milestone",
   "ts": 1797004216,
@@ -1798,5 +1789,14 @@
   "title": "HakoP: 200 MVP rounds",
   "text": "HakoP reached 200 MVP rounds",
   "link": "#/player/hakop"
+ },
+ {
+  "id": "milestone:sendo-yuuhi:maps:50",
+  "type": "milestone",
+  "ts": 1798673092,
+  "date": "2026-12-31",
+  "title": "Sendo Yuuhi: 50 maps played",
+  "text": "Sendo Yuuhi reached 50 maps played",
+  "link": "#/player/sendo-yuuhi"
  }
 ]
