@@ -939,28 +939,28 @@
    "mvp": 440
   },
   "ebi": {
-   "maps": 160,
-   "kills": 2787,
-   "mvp": 410
+   "maps": 161,
+   "kills": 2801,
+   "mvp": 414
   },
   "koen": {
-   "maps": 120,
-   "kills": 1748,
-   "mvp": 226
+   "maps": 121,
+   "kills": 1764,
+   "mvp": 229
   },
   "crex": {
-   "maps": 94,
-   "kills": 1518,
-   "mvp": 201
+   "maps": 95,
+   "kills": 1534,
+   "mvp": 204
   },
   "treblest": {
-   "maps": 154,
-   "kills": 2329,
-   "mvp": 282
+   "maps": 155,
+   "kills": 2344,
+   "mvp": 285
   },
   "des506": {
-   "maps": 87,
-   "kills": 1279,
+   "maps": 88,
+   "kills": 1288,
    "mvp": 165
   },
   "caturteer": {
@@ -1129,9 +1129,9 @@
    "mvp": 322
   },
   "redandb1ue": {
-   "maps": 146,
-   "kills": 2351,
-   "mvp": 285
+   "maps": 147,
+   "kills": 2369,
+   "mvp": 288
   },
   "mominichi": {
    "maps": 117,
@@ -2419,8 +2419,8 @@
    "mvp": 98
   },
   "nattunknown": {
-   "maps": 5,
-   "kills": 66,
+   "maps": 6,
+   "kills": 70,
    "mvp": 7
   },
   "zoastro": {
@@ -2429,9 +2429,9 @@
    "mvp": 2
   },
   "firethesummoner": {
-   "maps": 4,
-   "kills": 40,
-   "mvp": 4
+   "maps": 5,
+   "kills": 52,
+   "mvp": 5
   },
   "aoi-shizukivt": {
    "maps": 8,
@@ -2509,14 +2509,14 @@
    "mvp": 0
   },
   "kaslinsasori111": {
-   "maps": 0,
-   "kills": 0,
-   "mvp": 0
+   "maps": 1,
+   "kills": 14,
+   "mvp": 1
   },
   "vtuberannjyui": {
-   "maps": 0,
-   "kills": 0,
-   "mvp": 0
+   "maps": 1,
+   "kills": 8,
+   "mvp": 1
   },
   "blessaims": {
    "maps": 0,

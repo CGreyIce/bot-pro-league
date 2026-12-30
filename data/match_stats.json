@@ -449319,5 +449319,464 @@
     ]
    }
   }
+ },
+ "the-sub1k-invitational": {
+  "1-1": {
+   "maps": [
+    {
+     "map": "Mirage",
+     "scoreA": 13,
+     "scoreB": 6,
+     "players": [
+      {
+       "team": "Raven Song",
+       "name": "ebi",
+       "k": 14,
+       "a": 0,
+       "d": 13,
+       "mvp": 4,
+       "score": 38,
+       "dmg": 1442,
+       "ud": 54,
+       "hs": 13,
+       "fk": 1,
+       "fd": 2,
+       "tk": 3,
+       "k2": 4,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 12,
+       "rnd": 19
+      },
+      {
+       "team": "Raven Song",
+       "name": "koen",
+       "k": 16,
+       "a": 1,
+       "d": 6,
+       "mvp": 3,
+       "score": 35,
+       "dmg": 1741,
+       "ud": 107,
+       "hs": 12,
+       "fk": 2,
+       "fd": 2,
+       "tk": 4,
+       "k2": 2,
+       "k3": 0,
+       "k4": 1,
+       "k5": 0,
+       "c1": 2,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 19
+      },
+      {
+       "team": "Raven Song",
+       "name": "CRex",
+       "k": 16,
+       "a": 1,
+       "d": 11,
+       "mvp": 3,
+       "score": 34,
+       "dmg": 1769,
+       "ud": 150,
+       "hs": 14,
+       "fk": 3,
+       "fd": 0,
+       "tk": 3,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 19
+      },
+      {
+       "team": "Raven Song",
+       "name": "treblest",
+       "k": 15,
+       "a": 0,
+       "d": 14,
+       "mvp": 3,
+       "score": 31,
+       "dmg": 1373,
+       "ud": 0,
+       "hs": 7,
+       "fk": 3,
+       "fd": 4,
+       "tk": 3,
+       "k2": 3,
+       "k3": 0,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 12,
+       "rnd": 19
+      },
+      {
+       "team": "Raven Song",
+       "name": "des506",
+       "k": 9,
+       "a": 1,
+       "d": 12,
+       "mvp": 0,
+       "score": 22,
+       "dmg": 1113,
+       "ud": 24,
+       "hs": 9,
+       "fk": 1,
+       "fd": 1,
+       "tk": 0,
+       "k2": 0,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 12,
+       "rnd": 19
+      },
+      {
+       "team": "E1ementa1ists",
+       "name": "Redandb1ue",
+       "k": 18,
+       "a": 2,
+       "d": 12,
+       "mvp": 3,
+       "score": 42,
+       "dmg": 1936,
+       "ud": 66,
+       "hs": 17,
+       "fk": 3,
+       "fd": 2,
+       "tk": 6,
+       "k2": 2,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 19
+      },
+      {
+       "team": "E1ementa1ists",
+       "name": "FireTheSummoner",
+       "k": 12,
+       "a": 1,
+       "d": 14,
+       "mvp": 1,
+       "score": 31,
+       "dmg": 1211,
+       "ud": 79,
+       "hs": 11,
+       "fk": 1,
+       "fd": 3,
+       "tk": 2,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 1,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 12,
+       "rnd": 19
+      },
+      {
+       "team": "E1ementa1ists",
+       "name": "kaslinsasori111",
+       "k": 14,
+       "a": 0,
+       "d": 15,
+       "mvp": 1,
+       "score": 29,
+       "dmg": 1463,
+       "ud": 0,
+       "hs": 7,
+       "fk": 2,
+       "fd": 1,
+       "tk": 2,
+       "k2": 2,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 12,
+       "rnd": 19
+      },
+      {
+       "team": "E1ementa1ists",
+       "name": "vtuberAnnjyui",
+       "k": 8,
+       "a": 2,
+       "d": 14,
+       "mvp": 1,
+       "score": 19,
+       "dmg": 1092,
+       "ud": 58,
+       "hs": 7,
+       "fk": 1,
+       "fd": 2,
+       "tk": 3,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 12,
+       "rnd": 19
+      },
+      {
+       "team": "E1ementa1ists",
+       "name": "NattUnknown",
+       "k": 4,
+       "a": 1,
+       "d": 15,
+       "mvp": 0,
+       "score": 9,
+       "dmg": 488,
+       "ud": 0,
+       "hs": 3,
+       "fk": 2,
+       "fd": 2,
+       "tk": 0,
+       "k2": 0,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 9,
+       "rnd": 19
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       2,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       3,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       4,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       5,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       6,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       7,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       8,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       9,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       11,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       12,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       13,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       14,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       15,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       16,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       17,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       18,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       19,
+       "a",
+       "CT",
+       "t"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo3",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Cache",
+      "reason": "removes E1ementa1ists's best map (54.5%)",
+      "wrA": 0.353,
+      "wrB": 0.545
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Dust2",
+      "reason": "removes Raven Song's best map (59.1%)",
+      "wrA": 0.591,
+      "wrB": 0.133
+     },
+     {
+      "side": "a",
+      "action": "pick",
+      "map": "Mirage",
+      "reason": "Raven Song's strongest left (47.4%)",
+      "wrA": 0.474,
+      "wrB": 0.222,
+      "sideAB": "b",
+      "startSide": "CT",
+      "coin": false
+     },
+     {
+      "side": "b",
+      "action": "pick",
+      "map": "Anubis",
+      "reason": "E1ementa1ists's best map (42.5%)",
+      "wrA": 0.474,
+      "wrB": 0.425,
+      "sideAB": "a",
+      "startSide": "T",
+      "coin": false
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Vertigo",
+      "reason": "Raven Song are weakest here (42.9%)",
+      "wrA": 0.429,
+      "wrB": 0.235
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Inferno",
+      "reason": "E1ementa1ists are weakest here (16.7%)",
+      "wrA": 0.455,
+      "wrB": 0.167
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Ancient",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.333,
+      "wrB": 0.077,
+      "sideAB": "b",
+      "startSide": "T",
+      "coin": true
+     }
+    ]
+   }
+  }
  }
 }
