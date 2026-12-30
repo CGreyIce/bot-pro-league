@@ -453704,6 +453704,457 @@
      }
     ]
    }
+  },
+  "1-5": {
+   "maps": [
+    {
+     "map": "Mirage",
+     "scoreA": 13,
+     "scoreB": 5,
+     "players": [
+      {
+       "team": "Raven Song",
+       "name": "ebi",
+       "k": 23,
+       "a": 1,
+       "d": 8,
+       "mvp": 5,
+       "score": 57,
+       "dmg": 2329,
+       "ud": 0,
+       "hs": 20,
+       "fk": 4,
+       "fd": 0,
+       "tk": 4,
+       "k2": 4,
+       "k3": 2,
+       "k4": 1,
+       "k5": 0,
+       "c1": 1,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 18
+      },
+      {
+       "team": "Raven Song",
+       "name": "treblest",
+       "k": 14,
+       "a": 1,
+       "d": 9,
+       "mvp": 4,
+       "score": 34,
+       "dmg": 1319,
+       "ud": 82,
+       "hs": 8,
+       "fk": 1,
+       "fd": 2,
+       "tk": 1,
+       "k2": 2,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 2,
+       "c3": 1,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 18
+      },
+      {
+       "team": "Raven Song",
+       "name": "des506",
+       "k": 11,
+       "a": 2,
+       "d": 10,
+       "mvp": 1,
+       "score": 33,
+       "dmg": 1248,
+       "ud": 167,
+       "hs": 11,
+       "fk": 2,
+       "fd": 1,
+       "tk": 2,
+       "k2": 2,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 13,
+       "rnd": 18
+      },
+      {
+       "team": "Raven Song",
+       "name": "koen",
+       "k": 14,
+       "a": 1,
+       "d": 12,
+       "mvp": 2,
+       "score": 29,
+       "dmg": 1408,
+       "ud": 0,
+       "hs": 12,
+       "fk": 1,
+       "fd": 2,
+       "tk": 3,
+       "k2": 2,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 18
+      },
+      {
+       "team": "Raven Song",
+       "name": "CRex",
+       "k": 10,
+       "a": 3,
+       "d": 13,
+       "mvp": 1,
+       "score": 23,
+       "dmg": 1178,
+       "ud": 44,
+       "hs": 8,
+       "fk": 1,
+       "fd": 4,
+       "tk": 1,
+       "k2": 0,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 18
+      },
+      {
+       "team": "Lunar Cadence",
+       "name": "Eris Suzukami",
+       "k": 13,
+       "a": 0,
+       "d": 14,
+       "mvp": 2,
+       "score": 28,
+       "dmg": 1489,
+       "ud": 85,
+       "hs": 12,
+       "fk": 2,
+       "fd": 2,
+       "tk": 3,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 11,
+       "rnd": 18
+      },
+      {
+       "team": "Lunar Cadence",
+       "name": "Shiranami Ramune",
+       "k": 11,
+       "a": 0,
+       "d": 13,
+       "mvp": 1,
+       "score": 26,
+       "dmg": 1070,
+       "ud": 0,
+       "hs": 8,
+       "fk": 1,
+       "fd": 1,
+       "tk": 3,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 13,
+       "rnd": 18
+      },
+      {
+       "team": "Lunar Cadence",
+       "name": "Tsumugi Kokage",
+       "k": 10,
+       "a": 1,
+       "d": 14,
+       "mvp": 1,
+       "score": 21,
+       "dmg": 1154,
+       "ud": 0,
+       "hs": 9,
+       "fk": 2,
+       "fd": 1,
+       "tk": 4,
+       "k2": 2,
+       "k3": 0,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 9,
+       "rnd": 18
+      },
+      {
+       "team": "Lunar Cadence",
+       "name": "briant",
+       "k": 9,
+       "a": 0,
+       "d": 15,
+       "mvp": 1,
+       "score": 18,
+       "dmg": 972,
+       "ud": 0,
+       "hs": 8,
+       "fk": 4,
+       "fd": 4,
+       "tk": 1,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 12,
+       "rnd": 18
+      },
+      {
+       "team": "Lunar Cadence",
+       "name": "Tatsumaki Chise",
+       "k": 9,
+       "a": 0,
+       "d": 16,
+       "mvp": 0,
+       "score": 18,
+       "dmg": 951,
+       "ud": 52,
+       "hs": 7,
+       "fk": 0,
+       "fd": 1,
+       "tk": 2,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 9,
+       "rnd": 18
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       2,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       3,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       4,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       5,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       6,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       7,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       8,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       9,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       10,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       11,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       12,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       13,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       14,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       15,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       16,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       17,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       18,
+       "a",
+       "CT",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo3",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Ancient",
+      "reason": "removes Lunar Cadence's best map (100.0%)",
+      "wrA": 0.429,
+      "wrB": 1
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Dust2",
+      "reason": "removes Raven Song's best map (59.1%)",
+      "wrA": 0.591,
+      "wrB": 0.333
+     },
+     {
+      "side": "a",
+      "action": "pick",
+      "map": "Mirage",
+      "reason": "Raven Song's best map (50.0%)",
+      "wrA": 0.5,
+      "wrB": 0.4,
+      "sideAB": "b",
+      "startSide": "CT",
+      "coin": false
+     },
+     {
+      "side": "b",
+      "action": "pick",
+      "map": "Cache",
+      "reason": "Lunar Cadence's best map (60.0%)",
+      "wrA": 0.353,
+      "wrB": 0.6,
+      "sideAB": "a",
+      "startSide": "T",
+      "coin": false
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Vertigo",
+      "reason": "Raven Song are weakest here (42.9%)",
+      "wrA": 0.429,
+      "wrB": 0.5
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Inferno",
+      "reason": "Lunar Cadence are weakest here (50.0%)",
+      "wrA": 0.455,
+      "wrB": 0.5
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Anubis",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.45,
+      "wrB": 0,
+      "sideAB": "b",
+      "startSide": "T",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }

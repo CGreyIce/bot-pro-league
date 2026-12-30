@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:mikuryne:maps:50",
-  "type": "milestone",
-  "ts": 1796982003,
-  "date": "2026-12-11",
-  "title": "Mikuryne: 50 maps played",
-  "text": "Mikuryne reached 50 maps played",
-  "link": "#/player/mikuryne"
- },
- {
   "id": "milestone:sadgeboi:kills:1500",
   "type": "milestone",
   "ts": 1796982990,
@@ -1798,5 +1789,14 @@
   "title": "Kyu: 300 MVP rounds",
   "text": "Kyu reached 300 MVP rounds",
   "link": "#/player/kyu"
+ },
+ {
+  "id": "milestone:tatsumaki-chise:maps:50",
+  "type": "milestone",
+  "ts": 1798614379,
+  "date": "2026-12-30",
+  "title": "Tatsumaki Chise: 50 maps played",
+  "text": "Tatsumaki Chise reached 50 maps played",
+  "link": "#/player/tatsumaki-chise"
  }
 ]
