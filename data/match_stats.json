@@ -455875,6 +455875,457 @@
      }
     ]
    }
+  },
+  "3-1": {
+   "maps": [
+    {
+     "map": "Dust2",
+     "scoreA": 5,
+     "scoreB": 13,
+     "players": [
+      {
+       "team": "Unforgettable",
+       "name": "WO4TK",
+       "k": 12,
+       "a": 1,
+       "d": 14,
+       "mvp": 2,
+       "score": 42,
+       "dmg": 1284,
+       "ud": 1,
+       "hs": 12,
+       "fk": 1,
+       "fd": 1,
+       "tk": 5,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 12,
+       "rnd": 18
+      },
+      {
+       "team": "Unforgettable",
+       "name": "_kellyxleox_",
+       "k": 14,
+       "a": 0,
+       "d": 13,
+       "mvp": 2,
+       "score": 34,
+       "dmg": 1543,
+       "ud": 0,
+       "hs": 11,
+       "fk": 3,
+       "fd": 2,
+       "tk": 2,
+       "k2": 2,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 11,
+       "rnd": 18
+      },
+      {
+       "team": "Unforgettable",
+       "name": "Sakami",
+       "k": 9,
+       "a": 0,
+       "d": 13,
+       "mvp": 1,
+       "score": 24,
+       "dmg": 868,
+       "ud": 54,
+       "hs": 6,
+       "fk": 1,
+       "fd": 2,
+       "tk": 2,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 12,
+       "rnd": 18
+      },
+      {
+       "team": "Unforgettable",
+       "name": "Joshiwahhh",
+       "k": 7,
+       "a": 0,
+       "d": 13,
+       "mvp": 0,
+       "score": 16,
+       "dmg": 643,
+       "ud": 0,
+       "hs": 4,
+       "fk": 0,
+       "fd": 1,
+       "tk": 1,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 10,
+       "rnd": 18
+      },
+      {
+       "team": "Unforgettable",
+       "name": "dudriduo_",
+       "k": 5,
+       "a": 0,
+       "d": 16,
+       "mvp": 0,
+       "score": 13,
+       "dmg": 576,
+       "ud": 20,
+       "hs": 5,
+       "fk": 2,
+       "fd": 4,
+       "tk": 1,
+       "k2": 0,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 9,
+       "rnd": 18
+      },
+      {
+       "team": "Midnight Harvest",
+       "name": "somebodynewish",
+       "k": 16,
+       "a": 2,
+       "d": 6,
+       "mvp": 6,
+       "score": 48,
+       "dmg": 1659,
+       "ud": 59,
+       "hs": 15,
+       "fk": 1,
+       "fd": 1,
+       "tk": 3,
+       "k2": 0,
+       "k3": 2,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 18
+      },
+      {
+       "team": "Midnight Harvest",
+       "name": "OminousTurnip",
+       "k": 17,
+       "a": 1,
+       "d": 10,
+       "mvp": 4,
+       "score": 38,
+       "dmg": 1662,
+       "ud": 35,
+       "hs": 14,
+       "fk": 3,
+       "fd": 2,
+       "tk": 3,
+       "k2": 2,
+       "k3": 1,
+       "k4": 0,
+       "k5": 1,
+       "c1": 1,
+       "c2": 0,
+       "c3": 1,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 18
+      },
+      {
+       "team": "Midnight Harvest",
+       "name": "Appleline02",
+       "k": 13,
+       "a": 1,
+       "d": 9,
+       "mvp": 1,
+       "score": 31,
+       "dmg": 1229,
+       "ud": 98,
+       "hs": 13,
+       "fk": 4,
+       "fd": 1,
+       "tk": 3,
+       "k2": 3,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 18
+      },
+      {
+       "team": "Midnight Harvest",
+       "name": "kyomikoo",
+       "k": 12,
+       "a": 0,
+       "d": 10,
+       "mvp": 0,
+       "score": 29,
+       "dmg": 1550,
+       "ud": 149,
+       "hs": 12,
+       "fk": 1,
+       "fd": 1,
+       "tk": 3,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 18
+      },
+      {
+       "team": "Midnight Harvest",
+       "name": "kirisaki_ritsu",
+       "k": 11,
+       "a": 3,
+       "d": 12,
+       "mvp": 1,
+       "score": 28,
+       "dmg": 1150,
+       "ud": 0,
+       "hs": 6,
+       "fk": 1,
+       "fd": 2,
+       "tk": 1,
+       "k2": 0,
+       "k3": 0,
+       "k4": 0,
+       "k5": 1,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 18
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "b",
+       "CT",
+       "t"
+      ],
+      [
+       2,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       3,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       4,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       5,
+       "b",
+       "CT",
+       "t"
+      ],
+      [
+       6,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       7,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       8,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       9,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       11,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       12,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       13,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       14,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       15,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       16,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       17,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       18,
+       "b",
+       "T",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo3",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Cache",
+      "reason": "Unforgettable are weakest here (46.7%)",
+      "wrA": 0.467,
+      "wrB": 0.325
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Inferno",
+      "reason": "Midnight Harvest are weakest here (16.7%)",
+      "wrA": 0.45,
+      "wrB": 0.167
+     },
+     {
+      "side": "a",
+      "action": "pick",
+      "map": "Dust2",
+      "reason": "Unforgettable's best map (55.0%)",
+      "wrA": 0.55,
+      "wrB": 0.583,
+      "sideAB": "b",
+      "startSide": "CT",
+      "coin": false
+     },
+     {
+      "side": "b",
+      "action": "pick",
+      "map": "Vertigo",
+      "reason": "Midnight Harvest's best map (43.3%)",
+      "wrA": 0.529,
+      "wrB": 0.433,
+      "sideAB": "a",
+      "startSide": "CT",
+      "coin": false
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Mirage",
+      "reason": "Unforgettable are weakest here (42.9%)",
+      "wrA": 0.429,
+      "wrB": 0.25
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Ancient",
+      "reason": "Midnight Harvest are weakest here (0.0%)",
+      "wrA": 0.417,
+      "wrB": 0
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Anubis",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.409,
+      "wrB": 0.179,
+      "sideAB": "a",
+      "startSide": "CT",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }
