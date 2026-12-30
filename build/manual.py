@@ -5,7 +5,7 @@ A tournament is a list of stages; each stage has a format:
   single_elim   auto-advancing bracket (standard seeding, byes)
   round_robin   everyone plays everyone (circle method), standings by record
   swiss         a flat match list you add to by hand, standings by record
-  ext_gsl       Extended GSL group: 6 teams, double elimination, two qualify (see gen_ext_gsl)
+  ext_gsl       Extended GSL group: 6 or 4 teams, double elimination, two qualify (see gen_ext_gsl)
   double_elim   a whole double-elimination bracket, any size (see gen_double_elim)
 
 Group stage + playoffs = e.g. two round_robin stages ("Group A/B") + a
@@ -90,13 +90,22 @@ def gen_round_robin(teams):
 # Extended GSL (9 Nov 2026, first used at Maigo's Rookie Roulette): a six-team double-elimination group.
 # Seeds 1-4 start in the upper bracket, 5-6 in the lower. The upper final's winner and the lower final's
 # winner qualify. The match ids are fixed: site/js/app.js draws the group from them (GSL_TBD).
+# A group of 4 (30 Dec 2026, The Sub1K Invitational) is the same without seeds 5 and 6: no matches 3 and 6, and the
+# winner of the first-round losers' match goes straight to the lower final.
 EXT_GSL = "ext_gsl"
 GROUP_FORMATS = ("swiss", "round_robin", EXT_GSL)
 GSL_UPPER_FINAL, GSL_LOWER_R2, GSL_LOWER_FINAL = 5, 6, 7
 
 def gen_ext_gsl(teams):
-    if len(teams) != 6:
-        raise ValueError("An Extended GSL group needs exactly 6 teams, in seed order.")
+    if len(teams) not in (4, 6):
+        raise ValueError("An Extended GSL group needs exactly 4 or 6 teams, in seed order.")
+    if len(teams) == 4:
+        plan = [(1, 1, {"seed": 1}, {"seed": 4}), (2, 1, {"seed": 2}, {"seed": 3}),    # upper round 1
+                (4, 2, {"loserOf": 1}, {"loserOf": 2}),                               # lower round 1
+                (GSL_UPPER_FINAL, 3, {"match": 1}, {"match": 2}),
+                (GSL_LOWER_FINAL, 4, {"match": 4}, {"loserOf": GSL_UPPER_FINAL})]
+        return ([{"id": i, "round": r, "fa": fa, "fb": fb, "sa": None, "sb": None} for i, r, fa, fb in plan],
+                {"1": "Upper Round 1", "2": "Lower Round 1", "3": "Upper Final", "4": "Lower Final"})
     plan = [(1, {"seed": 1}, {"seed": 4}), (1, {"seed": 2}, {"seed": 3}),          # upper round 1
             (2, {"seed": 5}, {"seed": 6}), (2, {"loserOf": 1}, {"loserOf": 2}),    # lower round 1
             (3, {"match": 1}, {"match": 2}),                                       # upper final
@@ -382,7 +391,7 @@ def _winner_loser(r):
 def _ext_gsl_order(order, res):
     """An Extended GSL group's table: who's qualified, then who's still in, then who's out (latest exit first)."""
     top = [n for n in (_winner_loser(res[m])[0] for m in (GSL_UPPER_FINAL, GSL_LOWER_FINAL)) if n]
-    out = [n for n in (_winner_loser(res[m])[1] for m in (GSL_LOWER_FINAL, GSL_LOWER_R2, 4, 3)) if n]
+    out = [n for n in (_winner_loser(res[m])[1] for m in (GSL_LOWER_FINAL, GSL_LOWER_R2, 4, 3) if m in res) if n]
     return top + [n for n in order if n not in top and n not in out] + out
 
 def stage_standings(stage, res):
@@ -782,7 +791,8 @@ def tournament_placements(man):
         if s["format"] == EXT_GSL:              # going out later in the lower bracket ranks higher
             for tier, mids in enumerate(((GSL_LOWER_FINAL,), (GSL_LOWER_R2,), (4, 3))):
                 for mid in mids:
-                    exit_tier[_winner_loser(r2[mid])[1]] = tier
+                    if mid in r2:
+                        exit_tier[_winner_loser(r2[mid])[1]] = tier
         for row in stage_standings(s, r2):
             nm = row["name"]
             if nm and nm not in grp_rec:
@@ -980,7 +990,7 @@ def _seed_from_ext_gsl(man, po):
     """Four Extended GSL groups feed an 8-team bracket, each group's two slots as soon as it ends. The
     quarterfinals are A upper v B lower and C upper v D lower in one half, B upper v A lower and D upper v
     C lower in the other, so two teams from one group can only meet in the final. Slot order is seed
-    order (gen_single_elim plays 1v8, 4v5, 2v7, 3v6). The seed badges stay the 24-team draw's."""
+    order (gen_single_elim plays 1v8, 4v5, 2v7, 3v6). The seed badges stay the group draw's."""
     groups = [s for s in man["stages"] if s.get("format") == EXT_GSL]
     if len(groups) != 4 or len(po["teams"]) != 8:
         return

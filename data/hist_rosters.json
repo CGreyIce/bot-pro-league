@@ -42779,5 +42779,224 @@
     }
    ]
   }
+ ],
+ "the-sub1k-invitational": [
+  {
+   "team": "E1ementa1ists",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "kaslinsasori111",
+     "captain": false,
+     "curSlug": "kaslinsasori111"
+    },
+    {
+     "name": "FireTheSummoner",
+     "captain": false,
+     "curSlug": "firethesummoner"
+    },
+    {
+     "name": "vtuberAnnjyui",
+     "captain": false,
+     "curSlug": "vtuberannjyui"
+    },
+    {
+     "name": "Redandb1ue",
+     "captain": false,
+     "curSlug": "redandb1ue"
+    },
+    {
+     "name": "NattUnknown",
+     "captain": false,
+     "curSlug": "nattunknown"
+    }
+   ]
+  },
+  {
+   "team": "Soli Deo",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "Aweberry",
+     "captain": false,
+     "curSlug": "aweberry"
+    },
+    {
+     "name": "blessaims",
+     "captain": false,
+     "curSlug": "blessaims"
+    },
+    {
+     "name": "kimhuaying",
+     "captain": false,
+     "curSlug": "kimhuaying"
+    },
+    {
+     "name": "tano_vt",
+     "captain": false,
+     "curSlug": "tano-vt"
+    },
+    {
+     "name": "miyuwanchan",
+     "captain": false,
+     "curSlug": "miyuwanchan"
+    }
+   ]
+  },
+  {
+   "team": "Midnight Harvest",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "kirisaki_ritsu",
+     "captain": false,
+     "curSlug": "kirisaki-ritsu"
+    },
+    {
+     "name": "somebodynewish",
+     "captain": false,
+     "curSlug": "somebodynewish"
+    },
+    {
+     "name": "Appleline02",
+     "captain": false,
+     "curSlug": "appleline02"
+    },
+    {
+     "name": "kyomikoo",
+     "captain": false,
+     "curSlug": "kyomikoo"
+    },
+    {
+     "name": "OminousTurnip",
+     "captain": false,
+     "curSlug": "ominousturnip"
+    }
+   ]
+  },
+  {
+   "team": "Duck Pond",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "NOTORIOUS47",
+     "captain": false,
+     "curSlug": "notorious47"
+    },
+    {
+     "name": "heyheixin",
+     "captain": false,
+     "curSlug": "heyheixin"
+    },
+    {
+     "name": "FranzJ",
+     "captain": false,
+     "curSlug": "franzj"
+    },
+    {
+     "name": "StrandedPond",
+     "captain": false,
+     "curSlug": "strandedpond"
+    },
+    {
+     "name": "CosyDucky",
+     "captain": false,
+     "curSlug": "cosyducky"
+    }
+   ]
+  },
+  {
+   "team": "Iced Tea",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "Y33Tea",
+     "captain": false,
+     "curSlug": "y33tea"
+    },
+    {
+     "name": "IcyCrowVT",
+     "captain": false,
+     "curSlug": "icycrowvt"
+    },
+    {
+     "name": "KrinoJ",
+     "captain": false,
+     "curSlug": "krinoj"
+    },
+    {
+     "name": "blossumVT",
+     "captain": false,
+     "curSlug": "blossumvt"
+    },
+    {
+     "name": "diabet0_",
+     "captain": false,
+     "curSlug": "diabet0"
+    }
+   ]
+  },
+  {
+   "team": "Royal Union",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "HakoP",
+     "captain": false,
+     "curSlug": "hakop"
+    },
+    {
+     "name": "Yano Kuromu",
+     "captain": false,
+     "curSlug": "yano-kuromu"
+    },
+    {
+     "name": "Ichinose Uruha",
+     "captain": false,
+     "curSlug": "ichinose-uruha"
+    },
+    {
+     "name": "Sendo Yuuhi",
+     "captain": false,
+     "curSlug": "sendo-yuuhi"
+    },
+    {
+     "name": "AkitoK",
+     "captain": false,
+     "curSlug": "akitok"
+    }
+   ]
+  },
+  {
+   "team": "Sumination",
+   "teamSlug": null,
+   "players": [
+    {
+     "name": "Kaga Sumire",
+     "captain": false,
+     "curSlug": "kaga-sumire"
+    },
+    {
+     "name": "ReigyuuVT",
+     "captain": false,
+     "curSlug": "reigyuuvt"
+    },
+    {
+     "name": "KinEto46",
+     "captain": false,
+     "curSlug": "kineto46"
+    },
+    {
+     "name": "starbiivt",
+     "captain": false,
+     "curSlug": "starbiivt"
+    },
+    {
+     "name": "chinnievt",
+     "captain": false,
+     "curSlug": "chinnievt"
+    }
+   ]
+  }
  ]
 }

@@ -433,7 +433,7 @@ function articlePlayer(a){                 // who a Top 20 article is about, wha
 function homeSlides(){
   const out = [], evs = DATA.tournaments||[];
   const played = tr=>((tr.stages||[]).some(st=>st.rounds.some(r=>r.matches.some(m=>m.w))) || (tr.bracket||[]).some(r=>r.matches.some(m=>m.w)));
-  const run = evs.filter(tr=>!tr.champion && played(tr))[0], next = !run && evs.filter(tr=>!tr.champion)[0], ev = run||next;
+  const run = evs.filter(tr=>!tr.champion && played(tr))[0], next = !run && evs.filter(tr=>!tr.champion).sort((x,y)=>String(x.date).localeCompare(String(y.date)))[0], ev = run||next;   // (the one that starts first)
   if(ev) out.push({tab: run?"On now":"Coming up", title:ev.name, href:"#/tournament/"+ev.slug, cta: run?"Follow the event":"See the teams",
     date:fmtDate(ev.date), text:[`${ev.participantCount||(ev.field||[]).length} teams`, ev.prizePool?`${fmtUSD(ev.prizePool)} prize pool`:'', ev.format].filter(Boolean).join(" · "),
     logos:(ev.attending||[]).map(r=>r.teamSlug&&teamBySlug(r.teamSlug)).filter(t=>t&&t.logo).sort((a,b)=>(a.rank||999)-(b.rank||999)).slice(0,9)});
@@ -5333,7 +5333,7 @@ async function openEditor(slug){
           <option value="single_elim">Single Elim (bracket)</option>
           <option value="round_robin">Round Robin</option>
           <option value="swiss">Swiss (add matches by hand)</option>
-          <option value="ext_gsl">Extended GSL (group of 6, in seed order)</option>
+          <option value="ext_gsl">Extended GSL (group of 4 or 6, in seed order)</option>
           <option value="double_elim">Double Elim (bracket; Bo3 from the quarterfinals, Bo5 grand final)</option></select></div>
         <div><label class="adm-l">Best of</label><input id="as-bo" class="adm-in" type="number" min="1" value="1" style="width:70px"></div>
       </div>
@@ -5374,7 +5374,7 @@ async function openEditor(slug){
     const name=$("#as-name").value.trim(), fmt=$("#as-fmt").value;
     const teams=$("#as-teams").value.split("\n").map(s=>s.trim()).filter(Boolean);
     if(fmt!=="swiss" && teams.length<2){ alert("Add at least 2 teams for this format."); return; }
-    if(fmt==="ext_gsl" && teams.length!==6){ alert("An Extended GSL group needs exactly 6 teams, in seed order."); return; }
+    if(fmt==="ext_gsl" && teams.length!==4 && teams.length!==6){ alert("An Extended GSL group needs exactly 4 or 6 teams, in seed order."); return; }
     await apiPost("/api/stage/add",{slug, name, format:fmt, teams, bestOf:+$("#as-bo").value||1}); reload(); };
 }
 
@@ -5776,18 +5776,20 @@ function renderTournament(slug){
     }).join("");
     return `<div class="bkt-section-title">${title}</div><div class="bkt-wrap"><div class="bkt"><svg class="bkt-svg"></svg>${cols}</div></div>`;
   };
-  // Extended GSL group (build/manual.py gen_ext_gsl, fixed match ids): rounds 1 and 3 are the upper bracket, 2, 4 and 5 the lower
+  // Extended GSL group (build/manual.py gen_ext_gsl, fixed match ids): rounds 1 and 3 are the upper bracket, the others the lower.
+  // The lower final is match 7, the last round: 5 in a group of 6, 4 in a group of 4 (which has no lower round 2, match 6)
   const GSL_TBD = {4:['Upper R1 loser','Upper R1 loser'],5:['Upper R1 winner','Upper R1 winner'],6:['Lower R1 winner','Lower R1 winner'],7:['Lower R2 winner','Upper Final loser']};
-  const gslRound = (rd, pfx, drop)=>`<div class="bkt-round"><div class="bkt-round-title${drop?' gsl-drop':''}">${esc(rd.title)}</div>
-      <div class="bkt-round-matches">${rd.matches.map(m=>treeMatch(m,pfx,null,null,{tbd:GSL_TBD[m.i]})).join("")}</div></div>`;
+  const gslRound = (rd, pfx, drop, four)=>`<div class="bkt-round"><div class="bkt-round-title${drop?' gsl-drop':''}">${esc(rd.title)}</div>
+      <div class="bkt-round-matches">${rd.matches.map(m=>treeMatch(m,pfx,null,null,{tbd:four&&m.i===7?['Lower R1 winner',GSL_TBD[7][1]]:GSL_TBD[m.i]})).join("")}</div></div>`;
   // one group's card: upper bracket and who's through on top, the lower bracket under it (the arrows mark rounds teams drop into)
   const gslCard = st=>{ const pfx=st.id+"-", rd=n=>(st.rounds||[]).find(r=>r.round===n),
       won=x=>{ const m=x.matches[0]; return m.w===1?[m.a,m.aTeam]:m.w===2?[m.b,m.bTeam]:['',null]; },
-      [up,upT]=won(rd(3)), [lo,loT]=won(rd(5)), box={tbd:['Upper Final winner','Lower Final winner'], box:true};
+      lf=(st.rounds||[]).find(r=>r.matches.some(m=>m.i===7)), r2=(st.rounds||[]).find(r=>r.matches.some(m=>m.i===6)),
+      [up,upT]=won(rd(3)), [lo,loT]=won(lf), box={tbd:['Upper Final winner','Lower Final winner'], box:true};
     return `<section class="gsl-card"><div class="gsl-card-h">${esc(st.name)}</div>
       <div class="bkt-wrap"><div class="bkt"><svg class="bkt-svg"></svg>${gslRound(rd(1),pfx)}${gslRound(rd(3),pfx)}
         <div class="bkt-round"><div class="bkt-round-title">To Playoffs</div><div class="bkt-round-matches"><div class="bkt-match gsl-qbox">${treeTeam({a:up,aTeam:upT},'a',box)}${treeTeam({b:lo,bTeam:loT},'b',box)}</div></div></div></div></div>
-      <div class="bkt-wrap"><div class="bkt"><svg class="bkt-svg"></svg>${gslRound(rd(2),pfx,true)}${gslRound(rd(4),pfx)}${gslRound(rd(5),pfx,true)}</div></div></section>`; };
+      <div class="bkt-wrap"><div class="bkt"><svg class="bkt-svg"></svg>${gslRound(rd(2),pfx,true)}${r2?gslRound(r2,pfx):''}${gslRound(lf,pfx,true,!r2)}</div></div></section>`; };
 
   // one table of every group team (Pistol Palace, autoSeed "overall"): its top n go to the playoff, seeded in table order
   const ov = tr.overall;
