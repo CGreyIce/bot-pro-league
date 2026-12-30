@@ -514,29 +514,29 @@
    "mvp": 138
   },
   "ziweiv": {
-   "maps": 171,
-   "kills": 2955,
+   "maps": 172,
+   "kills": 2966,
    "mvp": 388
   },
   "sakuta": {
-   "maps": 152,
-   "kills": 2736,
-   "mvp": 355
+   "maps": 153,
+   "kills": 2753,
+   "mvp": 360
   },
   "heavenweeps": {
-   "maps": 81,
-   "kills": 981,
-   "mvp": 115
+   "maps": 82,
+   "kills": 1000,
+   "mvp": 118
   },
   "miorine": {
-   "maps": 141,
-   "kills": 2353,
-   "mvp": 310
+   "maps": 142,
+   "kills": 2364,
+   "mvp": 312
   },
   "decrease": {
-   "maps": 166,
-   "kills": 2893,
-   "mvp": 356
+   "maps": 167,
+   "kills": 2902,
+   "mvp": 358
   },
   "altheavt": {
    "maps": 103,
@@ -1129,8 +1129,8 @@
    "mvp": 322
   },
   "redandb1ue": {
-   "maps": 151,
-   "kills": 2430,
+   "maps": 152,
+   "kills": 2437,
    "mvp": 296
   },
   "mominichi": {
@@ -2419,9 +2419,9 @@
    "mvp": 98
   },
   "nattunknown": {
-   "maps": 10,
-   "kills": 137,
-   "mvp": 17
+   "maps": 11,
+   "kills": 150,
+   "mvp": 20
   },
   "zoastro": {
    "maps": 5,
@@ -2429,9 +2429,9 @@
    "mvp": 2
   },
   "firethesummoner": {
-   "maps": 9,
-   "kills": 117,
-   "mvp": 17
+   "maps": 10,
+   "kills": 127,
+   "mvp": 18
   },
   "aoi-shizukivt": {
    "maps": 8,
@@ -2509,14 +2509,14 @@
    "mvp": 0
   },
   "kaslinsasori111": {
-   "maps": 5,
-   "kills": 52,
-   "mvp": 5
+   "maps": 6,
+   "kills": 60,
+   "mvp": 7
   },
   "vtuberannjyui": {
-   "maps": 5,
-   "kills": 85,
-   "mvp": 15
+   "maps": 6,
+   "kills": 92,
+   "mvp": 16
   },
   "blessaims": {
    "maps": 5,
@@ -2996,6 +2996,7 @@
   "upset:the-heritage-cup:1-16",
   "upset:the-heritage-cup:1-2",
   "upset:the-heritage-cup:1-8",
+  "upset:the-sub1k-invitational:1-4",
   "upset:the-sub1k-invitational:3-2"
  ],
  "v": 1,
