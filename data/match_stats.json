@@ -452756,6 +452756,481 @@
      }
     ]
    }
+  },
+  "2-2": {
+   "maps": [
+    {
+     "map": "Dust2",
+     "scoreA": 9,
+     "scoreB": 13,
+     "players": [
+      {
+       "team": "Nightshade",
+       "name": "Kyu",
+       "k": 24,
+       "a": 0,
+       "d": 15,
+       "mvp": 4,
+       "score": 70,
+       "dmg": 2135,
+       "ud": 38,
+       "hs": 21,
+       "fk": 2,
+       "fd": 2,
+       "tk": 7,
+       "k2": 3,
+       "k3": 2,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 1,
+       "c3": 1,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 22
+      },
+      {
+       "team": "Nightshade",
+       "name": "yinnzx",
+       "k": 16,
+       "a": 0,
+       "d": 17,
+       "mvp": 2,
+       "score": 37,
+       "dmg": 1489,
+       "ud": 70,
+       "hs": 15,
+       "fk": 2,
+       "fd": 3,
+       "tk": 1,
+       "k2": 1,
+       "k3": 1,
+       "k4": 1,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 11,
+       "rnd": 22
+      },
+      {
+       "team": "Nightshade",
+       "name": "ItzMaigo",
+       "k": 13,
+       "a": 0,
+       "d": 18,
+       "mvp": 2,
+       "score": 29,
+       "dmg": 1346,
+       "ud": 54,
+       "hs": 12,
+       "fk": 2,
+       "fd": 1,
+       "tk": 3,
+       "k2": 4,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 22
+      },
+      {
+       "team": "Nightshade",
+       "name": "KydaSana",
+       "k": 11,
+       "a": 1,
+       "d": 13,
+       "mvp": 1,
+       "score": 26,
+       "dmg": 1228,
+       "ud": 0,
+       "hs": 7,
+       "fk": 1,
+       "fd": 1,
+       "tk": 3,
+       "k2": 1,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 22
+      },
+      {
+       "team": "Nightshade",
+       "name": "JigglyPingu",
+       "k": 6,
+       "a": 5,
+       "d": 18,
+       "mvp": 0,
+       "score": 19,
+       "dmg": 1028,
+       "ud": 0,
+       "hs": 6,
+       "fk": 2,
+       "fd": 5,
+       "tk": 3,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 22
+      },
+      {
+       "team": "Sumination",
+       "name": "ReigyuuVT",
+       "k": 26,
+       "a": 1,
+       "d": 13,
+       "mvp": 5,
+       "score": 63,
+       "dmg": 2660,
+       "ud": 15,
+       "hs": 25,
+       "fk": 5,
+       "fd": 2,
+       "tk": 5,
+       "k2": 5,
+       "k3": 2,
+       "k4": 0,
+       "k5": 1,
+       "c1": 0,
+       "c2": 0,
+       "c3": 1,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 22
+      },
+      {
+       "team": "Sumination",
+       "name": "chinnievt",
+       "k": 22,
+       "a": 0,
+       "d": 14,
+       "mvp": 2,
+       "score": 48,
+       "dmg": 2133,
+       "ud": 30,
+       "hs": 20,
+       "fk": 2,
+       "fd": 0,
+       "tk": 3,
+       "k2": 4,
+       "k3": 2,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 22
+      },
+      {
+       "team": "Sumination",
+       "name": "starbiivt",
+       "k": 18,
+       "a": 0,
+       "d": 15,
+       "mvp": 2,
+       "score": 39,
+       "dmg": 1703,
+       "ud": 45,
+       "hs": 11,
+       "fk": 3,
+       "fd": 0,
+       "tk": 2,
+       "k2": 3,
+       "k3": 1,
+       "k4": 0,
+       "k5": 1,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 22
+      },
+      {
+       "team": "Sumination",
+       "name": "KinEto46",
+       "k": 6,
+       "a": 0,
+       "d": 15,
+       "mvp": 3,
+       "score": 28,
+       "dmg": 800,
+       "ud": 0,
+       "hs": 6,
+       "fk": 2,
+       "fd": 5,
+       "tk": 1,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 22
+      },
+      {
+       "team": "Sumination",
+       "name": "Kaga Sumire",
+       "k": 9,
+       "a": 1,
+       "d": 13,
+       "mvp": 0,
+       "score": 23,
+       "dmg": 962,
+       "ud": 49,
+       "hs": 5,
+       "fk": 0,
+       "fd": 2,
+       "tk": 1,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 22
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "b",
+       "CT",
+       "t"
+      ],
+      [
+       2,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       3,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       4,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       5,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       6,
+       "b",
+       "CT",
+       "t"
+      ],
+      [
+       7,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       8,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       9,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       11,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       12,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       13,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       14,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       15,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       16,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       17,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       18,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       19,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       20,
+       "b",
+       "T",
+       "b"
+      ],
+      [
+       21,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       22,
+       "b",
+       "T",
+       "b"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo3",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Ancient",
+      "reason": "removes Sumination's best map (70.8%)",
+      "wrA": 0.333,
+      "wrB": 0.708
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Mirage",
+      "reason": "removes Nightshade's best map (50.0%)",
+      "wrA": 0.5,
+      "wrB": 0.25
+     },
+     {
+      "side": "a",
+      "action": "pick",
+      "map": "Dust2",
+      "reason": "Nightshade's best map (62.7%)",
+      "wrA": 0.627,
+      "wrB": 0.625,
+      "sideAB": "b",
+      "startSide": "CT",
+      "coin": false
+     },
+     {
+      "side": "b",
+      "action": "pick",
+      "map": "Cache",
+      "reason": "Sumination's strongest left (39.0%)",
+      "wrA": 0.333,
+      "wrB": 0.39,
+      "sideAB": "a",
+      "startSide": "CT",
+      "coin": false
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Anubis",
+      "reason": "Nightshade are weakest here (33.3%)",
+      "wrA": 0.333,
+      "wrB": 0.354
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Inferno",
+      "reason": "Sumination are weakest here (13.4%)",
+      "wrA": 0.333,
+      "wrB": 0.134
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Vertigo",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.251,
+      "wrB": 0.196,
+      "sideAB": "b",
+      "startSide": "CT",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }
