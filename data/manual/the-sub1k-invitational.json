@@ -468,5 +468,6 @@
   "Royal Union": 15,
   "E1ementa1ists": 16
  },
- "formatNote": "16 invited teams, 9 pro and 7 amateur, whose players all average under 1,000 Rating Points as a team. 4 groups of 4, each a double-elimination bracket: the winner of the upper final and the winner of the lower final go to the playoffs, and the other two teams are out. The pro teams are seeded by BPL ranking and the amateur teams after them by their players' average Rating Points, with new players counted as 1,000. The 8 qualifiers play a single-elimination playoff: each upper final winner meets another group's lower final winner in the quarterfinals, so two teams from one group can only meet again in the final. Every match is a Bo3 apart from the Bo5 final, with a Bo3 third-place match."
+ "formatNote": "16 invited teams, 9 pro and 7 amateur, whose players all average under 1,000 Rating Points as a team. 4 groups of 4, each a double-elimination bracket: the winner of the upper final and the winner of the lower final go to the playoffs, and the other two teams are out. The pro teams are seeded by BPL ranking and the amateur teams after them by their players' average Rating Points, with new players counted as 1,000. The 8 qualifiers play a single-elimination playoff: each upper final winner meets another group's lower final winner in the quarterfinals, so two teams from one group can only meet again in the final. Every match is a Bo3 apart from the Bo5 final, with a Bo3 third-place match.",
+ "predictionsLocked": true
 }
