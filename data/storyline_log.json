@@ -1,32 +1,5 @@
 [
  {
-  "id": "milestone:dumbo:mvp:150",
-  "type": "milestone",
-  "ts": 1797025239,
-  "date": "2026-12-12",
-  "title": "dumbo: 150 MVP rounds",
-  "text": "dumbo reached 150 MVP rounds",
-  "link": "#/player/dumbo"
- },
- {
-  "id": "milestone:rattecs:maps:50",
-  "type": "milestone",
-  "ts": 1797027132,
-  "date": "2026-12-12",
-  "title": "rattecs: 50 maps played",
-  "text": "rattecs reached 50 maps played",
-  "link": "#/player/rattecs"
- },
- {
-  "id": "milestone:mizukiimoon:maps:100",
-  "type": "milestone",
-  "ts": 1797031532,
-  "date": "2026-12-12",
-  "title": "MizukiiMoon: 100 maps played",
-  "text": "MizukiiMoon reached 100 maps played",
-  "link": "#/player/mizukiimoon"
- },
- {
   "id": "milestone:ginjo-saine:mvp:150",
   "type": "milestone",
   "ts": 1797036876,
@@ -1798,5 +1771,32 @@
   "title": "Tsumugi Kokage: 150 MVP rounds",
   "text": "Tsumugi Kokage reached 150 MVP rounds",
   "link": "#/player/tsumugi-kokage"
+ },
+ {
+  "id": "milestone:miorine:maps:150",
+  "type": "milestone",
+  "ts": 1798733355,
+  "date": "2027-01-01",
+  "title": "miorine: 150 maps played",
+  "text": "miorine reached 150 maps played",
+  "link": "#/player/miorine"
+ },
+ {
+  "id": "milestone:miorine:kills:2500",
+  "type": "milestone",
+  "ts": 1798733355,
+  "date": "2027-01-01",
+  "title": "miorine: 2500 career kills",
+  "text": "miorine reached 2500 career kills",
+  "link": "#/player/miorine"
+ },
+ {
+  "id": "milestone:decrease:kills:3000",
+  "type": "milestone",
+  "ts": 1798733355,
+  "date": "2027-01-01",
+  "title": "Decrease: 3000 career kills",
+  "text": "Decrease reached 3000 career kills",
+  "link": "#/player/decrease"
  }
 ]
