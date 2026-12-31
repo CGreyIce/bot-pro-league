@@ -1,14 +1,5 @@
 [
  {
-  "id": "promotion:ember-wolves",
-  "type": "promotion",
-  "ts": 1797007976,
-  "date": "2026-12-12",
-  "title": "Ember Wolves join the pro ranks",
-  "text": "New pro team [EW], 5 players",
-  "link": "#/team/ember-wolves"
- },
- {
   "id": "milestone:joshiwahhh:maps:150",
   "type": "milestone",
   "ts": 1797007976,
@@ -1798,5 +1789,14 @@
   "title": "dudriduo_: 150 MVP rounds",
   "text": "dudriduo_ reached 150 MVP rounds",
   "link": "#/player/dudriduo"
+ },
+ {
+  "id": "milestone:perk:mvp:200",
+  "type": "milestone",
+  "ts": 1798693601,
+  "date": "2026-12-31",
+  "title": "perk: 200 MVP rounds",
+  "text": "perk reached 200 MVP rounds",
+  "link": "#/player/perk"
  }
 ]
