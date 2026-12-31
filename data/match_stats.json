@@ -466239,6 +466239,469 @@
      }
     ]
    }
+  },
+  "3-4": {
+   "maps": [
+    {
+     "map": "Vertigo",
+     "scoreA": 13,
+     "scoreB": 7,
+     "players": [
+      {
+       "team": "Unforgettable",
+       "name": "_kellyxleox_",
+       "k": 25,
+       "a": 0,
+       "d": 11,
+       "mvp": 3,
+       "score": 57,
+       "dmg": 2507,
+       "ud": 81,
+       "hs": 21,
+       "fk": 1,
+       "fd": 3,
+       "tk": 5,
+       "k2": 3,
+       "k3": 3,
+       "k4": 0,
+       "k5": 1,
+       "c1": 0,
+       "c2": 0,
+       "c3": 1,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 20
+      },
+      {
+       "team": "Unforgettable",
+       "name": "WO4TK",
+       "k": 20,
+       "a": 1,
+       "d": 13,
+       "mvp": 5,
+       "score": 57,
+       "dmg": 1998,
+       "ud": 83,
+       "hs": 18,
+       "fk": 3,
+       "fd": 0,
+       "tk": 4,
+       "k2": 3,
+       "k3": 0,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 20
+      },
+      {
+       "team": "Unforgettable",
+       "name": "Joshiwahhh",
+       "k": 12,
+       "a": 0,
+       "d": 11,
+       "mvp": 3,
+       "score": 30,
+       "dmg": 1228,
+       "ud": 14,
+       "hs": 10,
+       "fk": 3,
+       "fd": 2,
+       "tk": 4,
+       "k2": 4,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 13,
+       "rnd": 20
+      },
+      {
+       "team": "Unforgettable",
+       "name": "Sakami",
+       "k": 11,
+       "a": 0,
+       "d": 14,
+       "mvp": 0,
+       "score": 28,
+       "dmg": 1269,
+       "ud": 6,
+       "hs": 3,
+       "fk": 2,
+       "fd": 3,
+       "tk": 2,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 13,
+       "rnd": 20
+      },
+      {
+       "team": "Unforgettable",
+       "name": "dudriduo_",
+       "k": 8,
+       "a": 1,
+       "d": 12,
+       "mvp": 2,
+       "score": 26,
+       "dmg": 913,
+       "ud": 69,
+       "hs": 7,
+       "fk": 1,
+       "fd": 2,
+       "tk": 2,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 20
+      },
+      {
+       "team": "Duck Pond",
+       "name": "FranzJ",
+       "k": 17,
+       "a": 1,
+       "d": 12,
+       "mvp": 2,
+       "score": 43,
+       "dmg": 1837,
+       "ud": 9,
+       "hs": 18,
+       "fk": 2,
+       "fd": 0,
+       "tk": 2,
+       "k2": 5,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 20
+      },
+      {
+       "team": "Duck Pond",
+       "name": "StrandedPond",
+       "k": 14,
+       "a": 3,
+       "d": 15,
+       "mvp": 2,
+       "score": 34,
+       "dmg": 1338,
+       "ud": 6,
+       "hs": 13,
+       "fk": 1,
+       "fd": 2,
+       "tk": 7,
+       "k2": 2,
+       "k3": 0,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 1,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 20
+      },
+      {
+       "team": "Duck Pond",
+       "name": "heyheixin",
+       "k": 12,
+       "a": 3,
+       "d": 17,
+       "mvp": 2,
+       "score": 32,
+       "dmg": 1484,
+       "ud": 44,
+       "hs": 12,
+       "fk": 2,
+       "fd": 2,
+       "tk": 3,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 13,
+       "rnd": 20
+      },
+      {
+       "team": "Duck Pond",
+       "name": "CosyDucky",
+       "k": 12,
+       "a": 2,
+       "d": 16,
+       "mvp": 1,
+       "score": 27,
+       "dmg": 1229,
+       "ud": 47,
+       "hs": 10,
+       "fk": 3,
+       "fd": 4,
+       "tk": 1,
+       "k2": 0,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 12,
+       "rnd": 20
+      },
+      {
+       "team": "Duck Pond",
+       "name": "NOTORIOUS47",
+       "k": 5,
+       "a": 3,
+       "d": 17,
+       "mvp": 0,
+       "score": 15,
+       "dmg": 693,
+       "ud": 9,
+       "hs": 4,
+       "fk": 2,
+       "fd": 2,
+       "tk": 1,
+       "k2": 0,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 11,
+       "rnd": 20
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       2,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       3,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       4,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       5,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       6,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       7,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       8,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       9,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       10,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       11,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       12,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       13,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       14,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       15,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       16,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       17,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       18,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       19,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       20,
+       "a",
+       "CT",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo3",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Cache",
+      "reason": "removes Duck Pond's best map (41.1%)",
+      "wrA": 0.467,
+      "wrB": 0.411
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Dust2",
+      "reason": "removes Unforgettable's best map (52.4%)",
+      "wrA": 0.524,
+      "wrB": 0.229
+     },
+     {
+      "side": "a",
+      "action": "pick",
+      "map": "Vertigo",
+      "reason": "Unforgettable's best map (50.0%)",
+      "wrA": 0.5,
+      "wrB": 0.424,
+      "sideAB": "b",
+      "startSide": "CT",
+      "coin": false
+     },
+     {
+      "side": "b",
+      "action": "pick",
+      "map": "Inferno",
+      "reason": "Duck Pond's strongest left (35.4%)",
+      "wrA": 0.45,
+      "wrB": 0.354,
+      "sideAB": "a",
+      "startSide": "T",
+      "coin": false
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Anubis",
+      "reason": "Unforgettable are weakest here (40.9%)",
+      "wrA": 0.409,
+      "wrB": 0.308
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Mirage",
+      "reason": "Duck Pond are weakest here (18.9%)",
+      "wrA": 0.429,
+      "wrB": 0.189
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Ancient",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.417,
+      "wrB": 0.133,
+      "sideAB": "b",
+      "startSide": "CT",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }
