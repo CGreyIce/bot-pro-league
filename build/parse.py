@@ -1845,8 +1845,7 @@ def main():
                     "teamSlug": ts_, "isPro": bool(ts_),
                     "first": tr["date"], "years": set(), "roster": []})
                 e["first"] = min(e["first"], tr["date"])
-                if tr["year"]:
-                    e["years"].add(tr["year"])
+                e["years"].update(y for y in (tr["date"][:4], tr["year"]) if y)     # both, for an event over New Year
                 e["roster"] = row["players"]  # loop is date-ascending, so this ends as the latest lineup
     # ensure each pro player's CURRENT team (from the roster/sheet) is in their career history,
     # even if no historical line-up captured it (e.g. a 2026 move into a manual event)
@@ -1942,8 +1941,7 @@ def main():
                     continue
                 e = team_seen[ts].setdefault(pl["slug"],
                         {"name": pl["name"], "iso": pl.get("iso", ""), "years": set()})
-                if yr:
-                    e["years"].add(yr)
+                e["years"].update(y for y in ((tr.get("date") or "")[:4], yr) if y)     # both, for an event over New Year
     # a recorded release keeps the player's tenure on that team through the move's year, even if
     # the team played no event that year (event history alone would cut it off early).
     if os.path.exists(rmp):

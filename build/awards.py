@@ -23,6 +23,7 @@ ones that use scoreboards (two-round pistol maps would swamp them):
   Breakout Team        most placement points by a team in its first pro year (its "origin" event is that year)
   Cinderella Run       the lowest seed to reach the top 4 of an event (seed / finish, 8+ teams)
   Match of the Year    the top of a shortlist of 5 (stage x tier x went the distance x close decider x overtime x upset)
+An event counts for the year its final was played, so one that runs past New Year belongs to the new year.
 A year's winners can be fixed before they are announced ("awards" in the release queue, build/release_queue.py), so
 events played after the list was made can't change them.
 The player list uses the Top 20 "Balanced" formula: team success x (rating / 1150)^1.5, with plain tier weights up
@@ -104,8 +105,13 @@ def _mult(tr, year):
     return tr.get("pointsMult") if year >= 2026 and tr.get("pointsMult") else TIER.get(tr["tier"], 1.0)
 
 
+def _year(tr):
+    """The year an event counts for: when its final was played (build/tournaments.py event_year)."""
+    return str(tr.get("year") or tr.get("date") or "")[:4]
+
+
 def _year_events(tournaments, year):
-    return [t for t in tournaments if (t.get("date") or "").startswith(str(year)) and t.get("champion")]
+    return [t for t in tournaments if _year(t) == str(year) and t.get("champion")]
 
 
 def year_list(tournaments, by_slug, year):
@@ -165,7 +171,7 @@ def _countdown(articles, year, by_slug):
 def best_upset(tournaments, year):
     best = None
     for tr in tournaments:
-        if not (tr.get("date") or "").startswith(str(year)) or not tr.get("champion") or _short(tr):   # MR1: coin flips
+        if _year(tr) != str(year) or not tr.get("champion") or _short(tr):   # MR1: coin flips
             continue
         for ref, m in _matches(tr):
             if m.get("w") not in (1, 2) or "(bye)" in (m.get("a"), m.get("b")):
@@ -190,7 +196,7 @@ def stat_awards(tournaments, by_slug, year, pts):
     pts: {slug: placement points earned that year} (year_scores), for IGL of the Year."""
     agg = defaultdict(lambda: {"maps": 0, "rt": 0.0, "cl": [0, 0, 0, 0, 0], "team": "", "won": 0, "dec": 0, "mate": 0.0, "mn": 0})
     for tr in tournaments:
-        if not (tr.get("date") or "").startswith(str(year)) or _short(tr):
+        if _year(tr) != str(year) or _short(tr):
             continue
         for _, m in _matches(tr):
             for mp in (m.get("stats") or {}).get("maps") or []:
@@ -245,10 +251,10 @@ def stat_awards(tournaments, by_slug, year, pts):
     return out
 
 
-def top_earner(by_slug, year):
-    best = None
+def top_earner(tournaments, by_slug, year):
+    best, paid = None, {t["slug"] for t in tournaments if _year(t) == str(year)}
     for s, p in by_slug.items():
-        hs = [h for h in p.get("prizeHistory") or [] if (h.get("date") or "").startswith(str(year))]
+        hs = [h for h in p.get("prizeHistory") or [] if h.get("slug") in paid]
         amt = sum(h.get("amount") or 0 for h in hs)
         if amt and (best is None or amt > best[0]):
             best = (amt, len(hs), s)
@@ -266,7 +272,7 @@ def origin_year(origin, tournaments):
     k = _norm(origin)
     if not k:
         return None
-    names = sorted(((_norm(t["name"]), int(t["date"][:4])) for t in tournaments if t.get("date")), key=lambda x: -len(x[0]))
+    names = sorted(((_norm(t["name"]), int(_year(t))) for t in tournaments if t.get("date")), key=lambda x: -len(x[0]))
     return next((y for n, y in names if n and n in k), None)
 
 
@@ -352,7 +358,7 @@ def match_candidates(tournaments, year):
 
 def new_awards(tournaments, by_slug, teams, team_pts, year):
     aw = stat_awards(tournaments, by_slug, year, year_scores(tournaments, by_slug, year)[0])
-    for key, val in (("earner", top_earner(by_slug, year)), ("breakout", breakout_team(tournaments, teams, team_pts, year)),
+    for key, val in (("earner", top_earner(tournaments, by_slug, year)), ("breakout", breakout_team(tournaments, teams, team_pts, year)),
                      ("cinderella", cinderella(tournaments, year))):
         if val:
             aw[key] = val
@@ -415,12 +421,12 @@ def run(tournaments, players, teams, articles, history_events=None, fixed=None):
 
     debut = {}
     for tr in tournaments:
-        y = (tr.get("date") or "")[:4]
+        y = _year(tr)
         for r in tr.get("attending", []):
             for pl in r["players"]:
                 if pl.get("slug") and y and (pl["slug"] not in debut or y < debut[pl["slug"]]):
                     debut[pl["slug"]] = y
-    years = sorted({int(t["date"][:4]) for t in tournaments if t.get("date") and t.get("champion")})
+    years = sorted({int(_year(t)) for t in tournaments if t.get("date") and t.get("champion")})
     out, prev_rank, lists = {}, {}, {}
     for y in years:
         top20 = _countdown(articles, y, by_slug) if y >= 2026 else {}

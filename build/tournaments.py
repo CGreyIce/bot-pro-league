@@ -5,6 +5,7 @@ round-by-round bracket. Called from parse.py; also runnable standalone to debug.
 """
 import json, os, re, unicodedata
 from collections import defaultdict
+from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TDIR = os.path.join(ROOT, "data", "tournaments")
@@ -84,6 +85,18 @@ def _resolver(team_map, alias):
             return (nm, team_map[REBRANDS[k]]["slug"])
         return (info["name"], info["slug"]) if info else (nm, None)
     return resolve
+
+def event_year(date, stages, champion):
+    """The year an event counts for (prize money, titles, yearly awards): the year its final was played, in BPL time
+    (UTC+8). Its start date until there is a champion, or when match times weren't recorded (1 Jan 2027, user: The
+    Sub1K Invitational began on 30 Dec 2026 and its final was on 1 Jan 2027)."""
+    year = date[:4] if date else ""
+    if not (year and champion and stages):
+        return year
+    last = max((rd for rd in stages[-1]["rounds"]), key=lambda rd: rd["round"], default=None)
+    ts = max((m["ts"] for m in (last or {}).get("matches", []) if m.get("ts") and m.get("w") and not m.get("tp") and not m.get("pl")), default=None)
+    return max(year, datetime.fromtimestamp(ts, timezone(timedelta(hours=8))).strftime("%Y")) if ts else year
+
 
 def process_manual(raw, team_map, alias):
     """Process an admin-built multi-stage tournament (single_elim / round_robin / swiss / ext_gsl / double_elim stages)."""
@@ -175,7 +188,7 @@ def process_manual(raw, team_map, alias):
             dn, sl = resolve(e.get("team", ""))
             field.append({"team": dn, "teamSlug": sl, "rank": e.get("rank")})   # rank: BPL ranking when invited
     return {
-        "slug": slug, "name": name, "date": date, "year": (date[:4] if date else ""),
+        "slug": slug, "name": name, "date": date, "year": event_year(date, stages_out, champ_name),
         "tier": tier, "tierLabel": TIER_LABEL.get(tier, tier),
         "type": raw.get("type", "multi"),
         "format": fmt,

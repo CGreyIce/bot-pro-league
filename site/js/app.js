@@ -13,6 +13,8 @@ const hsPct = (hs,k) => Math.min(100, Math.round(100*(hs||0)/Math.max(1,k||0)));
 const pct = v => (v*100).toFixed(1) + "%";
 const initials = n => (n||"?").replace(/[^A-Za-z0-9 ]/g,"").trim().split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase() || "?";
 const teamBySlug = s => DATA.teams.find(t=>t.slug===s);
+// the year an event counts for: when its final was played (build/tournaments.py event_year), else its date's
+const eventYear = (slug, date) => String(((DATA.tournaments||[]).find(t=>t.slug===slug)||{}).year || date || '').slice(0,4);
 const teamByName = n => DATA.teams.find(t=>t.key===normKey(n));
 const normKey = s => String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
 // a team's name today, for a name (or slug) it had before (data/team_changes.json)
@@ -730,7 +732,7 @@ function playerMedals(p){
     const yrs = new Set((th.years||[]).map(String));
     (tm.events||[]).forEach(e=>{
       const m = medalOf(e); if(!m || m==='g') return;
-      const ey = String((e.date||'').slice(0,4));
+      const ey = eventYear(e.slug, e.date);
       if(!yrs.has(ey) || goldKeys.has(e.slug) || seen.has(e.slug)) return;
       seen.add(e.slug);
       others.push({m, ev:e.name, slug:e.slug, tier:e.tier, tierLabel:e.tierLabel, year:ey, team:tm.name, sort:e.date||ey});
@@ -2586,10 +2588,11 @@ function renderRecords(){
 // Top Earners on the Records page: all-time or one year (players from their prize history, teams from event payouts)
 let _earnYear = 'all';
 function earnBoardHtml(){
-  const yr = _earnYear, inYear = d => yr==='all' || String(d||'').startsWith(yr);
-  const years = [...new Set((DATA.tournaments||[]).filter(t=>t.prizes&&t.prizes.length).map(t=>(t.date||'').slice(0,4)))].sort((a,b)=>b-a);
-  const ps = allPlayers().map(p=>({p, v:(p.prizeHistory||[]).filter(h=>inYear(h.date)).reduce((t,h)=>t+h.amount,0)})).filter(x=>x.v).sort((a,b)=>b.v-a.v).slice(0,10);
-  const tsum = {}; (DATA.tournaments||[]).forEach(tr=>{ if(!inYear(tr.date)) return; (tr.prizes||[]).forEach(x=>{ if(x.teamSlug) tsum[x.teamSlug]=(tsum[x.teamSlug]||0)+x.amount; }); });
+  const yr = _earnYear, inYear = y => yr==='all' || y===yr;
+  const years = [...new Set((DATA.tournaments||[]).filter(t=>t.prizes&&t.prizes.length).map(t=>eventYear(t.slug,t.date)))].sort((a,b)=>b-a);
+  const evYr = Object.fromEntries((DATA.tournaments||[]).map(t=>[t.slug, eventYear(t.slug,t.date)]));
+  const ps = allPlayers().map(p=>({p, v:(p.prizeHistory||[]).filter(h=>inYear(evYr[h.slug]||String(h.date||'').slice(0,4))).reduce((t,h)=>t+h.amount,0)})).filter(x=>x.v).sort((a,b)=>b.v-a.v).slice(0,10);
+  const tsum = {}; (DATA.tournaments||[]).forEach(tr=>{ if(!inYear(evYr[tr.slug])) return; (tr.prizes||[]).forEach(x=>{ if(x.teamSlug) tsum[x.teamSlug]=(tsum[x.teamSlug]||0)+x.amount; }); });
   const ts = Object.entries(tsum).map(([s,v])=>({t:teamBySlug(s), v})).filter(x=>x.t).sort((a,b)=>b.v-a.v).slice(0,10);
   const tbl=(rows,cell)=>`<div class="tablewrap"><table class="data"><tbody>${rows.map((x,i)=>`<tr><td class="rankcol">${i+1}</td><td class="name-cell">${cell(x)}</td><td class="mono">${fmtUSD(x.v)}</td></tr>`).join("")}</tbody></table></div>`;
   return `<h3 class="rec-group">Top Earners <span class="muted" style="font-size:11px">prize money from events with a prize pool</span></h3>
@@ -6603,7 +6606,7 @@ function trophyTally(items){
 }
 function teamTrophies(t){
   const trBy = {}; (DATA.tournaments||[]).forEach(x=>trBy[x.slug]=x);
-  return (t.events||[]).filter(e=>e.isChampion).map(e=>({slug:e.slug, name:e.name, year:(e.date||'').slice(0,4),
+  return (t.events||[]).filter(e=>e.isChampion).map(e=>({slug:e.slug, name:e.name, year:eventYear(e.slug,e.date),
     tier:e.tier, sub:(trBy[e.slug]||{}).subTier}));
 }
 function playerTrophies(p){
@@ -8156,12 +8159,12 @@ function renderFantasy(slug){
 let _fySeasonYear = null;
 async function fantasySeason(events){
   const box=$("#fy-season"); if(!box) return;
-  const years=[...new Set(events.map(t=>(t.date||'').slice(0,4)))].filter(Boolean).sort((a,b)=>b-a);
+  const years=[...new Set(events.map(t=>eventYear(t.slug,t.date)))].filter(Boolean).sort((a,b)=>b-a);
   if(!years.length) return;
   const yr = _fySeasonYear && years.includes(_fySeasonYear) ? _fySeasonYear : years[0];
   box.innerHTML = `<h3 class="rec-group" style="margin-top:22px">Season leaderboard</h3><p class="muted">Loading…</p>`;
   const totals={};
-  for(const tr of events.filter(t=>(t.date||'').startsWith(yr))){
+  for(const tr of events.filter(t=>eventYear(t.slug,t.date)===yr)){
     let entries=[]; try{ entries=await FantasyStore.loadAll(tr.slug); }catch(e){}
     if(!entries.length) continue;
     const lk=fantasyLock(tr), pts=fantasyPoints(tr);
