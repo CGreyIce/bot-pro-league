@@ -249,3 +249,19 @@ bot_add_ct "EW MKakili"; bot_add_ct "EW SpicyWolfie"; bot_add_ct "EW Nerfox"; bo
 Hanabusa Estate (Bot Pro League Minor 17)
 bot_add "H.E Hanabusa Lisa"; bot_add "H.E TRPaki"; bot_add "H.E Asumi Sena"; bot_add "H.E Miki Nakai"; bot_add "H.E GreatMoonAroma";
 bot_add_ct "H.E Hanabusa Lisa"; bot_add_ct "H.E TRPaki"; bot_add_ct "H.E Asumi Sena"; bot_add_ct "H.E Miki Nakai"; bot_add_ct "H.E GreatMoonAroma";
+
+Royal Union (The Sub1K Invitational)
+bot_add "RYL AkitoK"; bot_add "RYL HakoP"; bot_add "RYL Ichinose Uruha"; bot_add "RYL Yano Kuromu"; bot_add "RYL Sendo Yuuhi";
+bot_add_ct "RYL AkitoK"; bot_add_ct "RYL HakoP"; bot_add_ct "RYL Ichinose Uruha"; bot_add_ct "RYL Yano Kuromu"; bot_add_ct "RYL Sendo Yuuhi";
+
+Midnight Harvest (The Sub1K Invitational)
+bot_add "MH OminousTurnip"; bot_add "MH Appleline02"; bot_add "MH kirisaki_ritsu"; bot_add "MH somebodynewish"; bot_add "MH kyomikoo";
+bot_add_ct "MH OminousTurnip"; bot_add_ct "MH Appleline02"; bot_add_ct "MH kirisaki_ritsu"; bot_add_ct "MH somebodynewish"; bot_add_ct "MH kyomikoo";
+
+Soli Deo (The Sub1K Invitational)
+bot_add "SOLiDEO tano_vt"; bot_add "SOLiDEO blessaims"; bot_add "SOLiDEO miyuwanchan"; bot_add "SOLiDEO kimhuaying"; bot_add "SOLiDEO Aweberry";
+bot_add_ct "SOLiDEO tano_vt"; bot_add_ct "SOLiDEO blessaims"; bot_add_ct "SOLiDEO miyuwanchan"; bot_add_ct "SOLiDEO kimhuaying"; bot_add_ct "SOLiDEO Aweberry";
+
+Iced Tea (The Sub1K Invitational)
+bot_add "iTea blossumVT"; bot_add "iTea Y33Tea"; bot_add "iTea diabet0_"; bot_add "iTea IcyCrowVT"; bot_add "iTea KrinoJ";
+bot_add_ct "iTea blossumVT"; bot_add_ct "iTea Y33Tea"; bot_add_ct "iTea diabet0_"; bot_add_ct "iTea IcyCrowVT"; bot_add_ct "iTea KrinoJ";

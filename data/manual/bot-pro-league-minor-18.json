@@ -3,7 +3,7 @@
  "name": "Bot Pro League Minor 18",
  "tier": "a",
  "date": "2027-01-03",
- "formatNote": "43 teams in one double-elimination bracket, seeded by their players' average Rating Points, with new players (no rating yet) counted as 1000. The top 21 seeds skip the Pre Qualifier, and its losers drop into the lower bracket. A team is out after its second loss. Upper bracket: Bo1 until the Quarterfinals, then Bo3, and the Grandfinals are a Bo5. Lower bracket: Bo1 until the Losers Quarterfinals, then Bo3 up to and including the Losers Finals. The Grandfinals are one series, with no bracket reset. The champion is promoted to a pro team.",
+ "formatNote": "39 teams in one double-elimination bracket, seeded by their players' average Rating Points, with new players (no rating yet) counted as 1000. The top 25 seeds skip the Pre Qualifier, and its losers drop into the lower bracket. A team is out after its second loss. Upper bracket: Bo1 until the Quarterfinals, then Bo3, and the Grandfinals are a Bo5. Lower bracket: Bo1 until the Losers Quarterfinals, then Bo3 up to and including the Losers Finals. The Grandfinals are one series, with no bracket reset. The champion is promoted to a pro team.",
  "seeds": {
   "Dreamstate": 1,
   "Frostbyte": 2,
@@ -38,16 +38,12 @@
   "Stardragon": 31,
   "Phantasm": 32,
   "Monsoon": 33,
-  "Iced Tea": 34,
-  "Gridlocked": 35,
-  "Ruby Rush": 36,
-  "Soli Deo": 37,
-  "Midnight Harvest": 38,
-  "Moonlit Otters": 39,
-  "Royal Union": 40,
-  "Golden Arrows": 41,
-  "Orchid Circuit": 42,
-  "E1ementa1ists": 43
+  "Gridlocked": 34,
+  "Ruby Rush": 35,
+  "Moonlit Otters": 36,
+  "Golden Arrows": 37,
+  "Orchid Circuit": 38,
+  "E1ementa1ists": 39
  },
  "predictionsLocked": false,
  "completed": false,
@@ -91,13 +87,9 @@
     "Stardragon",
     "Phantasm",
     "Monsoon",
-    "Iced Tea",
     "Gridlocked",
     "Ruby Rush",
-    "Soli Deo",
-    "Midnight Harvest",
     "Moonlit Otters",
-    "Royal Union",
     "Golden Arrows",
     "Orchid Circuit",
     "E1ementa1ists"
@@ -119,30 +111,6 @@
      "id": 2,
      "round": 1,
      "fa": {
-      "seed": 25
-     },
-     "fb": {
-      "seed": 40
-     },
-     "sa": null,
-     "sb": null
-    },
-    {
-     "id": 3,
-     "round": 1,
-     "fa": {
-      "seed": 24
-     },
-     "fb": {
-      "seed": 41
-     },
-     "sa": null,
-     "sb": null
-    },
-    {
-     "id": 4,
-     "round": 1,
-     "fa": {
       "seed": 29
      },
      "fb": {
@@ -152,7 +120,7 @@
      "sb": null
     },
     {
-     "id": 5,
+     "id": 3,
      "round": 1,
      "fa": {
       "seed": 28
@@ -164,7 +132,7 @@
      "sb": null
     },
     {
-     "id": 6,
+     "id": 4,
      "round": 1,
      "fa": {
       "seed": 31
@@ -176,7 +144,7 @@
      "sb": null
     },
     {
-     "id": 7,
+     "id": 5,
      "round": 1,
      "fa": {
       "seed": 26
@@ -188,19 +156,7 @@
      "sb": null
     },
     {
-     "id": 8,
-     "round": 1,
-     "fa": {
-      "seed": 23
-     },
-     "fb": {
-      "seed": 42
-     },
-     "sa": null,
-     "sb": null
-    },
-    {
-     "id": 9,
+     "id": 6,
      "round": 1,
      "fa": {
       "seed": 30
@@ -212,7 +168,7 @@
      "sb": null
     },
     {
-     "id": 10,
+     "id": 7,
      "round": 1,
      "fa": {
       "seed": 27
@@ -224,19 +180,7 @@
      "sb": null
     },
     {
-     "id": 11,
-     "round": 1,
-     "fa": {
-      "seed": 22
-     },
-     "fb": {
-      "seed": 43
-     },
-     "sa": null,
-     "sb": null
-    },
-    {
-     "id": 12,
+     "id": 8,
      "round": 2,
      "fa": {
       "seed": 1
@@ -248,7 +192,7 @@
      "sb": null
     },
     {
-     "id": 13,
+     "id": 9,
      "round": 2,
      "fa": {
       "seed": 16
@@ -260,10 +204,34 @@
      "sb": null
     },
     {
-     "id": 14,
+     "id": 10,
      "round": 2,
      "fa": {
       "seed": 8
+     },
+     "fb": {
+      "seed": 25
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 11,
+     "round": 2,
+     "fa": {
+      "seed": 9
+     },
+     "fb": {
+      "seed": 24
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 12,
+     "round": 2,
+     "fa": {
+      "seed": 4
      },
      "fb": {
       "match": 2
@@ -272,31 +240,7 @@
      "sb": null
     },
     {
-     "id": 15,
-     "round": 2,
-     "fa": {
-      "seed": 9
-     },
-     "fb": {
-      "match": 3
-     },
-     "sa": null,
-     "sb": null
-    },
-    {
-     "id": 16,
-     "round": 2,
-     "fa": {
-      "seed": 4
-     },
-     "fb": {
-      "match": 4
-     },
-     "sa": null,
-     "sb": null
-    },
-    {
-     "id": 17,
+     "id": 13,
      "round": 2,
      "fa": {
       "seed": 13
@@ -308,19 +252,19 @@
      "sb": null
     },
     {
-     "id": 18,
+     "id": 14,
      "round": 2,
      "fa": {
       "seed": 5
      },
      "fb": {
-      "match": 5
+      "match": 3
      },
      "sa": null,
      "sb": null
     },
     {
-     "id": 19,
+     "id": 15,
      "round": 2,
      "fa": {
       "seed": 12
@@ -332,19 +276,19 @@
      "sb": null
     },
     {
-     "id": 20,
+     "id": 16,
      "round": 2,
      "fa": {
       "seed": 2
      },
      "fb": {
-      "match": 6
+      "match": 4
      },
      "sa": null,
      "sb": null
     },
     {
-     "id": 21,
+     "id": 17,
      "round": 2,
      "fa": {
       "seed": 15
@@ -356,43 +300,43 @@
      "sb": null
     },
     {
-     "id": 22,
+     "id": 18,
      "round": 2,
      "fa": {
       "seed": 7
      },
      "fb": {
-      "match": 7
+      "match": 5
      },
      "sa": null,
      "sb": null
     },
     {
-     "id": 23,
+     "id": 19,
      "round": 2,
      "fa": {
       "seed": 10
      },
      "fb": {
-      "match": 8
+      "seed": 23
      },
      "sa": null,
      "sb": null
     },
     {
-     "id": 24,
+     "id": 20,
      "round": 2,
      "fa": {
       "seed": 3
      },
      "fb": {
-      "match": 9
+      "match": 6
      },
      "sa": null,
      "sb": null
     },
     {
-     "id": 25,
+     "id": 21,
      "round": 2,
      "fa": {
       "seed": 14
@@ -404,22 +348,46 @@
      "sb": null
     },
     {
-     "id": 26,
+     "id": 22,
      "round": 2,
      "fa": {
       "seed": 6
      },
      "fb": {
-      "match": 10
+      "match": 7
      },
      "sa": null,
      "sb": null
     },
     {
-     "id": 27,
+     "id": 23,
      "round": 2,
      "fa": {
       "seed": 11
+     },
+     "fb": {
+      "seed": 22
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 24,
+     "round": 3,
+     "fa": {
+      "match": 8
+     },
+     "fb": {
+      "match": 9
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 25,
+     "round": 3,
+     "fa": {
+      "match": 10
      },
      "fb": {
       "match": 11
@@ -428,7 +396,7 @@
      "sb": null
     },
     {
-     "id": 28,
+     "id": 26,
      "round": 3,
      "fa": {
       "match": 12
@@ -440,7 +408,7 @@
      "sb": null
     },
     {
-     "id": 29,
+     "id": 27,
      "round": 3,
      "fa": {
       "match": 14
@@ -452,7 +420,7 @@
      "sb": null
     },
     {
-     "id": 30,
+     "id": 28,
      "round": 3,
      "fa": {
       "match": 16
@@ -464,7 +432,7 @@
      "sb": null
     },
     {
-     "id": 31,
+     "id": 29,
      "round": 3,
      "fa": {
       "match": 18
@@ -476,7 +444,7 @@
      "sb": null
     },
     {
-     "id": 32,
+     "id": 30,
      "round": 3,
      "fa": {
       "match": 20
@@ -488,7 +456,7 @@
      "sb": null
     },
     {
-     "id": 33,
+     "id": 31,
      "round": 3,
      "fa": {
       "match": 22
@@ -500,8 +468,8 @@
      "sb": null
     },
     {
-     "id": 34,
-     "round": 3,
+     "id": 32,
+     "round": 4,
      "fa": {
       "match": 24
      },
@@ -509,11 +477,12 @@
       "match": 25
      },
      "sa": null,
-     "sb": null
+     "sb": null,
+     "bestOf": 3
     },
     {
-     "id": 35,
-     "round": 3,
+     "id": 33,
+     "round": 4,
      "fa": {
       "match": 26
      },
@@ -521,10 +490,11 @@
       "match": 27
      },
      "sa": null,
-     "sb": null
+     "sb": null,
+     "bestOf": 3
     },
     {
-     "id": 36,
+     "id": 34,
      "round": 4,
      "fa": {
       "match": 28
@@ -537,7 +507,7 @@
      "bestOf": 3
     },
     {
-     "id": 37,
+     "id": 35,
      "round": 4,
      "fa": {
       "match": 30
@@ -550,8 +520,8 @@
      "bestOf": 3
     },
     {
-     "id": 38,
-     "round": 4,
+     "id": 36,
+     "round": 5,
      "fa": {
       "match": 32
      },
@@ -563,8 +533,8 @@
      "bestOf": 3
     },
     {
-     "id": 39,
-     "round": 4,
+     "id": 37,
+     "round": 5,
      "fa": {
       "match": 34
      },
@@ -576,8 +546,8 @@
      "bestOf": 3
     },
     {
-     "id": 40,
-     "round": 5,
+     "id": 38,
+     "round": 6,
      "fa": {
       "match": 36
      },
@@ -589,72 +559,10 @@
      "bestOf": 3
     },
     {
-     "id": 41,
-     "round": 5,
-     "fa": {
-      "match": 38
-     },
-     "fb": {
-      "match": 39
-     },
-     "sa": null,
-     "sb": null,
-     "bestOf": 3
-    },
-    {
-     "id": 42,
-     "round": 6,
-     "fa": {
-      "match": 40
-     },
-     "fb": {
-      "match": 41
-     },
-     "sa": null,
-     "sb": null,
-     "bestOf": 3
-    },
-    {
-     "id": 43,
+     "id": 39,
      "round": -1,
      "fa": {
       "loserOf": 1
-     },
-     "fb": {
-      "loserOf": 27
-     },
-     "sa": null,
-     "sb": null
-    },
-    {
-     "id": 44,
-     "round": -1,
-     "fa": {
-      "loserOf": 2
-     },
-     "fb": {
-      "loserOf": 25
-     },
-     "sa": null,
-     "sb": null
-    },
-    {
-     "id": 45,
-     "round": -1,
-     "fa": {
-      "loserOf": 3
-     },
-     "fb": {
-      "loserOf": 24
-     },
-     "sa": null,
-     "sb": null
-    },
-    {
-     "id": 46,
-     "round": -1,
-     "fa": {
-      "loserOf": 4
      },
      "fb": {
       "loserOf": 23
@@ -663,22 +571,10 @@
      "sb": null
     },
     {
-     "id": 47,
+     "id": 40,
      "round": -1,
      "fa": {
-      "loserOf": 5
-     },
-     "fb": {
-      "loserOf": 21
-     },
-     "sa": null,
-     "sb": null
-    },
-    {
-     "id": 48,
-     "round": -1,
-     "fa": {
-      "loserOf": 6
+      "loserOf": 2
      },
      "fb": {
       "loserOf": 19
@@ -687,10 +583,10 @@
      "sb": null
     },
     {
-     "id": 49,
+     "id": 41,
      "round": -1,
      "fa": {
-      "loserOf": 7
+      "loserOf": 3
      },
      "fb": {
       "loserOf": 17
@@ -699,22 +595,10 @@
      "sb": null
     },
     {
-     "id": 50,
+     "id": 42,
      "round": -1,
      "fa": {
-      "loserOf": 8
-     },
-     "fb": {
-      "loserOf": 16
-     },
-     "sa": null,
-     "sb": null
-    },
-    {
-     "id": 51,
-     "round": -1,
-     "fa": {
-      "loserOf": 9
+      "loserOf": 4
      },
      "fb": {
       "loserOf": 15
@@ -723,10 +607,10 @@
      "sb": null
     },
     {
-     "id": 52,
+     "id": 43,
      "round": -1,
      "fa": {
-      "loserOf": 10
+      "loserOf": 5
      },
      "fb": {
       "loserOf": 13
@@ -735,46 +619,34 @@
      "sb": null
     },
     {
-     "id": 53,
+     "id": 44,
      "round": -1,
      "fa": {
+      "loserOf": 6
+     },
+     "fb": {
       "loserOf": 11
      },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 45,
+     "round": -1,
+     "fa": {
+      "loserOf": 7
+     },
      "fb": {
-      "loserOf": 12
+      "loserOf": 9
      },
      "sa": null,
      "sb": null
     },
     {
-     "id": 54,
+     "id": 46,
      "round": -2,
      "fa": {
-      "match": 43
-     },
-     "fb": {
-      "loserOf": 26
-     },
-     "sa": null,
-     "sb": null
-    },
-    {
-     "id": 55,
-     "round": -2,
-     "fa": {
-      "match": 44
-     },
-     "fb": {
-      "match": 45
-     },
-     "sa": null,
-     "sb": null
-    },
-    {
-     "id": 56,
-     "round": -2,
-     "fa": {
-      "match": 46
+      "match": 39
      },
      "fb": {
       "loserOf": 22
@@ -783,10 +655,10 @@
      "sb": null
     },
     {
-     "id": 57,
+     "id": 47,
      "round": -2,
      "fa": {
-      "match": 47
+      "loserOf": 21
      },
      "fb": {
       "loserOf": 20
@@ -795,10 +667,10 @@
      "sb": null
     },
     {
-     "id": 58,
+     "id": 48,
      "round": -2,
      "fa": {
-      "match": 48
+      "match": 40
      },
      "fb": {
       "loserOf": 18
@@ -807,22 +679,22 @@
      "sb": null
     },
     {
-     "id": 59,
+     "id": 49,
      "round": -2,
      "fa": {
-      "match": 49
+      "match": 41
      },
      "fb": {
-      "match": 50
+      "loserOf": 16
      },
      "sa": null,
      "sb": null
     },
     {
-     "id": 60,
+     "id": 50,
      "round": -2,
      "fa": {
-      "match": 51
+      "match": 42
      },
      "fb": {
       "loserOf": 14
@@ -831,70 +703,46 @@
      "sb": null
     },
     {
-     "id": 61,
+     "id": 51,
      "round": -2,
      "fa": {
-      "match": 52
+      "match": 43
      },
      "fb": {
-      "match": 53
+      "loserOf": 12
      },
      "sa": null,
      "sb": null
     },
     {
-     "id": 62,
-     "round": -3,
+     "id": 52,
+     "round": -2,
      "fa": {
-      "match": 54
+      "match": 44
      },
      "fb": {
-      "loserOf": 32
+      "loserOf": 10
      },
      "sa": null,
      "sb": null
     },
     {
-     "id": 63,
-     "round": -3,
+     "id": 53,
+     "round": -2,
      "fa": {
-      "match": 55
+      "match": 45
      },
      "fb": {
-      "loserOf": 33
+      "loserOf": 8
      },
      "sa": null,
      "sb": null
     },
     {
-     "id": 64,
+     "id": 54,
      "round": -3,
      "fa": {
-      "match": 56
-     },
-     "fb": {
-      "loserOf": 34
-     },
-     "sa": null,
-     "sb": null
-    },
-    {
-     "id": 65,
-     "round": -3,
-     "fa": {
-      "match": 57
-     },
-     "fb": {
-      "loserOf": 35
-     },
-     "sa": null,
-     "sb": null
-    },
-    {
-     "id": 66,
-     "round": -3,
-     "fa": {
-      "match": 58
+      "match": 46
      },
      "fb": {
       "loserOf": 28
@@ -903,10 +751,10 @@
      "sb": null
     },
     {
-     "id": 67,
+     "id": 55,
      "round": -3,
      "fa": {
-      "match": 59
+      "match": 47
      },
      "fb": {
       "loserOf": 29
@@ -915,10 +763,10 @@
      "sb": null
     },
     {
-     "id": 68,
+     "id": 56,
      "round": -3,
      "fa": {
-      "match": 60
+      "match": 48
      },
      "fb": {
       "loserOf": 30
@@ -927,10 +775,10 @@
      "sb": null
     },
     {
-     "id": 69,
+     "id": 57,
      "round": -3,
      "fa": {
-      "match": 61
+      "match": 49
      },
      "fb": {
       "loserOf": 31
@@ -939,32 +787,156 @@
      "sb": null
     },
     {
-     "id": 70,
+     "id": 58,
+     "round": -3,
+     "fa": {
+      "match": 50
+     },
+     "fb": {
+      "loserOf": 24
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 59,
+     "round": -3,
+     "fa": {
+      "match": 51
+     },
+     "fb": {
+      "loserOf": 25
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 60,
+     "round": -3,
+     "fa": {
+      "match": 52
+     },
+     "fb": {
+      "loserOf": 26
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 61,
+     "round": -3,
+     "fa": {
+      "match": 53
+     },
+     "fb": {
+      "loserOf": 27
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 62,
      "round": -4,
+     "fa": {
+      "match": 54
+     },
+     "fb": {
+      "match": 55
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 63,
+     "round": -4,
+     "fa": {
+      "match": 56
+     },
+     "fb": {
+      "match": 57
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 64,
+     "round": -4,
+     "fa": {
+      "match": 58
+     },
+     "fb": {
+      "match": 59
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 65,
+     "round": -4,
+     "fa": {
+      "match": 60
+     },
+     "fb": {
+      "match": 61
+     },
+     "sa": null,
+     "sb": null
+    },
+    {
+     "id": 66,
+     "round": -5,
      "fa": {
       "match": 62
      },
      "fb": {
-      "match": 63
+      "loserOf": 35
      },
      "sa": null,
-     "sb": null
+     "sb": null,
+     "bestOf": 3
     },
     {
-     "id": 71,
-     "round": -4,
+     "id": 67,
+     "round": -5,
+     "fa": {
+      "match": 63
+     },
+     "fb": {
+      "loserOf": 34
+     },
+     "sa": null,
+     "sb": null,
+     "bestOf": 3
+    },
+    {
+     "id": 68,
+     "round": -5,
      "fa": {
       "match": 64
      },
      "fb": {
-      "match": 65
+      "loserOf": 33
      },
      "sa": null,
-     "sb": null
+     "sb": null,
+     "bestOf": 3
     },
     {
-     "id": 72,
-     "round": -4,
+     "id": 69,
+     "round": -5,
+     "fa": {
+      "match": 65
+     },
+     "fb": {
+      "loserOf": 32
+     },
+     "sa": null,
+     "sb": null,
+     "bestOf": 3
+    },
+    {
+     "id": 70,
+     "round": -6,
      "fa": {
       "match": 66
      },
@@ -972,11 +944,12 @@
       "match": 67
      },
      "sa": null,
-     "sb": null
+     "sb": null,
+     "bestOf": 3
     },
     {
-     "id": 73,
-     "round": -4,
+     "id": 71,
+     "round": -6,
      "fa": {
       "match": 68
      },
@@ -984,16 +957,43 @@
       "match": 69
      },
      "sa": null,
-     "sb": null
+     "sb": null,
+     "bestOf": 3
     },
     {
-     "id": 74,
-     "round": -5,
+     "id": 72,
+     "round": -7,
      "fa": {
       "match": 70
      },
      "fb": {
-      "loserOf": 39
+      "loserOf": 37
+     },
+     "sa": null,
+     "sb": null,
+     "bestOf": 3
+    },
+    {
+     "id": 73,
+     "round": -7,
+     "fa": {
+      "match": 71
+     },
+     "fb": {
+      "loserOf": 36
+     },
+     "sa": null,
+     "sb": null,
+     "bestOf": 3
+    },
+    {
+     "id": 74,
+     "round": -8,
+     "fa": {
+      "match": 72
+     },
+     "fb": {
+      "match": 73
      },
      "sa": null,
      "sb": null,
@@ -1001,9 +1001,9 @@
     },
     {
      "id": 75,
-     "round": -5,
+     "round": -9,
      "fa": {
-      "match": 71
+      "match": 74
      },
      "fb": {
       "loserOf": 38
@@ -1014,116 +1014,12 @@
     },
     {
      "id": 76,
-     "round": -5,
+     "round": 7,
      "fa": {
-      "match": 72
-     },
-     "fb": {
-      "loserOf": 37
-     },
-     "sa": null,
-     "sb": null,
-     "bestOf": 3
-    },
-    {
-     "id": 77,
-     "round": -5,
-     "fa": {
-      "match": 73
-     },
-     "fb": {
-      "loserOf": 36
-     },
-     "sa": null,
-     "sb": null,
-     "bestOf": 3
-    },
-    {
-     "id": 78,
-     "round": -6,
-     "fa": {
-      "match": 74
+      "match": 38
      },
      "fb": {
       "match": 75
-     },
-     "sa": null,
-     "sb": null,
-     "bestOf": 3
-    },
-    {
-     "id": 79,
-     "round": -6,
-     "fa": {
-      "match": 76
-     },
-     "fb": {
-      "match": 77
-     },
-     "sa": null,
-     "sb": null,
-     "bestOf": 3
-    },
-    {
-     "id": 80,
-     "round": -7,
-     "fa": {
-      "match": 78
-     },
-     "fb": {
-      "loserOf": 41
-     },
-     "sa": null,
-     "sb": null,
-     "bestOf": 3
-    },
-    {
-     "id": 81,
-     "round": -7,
-     "fa": {
-      "match": 79
-     },
-     "fb": {
-      "loserOf": 40
-     },
-     "sa": null,
-     "sb": null,
-     "bestOf": 3
-    },
-    {
-     "id": 82,
-     "round": -8,
-     "fa": {
-      "match": 80
-     },
-     "fb": {
-      "match": 81
-     },
-     "sa": null,
-     "sb": null,
-     "bestOf": 3
-    },
-    {
-     "id": 83,
-     "round": -9,
-     "fa": {
-      "match": 82
-     },
-     "fb": {
-      "loserOf": 42
-     },
-     "sa": null,
-     "sb": null,
-     "bestOf": 3
-    },
-    {
-     "id": 84,
-     "round": 7,
-     "fa": {
-      "match": 42
-     },
-     "fb": {
-      "match": 83
      },
      "sa": null,
      "sb": null,

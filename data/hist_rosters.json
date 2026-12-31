@@ -42470,37 +42470,6 @@
    ]
   },
   {
-   "team": "Iced Tea",
-   "teamSlug": null,
-   "players": [
-    {
-     "name": "Y33Tea",
-     "captain": false,
-     "curSlug": "y33tea"
-    },
-    {
-     "name": "IcyCrowVT",
-     "captain": false,
-     "curSlug": "icycrowvt"
-    },
-    {
-     "name": "KrinoJ",
-     "captain": false,
-     "curSlug": "krinoj"
-    },
-    {
-     "name": "blossumVT",
-     "captain": false,
-     "curSlug": "blossumvt"
-    },
-    {
-     "name": "diabet0_",
-     "captain": false,
-     "curSlug": "diabet0"
-    }
-   ]
-  },
-  {
    "team": "Gridlocked",
    "teamSlug": null,
    "players": [
@@ -42563,68 +42532,6 @@
    ]
   },
   {
-   "team": "Soli Deo",
-   "teamSlug": null,
-   "players": [
-    {
-     "name": "Aweberry",
-     "captain": false,
-     "curSlug": "aweberry"
-    },
-    {
-     "name": "blessaims",
-     "captain": false,
-     "curSlug": "blessaims"
-    },
-    {
-     "name": "kimhuaying",
-     "captain": false,
-     "curSlug": "kimhuaying"
-    },
-    {
-     "name": "tano_vt",
-     "captain": false,
-     "curSlug": "tano-vt"
-    },
-    {
-     "name": "miyuwanchan",
-     "captain": false,
-     "curSlug": "miyuwanchan"
-    }
-   ]
-  },
-  {
-   "team": "Midnight Harvest",
-   "teamSlug": null,
-   "players": [
-    {
-     "name": "kirisaki_ritsu",
-     "captain": false,
-     "curSlug": "kirisaki-ritsu"
-    },
-    {
-     "name": "somebodynewish",
-     "captain": false,
-     "curSlug": "somebodynewish"
-    },
-    {
-     "name": "Appleline02",
-     "captain": false,
-     "curSlug": "appleline02"
-    },
-    {
-     "name": "kyomikoo",
-     "captain": false,
-     "curSlug": "kyomikoo"
-    },
-    {
-     "name": "OminousTurnip",
-     "captain": false,
-     "curSlug": "ominousturnip"
-    }
-   ]
-  },
-  {
    "team": "Moonlit Otters",
    "teamSlug": null,
    "players": [
@@ -42652,37 +42559,6 @@
      "name": "AkiraTsukiyono",
      "captain": false,
      "curSlug": "akiratsukiyono"
-    }
-   ]
-  },
-  {
-   "team": "Royal Union",
-   "teamSlug": null,
-   "players": [
-    {
-     "name": "HakoP",
-     "captain": false,
-     "curSlug": "hakop"
-    },
-    {
-     "name": "Yano Kuromu",
-     "captain": false,
-     "curSlug": "yano-kuromu"
-    },
-    {
-     "name": "Ichinose Uruha",
-     "captain": false,
-     "curSlug": "ichinose-uruha"
-    },
-    {
-     "name": "Sendo Yuuhi",
-     "captain": false,
-     "curSlug": "sendo-yuuhi"
-    },
-    {
-     "name": "AkitoK",
-     "captain": false,
-     "curSlug": "akitok"
     }
    ]
   },
