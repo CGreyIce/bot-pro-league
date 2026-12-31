@@ -37,6 +37,7 @@
   }
  },
  "champions": [
+  "the-sub1k-invitational",
   "bot-pro-league-minor-17",
   "bpl-conquerors-stage-2026",
   "bot-pro-league-major-1",
@@ -127,13 +128,14 @@
   "degree",
   "division20",
   "pepegax",
-  "raven-song",
-  "crystal-laurels",
-  "masmark",
   "caelum-scala",
-  "99lives",
-  "round-loss-bonus",
+  "crystal-laurels",
+  "raven-song",
+  "masmark",
   "unforgettable",
+  "99lives",
+  "cyanide",
+  "round-loss-bonus",
   "northwind",
   "diamondones",
   "eiromancers",
@@ -141,10 +143,11 @@
   "hanabusa-estate",
   "apex-space-station",
   "ukiyo",
-  "team-neverseen",
   "mourningstar",
   "aeternum",
   "wraithborne",
+  "lunar-cadence",
+  "team-neverseen",
   "5percent",
   "0v3",
   "g-i-jokes",
@@ -152,14 +155,12 @@
   "ember-wolves",
   "nightfang-covenant",
   "special-forces",
-  "nightshade",
-  "syzygy",
-  "cyanide",
-  "lunar-cadence",
-  "royal-union",
-  "iced-tea",
   "midnight-harvest",
-  "soli-deo"
+  "syzygy",
+  "nightshade",
+  "iced-tea",
+  "soli-deo",
+  "royal-union"
  ],
  "movesSeen": 568,
  "top": {
@@ -518,29 +519,29 @@
    "mvp": 138
   },
   "ziweiv": {
-   "maps": 184,
-   "kills": 3169,
-   "mvp": 423
+   "maps": 185,
+   "kills": 3182,
+   "mvp": 426
   },
   "sakuta": {
-   "maps": 165,
-   "kills": 2957,
-   "mvp": 395
+   "maps": 166,
+   "kills": 2974,
+   "mvp": 398
   },
   "heavenweeps": {
-   "maps": 94,
-   "kills": 1155,
-   "mvp": 139
+   "maps": 95,
+   "kills": 1173,
+   "mvp": 141
   },
   "miorine": {
-   "maps": 154,
-   "kills": 2546,
-   "mvp": 337
+   "maps": 155,
+   "kills": 2566,
+   "mvp": 339
   },
   "decrease": {
-   "maps": 179,
-   "kills": 3073,
-   "mvp": 377
+   "maps": 180,
+   "kills": 3085,
+   "mvp": 380
   },
   "altheavt": {
    "maps": 103,
@@ -1633,29 +1634,29 @@
    "mvp": 111
   },
   "ominousturnip": {
-   "maps": 14,
-   "kills": 247,
-   "mvp": 33
+   "maps": 15,
+   "kills": 262,
+   "mvp": 34
   },
   "appleline02": {
-   "maps": 14,
-   "kills": 258,
-   "mvp": 42
+   "maps": 15,
+   "kills": 272,
+   "mvp": 44
   },
   "kirisaki-ritsu": {
-   "maps": 14,
-   "kills": 191,
-   "mvp": 26
+   "maps": 15,
+   "kills": 200,
+   "mvp": 27
   },
   "somebodynewish": {
-   "maps": 33,
-   "kills": 519,
-   "mvp": 101
+   "maps": 34,
+   "kills": 534,
+   "mvp": 104
   },
   "kyomikoo": {
-   "maps": 64,
-   "kills": 849,
-   "mvp": 100
+   "maps": 65,
+   "kills": 855,
+   "mvp": 101
   },
   "tano-vt": {
    "maps": 10,
@@ -3006,7 +3007,8 @@
   "upset:the-sub1k-invitational:3-4",
   "upset:the-sub1k-invitational:4-4",
   "upset:the-sub1k-invitational:5-3",
-  "upset:the-sub1k-invitational:5-4"
+  "upset:the-sub1k-invitational:5-4",
+  "upset:the-sub1k-invitational:5-7"
  ],
  "v": 1,
  "drafted": [
@@ -3021,6 +3023,7 @@
   "champion:pistol-palace",
   "champion:second-wind-invitational-i",
   "champion:the-heritage-cup",
+  "champion:the-sub1k-invitational",
   "promotion:apex-space-station",
   "promotion:beehyve",
   "promotion:crystal-laurels",

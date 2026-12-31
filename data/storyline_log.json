@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:idiot-angelcrutcher:maps:200",
-  "type": "milestone",
-  "ts": 1797153478,
-  "date": "2026-12-13",
-  "title": "[Idiot] AngelCrutcher: 200 maps played",
-  "text": "[Idiot] AngelCrutcher reached 200 maps played",
-  "link": "#/player/idiot-angelcrutcher"
- },
- {
   "id": "milestone:komori-met:kills:1000",
   "type": "milestone",
   "ts": 1797156062,
@@ -1798,5 +1789,14 @@
   "title": "kyomikoo: 100 MVP rounds",
   "text": "kyomikoo reached 100 MVP rounds",
   "link": "#/player/kyomikoo"
+ },
+ {
+  "id": "champion:the-sub1k-invitational",
+  "type": "champion",
+  "ts": 1798748977,
+  "date": "2027-01-01",
+  "title": "Cyanide win The Sub1K Invitational",
+  "text": "Champions of The Sub1K Invitational, beating Midnight Harvest in the final",
+  "link": "#/tournament/the-sub1k-invitational"
  }
 ]
