@@ -247,8 +247,9 @@
      "fb": {
       "loserOf": 5
      },
-     "sa": null,
-     "sb": null
+     "sa": 2,
+     "sb": 0,
+     "ts": 1798687262
     }
    ],
    "roundTitles": {
@@ -350,9 +351,9 @@
     "Lunar Cadence",
     "Caelum Scala",
     "",
+    "Midnight Harvest",
     "",
-    "",
-    "",
+    "Unforgettable",
     "Cyanide",
     "Royal Union"
    ],
