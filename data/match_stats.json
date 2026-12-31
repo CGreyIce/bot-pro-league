@@ -472866,6 +472866,481 @@
      }
     ]
    }
+  },
+  "5-3": {
+   "maps": [
+    {
+     "map": "Ancient",
+     "scoreA": 9,
+     "scoreB": 13,
+     "players": [
+      {
+       "team": "Caelum Scala",
+       "name": "Baer",
+       "k": 19,
+       "a": 0,
+       "d": 14,
+       "mvp": 2,
+       "score": 55,
+       "dmg": 1783,
+       "ud": 58,
+       "hs": 17,
+       "fk": 2,
+       "fd": 1,
+       "tk": 6,
+       "k2": 5,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 2,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 18,
+       "rnd": 22
+      },
+      {
+       "team": "Caelum Scala",
+       "name": "kyyltn",
+       "k": 19,
+       "a": 1,
+       "d": 18,
+       "mvp": 4,
+       "score": 46,
+       "dmg": 2016,
+       "ud": 66,
+       "hs": 18,
+       "fk": 1,
+       "fd": 0,
+       "tk": 4,
+       "k2": 2,
+       "k3": 3,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 22
+      },
+      {
+       "team": "Caelum Scala",
+       "name": "lenette",
+       "k": 12,
+       "a": 1,
+       "d": 15,
+       "mvp": 1,
+       "score": 31,
+       "dmg": 1298,
+       "ud": 0,
+       "hs": 4,
+       "fk": 2,
+       "fd": 1,
+       "tk": 2,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 13,
+       "rnd": 22
+      },
+      {
+       "team": "Caelum Scala",
+       "name": "Nyuii",
+       "k": 12,
+       "a": 1,
+       "d": 18,
+       "mvp": 2,
+       "score": 29,
+       "dmg": 1344,
+       "ud": 171,
+       "hs": 11,
+       "fk": 4,
+       "fd": 3,
+       "tk": 2,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 13,
+       "rnd": 22
+      },
+      {
+       "team": "Caelum Scala",
+       "name": "4_naru",
+       "k": 7,
+       "a": 2,
+       "d": 19,
+       "mvp": 0,
+       "score": 18,
+       "dmg": 826,
+       "ud": 33,
+       "hs": 6,
+       "fk": 1,
+       "fd": 7,
+       "tk": 3,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 12,
+       "rnd": 22
+      },
+      {
+       "team": "Cyanide",
+       "name": "Sakuta",
+       "k": 19,
+       "a": 4,
+       "d": 12,
+       "mvp": 4,
+       "score": 51,
+       "dmg": 1919,
+       "ud": 3,
+       "hs": 15,
+       "fk": 1,
+       "fd": 0,
+       "tk": 3,
+       "k2": 1,
+       "k3": 3,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 19,
+       "rnd": 22
+      },
+      {
+       "team": "Cyanide",
+       "name": "heavenweeps",
+       "k": 20,
+       "a": 1,
+       "d": 16,
+       "mvp": 3,
+       "score": 50,
+       "dmg": 1965,
+       "ud": 11,
+       "hs": 14,
+       "fk": 5,
+       "fd": 4,
+       "tk": 3,
+       "k2": 3,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 22
+      },
+      {
+       "team": "Cyanide",
+       "name": "miorine",
+       "k": 18,
+       "a": 2,
+       "d": 10,
+       "mvp": 2,
+       "score": 49,
+       "dmg": 1704,
+       "ud": 36,
+       "hs": 17,
+       "fk": 0,
+       "fd": 1,
+       "tk": 4,
+       "k2": 5,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 22
+      },
+      {
+       "team": "Cyanide",
+       "name": "Decrease",
+       "k": 17,
+       "a": 0,
+       "d": 17,
+       "mvp": 2,
+       "score": 34,
+       "dmg": 1617,
+       "ud": 9,
+       "hs": 16,
+       "fk": 5,
+       "fd": 3,
+       "tk": 1,
+       "k2": 2,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 22
+      },
+      {
+       "team": "Cyanide",
+       "name": "Ziweiv",
+       "k": 10,
+       "a": 3,
+       "d": 14,
+       "mvp": 2,
+       "score": 28,
+       "dmg": 1360,
+       "ud": 107,
+       "hs": 8,
+       "fk": 1,
+       "fd": 2,
+       "tk": 3,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 14,
+       "rnd": 22
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       2,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       3,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       4,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       5,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       6,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       7,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       8,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       9,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "a",
+       "T",
+       "b"
+      ],
+      [
+       11,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       12,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       13,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       14,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       15,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       16,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       17,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       18,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       19,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       20,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       21,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       22,
+       "b",
+       "T",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo3",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Vertigo",
+      "reason": "removes Cyanide's best map (46.7%)",
+      "wrA": 0.429,
+      "wrB": 0.467
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Anubis",
+      "reason": "removes Caelum Scala's best map (75.0%)",
+      "wrA": 0.75,
+      "wrB": 0.389
+     },
+     {
+      "side": "a",
+      "action": "pick",
+      "map": "Ancient",
+      "reason": "Caelum Scala's best map (75.0%)",
+      "wrA": 0.75,
+      "wrB": 0.6,
+      "sideAB": "b",
+      "startSide": "CT",
+      "coin": false
+     },
+     {
+      "side": "b",
+      "action": "pick",
+      "map": "Mirage",
+      "reason": "Cyanide's strongest left (46.2%)",
+      "wrA": 0.462,
+      "wrB": 0.462,
+      "sideAB": "a",
+      "startSide": "CT",
+      "coin": false
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Cache",
+      "reason": "Caelum Scala are weakest here (44.4%)",
+      "wrA": 0.444,
+      "wrB": 0.417
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Dust2",
+      "reason": "Cyanide are weakest here (35.0%)",
+      "wrA": 0.5,
+      "wrB": 0.35
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Inferno",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.125,
+      "wrB": 0.2,
+      "sideAB": "b",
+      "startSide": "T",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }

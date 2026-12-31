@@ -1,14 +1,5 @@
 [
  {
-  "id": "upset:pistol-palace:6-35",
-  "type": "upset",
-  "ts": 1797015604,
-  "date": "2026-12-12",
-  "title": "Cyanide stun 99Lives",
-  "text": "2-0 at Pistol Palace",
-  "link": "#/match/pistol-palace/6-35"
- },
- {
   "id": "milestone:caturteer:maps:150",
   "type": "milestone",
   "ts": 1797019293,
@@ -1798,5 +1789,14 @@
   "title": "Soli Deo join the pro ranks",
   "text": "New pro team [SOLiDEO], 5 players",
   "link": "#/team/soli-deo"
+ },
+ {
+  "id": "milestone:baer:kills:3000",
+  "type": "milestone",
+  "ts": 1798712393,
+  "date": "2026-12-31",
+  "title": "Baer: 3000 career kills",
+  "text": "Baer reached 3000 career kills",
+  "link": "#/player/baer"
  }
 ]
