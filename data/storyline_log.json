@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:joshiwahhh:maps:150",
-  "type": "milestone",
-  "ts": 1797007976,
-  "date": "2026-12-12",
-  "title": "Joshiwahhh: 150 maps played",
-  "text": "Joshiwahhh reached 150 maps played",
-  "link": "#/player/joshiwahhh"
- },
- {
   "id": "milestone:notccillia:maps:150",
   "type": "milestone",
   "ts": 1797009204,
@@ -1798,5 +1789,14 @@
   "title": "perk: 200 MVP rounds",
   "text": "perk reached 200 MVP rounds",
   "link": "#/player/perk"
+ },
+ {
+  "id": "milestone:briant:kills:2500",
+  "type": "milestone",
+  "ts": 1798704255,
+  "date": "2026-12-31",
+  "title": "briant: 2500 career kills",
+  "text": "briant reached 2500 career kills",
+  "link": "#/player/briant"
  }
 ]
