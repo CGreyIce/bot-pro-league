@@ -453,7 +453,7 @@ function homeSlides(){
       text:[second?`They beat ${second.name} in the final`:'', won.mvp?`${won.mvp.name} was the MVP${won.mvp.rating!=null?` with a ${won.mvp.rating.toFixed(2)} rating`:''}`:''].filter(Boolean).join(", and ")+".",
       team:t, faces:t ? t.roster||[] : []});
   }
-  const month = new Date().toISOString().slice(0,7), pm = (DATA.playerOfMonth||[]).filter(m=>m.month<month).pop(), pp = pm && playerBySlug(pm.slug);
+  const month = sgtToday().slice(0,7), pm = (DATA.playerOfMonth||[]).filter(m=>m.month<month).pop(), pp = pm && playerBySlug(pm.slug);
   if(pp) out.push({tab:"Player of the month", title:pp.name, href:"#/player/"+pp.slug, cta:"See the profile",
     date:new Date(pm.month+"-15T00:00:00").toLocaleDateString(undefined,{year:"numeric",month:"long"}), player:pp, team:teamByName(pp.team),
     text:`A ${pm.rating.toFixed(2)} rating over ${pm.maps} maps for ${pm.team}, the best of anyone in the league that month.`});
