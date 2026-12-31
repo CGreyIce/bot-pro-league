@@ -462,8 +462,9 @@
      },
      "bestOf": 3,
      "thirdPlace": true,
-     "sa": null,
-     "sb": null
+     "sa": 2,
+     "sb": 0,
+     "ts": 1798738074
     }
    ],
    "roundTitles": {
