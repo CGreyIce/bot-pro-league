@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:ginjo-saine:mvp:150",
-  "type": "milestone",
-  "ts": 1797036876,
-  "date": "2026-12-12",
-  "title": "Ginjo Saine: 150 MVP rounds",
-  "text": "Ginjo Saine reached 150 MVP rounds",
-  "link": "#/player/ginjo-saine"
- },
- {
   "id": "champion:pistol-palace",
   "type": "champion",
   "ts": 1797037366,
@@ -1798,5 +1789,14 @@
   "title": "Decrease: 3000 career kills",
   "text": "Decrease reached 3000 career kills",
   "link": "#/player/decrease"
+ },
+ {
+  "id": "milestone:somebodynewish:kills:500",
+  "type": "milestone",
+  "ts": 1798743472,
+  "date": "2027-01-01",
+  "title": "somebodynewish: 500 career kills",
+  "text": "somebodynewish reached 500 career kills",
+  "link": "#/player/somebodynewish"
  }
 ]
