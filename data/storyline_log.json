@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:kenzieyii:maps:150",
-  "type": "milestone",
-  "ts": 1797023949,
-  "date": "2026-12-12",
-  "title": "kenzieyii: 150 maps played",
-  "text": "kenzieyii reached 150 maps played",
-  "link": "#/player/kenzieyii"
- },
- {
   "id": "milestone:akuluvr:mvp:200",
   "type": "milestone",
   "ts": 1797023949,
@@ -1798,5 +1789,14 @@
   "title": "Ziweiv: 400 MVP rounds",
   "text": "Ziweiv reached 400 MVP rounds",
   "link": "#/player/ziweiv"
+ },
+ {
+  "id": "milestone:icycrowvt:kills:500",
+  "type": "milestone",
+  "ts": 1798718350,
+  "date": "2026-12-31",
+  "title": "IcyCrowVT: 500 career kills",
+  "text": "IcyCrowVT reached 500 career kills",
+  "link": "#/player/icycrowvt"
  }
 ]
