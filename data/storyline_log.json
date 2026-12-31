@@ -1,14 +1,5 @@
 [
  {
-  "id": "upset:pistol-palace:6-29",
-  "type": "upset",
-  "ts": 1797004615,
-  "date": "2026-12-11",
-  "title": "entity stun Nullpoint",
-  "text": "3-1 at Pistol Palace",
-  "link": "#/match/pistol-palace/6-29"
- },
- {
   "id": "milestone:miorine:mvp:300",
   "type": "milestone",
   "ts": 1797004805,
@@ -1798,5 +1789,14 @@
   "title": "Sendo Yuuhi: 100 MVP rounds",
   "text": "Sendo Yuuhi reached 100 MVP rounds",
   "link": "#/player/sendo-yuuhi"
+ },
+ {
+  "id": "milestone:strandedpond:mvp:100",
+  "type": "milestone",
+  "ts": 1798682567,
+  "date": "2026-12-31",
+  "title": "StrandedPond: 100 MVP rounds",
+  "text": "StrandedPond reached 100 MVP rounds",
+  "link": "#/player/strandedpond"
  }
 ]
