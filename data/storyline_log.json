@@ -1,23 +1,5 @@
 [
  {
-  "id": "champion:pistol-palace",
-  "type": "champion",
-  "ts": 1797037366,
-  "date": "2026-12-12",
-  "title": "Pastel Mocha win Pistol Palace",
-  "text": "Champions of Pistol Palace, beating Astral Bloom in the final",
-  "link": "#/tournament/pistol-palace"
- },
- {
-  "id": "milestone:sketch:maps:200",
-  "type": "milestone",
-  "ts": 1797153478,
-  "date": "2026-12-13",
-  "title": "Sketch: 200 maps played",
-  "text": "Sketch reached 200 maps played",
-  "link": "#/player/sketch"
- },
- {
   "id": "milestone:idiot-angelcrutcher:maps:200",
   "type": "milestone",
   "ts": 1797153478,
@@ -1798,5 +1780,23 @@
   "title": "somebodynewish: 500 career kills",
   "text": "somebodynewish reached 500 career kills",
   "link": "#/player/somebodynewish"
+ },
+ {
+  "id": "milestone:somebodynewish:mvp:100",
+  "type": "milestone",
+  "ts": 1798746947,
+  "date": "2027-01-01",
+  "title": "somebodynewish: 100 MVP rounds",
+  "text": "somebodynewish reached 100 MVP rounds",
+  "link": "#/player/somebodynewish"
+ },
+ {
+  "id": "milestone:kyomikoo:mvp:100",
+  "type": "milestone",
+  "ts": 1798746947,
+  "date": "2027-01-01",
+  "title": "kyomikoo: 100 MVP rounds",
+  "text": "kyomikoo reached 100 MVP rounds",
+  "link": "#/player/kyomikoo"
  }
 ]
