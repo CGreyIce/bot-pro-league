@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:akuluvr:mvp:200",
-  "type": "milestone",
-  "ts": 1797023949,
-  "date": "2026-12-12",
-  "title": "akuluvr: 200 MVP rounds",
-  "text": "akuluvr reached 200 MVP rounds",
-  "link": "#/player/akuluvr"
- },
- {
-  "id": "upset:pistol-palace:7-8",
-  "type": "upset",
-  "ts": 1797025230,
-  "date": "2026-12-12",
-  "title": "5PERCENT stun Prism Divide",
-  "text": "2-1 at Pistol Palace",
-  "link": "#/match/pistol-palace/7-8"
- },
- {
   "id": "milestone:dumbo:mvp:150",
   "type": "milestone",
   "ts": 1797025239,
@@ -1798,5 +1780,23 @@
   "title": "IcyCrowVT: 500 career kills",
   "text": "IcyCrowVT reached 500 career kills",
   "link": "#/player/icycrowvt"
+ },
+ {
+  "id": "milestone:shiranami-ramune:kills:1000",
+  "type": "milestone",
+  "ts": 1798724631,
+  "date": "2026-12-31",
+  "title": "Shiranami Ramune: 1000 career kills",
+  "text": "Shiranami Ramune reached 1000 career kills",
+  "link": "#/player/shiranami-ramune"
+ },
+ {
+  "id": "milestone:tsumugi-kokage:mvp:150",
+  "type": "milestone",
+  "ts": 1798724631,
+  "date": "2026-12-31",
+  "title": "Tsumugi Kokage: 150 MVP rounds",
+  "text": "Tsumugi Kokage reached 150 MVP rounds",
+  "link": "#/player/tsumugi-kokage"
  }
 ]
