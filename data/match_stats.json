@@ -470719,6 +470719,463 @@
      }
     ]
    }
+  },
+  "5-1": {
+   "maps": [
+    {
+     "map": "Cache",
+     "scoreA": 13,
+     "scoreB": 6,
+     "players": [
+      {
+       "team": "Lunar Cadence",
+       "name": "Tsumugi Kokage",
+       "k": 25,
+       "a": 1,
+       "d": 7,
+       "mvp": 5,
+       "score": 55,
+       "dmg": 2360,
+       "ud": 16,
+       "hs": 23,
+       "fk": 1,
+       "fd": 0,
+       "tk": 4,
+       "k2": 4,
+       "k3": 3,
+       "k4": 1,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 19
+      },
+      {
+       "team": "Lunar Cadence",
+       "name": "briant",
+       "k": 14,
+       "a": 0,
+       "d": 9,
+       "mvp": 2,
+       "score": 45,
+       "dmg": 1239,
+       "ud": 0,
+       "hs": 14,
+       "fk": 4,
+       "fd": 1,
+       "tk": 4,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 17,
+       "rnd": 19
+      },
+      {
+       "team": "Lunar Cadence",
+       "name": "Eris Suzukami",
+       "k": 18,
+       "a": 2,
+       "d": 10,
+       "mvp": 4,
+       "score": 41,
+       "dmg": 1902,
+       "ud": 15,
+       "hs": 17,
+       "fk": 3,
+       "fd": 4,
+       "tk": 1,
+       "k2": 3,
+       "k3": 0,
+       "k4": 0,
+       "k5": 1,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 15,
+       "rnd": 19
+      },
+      {
+       "team": "Lunar Cadence",
+       "name": "Shiranami Ramune",
+       "k": 12,
+       "a": 2,
+       "d": 12,
+       "mvp": 1,
+       "score": 31,
+       "dmg": 1265,
+       "ud": 3,
+       "hs": 6,
+       "fk": 2,
+       "fd": 1,
+       "tk": 0,
+       "k2": 4,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 19
+      },
+      {
+       "team": "Lunar Cadence",
+       "name": "Tatsumaki Chise",
+       "k": 12,
+       "a": 2,
+       "d": 9,
+       "mvp": 1,
+       "score": 28,
+       "dmg": 1381,
+       "ud": 76,
+       "hs": 12,
+       "fk": 1,
+       "fd": 2,
+       "tk": 1,
+       "k2": 1,
+       "k3": 1,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 16,
+       "rnd": 19
+      },
+      {
+       "team": "Royal Union",
+       "name": "HakoP",
+       "k": 10,
+       "a": 0,
+       "d": 16,
+       "mvp": 1,
+       "score": 30,
+       "dmg": 1195,
+       "ud": 104,
+       "hs": 10,
+       "fk": 1,
+       "fd": 2,
+       "tk": 1,
+       "k2": 2,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 10,
+       "rnd": 19
+      },
+      {
+       "team": "Royal Union",
+       "name": "Ichinose Uruha",
+       "k": 13,
+       "a": 1,
+       "d": 16,
+       "mvp": 1,
+       "score": 30,
+       "dmg": 1247,
+       "ud": 8,
+       "hs": 11,
+       "fk": 2,
+       "fd": 1,
+       "tk": 3,
+       "k2": 1,
+       "k3": 1,
+       "k4": 0,
+       "k5": 1,
+       "c1": 0,
+       "c2": 1,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 9,
+       "rnd": 19
+      },
+      {
+       "team": "Royal Union",
+       "name": "Yano Kuromu",
+       "k": 11,
+       "a": 3,
+       "d": 17,
+       "mvp": 2,
+       "score": 25,
+       "dmg": 1403,
+       "ud": 0,
+       "hs": 10,
+       "fk": 4,
+       "fd": 2,
+       "tk": 3,
+       "k2": 1,
+       "k3": 2,
+       "k4": 0,
+       "k5": 0,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 9,
+       "rnd": 19
+      },
+      {
+       "team": "Royal Union",
+       "name": "Sendo Yuuhi",
+       "k": 9,
+       "a": 0,
+       "d": 17,
+       "mvp": 1,
+       "score": 18,
+       "dmg": 895,
+       "ud": 46,
+       "hs": 9,
+       "fk": 1,
+       "fd": 1,
+       "tk": 3,
+       "k2": 0,
+       "k3": 0,
+       "k4": 0,
+       "k5": 1,
+       "c1": 0,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 5,
+       "rnd": 19
+      },
+      {
+       "team": "Royal Union",
+       "name": "AkitoK",
+       "k": 4,
+       "a": 1,
+       "d": 15,
+       "mvp": 1,
+       "score": 13,
+       "dmg": 691,
+       "ud": 0,
+       "hs": 4,
+       "fk": 0,
+       "fd": 5,
+       "tk": 0,
+       "k2": 1,
+       "k3": 0,
+       "k4": 0,
+       "k5": 0,
+       "c1": 1,
+       "c2": 0,
+       "c3": 0,
+       "c4": 0,
+       "c5": 0,
+       "kast": 9,
+       "rnd": 19
+      }
+     ],
+     "rounds": [
+      [
+       1,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       2,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       3,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       4,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       5,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       6,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       7,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       8,
+       "b",
+       "CT",
+       "e"
+      ],
+      [
+       9,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       10,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       11,
+       "a",
+       "T",
+       "e"
+      ],
+      [
+       12,
+       "b",
+       "CT",
+       "d"
+      ],
+      [
+       13,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       14,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       15,
+       "a",
+       "CT",
+       "e"
+      ],
+      [
+       16,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       17,
+       "a",
+       "CT",
+       "d"
+      ],
+      [
+       18,
+       "b",
+       "T",
+       "e"
+      ],
+      [
+       19,
+       "a",
+       "CT",
+       "e"
+      ]
+     ]
+    }
+   ],
+   "veto": {
+    "fmt": "bo3",
+    "steps": [
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Anubis",
+      "reason": "removes Royal Union's best map (100.0%)",
+      "wrA": 0.2,
+      "wrB": 1
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Ancient",
+      "reason": "removes Lunar Cadence's best map (100.0%)",
+      "wrA": 1,
+      "wrB": 0.5
+     },
+     {
+      "side": "a",
+      "action": "pick",
+      "map": "Cache",
+      "reason": "Lunar Cadence's best map (66.7%)",
+      "wrA": 0.667,
+      "wrB": 0.733,
+      "sideAB": "b",
+      "startSide": "CT",
+      "coin": false
+     },
+     {
+      "side": "b",
+      "action": "pick",
+      "map": "Inferno",
+      "reason": "Royal Union's strongest left (50.0%)",
+      "wrA": 0.5,
+      "wrB": 0.5,
+      "sideAB": "a",
+      "startSide": "CT",
+      "coin": false
+     },
+     {
+      "side": "a",
+      "action": "ban",
+      "map": "Mirage",
+      "reason": "Lunar Cadence are weakest here (33.3%)",
+      "wrA": 0.333,
+      "wrB": 0.363
+     },
+     {
+      "side": "b",
+      "action": "ban",
+      "map": "Vertigo",
+      "reason": "Royal Union are weakest here (0.0%)",
+      "wrA": 0.5,
+      "wrB": 0
+     },
+     {
+      "side": "d",
+      "action": "decider",
+      "map": "Dust2",
+      "reason": "the map left after all vetoes",
+      "wrA": 0.333,
+      "wrB": 0.254,
+      "sideAB": "b",
+      "startSide": "T",
+      "coin": true
+     }
+    ]
+   }
   }
  }
 }
