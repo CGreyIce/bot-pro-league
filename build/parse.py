@@ -273,7 +273,7 @@ def adv_block(x):
     multi-kill rounds [2k, 3k, 4k, 5k], clutches won [1v1..1v5], utility damage per round."""
     r = max(1, x["rnd"])
     return {"maps": x["maps"], "rounds": x["rnd"], "adr": round(x["dmg"] / r, 1),
-            "kast": round(100.0 * x["kast"] / r, 1), "hs": round(100.0 * x["hs"] / max(1, x["k"]), 1),
+            "kast": round(100.0 * x["kast"] / r, 1), "hs": round(min(100.0, 100.0 * x["hs"] / max(1, x["k"])), 1),   # capped: a fall takes a kill off the scoreboard
             "fk": x["fk"], "fd": x["fd"], "tk": x["tk"], "udr": round(x["ud"] / r, 1),
             "multi": [x["k2"], x["k3"], x["k4"], x["k5"]], "clutch": [x["c1"], x["c2"], x["c3"], x["c4"], x["c5"]],
             **({"k": x["k"], "d": x["d"]} if "d" in x else {})}      # their kills and deaths on those maps alone

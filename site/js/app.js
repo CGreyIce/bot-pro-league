@@ -8,6 +8,8 @@ const app = $("#app");
 
 // ---------- helpers ----------
 const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// headshot kills as a % of kills, never over 100: a fall (Vertigo) takes a kill off the scoreboard, the headshot stays
+const hsPct = (hs,k) => Math.min(100, Math.round(100*(hs||0)/Math.max(1,k||0)));
 const pct = v => (v*100).toFixed(1) + "%";
 const initials = n => (n||"?").replace(/[^A-Za-z0-9 ]/g,"").trim().split(/\s+/).map(w=>w[0]).join("").slice(0,2).toUpperCase() || "?";
 const teamBySlug = s => DATA.teams.find(t=>t.slug===s);
@@ -1937,7 +1939,7 @@ function soloScoreboardHtml(g){
   const xsHead = hasXs ? '<th class="no-sort" title="Average damage per round">ADR</th><th class="no-sort" title="Rounds with a kill, assist, survival or trade">KAST</th><th class="no-sort" title="Headshot kills">HS%</th><th class="no-sort" title="Opening kills–deaths">FK–FD</th>' : '';
   const xsCells = p => !hasXs ? '' : !(p.rnd>0) ? '<td class="mono muted">–</td>'.repeat(4) :
     `<td class="mono">${(p.dmg/p.rnd).toFixed(0)}</td><td class="mono">${Math.round(100*p.kast/p.rnd)}%</td>
-     <td class="mono">${Math.round(100*p.hs/Math.max(1,p.xk!=null?p.xk:p.k))}%</td><td class="mono">${p.fk}–${p.fd}</td>`;
+     <td class="mono">${hsPct(p.hs, p.xk!=null?p.xk:p.k)}%</td><td class="mono">${p.fk}–${p.fd}</td>`;
   const block = (won)=>{
     const ps = g.players.filter(p=>p.won===won).sort((a,b)=>b.k-a.k||a.d-b.d);
     const name = won ? g.a : g.b;
@@ -3696,7 +3698,7 @@ function renderScoreboard(){
   const hasXs = view.some(p=>p.rnd>0);   // advanced stats recorded (BPL Bots plugin)
   const xsCells = p => !hasXs ? '' : !(p.rnd>0) ? '<td class="mono muted">–</td>'.repeat(4) :
     `<td class="mono">${(p.dmg/p.rnd).toFixed(0)}</td><td class="mono">${Math.round(100*p.kast/p.rnd)}%</td>
-     <td class="mono">${Math.round(100*p.hs/Math.max(1,p.xk!=null?p.xk:p.k))}%</td><td class="mono" title="Opening kills–deaths">${p.fk}–${p.fd}</td>`;
+     <td class="mono">${hsPct(p.hs, p.xk!=null?p.xk:p.k)}%</td><td class="mono" title="Opening kills–deaths">${p.fk}–${p.fd}</td>`;
   const rounds = _sbTab === 'all'
     ? maps.reduce((s,mp)=>s+((mp.scoreA||0)+(mp.scoreB||0)),0)
     : ((maps[_sbTab].scoreA||0)+(maps[_sbTab].scoreB||0));
@@ -6080,7 +6082,7 @@ function evStatsSection(tr){
       <td class="name-cell">${p?flag(p.iso):''}${p?`<a href="#/player/${esc(x.slug)}">${esc(x.name)}</a>`:esc(x.name)} <span class="muted" style="font-size:11px">${esc(x.team)}</span></td>
       <td class="mono">${x.maps}</td><td class="mono">${x.k}-${x.d}</td>
       <td class="mono" style="color:${diff>0?'var(--good)':diff<0?'var(--accent2)':'var(--muted)'}">${sgn(diff)}</td>
-      <td class="mono">${x.k?Math.round(x.hs/x.k*100)+'%':'–'}</td><td class="mono">${x.rnd?(x.dmg/x.rnd).toFixed(1):'–'}</td>
+      <td class="mono">${x.k?hsPct(x.hs, x.k)+'%':'–'}</td><td class="mono">${x.rnd?(x.dmg/x.rnd).toFixed(1):'–'}</td>
       <td class="mono">${x.multi||'–'}</td><td class="mono">${x.clutch||'–'}</td><td class="mono"><b>${x.rtg.toFixed(2)}</b></td></tr>`; }).join("");
   return `<h2 class="section-title" style="margin-top:24px"><span class="accent-bar"></span>Player Stats
       <span class="muted" style="font-size:11px">${rows.length} players · every recorded map · rating over all the rounds played</span></h2>
