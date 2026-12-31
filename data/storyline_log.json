@@ -1,14 +1,5 @@
 [
  {
-  "id": "milestone:miorine:mvp:300",
-  "type": "milestone",
-  "ts": 1797004805,
-  "date": "2026-12-12",
-  "title": "miorine: 300 MVP rounds",
-  "text": "miorine reached 300 MVP rounds",
-  "link": "#/player/miorine"
- },
- {
   "id": "milestone:sayupurin:maps:50",
   "type": "milestone",
   "ts": 1797006630,
@@ -1798,5 +1789,14 @@
   "title": "StrandedPond: 100 MVP rounds",
   "text": "StrandedPond reached 100 MVP rounds",
   "link": "#/player/strandedpond"
+ },
+ {
+  "id": "milestone:navikuun:mvp:300",
+  "type": "milestone",
+  "ts": 1798684830,
+  "date": "2026-12-31",
+  "title": "Navikuun: 300 MVP rounds",
+  "text": "Navikuun reached 300 MVP rounds",
+  "link": "#/player/navikuun"
  }
 ]
