@@ -1,41 +1,5 @@
 [
  {
-  "id": "milestone:jwqi:maps:150",
-  "type": "milestone",
-  "ts": 1797010324,
-  "date": "2026-12-12",
-  "title": "JWQI: 150 maps played",
-  "text": "JWQI reached 150 maps played",
-  "link": "#/player/jwqi"
- },
- {
-  "id": "milestone:angelxaim:maps:100",
-  "type": "milestone",
-  "ts": 1797011809,
-  "date": "2026-12-12",
-  "title": "AngelxAim: 100 maps played",
-  "text": "AngelxAim reached 100 maps played",
-  "link": "#/player/angelxaim"
- },
- {
-  "id": "upset:pistol-palace:5-33",
-  "type": "upset",
-  "ts": 1797013282,
-  "date": "2026-12-12",
-  "title": "Nightshade stun Moonlit Tempo",
-  "text": "3-1 at Pistol Palace",
-  "link": "#/match/pistol-palace/5-33"
- },
- {
-  "id": "upset:pistol-palace:6-34",
-  "type": "upset",
-  "ts": 1797015387,
-  "date": "2026-12-12",
-  "title": "Special Forces stun Nullpoint",
-  "text": "6-4 at Pistol Palace",
-  "link": "#/match/pistol-palace/6-34"
- },
- {
   "id": "upset:pistol-palace:6-35",
   "type": "upset",
   "ts": 1797015604,
@@ -1798,5 +1762,41 @@
   "title": "Yano Kuromu: 100 MVP rounds",
   "text": "Yano Kuromu reached 100 MVP rounds",
   "link": "#/player/yano-kuromu"
+ },
+ {
+  "id": "promotion:royal-union",
+  "type": "promotion",
+  "ts": 1798708581,
+  "date": "2026-12-31",
+  "title": "Royal Union join the pro ranks",
+  "text": "New pro team [RYL], 5 players",
+  "link": "#/team/royal-union"
+ },
+ {
+  "id": "promotion:iced-tea",
+  "type": "promotion",
+  "ts": 1798708581,
+  "date": "2026-12-31",
+  "title": "Iced Tea join the pro ranks",
+  "text": "New pro team [iTea], 5 players",
+  "link": "#/team/iced-tea"
+ },
+ {
+  "id": "promotion:midnight-harvest",
+  "type": "promotion",
+  "ts": 1798708581,
+  "date": "2026-12-31",
+  "title": "Midnight Harvest join the pro ranks",
+  "text": "New pro team [MH], 5 players",
+  "link": "#/team/midnight-harvest"
+ },
+ {
+  "id": "promotion:soli-deo",
+  "type": "promotion",
+  "ts": 1798708581,
+  "date": "2026-12-31",
+  "title": "Soli Deo join the pro ranks",
+  "text": "New pro team [SOLiDEO], 5 players",
+  "link": "#/team/soli-deo"
  }
 ]
