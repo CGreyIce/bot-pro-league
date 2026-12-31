@@ -461,7 +461,9 @@
       "loserOf": 6
      },
      "bestOf": 3,
-     "thirdPlace": true
+     "thirdPlace": true,
+     "sa": null,
+     "sb": null
     }
    ],
    "roundTitles": {
