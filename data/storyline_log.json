@@ -1,23 +1,5 @@
 [
  {
-  "id": "milestone:caturteer:maps:150",
-  "type": "milestone",
-  "ts": 1797019293,
-  "date": "2026-12-12",
-  "title": "caturteer: 150 maps played",
-  "text": "caturteer reached 150 maps played",
-  "link": "#/player/caturteer"
- },
- {
-  "id": "milestone:akuluvr:maps:100",
-  "type": "milestone",
-  "ts": 1797023304,
-  "date": "2026-12-12",
-  "title": "akuluvr: 100 maps played",
-  "text": "akuluvr reached 100 maps played",
-  "link": "#/player/akuluvr"
- },
- {
   "id": "milestone:kenzieyii:maps:150",
   "type": "milestone",
   "ts": 1797023949,
@@ -1798,5 +1780,23 @@
   "title": "Baer: 3000 career kills",
   "text": "Baer reached 3000 career kills",
   "link": "#/player/baer"
+ },
+ {
+  "id": "milestone:nyuii:mvp:250",
+  "type": "milestone",
+  "ts": 1798714706,
+  "date": "2026-12-31",
+  "title": "Nyuii: 250 MVP rounds",
+  "text": "Nyuii reached 250 MVP rounds",
+  "link": "#/player/nyuii"
+ },
+ {
+  "id": "milestone:ziweiv:mvp:400",
+  "type": "milestone",
+  "ts": 1798714706,
+  "date": "2026-12-31",
+  "title": "Ziweiv: 400 MVP rounds",
+  "text": "Ziweiv reached 400 MVP rounds",
+  "link": "#/player/ziweiv"
  }
 ]
